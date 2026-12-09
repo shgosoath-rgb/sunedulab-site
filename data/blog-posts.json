@@ -1,11 +1,29 @@
 {
   "source": "https://rss.blog.naver.com/sunedukr.xml",
   "blog": "https://blog.naver.com/sunedukr",
-  "updated": "2026-12-09T13:51:24+09:00",
+  "updated": "2026-12-09T17:46:33+09:00",
   "count": 12,
   "items": [
     {
-      "title": "뉴욕 식당에서 바로 수어통역?! 미국 청각장애인 앱 P3 직접 써본 후기 (손말이음센터 vs AI 전화 비서 비교)",
+      "title": "에스프레소와 수어로 마음을 나눈 날, 이탈리아 농인 할머니의 부엌",
+      "link": "https://blog.naver.com/sunedukr/224509891071",
+      "date": "2026-12-09T14:44:04+09:00",
+      "category": "배리어프리 세계여행",
+      "summary": "지난 여름, 두 달 동안 유럽을 한 바퀴 돌았어요. 그 여행에서 지금도 가장 자주 떠오르는 장면은 유명한 성당도, 미술관도 아니에요. 베네치아에서 멀지 않은 조용한 동네, 어느 할머니의 부엌이거든요. 여행을 다니며 K-할머니만 있는 게 아니라는 걸 알았어요. 이탈리아에도 손재주가 좋고, 손수 밥을 차려…",
+      "tags": [
+        "지구촌무장애탐방기",
+        "이탈리아여행",
+        "베네치아",
+        "부라노",
+        "이탈리아농인",
+        "LIS",
+        "이탈리아수어",
+        "농인"
+      ],
+      "thumbnail": "https://blogthumb.pstatic.net/MjAyNjEyMDlfMjQ5/MDAxNzk2NzkzNDQ1MTg0.a2TxxcY-nZN2V2FTMsKz-I8oe-NKc0C2QVnMJzFyqU4g.hKPMAAVEDRz2uU4T0zJN9PKXSqAw7BVoiIkM1aXsVaYg.PNG/thumbnail-italy-1-grandma-flag.png?type=s3"
+    },
+    {
+      "title": "뉴욕 식당에서 미국 청각장애인 앱 P3 직접 써본 후기 (손말이음센터 vs AI 전화 비서 비교)",
       "link": "https://blog.naver.com/sunedukr/224508404168",
       "date": "2026-12-08T12:28:02+09:00",
       "category": "배리어프리 세계여행",
@@ -200,24 +218,6 @@
         "서울대학교"
       ],
       "thumbnail": "https://blogthumb.pstatic.net/MjAyNjExMThfMTYy/MDAxNzk0OTY3MTk3NzIx.8HVW2o8btBbv6rlCo6t57fNEPkWt-jMtAJ7RgfkEU9Ag.KhxgLc7cd8L7dJ4QkOdCNiMqAutiNZSYiY2gHsu9w_kg.JPEG/1794967193486.jpg?type=s3"
-    },
-    {
-      "title": "박사과정생, 학술대회 발표를 앞두고 (ft. 발표하러 가는 이유)",
-      "link": "https://blog.naver.com/sunedukr/224474039017",
-      "date": "2026-11-12T10:47:21+09:00",
-      "category": "대학원 로그",
-      "summary": "날씨가 벌써 꽤 추워졌네요. 박사과정 한 학기도 어느새 반 이상 지나왔어요. ㅎㅎ 요즘은 학술대회 발표 준비에 KCI 학술지 투고도 하고 정신없이 지내고 있습니다. 그래도 마음만은 조급해지지 않게, 느긋하게 지내보려고 해요. 학술대회에 나가는 이유 학술대회 발표는 연구를 나누고 피드백을 받는 자리이기도…",
-      "tags": [
-        "한국평생교육학회",
-        "한국평생교육학회60주년",
-        "추계학술대회",
-        "학술대회발표",
-        "박사과정",
-        "연구발표",
-        "평생교육",
-        "청각장애청년"
-      ],
-      "thumbnail": "https://blogthumb.pstatic.net/MjAyNjExMTJfMjY1/MDAxNzk0NDQ3OTgyMjcz.7tBRVkU4c6G1NWHI5EdLLHuBrFeTQWrrAL-UlZg4o4Yg.tnDPSM86BdqA5zh4OV7eRh43DRuHhv3NMQxzj_ewPdIg.PNG/259cb72d-6f08-4b1a-becb-9d699d23eadb.png?type=s3"
     }
   ]
 }

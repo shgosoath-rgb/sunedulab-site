@@ -9,7 +9,7 @@
 
 ```
 sunedulab-site/
-├── index.html              메인 = 원페이지 (히어로 → 소개·저서·배지 → 프로그램 → 대표강의·후기·클라이언트 → 최신 글(블로그) → 교육의뢰 폼·CS·자료실)
+├── index.html              메인 = 원페이지 (히어로 → 소개·저서·배지 → 프로그램 → 대표강의·후기·클라이언트 → 교육의뢰 폼·CS·자료실)
 ├── about.html              ABOUT (노선영 소장 프로필)
 ├── director.html           노선영 소장 (about.html 과 같은 내용, canonical → about.html)
 ├── books.html              저서출간 (3권)
@@ -33,7 +33,7 @@ sunedulab-site/
 ├── data/blog-posts.json    네이버 블로그 최신 글 (자동 갱신 데이터)
 ├── scripts/
 │   ├── update_blog.py      RSS → data/blog-posts.json (표준 라이브러리만 사용)
-│   ├── render_blog_html.py JSON → index.html 카드(검색엔진용 정적 폴백)
+│   ├── render_blog_html.py JSON → news.html·index.html 카드(검색엔진용 정적 폴백, 메인에 섹션이 없으면 건너뜀)
 │   ├── build_pages.py      _src 조각 + index.html 헤더/푸터 → 각 페이지 생성
 │   ├── shot.py             (개발용) 데스크톱 전체 스크린샷
 │   └── shot_mobile.py      (개발용) 모바일 스크린샷
@@ -45,7 +45,7 @@ sunedulab-site/
 
 ## 2. 로컬에서 보기
 
-`index.html` 을 브라우저로 열면 됩니다. (최신 글은 `file://` 에서도 미리 렌더된 카드가 보입니다.)
+`index.html` 을 브라우저로 열면 됩니다. (소식 페이지의 최신 글은 `file://` 에서도 미리 렌더된 카드가 보입니다.)
 서버로 띄우려면:
 
 ```bash
@@ -58,7 +58,7 @@ python3 -m http.server 8000
 
 - **페이지 내용** : `_src/*.html` 을 고친 뒤 `python3 scripts/build_pages.py`
 - **헤더·푸터·메인** : `index.html` 직접 수정 (다른 페이지는 빌드 시 이 헤더/푸터를 공유합니다)
-- **메인 구간** : `index.html` 의 `id="about" / "programs" / "reviews" / "blog" / "request"` 섹션이 원페이지 앵커입니다. 헤더·푸터의 `#about` 앵커는 하위 페이지에서 `index.html#about` 로 자동 변환됩니다(build_pages.py).
+- **메인 구간** : `index.html` 의 `id="about" / "programs" / "reviews" / "request"` (`최신 글` 섹션은 2026-12-09 제거, 소식은 `news.html`) 섹션이 원페이지 앵커입니다. 헤더·푸터의 `#about` 앵커는 하위 페이지에서 `index.html#about` 로 자동 변환됩니다(build_pages.py).
 - **색·여백·버튼** : `assets/css/style.css` 상단 `:root` 변수
 - **이미지 교체** : `assets/img/` 에 같은 파일명으로 넣으면 그대로 반영
 - **블로그 글** : 손으로 고치지 않습니다 — 아래 4번 참고
@@ -66,7 +66,7 @@ python3 -m http.server 8000
 ## 4. 네이버 블로그 최신 글 자동 반영
 
 1. `data/blog-posts.json` — `https://rss.blog.naver.com/sunedukr.xml` 에서 제목·날짜·요약·링크·썸네일을 뽑아 저장 (최신 12개)
-2. `index.html` 하단 **최신 글** 섹션(컴팩트 카드 4개)과 `news.html`(카드 6개)이 이 JSON 을 읽어 그림
+2. `news.html`(카드 6개)이 이 JSON 을 읽어 그림 — 메인의 **최신 글** 섹션은 2026-12-09 제거되어 스크립트가 자동으로 건너뜁니다
    (JS 가 꺼져 있어도 보이도록 같은 카드가 HTML 에도 심어져 있음)
 3. `.github/workflows/update-blog.yml` — **매일 07:00(KST)** 에 RSS 를 다시 읽어 JSON 과 HTML 카드를 갱신하고 자동 커밋·푸시
    - 수동 실행: GitHub 저장소 → Actions → `네이버 블로그 최신 글 자동 갱신` → Run workflow
