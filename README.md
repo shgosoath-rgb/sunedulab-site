@@ -71,21 +71,19 @@ python3 -m http.server 8000
    - 수동 실행: GitHub 저장소 → Actions → `네이버 블로그 최신 글 자동 갱신` → Run workflow
    - 로컬 갱신: `python3 scripts/update_blog.py && python3 scripts/render_blog_html.py`
 
-## 5. GitHub Pages 배포 (다음 단계)
+## 5. GitHub Pages 배포 (2026-12-09 완료)
 
-```bash
-cd sunedulab-site
-git init && git add . && git commit -m "sunedu.kr 정적 사이트"
-git branch -M main
-git remote add origin https://github.com/<아이디>/<저장소>.git
-git push -u origin main
-```
-저장소 → Settings → Pages → Source: `Deploy from a branch` / Branch: `main` / 폴더: `/ (root)` → Save.
-(`.nojekyll` 포함되어 있어 `_src`, `_backup` 같은 폴더도 그대로 배포됩니다.)
+- **저장소** https://github.com/shgosoath-rgb/sunedulab-site (Public)
+- **배포 주소** https://shgosoath-rgb.github.io/sunedulab-site/
+- **배포 설정** Settings → Pages → `Deploy from a branch` / `main` / `/ (root)` (HTTPS 적용됨)
+- **공개되지 않는 것** `_backup/`, `preview/` 는 `.gitignore` 로 제외되어 저장소·사이트에 올라가지 않습니다(로컬에만 보관).
+- **수정 반영** 위 폴더에서 고치고 `git add -A && git commit -m "..." && git push` 하면 1~2분 뒤 사이트에 반영됩니다.
 
-도메인 연결은 가비아 DNS 에서 `sunedu.kr` → GitHub Pages 로 CNAME/A 레코드를 바꾸고,
+남은 단계는 도메인 연결입니다. 가비아 DNS 에서 `sunedu.kr` → GitHub Pages 로 CNAME/A 레코드를 바꾸고,
 저장소 Settings → Pages → Custom domain 에 `sunedu.kr` 입력 → `Enforce HTTPS` 체크.
-**기존 아임웹 사이트가 살아 있는 동안에는 DNS 를 바꾸지 말고**, 새 주소(`<아이디>.github.io/<저장소>`)에서 먼저 확인하세요.
+**기존 아임웹 사이트가 살아 있는 동안에는 DNS 를 바꾸지 말고**, 위 새 주소에서 먼저 확인하세요.
+
+> 참고: 네이버 블로그 썸네일은 `blogthumb.pstatic.net` 이 Referer 를 막기 때문에 `referrerpolicy="no-referrer"` 를 붙여야 보입니다(2026-12-09 적용).
 
 ## 6. 원본과 달라진 점 (의도적 변경)
 
