@@ -953,6 +953,8 @@ html[lang="en"] .about-quote::after {
   .about-quote__bfly { top: -1.46em; left: calc(100% - 0.28em); width: 1.14em; }
 }
 .about-body > p { margin-top: 16px; color: #4a4a4a; font-size: 15.5px; line-height: 1.85; }
+.about-body .about-lead { margin: 18px 0 0; font-size: 16px; line-height: 1.9; color: #333c52; font-weight: 500; letter-spacing: -0.005em; }
+@media (max-width: 640px) { .about-body .about-lead { font-size: 15px; line-height: 1.85; } }
 .about-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 20px; }
 .about-links .more-link { margin-top: 0; }
 .about-career { margin-top: 24px; }.about-career li { font-size: 15px; color: #333; line-height: 1.7; }
