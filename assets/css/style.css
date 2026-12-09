@@ -1244,13 +1244,13 @@ html[lang="en"] .about-quote::after {
   padding: 4px 26px 26px; border-top: 1px solid #eef2fb;
   background: linear-gradient(180deg, #fbfdff 0%, #ffffff 78%);
 }
-.story__inner p { margin: 14px 0 0; font-size: 15.5px; line-height: 1.95; color: #4a4a4a; word-break: keep-all; }
-.story__inner .story__lead { margin-top: 18px; font-size: 18px; line-height: 1.6; font-weight: 800; color: #4E63BE; letter-spacing: -0.01em; }
+.story__inner p { margin: 16px 0 0; font-family: "Gaegu", sans-serif; font-size: 18.5px; line-height: 1.65; color: #4a4a4a; word-break: keep-all; letter-spacing: 0; }
+.story__inner .story__lead { margin-top: 20px; font-family: "Gaegu", sans-serif; font-size: 22px; line-height: 1.55; font-weight: 700; color: #4E63BE; letter-spacing: 0; }
 @media (max-width: 640px) {
   .story__head { padding: 17px 18px; font-size: 14.5px; }
   .story__inner { padding: 2px 18px 22px; }
-  .story__inner p { font-size: 14.5px; line-height: 1.9; }
-  .story__inner .story__lead { font-size: 16.5px; margin-top: 15px; }
+  .story__inner p { font-size: 17.5px; line-height: 1.65; }
+  .story__inner .story__lead { font-size: 20px; margin-top: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .story__panel, .story__chev { transition: none; }
