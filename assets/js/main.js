@@ -341,22 +341,12 @@
       ".request-form-col", ".request-side"
     ];
     var targets = [];
+    var initial = [];
     RV_SELECTORS.forEach(function (sel) {
       var found = document.querySelectorAll(sel);
       for (var i = 0; i < found.length; i++) {
-        if (targets.indexOf(found[i]) === -1) targets.push(found[i]);
+        if (initial.indexOf(found[i]) === -1) initial.push(found[i]);
       }
-    });
-
-    targets.forEach(function (el) {
-      el.classList.add("rv");
-      // 같은 줄에 나란한 카드끼리 0.07초씩 순서대로 나타난다
-      var p = el.parentNode, n = p && p.firstElementChild, idx = 0;
-      while (n && n !== el) {
-        if (n.classList && n.classList.contains("rv")) idx++;
-        n = n.nextElementSibling;
-      }
-      if (idx > 0) el.style.setProperty("--rv-d", Math.min(idx * 0.07, 0.45).toFixed(2) + "s");
     });
 
     var inIO = new IntersectionObserver(function (entries) {
@@ -372,7 +362,32 @@
       });
     }, { threshold: 0 });
 
-    targets.forEach(function (el) { inIO.observe(el); outIO.observe(el); });
+    function register(list) {
+      [].slice.call(list).forEach(function (el) {
+        if (!el || targets.indexOf(el) !== -1) return;
+        el.classList.add("rv");
+        // 같은 줄에 나란한 카드끼리 0.07초씩 순서대로 나타난다
+        var p = el.parentNode, n = p && p.firstElementChild, idx = 0;
+        while (n && n !== el) {
+          if (n.classList && n.classList.contains("rv")) idx++;
+          n = n.nextElementSibling;
+        }
+        if (idx > 0) el.style.setProperty("--rv-d", Math.min(idx * 0.07, 0.45).toFixed(2) + "s");
+        targets.push(el);
+        inIO.observe(el);
+        outIO.observe(el);
+      });
+    }
+    register(initial);
+
+    // 블로그 카드처럼 나중에 그려지는 요소도 같은 방식으로 등장시킨다
+    var blogGrid = document.querySelector("[data-blog-grid]");
+    if (blogGrid && window.MutationObserver) {
+      new MutationObserver(function () {
+        register(blogGrid.querySelectorAll(".blog-card"));
+        if (window.__rvRefresh) window.__rvRefresh();
+      }).observe(blogGrid, { childList: true });
+    }
 
     // display:none 패널이 열릴 때처럼 IntersectionObserver가 놓치는 경우를 위한 수동 확인
     function inViewport(el) {
