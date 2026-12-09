@@ -796,7 +796,7 @@ section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px)
 .btn-hero--primary:hover { background: #5f84e8; border-color: #5f84e8; }
 
 /* 소개 */
-.about-grid { display: grid; grid-template-columns: 0.82fr 1.18fr; gap: 52px; align-items: start; margin-top: 44px; }
+.about-grid { display: grid; grid-template-columns: 0.82fr 1.18fr; gap: 52px; align-items: center; margin-top: 36px; }
 .about-photo img { width: 100%; border-radius: 18px; box-shadow: var(--shadow); }
 .about-body h3 { font-size: 23px; font-weight: 800; color: var(--ink-soft); letter-spacing: -0.02em; }
 /* 소개 인용구: 단정한 고딕(Pretendard) + '함께'만 나눔손글씨 펜 포인트 */
@@ -820,15 +820,15 @@ section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px)
   padding: 0 0.02em;
   margin: 0;
   vertical-align: -0.06em;
-  -webkit-text-stroke: 0.03em currentColor;
+  -webkit-text-stroke: 0.012em currentColor;
   transform: rotate(-4deg);
   transform-origin: 50% 85%;
 }
 .about-body > p { margin-top: 16px; color: #4a4a4a; font-size: 15.5px; line-height: 1.85; }
 .about-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 20px; }
 .about-links .more-link { margin-top: 0; }
-.about-career { margin-top: 22px; }.about-career li { font-size: 15px; color: #333; line-height: 1.7; }
-.cert-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.about-career { margin-top: 24px; }.about-career li { font-size: 15px; color: #333; line-height: 1.7; }
+.cert-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 .cert-row li { font-size: 12.5px; font-weight: 600; color: #3f528f; background: var(--blue-pale); border-radius: 20px; padding: 7px 13px; }
 .about-badges {
   margin-top: 56px; padding: 40px 26px; border-radius: 20px;
@@ -905,7 +905,7 @@ section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px)
   .hero__actions .btn-hero { padding: 12px 26px; font-size: 15px; }
   .about-body h3 { font-size: 20px; }
   .about-body .about-quote { font-size: 21px; line-height: 1.6; }
-  .about-quote__hand { font-size: 1.4em; -webkit-text-stroke: 0.024em currentColor; vertical-align: -0.08em; }
+  .about-quote__hand { font-size: 1.4em; -webkit-text-stroke: 0.01em currentColor; vertical-align: -0.08em; }
   .badges__grid--inline { grid-template-columns: repeat(2, 1fr); }
 }
 

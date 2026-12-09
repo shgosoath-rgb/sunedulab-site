@@ -21,7 +21,7 @@ JSON_PATH = os.path.join(ROOT, "data", "blog-posts.json")
 # (파일, 카드 수, 글 목록이 끝나는 지점을 알려 주는 다음 마커)
 TARGETS = [
     ("news.html", 6, '<p class="updated" data-blog-updated'),
-    ("index.html", 4, '<div class="blog-latest__foot">'),
+    ("index.html", 4, '<p class="updated" data-blog-updated'),
 ]
 
 GRID_OPEN = re.compile(r'<div class="blog-grid" data-blog-grid[^>]*>')
