@@ -285,16 +285,7 @@
       }
 
       var btn = t.closest("[data-tab]");
-      if (btn) {
-        var tabsRoot = btn.closest("[data-tabs]");
-        /* 프로그램 탭: 사용자가 직접 누른 탭만 레몬 옐로로 바뀐다 */
-        if (tabsRoot && tabsRoot.classList.contains("ptabs")) {
-          [].slice.call(tabsRoot.querySelectorAll("[data-tab]")).forEach(function (b) { b.classList.remove("is-picked"); });
-          btn.classList.add("is-picked");
-        }
-        activate(tabsRoot, btn.getAttribute("data-tab"));
-        return;
-      }
+      if (btn) { activate(btn.closest("[data-tabs]"), btn.getAttribute("data-tab")); return; }
 
       var jump = t.closest("[data-open-tab]");
       if (jump) {
