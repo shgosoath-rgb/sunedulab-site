@@ -329,13 +329,33 @@ figure { margin: 0; }
 .stats { background: #eef3fe; padding: 64px 0; }
 .stats__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .stat {
-  background: linear-gradient(150deg, #8aa7f4 0%, #799bf2 55%, #6d8be3 100%);
-  border-radius: 16px; padding: 34px 20px 30px; text-align: center; color: #fff;
-  box-shadow: 0 12px 26px -16px rgba(121, 155, 242, 0.7);
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  padding: 34px 18px 36px; text-align: center; color: #fff;
+  background: linear-gradient(155deg, #86a6f5 0%, #6a8ceb 58%, #5679df 100%);
+  border-radius: 18px;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.42),
+              0 18px 36px -8px rgba(74, 108, 210, 0.35),
+              0 6px 14px rgba(22, 48, 94, 0.1);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
 }
-.stat__label { font-size: 18px; font-weight: 700; color: #fff; }
-.stat__num { margin: 10px 0 10px; font-size: clamp(36px, 3.6vw, 48px); font-weight: 800; color: #fff176; letter-spacing: -0.03em; }
-.stat__desc { font-size: 13.5px; color: rgba(255, 255, 255, 0.92); line-height: 1.6; }
+.stat:hover {
+  transform: translateY(-4px);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5),
+              0 24px 44px -10px rgba(74, 108, 210, 0.42),
+              0 10px 20px rgba(22, 48, 94, 0.12);
+}
+.stat__label {
+  display: inline-block; padding: 5px 13px 6px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em; color: #f4f7ff;
+}
+.stat__num {
+  font-size: clamp(2.2rem, 4vw, 3.1rem); line-height: 1.05; font-weight: 800; letter-spacing: -0.04em;
+  color: #fff176; font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 2px rgba(22, 48, 94, 0.34), 0 6px 16px rgba(22, 48, 94, 0.2);
+}
 
 /* ============================ 후기 ============================ */
 .reviews { background: #fff; padding-bottom: 24px; }
@@ -767,7 +787,7 @@ textarea.form-control { min-height: 130px; resize: vertical; }
   .badges--yellow .badges__grid { grid-template-columns: repeat(3, 1fr); }
   .badges--yellow .badge-item > img { height: 110px; }
   .stats__grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .stat { padding: 22px 12px; }
+  .stat { padding: 24px 10px 26px; gap: 12px; }
   .review { flex: 0 0 100%; }
   .clients__track img { height: 40px; }
   .docs__grid { grid-template-columns: 1fr; }
@@ -1092,4 +1112,84 @@ section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px)
   .tabs__bar { padding: 14px 0 12px; }
   .tabs__btn { padding: 8px 13px 9px; font-size: 13px; }
   .times li { flex: 1 1 100%; }
+}
+
+/* ==================== 자주 묻는 질문 (원페이지 #faq) ==================== */
+.qa-list { margin-top: 26px; border-top: 1px solid #e2e9f6; }
+.qa { border-bottom: 1px solid #e2e9f6; }
+.qa__q {
+  display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 20px 4px;
+  border: 0; background: none; cursor: pointer; text-align: left;
+  font-family: inherit; font-size: 16px; font-weight: 700; line-height: 1.5; letter-spacing: -0.01em;
+  color: #243055; transition: color 0.18s;
+}
+.qa__q:hover { color: #4e63be; }
+.qa__ico {
+  flex: 0 0 auto; width: 22px; font-size: 17px; line-height: 1.45; text-align: center;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+.qa__t { flex: 1; }
+.qa__chev {
+  flex: 0 0 auto; width: 9px; height: 9px; margin: 8px 4px 0 0;
+  border-right: 1.8px solid #91a6d8; border-bottom: 1.8px solid #91a6d8;
+  transform: rotate(45deg); transition: transform 0.28s, margin-top 0.28s;
+}
+.qa.is-open .qa__chev { transform: rotate(-135deg); margin-top: 12px; }
+.qa__a { overflow: hidden; }
+html.qa-js .qa__a {
+  max-height: 0; opacity: 0;
+  transition: max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+html.qa-js .qa.is-open .qa__a { opacity: 1; }
+.qa__a-in { padding: 0 30px 22px 26px; font-size: 14.5px; line-height: 1.85; color: #4a5678; }
+.qa__a-in p + p { margin-top: 10px; }
+.qa__a-in strong { color: #243055; }
+.faq-more { margin-top: 22px; font-size: 13.5px; color: #7a86a0; }
+.faq-more a { color: #4e63be; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .qa__q { gap: 10px; padding: 18px 2px; font-size: 15px; }
+  .qa__a-in { padding: 0 6px 20px 24px; font-size: 14px; }
+}
+
+/* ==================== 모션: 빛 스침 · 스크롤 등장 ==================== */
+/* 1) 실적 카드의 은은한 빛 스침 (::after가 좌→우로 천천히 지나간다) */
+.stat::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 33%, rgba(255, 255, 255, 0.2) 50%, transparent 67%);
+  transform: translateX(-110%);
+  animation: stat-shine 5.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.stats__grid .stat:nth-child(2)::after { animation-delay: 0.45s; }
+.stats__grid .stat:nth-child(3)::after { animation-delay: 0.9s; }
+.stats__grid .stat:nth-child(4)::after { animation-delay: 1.35s; }
+@keyframes stat-shine {
+  0% { transform: translateX(-110%); }
+  32% { transform: translateX(110%); }
+  100% { transform: translateX(110%); }
+}
+
+/* 2) 스크롤 등장 (JS가 .rv를 붙인 요소만 — JS가 없으면 그대로 보인다) */
+.rv { opacity: 0; translate: 0 18px; }
+.rv.is-in {
+  animation: rv-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--rv-d, 0s);
+}
+.rv--fade { translate: none; }
+.rv--fade.is-in { animation-name: rv-fade; }
+@keyframes rv-in {
+  from { opacity: 0; translate: 0 18px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes rv-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv, .rv--fade { opacity: 1 !important; translate: none !important; animation: none !important; }
+  .stat::after { display: none; }
+  html.qa-js .qa__a { transition: none; }
 }
