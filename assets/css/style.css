@@ -1141,14 +1141,14 @@ html.qa-js .qa__a {
   transition: max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
 }
 html.qa-js .qa.is-open .qa__a { opacity: 1; }
-.qa__a-in { padding: 0 30px 22px 26px; font-size: 14.5px; line-height: 1.85; color: #4a5678; }
+.qa__a-in { padding: 0 30px 22px 38px; font-size: 14.5px; line-height: 1.85; color: #4a5678; }
 .qa__a-in p + p { margin-top: 10px; }
 .qa__a-in strong { color: #243055; }
 .faq-more { margin-top: 22px; font-size: 13.5px; color: #7a86a0; }
 .faq-more a { color: #4e63be; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 640px) {
   .qa__q { gap: 10px; padding: 18px 2px; font-size: 15px; }
-  .qa__a-in { padding: 0 6px 20px 24px; font-size: 14px; }
+  .qa__a-in { padding: 0 6px 20px 34px; font-size: 14px; }
 }
 
 /* ==================== 모션: 빛 스침 · 스크롤 등장 ==================== */
