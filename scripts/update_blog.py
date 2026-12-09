@@ -21,8 +21,9 @@ from html import unescape
 BLOG_ID = "sunedukr"
 PARENT_CATEGORY_NAME = "현장 속으로"     # site '최신 글' 이 보는 상위 카테고리
 PARENT_CATEGORY_NO = 155                 # 위 카테고리 번호 (교육현장 르포·강연 소식·배움의 동행 등을 포함)
-# 상위 카테고리에는 개인 기록(대학원 로그·커리어 여정)도 섞여 있어 '강연·교육 현장' 글만 남깁니다.
-EXCLUDE_CATEGORIES = {"대학원 로그", "커리어 여정"}
+# 상위 카테고리에는 개인 기록·전시 등이 섞여 있어, 아래 두 카테고리 글만 남깁니다.
+INCLUDE_CATEGORIES = {"강연 소식", "교육현장 르포"}
+EXCLUDE_CATEGORIES = set()          # (예전 이름 호환용)
 CATEGORY_NAME = PARENT_CATEGORY_NAME     # (기존 코드 호환용 이름)
 CATEGORY_NO = PARENT_CATEGORY_NO
 PAGES_TO_READ = 4                        # 최신순으로 이만큼 페이지를 읽으며 MAX_ITEMS 개를 모읍니다
@@ -123,7 +124,7 @@ def from_category_api() -> list:
             cat = (it.get("categoryName") or "").strip()
             if not log_no or not title or log_no in seen:
                 continue
-            if cat in EXCLUDE_CATEGORIES:
+            if INCLUDE_CATEGORIES and cat not in INCLUDE_CATEGORIES:
                 continue
             seen.add(log_no)
             thumbs = it.get("thumbnailList") or []
@@ -155,7 +156,7 @@ def from_rss() -> list:
     for block in re.findall(r"<item>(.*?)</item>", xml, re.S):
         category = text_of(cdata(r"<category><!\[CDATA\[(.*?)\]\]></category>", block)
                            or cdata(r"<category>(.*?)</category>", block))
-        if category.strip() in EXCLUDE_CATEGORIES:
+        if INCLUDE_CATEGORIES and category.strip() not in INCLUDE_CATEGORIES:
             continue
         title = text_of(cdata(r"<title><!\[CDATA\[(.*?)\]\]></title>", block)
                         or cdata(r"<title>(.*?)</title>", block))
@@ -201,7 +202,7 @@ def main() -> int:
         "blog": BLOG_HOME,
         "category": PARENT_CATEGORY_NAME,
         "categoryNo": PARENT_CATEGORY_NO,
-        "excludeCategories": sorted(EXCLUDE_CATEGORIES),
+        "includeCategories": sorted(INCLUDE_CATEGORIES),
         "updated": datetime.now(KST).isoformat(timespec="seconds"),
         "count": len(posts),
         "items": posts,
