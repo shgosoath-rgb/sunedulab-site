@@ -61,13 +61,17 @@ figure { margin: 0; }
 .section--tight { padding: 64px 0; }
 .section--gray { background: #f7f9fd; }
 
-/* section title (원본: 밑에 파란 밑줄) */
+/* section title (밑줄: 브랜드 연블루 → 레몬 옐로 그라데이션) */
 .sec-title {
   font-size: 32px; font-weight: 800; color: var(--ink-soft);
   display: inline-block; padding-bottom: 14px;
-  border-bottom: 4px solid var(--blue); margin-bottom: 40px;
+  border-bottom: 0; margin-bottom: 40px;
+  background-image: linear-gradient(90deg, #799BF2 0%, #799BF2 42%, #A9C0F2 62%, #F0DE63 86%, #FFEC5C 100%);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 4px;
 }
-.sec-title--center { display: block; text-align: center; border: 0; padding-bottom: 0; }
+.sec-title--center { display: block; text-align: center; border: 0; padding-bottom: 0; background-image: none; }
 .sec-sub { color: var(--gray); font-size: 17px; }
 .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 

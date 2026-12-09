@@ -204,10 +204,6 @@
       "A workshop where eyes and hands take the place of sound — communication you can use at once in class or at work.",
     "전 대상 · 90~120분": "All audiences · 90–120 min",
     "장애는 몸이 아니라 환경에 있다": "Disability lies in the environment, not in the body",
-    "내가 몰랐던 ‘듣는 방식’의 다양성": "The many ways of listening I never knew",
-    "상황별 소통법 — 입모양 · 글씨 · 수어 · 통역":
-      "Communication for every situation — lip-reading, writing, sign, interpretation",
-    "함께 만드는 포용 문화": "Building an inclusive culture together",
     "진로 · 리더십": "Careers & Leadership",
     "도전하는 열정에 장애는 없다": "No disability can stop a determined heart",
     "세바시 378회의 메시지. 두려움을 넘어 자기 방식으로 날갯짓하는 법.":
@@ -223,10 +219,6 @@
     "불안 대신 가능성을 이야기합니다. 가족이 함께 걷는 방법.":
       "We talk about possibility instead of anxiety — how a family walks forward together.",
     "부모 · 가족 · 60~120분": "Parents · families · 60–120 min",
-    "이론이 아닌 삶으로 증명하는 이야기": "A story proven by a life, not by theory",
-    "실패와 재도전을 함께 말합니다": "We speak of failure and of beginning again",
-    "강연 언어 — 한국어 · 영어 · 일본어 · 프랑스어": "Languages — Korean · English · Japanese · French",
-    "기관의 목적에 맞춘 맞춤 구성": "Shaped to the organization's purpose",
     "수어 · 농문화": "Sign Language & Deaf Culture",
     "수어로 만나는 감각다양성": "Sensory Diversity through Sign Language",
     "손으로 전하는 언어, 마음으로 전하는 소통. 수어 첫걸음과 농 문화 이야기.":
@@ -242,11 +234,6 @@
     "영어를 배우는 데 장애가 걸림돌이 되지 않는다는 것을 경험으로 보여 줍니다.":
       "Showing, through experience, that disability need not stand in the way of learning English.",
     "농인 성인 학습자 · 관계자 · 60분": "Deaf adult learners · staff · 60 min",
-    "시각 중심 학습 설계 — 문자 · 그림 · 영상": "Visually driven learning design — text, images, video",
-    "수어통역·문자통역과 함께하는 수업": "Classes with sign and captioning support",
-    "세계 농인 공동체와 국제 교류": "Exchange with Deaf communities worldwide",
-    "『고요 속의 대화』로 이어지는 교사·부모 대상 안내":
-      "Guidance for teachers and parents, continuing from “Conversations in Silence”",
     "북콘서트": "Book Concerts",
     "작가와의 만남 · 북콘서트": "Meet the Author · Book Concert",
     "『고요 속의 대화』를 함께 읽고 이야기하는 시간. 독서 토론과 낭독.":
@@ -262,10 +249,6 @@
     "인터뷰, 원고, 감수까지. 기록이 필요한 기관과 함께합니다.":
       "Interviews, manuscripts and editorial review — for organizations that need their story recorded.",
     "기관 · 출판사 · 협의": "Institutions · publishers · by arrangement",
-    "읽고, 쓰고, 이야기하는 3단 구성": "Three movements: read, write, tell",
-    "『보이는 소리 들리는 마음』 국어 교과서 수록": "“Visible Sound, Audible Heart” in the Korean language textbook",
-    "『고요 속의 대화』 세종도서 선정": "“Conversations in Silence” selected as a Sejong Book",
-    "수어·문자통역과 함께 진행 가능": "Available with sign and captioning support",
     "전시와 행사는 ‘다름’을 직접 만지고 느끼게 하는 방식으로 기획해 왔습니다. 기관의 공간과 예산에 맞춰 함께 설계합니다.":
       "We have designed exhibitions and events so that difference can be touched and felt — planned with you around your space and budget.",
     "이론이 아닌 삶으로 증명하는 장애인식개선교육. 대상과 목적에 맞춰 1:1로 설계합니다.":
@@ -320,8 +303,6 @@
     "궁금증 해소와 지속 관리": "Questions answered, support continued",
     "교육 장소, 마이크, 화이트보드(또는 칠판)만 준비해 주세요. 콘텐츠와 교구·활동 자료·수료증 템플릿은 저희가 전부 준비합니다.":
       "Please prepare only a room, a microphone and a whiteboard (or blackboard). Content, props, activity materials and certificate templates come with us.",
-    "온라인·오프라인 모두 가능하며, 준비물은 빔프로젝터와 칠판(화이트보드)뿐입니다. 기관의 목적과 대상에 맞춰 맞춤 설계합니다.":
-      "Available online and in person; all we need is a projector and a whiteboard. Every program is tailored to your organization's purpose and audience.",
 
     /* 저서 */
     "저서 소개": "Books",
