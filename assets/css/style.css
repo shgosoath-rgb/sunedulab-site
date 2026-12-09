@@ -832,22 +832,23 @@ section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px)
 .cert-row li { font-size: 12.5px; font-weight: 600; color: #3f528f; background: var(--blue-pale); border-radius: 20px; padding: 7px 13px; }
 /* 소개 — 강연 현장 사진 2장 갤러리 */
 .about-gallery {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
-  max-width: 1000px; margin: 52px auto 0;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+  margin: 52px auto 0;
 }
 .about-gallery__item {
   margin: 0; overflow: hidden; border-radius: 14px;
-  aspect-ratio: 5 / 7; background: #f1f5f9;
+  aspect-ratio: 4 / 3; background: #f1f5f9;
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 14px 34px -22px rgba(15, 23, 42, 0.3);
 }
 .about-gallery__item img {
   display: block; width: 100%; height: 100%;
   object-fit: cover; object-position: 50% 50%;
 }
-/* 사진별 초점: 피아노 사진은 얼굴이 위쪽, 세바시 사진은 무대 위 전신이 아래쪽 */
-.about-gallery__item--piano img { object-position: 50% 42%; }
+/* 사진별 초점: 인물이 잘리지 않도록 원본에서 크롭해 두고, 프레임 비율 차이는 object-position으로 보정 */
+.about-gallery__item--piano img { object-position: 50% 40%; }
 .about-gallery__item--sebasi img { object-position: 50% 100%; }
 .about-gallery__item--hall img { object-position: 50% 50%; }
+.about-gallery__item--sign img { object-position: 50% 45%; }
 .badges__grid--inline { grid-template-columns: repeat(6, 1fr); gap: 6px; }
 
 /* 프로그램 */
@@ -912,7 +913,7 @@ section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px)
 @media (max-width: 640px) {
   .hero__actions .btn-hero { padding: 12px 26px; font-size: 15px; }
   .about-body h3 { font-size: 20px; }
-  .about-gallery { grid-template-columns: 1fr; gap: 12px; margin-top: 36px; }
+  .about-gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 36px; }
   .about-body .about-quote { font-size: 21px; line-height: 1.6; }
   .about-quote__hand { font-size: 1.4em; -webkit-text-stroke: 0.01em currentColor; vertical-align: -0.08em; }
   .badges__grid--inline { grid-template-columns: repeat(2, 1fr); }
