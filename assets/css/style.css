@@ -822,6 +822,9 @@ section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px)
 }
 .program-card h3 { margin-top: 14px; font-size: 20px; }
 .program-card > p { font-size: 14.5px; color: #555; line-height: 1.75; }
+.program-card__meta { margin-top: auto; padding-top: 16px; font-size: 13px; color: #8a8a8a; }
+.program-note { margin-top: 30px; font-size: 14.5px; color: #5d5d5d; line-height: 1.8; }
+.program-note a { color: var(--blue-deep); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .program-meta { margin-top: 14px; }
 .program-meta li { font-size: 13.5px; color: #5a5a5a; margin-bottom: 4px; }
 .program-meta li::before { top: 9px; width: 4px; height: 4px; }
@@ -834,6 +837,15 @@ section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px)
 
 /* 대표강의·후기 묶음 */
 .talk-block { padding-bottom: 26px; }
+.talk-row { display: grid; grid-template-columns: 1.32fr 1fr; gap: 24px; align-items: stretch; margin-top: 26px; }
+.talk-list {
+  list-style: none; margin: 0; padding: 4px 24px; display: flex; flex-direction: column; justify-content: center;
+  background: #fff; border: 1px solid #e6ebf6; border-radius: 14px; box-shadow: 0 2px 12px rgba(30, 50, 110, 0.04);
+}
+.talk-list li { padding: 20px 0; border-top: 1px solid #eef1f8; }
+.talk-list li:first-child { border-top: 0; }
+.talk-list__no { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: var(--blue-deep); }
+.talk-list strong { display: block; margin-top: 6px; font-size: 16.5px; line-height: 1.45; }
 .reviews { padding-top: 0; }
 .rv-flow { margin-top: 0; }
 
@@ -855,6 +867,7 @@ section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px)
 }
 @media (max-width: 900px) {
   .format-grid { grid-template-columns: 1fr; }
+  .talk-row { grid-template-columns: 1fr; }
   .about-badges { padding: 18px 10px; }
   .about-badges .badge-item { min-height: 132px; }
 }
