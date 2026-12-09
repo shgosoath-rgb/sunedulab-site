@@ -183,7 +183,7 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
   })();
 
-  /* ---------------- 최신 블로그 글 ---------------- */
+  /* ---------------- 최신 글 ---------------- */
   (function blog() {
     var grid = document.querySelector("[data-blog-grid]");
     if (!grid) return;
@@ -218,7 +218,7 @@
         if (!items.length) return;
         grid.innerHTML = items.map(card).join("");
         if (updated) {
-          updated.textContent = "네이버 블로그(sunedukr) 최신 글 자동 반영 · 기준 " + fmt(data.updated || (items[0] && items[0].date));
+          updated.textContent = "최신 글 자동 반영 · 기준 " + fmt(data.updated || (items[0] && items[0].date));
         }
       })
       .catch(function () { /* 오프라인/파일 직접 열기: 미리 렌더된 카드를 그대로 둡니다. */ });
