@@ -199,9 +199,49 @@ figure { margin: 0; }
 .hero__arrow--prev { left: 24px; }
 .hero__arrow--next { right: 24px; }
 
-/* ============================ 대상 안내 이미지 ============================ */
-.audience { background: #0d0620; }
-.audience img { width: 100%; height: auto; }
+/* ============================ 교육 대상 카드 ============================ */
+.audience { background: #fff; padding: 72px 0 64px; }
+.audience .sec-title { margin-bottom: 14px; font-size: 28px; }
+.audience .sec-sub { margin-bottom: 30px; font-size: 16px; }
+.audience__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.aud-card {
+  display: flex; flex-direction: column; position: relative;
+  background: #fff; border: 1px solid rgba(33, 33, 33, 0.1); border-radius: 14px;
+  padding: 22px 20px 18px;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.aud-card:hover {
+  transform: translateY(-3px); border-color: var(--blue);
+  box-shadow: 0 12px 26px rgba(78, 99, 190, 0.13);
+}
+.aud-card__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.aud-card__no {
+  font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: var(--blue);
+  font-variant-numeric: tabular-nums;
+}
+.aud-card__ico {
+  width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--blue-pale); color: var(--blue-deep);
+}
+.aud-card__ico svg { width: 19px; height: 19px; }
+.aud-card__title { font-size: 16px; font-weight: 800; color: #2b3a6b; letter-spacing: -0.01em; }
+.aud-card__q { margin-top: 8px; flex: 1; font-size: 14px; color: #5a6a95; line-height: 1.65; }
+.aud-card__links {
+  margin-top: 18px; padding-top: 13px; border-top: 1px solid rgba(121, 155, 242, 0.22);
+  display: flex; align-items: center; gap: 12px; font-size: 12.5px; font-weight: 700; color: var(--blue-deep);
+}
+.aud-card__links a:last-child { color: var(--gray); font-weight: 600; }
+.aud-card__links a:hover { color: var(--blue); text-decoration: underline; }
+@media (max-width: 1180px) {
+  .audience__grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+}
+@media (max-width: 640px) {
+  .audience { padding: 56px 0 48px; }
+  .audience .sec-title { font-size: 24px; }
+  .audience__grid { grid-template-columns: 1fr; }
+  .aud-card { padding: 20px 18px 16px; }
+}
 
 /* ============================ 월계수 배지 ============================ */
 .badges {
