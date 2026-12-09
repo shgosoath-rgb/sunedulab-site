@@ -464,11 +464,14 @@ figure { margin: 0; }
 }
 
 /* ============================ 클라이언트 ============================ */
-.clients { padding: 44px 0 48px; background: #fff; }
-.clients__viewport { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.clients__track { display: flex; align-items: center; gap: 96px; width: max-content; animation: clients-marquee 46s linear infinite; }
+.clients {
+  padding: 28px 0 30px;
+  background: linear-gradient(180deg, #f7f9fd 0, #f7f9fd 1px, #fff 28px, #fff calc(100% - 30px), #f7f9fd 100%);
+}
+.clients__viewport { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.clients__track { display: flex; align-items: center; gap: 52px; width: max-content; animation: clients-marquee 46s linear infinite; }
 .clients:hover .clients__track { animation-play-state: paused; }
-.clients__track img { height: 92px; width: auto; max-width: 210px; object-fit: contain; filter: grayscale(1); opacity: 0.82; }
+.clients__track img { height: 44px; width: auto; max-width: none; object-fit: contain; filter: grayscale(1); opacity: 0.82; }
 .clients__track img:hover { filter: none; opacity: 1; }
 @keyframes clients-marquee {
   from { transform: translateX(0); }
@@ -786,7 +789,9 @@ textarea.form-control { min-height: 130px; resize: vertical; }
   .blog-grid { grid-template-columns: repeat(2, 1fr); }
   .quick-cards__grid { grid-template-columns: 1fr; max-width: 620px; }
   .support__grid { grid-template-columns: 1fr; }
-  .clients__track img { height: 48px; }
+  .clients { padding: 24px 0 26px; background: linear-gradient(180deg, #f7f9fd 0, #f7f9fd 1px, #fff 24px, #fff calc(100% - 26px), #f7f9fd 100%); }
+  .clients__track { gap: 38px; }
+  .clients__track img { height: 36px; }
 }
 
 @media (max-width: 900px) {
@@ -822,7 +827,9 @@ textarea.form-control { min-height: 130px; resize: vertical; }
   .stats__grid { grid-template-columns: 1fr 1fr; gap: 12px; }
   .stat { padding: 24px 10px 26px; gap: 12px; }
   .review { flex: 0 0 100%; }
-  .clients__track img { height: 40px; }
+  .clients { padding: 20px 0 22px; background: linear-gradient(180deg, #f7f9fd 0, #f7f9fd 1px, #fff 20px, #fff calc(100% - 22px), #f7f9fd 100%); }
+  .clients__track { gap: 16px; }
+  .clients__track img { height: 24px; }
   .docs__grid { grid-template-columns: 1fr; }
   .panel__btns { flex-direction: column; }
   .book-grid { grid-template-columns: 1fr 1fr; }
