@@ -232,7 +232,7 @@
     }
     function card(post) {
       var thumb = post.thumbnail
-        ? '<img src="' + post.thumbnail + '" alt="" loading="lazy" onerror="this.parentNode.innerHTML=\'<div class=&quot;noimg&quot;>N</div>\'">'
+        ? '<img src="' + post.thumbnail + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML=\'<div class=&quot;noimg&quot;>N</div>\'">'
         : '<div class="noimg">N</div>';
       return (
         '<a class="blog-card" href="' + post.link + '" target="_blank" rel="noopener">' +

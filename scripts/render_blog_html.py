@@ -33,7 +33,7 @@ def card(post: dict) -> str:
     thumb = post.get("thumbnail")
     if thumb:
         thumb_html = (
-            '<img src="' + esc(thumb) + '" alt="" loading="lazy" '
+            '<img src="' + esc(thumb) + '" alt="" loading="lazy" referrerpolicy="no-referrer" '
             'onerror="this.parentNode.innerHTML=\'<div class=&quot;noimg&quot;>N</div>\'">'
         )
     else:
