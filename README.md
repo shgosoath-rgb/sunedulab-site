@@ -9,7 +9,7 @@
 
 ```
 sunedulab-site/
-├── index.html              메인 = 원페이지 (히어로 → 소개·저서·배지 → 프로그램 → 대표강의·후기·클라이언트 → 최신 블로그 글 → 교육의뢰 폼·CS·자료실)
+├── index.html              메인 = 원페이지 (히어로 → 소개·저서·배지 → 프로그램 → 대표강의·후기·클라이언트 → 최신 글(블로그) → 교육의뢰 폼·CS·자료실)
 ├── about.html              ABOUT (노선영 소장 프로필)
 ├── director.html           노선영 소장 (about.html 과 같은 내용, canonical → about.html)
 ├── books.html              저서출간 (3권)
@@ -18,7 +18,7 @@ sunedulab-site/
 ├── services.html           교육서비스 소개 (대상별 프로그램 · 시간 옵션 · 강연 과정)
 ├── programs.html           프로그램 내용 (킥오프특강 · 농인의 영어교육 …)
 ├── gallery.html            강의 활동 사진
-├── news.html               소식 (최신 블로그 글 · 카카오톡 · 게시판)
+├── news.html               소식 (최신 글 · 카카오톡 · 게시판)
 ├── ask.html                작가에게 물어보기
 ├── faq.html                자주 묻는 질문 9개 (아코디언)
 ├── press.html              언론보도 및 후기 (후기 16개 전체)
@@ -28,7 +28,7 @@ sunedulab-site/
 ├── assets/
 │   ├── css/style.css       디자인 시스템(색·서체·섹션·반응형)
 │   ├── js/main.js          히어로 슬라이드, 모바일 메뉴, 검색, 후기 필터·슬라이더,
-│   │                       클라이언트 마퀴, 유튜브 모달, 최신 블로그 글 로딩
+│   │                       클라이언트 마퀴, 유튜브 모달, 최신 글 로딩
 │   └── img/                원본 사이트에서 내려받은 이미지 51개 (19MB)
 ├── data/blog-posts.json    네이버 블로그 최신 글 (자동 갱신 데이터)
 ├── scripts/
@@ -45,7 +45,7 @@ sunedulab-site/
 
 ## 2. 로컬에서 보기
 
-`index.html` 을 브라우저로 열면 됩니다. (최신 블로그 글은 `file://` 에서도 미리 렌더된 카드가 보입니다.)
+`index.html` 을 브라우저로 열면 됩니다. (최신 글은 `file://` 에서도 미리 렌더된 카드가 보입니다.)
 서버로 띄우려면:
 
 ```bash
@@ -66,7 +66,7 @@ python3 -m http.server 8000
 ## 4. 네이버 블로그 최신 글 자동 반영
 
 1. `data/blog-posts.json` — `https://rss.blog.naver.com/sunedukr.xml` 에서 제목·날짜·요약·링크·썸네일을 뽑아 저장 (최신 12개)
-2. `index.html` 하단 **최신 블로그 글** 섹션과 `news.html` 이 이 JSON 을 읽어 카드 6개를 그림
+2. `index.html` 하단 **최신 글** 섹션(컴팩트 카드 4개)과 `news.html`(카드 6개)이 이 JSON 을 읽어 그림
    (JS 가 꺼져 있어도 보이도록 같은 카드가 HTML 에도 심어져 있음)
 3. `.github/workflows/update-blog.yml` — **매일 07:00(KST)** 에 RSS 를 다시 읽어 JSON 과 HTML 카드를 갱신하고 자동 커밋·푸시
    - 수동 실행: GitHub 저장소 → Actions → `네이버 블로그 최신 글 자동 갱신` → Run workflow

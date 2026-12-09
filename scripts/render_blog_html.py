@@ -15,7 +15,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JSON_PATH = os.path.join(ROOT, "data", "blog-posts.json")
 HTML_PATH = os.path.join(ROOT, "index.html")
-LIMIT = 6
+LIMIT = 4
 
 
 def esc(s: str) -> str:
@@ -60,7 +60,7 @@ def main() -> int:
         return 0
     html = open(HTML_PATH, encoding="utf-8").read()
     block = "\n        " + "\n        ".join(card(p) for p in items) + "\n        "
-    pattern = re.compile(r'(<div class="blog-grid" data-blog-grid>)(.*?)(</div>\s*\n\s*<div class="blog-latest__foot">)', re.S)
+    pattern = re.compile(r'(<div class="blog-grid" data-blog-grid[^>]*>)(.*?)(</div>\s*\n\s*<div class="blog-latest__foot">)', re.S)
     if not pattern.search(html):
         print("index.html 에서 blog-grid 영역을 찾지 못했습니다.", file=sys.stderr)
         return 1

@@ -411,7 +411,7 @@ figure { margin: 0; }
 .doc__arrow { color: #007bff; font-size: 18px; margin-left: 12px; }
 
 /* ============================ 최신 블로그 글 ============================ */
-.blog-latest { background: #f7f9fd; padding: 80px 0; }
+.blog-latest { background: #f7f9fd; padding: 64px 0; }
 .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 8px; }
 .blog-card {
   background: #fff; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow);
@@ -437,6 +437,30 @@ figure { margin: 0; }
 .blog-card__date { margin-top: 14px; font-size: 12px; color: var(--gray-light); }
 .blog-latest__foot { display: flex; justify-content: center; margin-top: 36px; gap: 12px; flex-wrap: wrap; }
 .blog-latest .updated { text-align: center; margin-top: 16px; font-size: 12px; color: var(--gray-light); }
+
+/* 메인 #blog: 스크롤을 덜 차지하는 컴팩트 카드 (데스크톱 4열 · 모바일 2×2) */
+#blog .sec-head { margin-bottom: 22px; }
+#blog .sec-title { margin-bottom: 0; }
+#blog .blog-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 0; }
+#blog .blog-card { border-radius: 10px; }
+#blog .blog-card:hover { transform: translateY(-4px); }
+#blog .blog-card__thumb { aspect-ratio: 16 / 9; }
+#blog .blog-card__thumb .noimg { font-size: 18px; }
+#blog .blog-card__body { padding: 12px 14px 14px; }
+#blog .blog-card__cat { font-size: 11px; }
+#blog .blog-card__title {
+  margin: 5px 0 0; font-size: 14px; line-height: 1.45; font-weight: 600;
+  -webkit-line-clamp: 2;
+}
+#blog .blog-card__desc { display: none; }
+#blog .blog-card__date { margin-top: 8px; font-size: 11px; }
+#blog .blog-latest__foot { margin-top: 28px; }
+
+/* 좁은 화면에서는 2×2로 */
+@media (max-width: 760px) {
+  #blog .blog-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  #blog .blog-card__title { font-size: 13.5px; }
+}
 
 /* ============================ 3개 카드 ============================ */
 .quick-cards { padding: 80px 0 100px; }
@@ -669,6 +693,7 @@ textarea.form-control { min-height: 130px; resize: vertical; }
   .panel__btns { flex-direction: column; }
   .book-grid { grid-template-columns: 1fr 1fr; }
   .blog-grid { grid-template-columns: 1fr; }
+  .blog-latest { padding: 56px 0; }
   .card-grid--3, .card-grid--2 { grid-template-columns: 1fr; }
   .gallery-grid { grid-template-columns: 1fr; }
   .cta { min-height: 340px; padding: 60px 20px; }

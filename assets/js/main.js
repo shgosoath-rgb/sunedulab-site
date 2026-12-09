@@ -249,7 +249,7 @@
     fetch(url + "?v=" + Date.now(), { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (data) {
-        var items = (data.items || []).slice(0, 6);
+        var items = (data.items || []).slice(0, parseInt(grid.getAttribute("data-blog-limit") || "6", 10));
         if (!items.length) return;
         grid.innerHTML = items.map(card).join("");
         if (updated) {
