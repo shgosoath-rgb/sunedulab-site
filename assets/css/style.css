@@ -333,7 +333,7 @@ figure { margin: 0; }
 
 /* ============================ 후기 ============================ */
 .reviews { background: #fff; padding-bottom: 24px; }
-.reviews__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 30px; }
+.reviews__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 10px; }
 .reviews__more { margin-top: 24px; text-align: center; }
 .reviews__more a {
   font-size: 13.5px; font-weight: 600; color: #7a86a0;
