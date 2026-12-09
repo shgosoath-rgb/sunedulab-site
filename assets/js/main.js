@@ -335,7 +335,7 @@
       ".tabs__bar", ".program-card", ".points",
       ".bcard", ".book-note",
       ".talk-list li", ".video-card",
-      ".press-collage", "#press .card", "#press .form-hint",
+      ".press-collage", ".press-caps li",
       ".blog-card", ".blog-latest .updated",
       ".qa", ".faq-more",
       ".request-form-col", ".request-side"
@@ -372,7 +372,7 @@
           if (n.classList && n.classList.contains("rv")) idx++;
           n = n.nextElementSibling;
         }
-        if (idx > 0) el.style.setProperty("--rv-d", Math.min(idx * 0.07, 0.45).toFixed(2) + "s");
+        if (idx > 0) el.style.setProperty("--rv-d", Math.min(idx * 0.08, 0.48).toFixed(2) + "s");
         targets.push(el);
         inIO.observe(el);
         outIO.observe(el);

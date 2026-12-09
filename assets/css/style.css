@@ -851,12 +851,67 @@ section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px)
   line-height: 1;
   letter-spacing: 0.02em;
   display: inline-block;
-  padding: 0 0.02em;
+  position: relative;
+  padding: 0 0.34em 0 0.02em;
   margin: 0;
   vertical-align: -0.06em;
+  color: #5E83E6;
   -webkit-text-stroke: 0.012em currentColor;
   transform: rotate(-4deg);
   transform-origin: 50% 85%;
+}
+/* '함께' 위 생동감 있는 노란 점(방점) */
+.about-quote__dot {
+  position: absolute;
+  left: calc((100% - 0.34em) / 2);
+  bottom: calc(100% - 0.24em);
+  width: 0.20em;
+  height: 0.20em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #FEF9C3 0%, #FDE047 40%, #FACC15 74%, #F59E0B 100%);
+  box-shadow: 0 0 0.10em rgba(94, 131, 230, 0.22), 0 2px 5px rgba(250, 204, 21, 0.30);
+  transform: translateX(-50%);
+  animation: together-dot-bob 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+/* '함께' 오른쪽 위 브랜딩 선화 나비 */
+.about-quote__bfly {
+  position: absolute;
+  left: calc(100% - 0.44em);
+  top: -0.34em;
+  width: 0.76em;
+  height: 0.76em;
+  overflow: visible;
+  transform: rotate(-10deg);
+  transform-origin: 50% 70%;
+  animation: together-bfly-float 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+.about-quote__bfly .bfly-l,
+.about-quote__bfly .bfly-r {
+  transform-box: fill-box;
+  animation: together-wing 3.2s ease-in-out infinite;
+}
+.about-quote__bfly .bfly-l { transform-origin: 100% 55%; }
+.about-quote__bfly .bfly-r { transform-origin: 0% 55%; }
+@keyframes together-dot-bob {
+  0%, 100% { transform: translate(-50%, 0) scale(1); }
+  50% { transform: translate(-50%, -5px) scale(1.06); }
+}
+@keyframes together-bfly-float {
+  0%, 100% { transform: rotate(-10deg) translateY(1px); }
+  50% { transform: rotate(-14deg) translateY(-4px); }
+}
+@keyframes together-wing {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.9); }
+}
+@media (max-width: 640px) {
+  .about-quote__bfly { top: -0.40em; width: 0.70em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-quote__dot, .about-quote__bfly,
+  .about-quote__bfly .bfly-l, .about-quote__bfly .bfly-r { animation: none; }
 }
 .about-body > p { margin-top: 16px; color: #4a4a4a; font-size: 15.5px; line-height: 1.85; }
 .about-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 20px; }
@@ -1192,4 +1247,71 @@ html.qa-js .qa.is-open .qa__a { opacity: 1; }
   .rv, .rv--fade { opacity: 1 !important; translate: none !important; animation: none !important; }
   .stat::after { display: none; }
   html.qa-js .qa__a { transition: none; }
+}
+
+/* ==========================================================================
+   2026-12-10 — 언론보도 캡션 미니멀화 · 저서 모바일 3열 · 대상별 2×2 · 목업 표지
+   ========================================================================== */
+/* 언론보도: 사진 아래 한 줄 캡션만 (카드·본문·링크 없음) */
+.press-collage--min { max-width: 1080px; margin: 0 auto; }
+.press-caps {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 26px; max-width: 1080px; margin: 14px auto 0;
+}
+.press-caps li { font-size: 12.5px; line-height: 1.5; color: #7c869c; word-break: keep-all; }
+.press-caps strong { display: block; font-size: 12px; font-weight: 800; color: #4e63be; letter-spacing: -0.01em; }
+@media (max-width: 760px) {
+  .press-caps { grid-template-columns: 1fr; gap: 5px; margin-top: 12px; }
+  .press-caps li { display: flex; gap: 7px; font-size: 11.5px; }
+  .press-caps strong { display: inline; flex: 0 0 auto; font-size: 11.5px; }
+}
+
+/* 저서: 모바일에서도 3권 가로 한 줄 */
+@media (max-width: 640px) {
+  .book-grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 20px; }
+  .bcard { border-radius: 12px; }
+  .bcard:hover { transform: none; }
+  .bcard__cover { padding: 8px 8px 0; }
+  .bcard__cover img { border-radius: 5px; box-shadow: 0 6px 14px rgba(30, 45, 90, 0.12); }
+  .bcard__body { padding: 8px 8px 10px; }
+  .bcard__tag { font-size: 9px; letter-spacing: 0.01em; line-height: 1.4; }
+  .bcard h3 { margin: 3px 0 0; font-size: 11.5px; line-height: 1.32; }
+  .bcard__meta { display: none; }
+  .bcard__desc { display: none; }
+  .bcard__link { display: none; }
+  .book-note { margin-top: 18px; font-size: 12.5px; }
+}
+
+/* 대상별 맞춤 교육: 모바일 2×2 */
+@media (max-width: 640px) {
+  .audience__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .aud-card { padding: 14px 12px 12px; border-radius: 12px; }
+  .aud-card__top { margin-bottom: 10px; }
+  .aud-card__no { font-size: 10.5px; }
+  .aud-card__ico { width: 28px; height: 28px; border-radius: 8px; }
+  .aud-card__ico svg { width: 16px; height: 16px; }
+  .aud-card__title { font-size: 13.5px; line-height: 1.35; }
+  .aud-card__q { margin-top: 6px; font-size: 11.5px; line-height: 1.5; }
+}
+/* 미세한 호버 / 입체 그림자 */
+.aud-card {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s, border-color 0.28s;
+  will-change: transform;
+}
+.aud-card:hover {
+  transform: translateY(-5px) scale(1.008);
+  border-color: var(--blue);
+  box-shadow: 0 18px 34px rgba(78, 99, 190, 0.16);
+}
+@media (hover: none) {
+  .aud-card:hover { transform: none; box-shadow: none; border-color: rgba(33, 33, 33, 0.1); }
+}
+
+/* 3D 목업 표지 (『국제수어를 배우고 세계로 GO』) */
+.bcard__cover img.bcard__img--mock,
+img.book-cover--mock {
+  object-fit: contain; aspect-ratio: 3 / 4; background: #f7f9fd; box-shadow: none;
+}
+@media (max-width: 640px) {
+  .bcard__cover img.bcard__img--mock { border-radius: 5px; }
 }
