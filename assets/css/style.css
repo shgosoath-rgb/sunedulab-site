@@ -982,20 +982,55 @@ html[lang="en"] .about-quote::after {
   from { background-size: 0% 100%; }
   to   { background-size: 100% 100%; }
 }
-/* 수채화 나비 — 실제 나비처럼 살짝 떠오르며 날갯짓 */
-.about-quote__bfly {
+/* 수채화 나비 — 실제 나비처럼 떠오르며 날갯짓
+   2026-12-10 v2: 궤적·날갯짓을 키우고, 비행(4.9s)과 날개(0.9s)를 분리해 겹쳐 굴린다.
+   비행 궤적은 부드러운 곡선을 4% 간격으로 샘플링해 선형 보간 — 구간마다 멈추지 않고 흐른다. */
+.about-quote__bfly,
+html[lang="en"] .about-quote::after {
   transform-origin: 62% 74%;
-  animation: bfly-flutter 3.8s ease-in-out infinite;
-  will-change: transform;
+  transform: none; /* 기울기는 bfly-path가 맡는다 */
+  animation:
+    bfly-path 4.9s linear infinite,
+    bfly-wings 0.9s ease-in-out infinite;
+  will-change: translate, rotate, scale;
 }
-html[lang="en"] .about-quote::after { animation: bfly-flutter 3.8s ease-in-out infinite; }
-@keyframes bfly-flutter {
-  0%   { transform: translate3d(0, 0, 0) rotate(-6deg) scaleX(1); }
-  22%  { transform: translate3d(0.03em, -0.16em, 0) rotate(-9.5deg) scaleX(0.952); }
-  46%  { transform: translate3d(0.06em, -0.24em, 0) rotate(-3deg) scaleX(1.018); }
-  70%  { transform: translate3d(0.03em, -0.11em, 0) rotate(-8deg) scaleX(0.965); }
-  86%  { transform: translate3d(0.01em, -0.03em, 0) rotate(-5deg) scaleX(1.006); }
-  100% { transform: translate3d(0, 0, 0) rotate(-6deg) scaleX(1); }
+/* 비행 궤적 — 오른쪽 위로 떠올라 머물다, 왼쪽 아래로 미끄러져 제자리로 */
+@keyframes bfly-path {
+  0%   { translate:  0.000em -0.000em; rotate: -6.0deg; }
+  4%   { translate:  0.021em -0.046em; rotate: -5.0deg; }
+  8%   { translate:  0.041em -0.096em; rotate: -4.1deg; }
+  12%  { translate:  0.061em -0.149em; rotate: -3.1deg; }
+  16%  { translate:  0.083em -0.203em; rotate: -2.2deg; }
+  20%  { translate:  0.109em -0.259em; rotate: -1.2deg; }
+  24%  { translate:  0.140em -0.319em; rotate: -0.2deg; }
+  28%  { translate:  0.175em -0.382em; rotate:  0.7deg; }
+  32%  { translate:  0.210em -0.443em; rotate:  1.7deg; }
+  36%  { translate:  0.241em -0.496em; rotate:  2.7deg; }
+  40%  { translate:  0.270em -0.540em; rotate:  3.6deg; }
+  44%  { translate:  0.260em -0.480em; rotate:  3.5deg; }
+  48%  { translate:  0.219em -0.429em; rotate:  2.5deg; }
+  52%  { translate:  0.178em -0.394em; rotate:  1.5deg; }
+  56%  { translate:  0.135em -0.363em; rotate:  0.6deg; }
+  60%  { translate:  0.087em -0.334em; rotate: -0.4deg; }
+  64%  { translate:  0.026em -0.309em; rotate: -1.3deg; }
+  68%  { translate: -0.047em -0.290em; rotate: -2.3deg; }
+  72%  { translate: -0.109em -0.267em; rotate: -3.3deg; }
+  76%  { translate: -0.146em -0.235em; rotate: -4.2deg; }
+  80%  { translate: -0.169em -0.198em; rotate: -5.2deg; }
+  84%  { translate: -0.180em -0.156em; rotate: -6.2deg; }
+  88%  { translate: -0.166em -0.107em; rotate: -7.1deg; }
+  92%  { translate: -0.081em -0.026em; rotate: -7.9deg; }
+  96%  { translate: -0.028em -0.004em; rotate: -7.0deg; }
+  100% { translate:  0.000em -0.000em; rotate: -6.0deg; }
+}
+/* 날갯짓 — 몸통(62% 74%)을 축으로 날개가 부드럽게 여닫힌다 */
+@keyframes bfly-wings {
+  0%   { scale: 1 1; }
+  20%  { scale: 0.79 1; }
+  42%  { scale: 1.035 1; }
+  66%  { scale: 0.86 1; }
+  84%  { scale: 1.01 1; }
+  100% { scale: 1 1; }
 }
 .about-body > p { margin-top: 16px; color: #4a4a4a; font-size: 15.5px; line-height: 1.85; }
 .about-body .about-lead { margin: 18px 0 0; font-size: 16px; line-height: 1.9; color: #333c52; font-weight: 500; letter-spacing: -0.005em; }
@@ -1075,6 +1110,8 @@ html[lang="en"] .about-quote::after { animation: bfly-flutter 3.8s ease-in-out i
 
 @media (max-width: 1180px) {
   .about-grid { grid-template-columns: 1fr; gap: 36px; }
+  /* 사진이 위로 올라오는 1열 구간에서는 나비가 날아오를 자리를 비워 둔다 */
+  .about-body { padding-top: 44px; }
   .about-gallery { grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 44px; }
   .about-photo img { max-width: 520px; }
   .badges__grid--inline { grid-template-columns: repeat(3, 1fr); row-gap: 10px; }
@@ -1341,7 +1378,7 @@ html.qa-js .qa.is-open .qa__a { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .rv, .rv--fade { opacity: 1 !important; translate: none !important; animation: none !important; }
   .rv .about-lead .hl, .about-lead .hl { background-size: 100% 100% !important; animation: none !important; }
-  .about-quote__bfly, html[lang="en"] .about-quote::after { animation: none !important; }
+  .about-quote__bfly, html[lang="en"] .about-quote::after { animation: none !important; transform: rotate(-6deg) !important; }
   .stat::after { display: none; }
   html.qa-js .qa__a { transition: none; }
 }
