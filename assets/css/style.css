@@ -900,6 +900,7 @@ section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px)
 
 @media (max-width: 1180px) {
   .about-grid { grid-template-columns: 1fr; gap: 36px; }
+  .about-gallery { grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 44px; }
   .about-photo img { max-width: 520px; }
   .badges__grid--inline { grid-template-columns: repeat(3, 1fr); row-gap: 10px; }
   .request-grid { grid-template-columns: 1fr; }
