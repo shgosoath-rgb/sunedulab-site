@@ -799,17 +799,45 @@ section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px)
 .about-grid { display: grid; grid-template-columns: 0.82fr 1.18fr; gap: 52px; align-items: start; margin-top: 44px; }
 .about-photo img { width: 100%; border-radius: 18px; box-shadow: var(--shadow); }
 .about-body h3 { font-size: 23px; font-weight: 800; color: var(--ink-soft); letter-spacing: -0.02em; }
-/* 소개 인용구: 붓글씨(캘리그라피) 느낌 */
-.about-body .about-quote {
-  font-family: 'Nanum Brush Script', 'Nanum Brush', cursive;
+/* 소개 인용구: 굵은 산세리프 + 카페24 고운밤(무료 상업용) 손글씨 포인트 */
+@font-face {
+  font-family: 'Cafe24Oneprettynight';
+  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.1/Cafe24Oneprettynight.woff') format('woff');
   font-weight: 400;
-  font-size: clamp(28px, 3vw, 38px);
-  line-height: 1.45;
-  color: var(--ink-soft);
-  letter-spacing: 0;
-  word-break: keep-all;
-  text-wrap: balance;
+  font-style: normal;
+  font-display: swap;
 }
+.about-body .about-quote {
+  font-family: var(--font);
+  font-weight: 800;
+  font-size: clamp(25px, 2.55vw, 36px);
+  line-height: 1.34;
+  letter-spacing: -0.035em;
+  color: #111;
+  word-break: keep-all;
+}
+.about-quote__hand {
+  font-family: 'Cafe24Oneprettynight', var(--font);
+  font-weight: 400;
+  font-size: 1.7em;
+  line-height: 0.86;
+  letter-spacing: 0;
+  display: inline-block;
+  padding: 0 0.02em;
+  transform: rotate(-5deg);
+  transform-origin: 50% 90%;
+  -webkit-text-stroke: 0.048em currentColor;
+}
+.about-quote__big {
+  display: block;
+  margin-top: 0.04em;
+  padding-left: 1.9em;
+  font-size: 1.42em;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 1.12;
+}
+.about-quote__big strong { font-weight: 900; font-size: 1.05em; letter-spacing: -0.055em; }
 .about-body > p { margin-top: 16px; color: #4a4a4a; font-size: 15.5px; line-height: 1.85; }
 .about-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 20px; }
 .about-links .more-link { margin-top: 0; }
@@ -885,11 +913,14 @@ section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px)
   .talk-row { grid-template-columns: 1fr; }
   .about-badges { padding: 18px 10px; }
   .about-badges .badge-item { min-height: 132px; }
+  .about-body .about-quote { font-size: clamp(26px, 3.6vw, 32px); }
 }
 @media (max-width: 640px) {
   .hero__actions .btn-hero { padding: 12px 26px; font-size: 15px; }
   .about-body h3 { font-size: 20px; }
-  .about-body .about-quote { font-size: clamp(26px, 7vw, 32px); line-height: 1.5; max-width: 10em; }
+  .about-body .about-quote { font-size: clamp(24px, 6.6vw, 28px); }
+  .about-quote__hand { font-size: 1.55em; -webkit-text-stroke: 0.042em currentColor; }
+  .about-quote__big { padding-left: 0.9em; font-size: 1.36em; }
   .badges__grid--inline { grid-template-columns: repeat(2, 1fr); }
 }
 
