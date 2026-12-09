@@ -838,14 +838,16 @@ section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px)
 /* 대표강의·후기 묶음 */
 .talk-block { padding-bottom: 26px; }
 .talk-row { display: grid; grid-template-columns: 1.32fr 1fr; gap: 24px; align-items: stretch; margin-top: 26px; }
+.talk-side { display: flex; flex-direction: column; gap: 14px; }
 .talk-list {
-  list-style: none; margin: 0; padding: 4px 24px; display: flex; flex-direction: column; justify-content: center;
+  flex: 1; list-style: none; margin: 0; padding: 6px 24px; display: flex; flex-direction: column; justify-content: center;
   background: #fff; border: 1px solid #e6ebf6; border-radius: 14px; box-shadow: 0 2px 12px rgba(30, 50, 110, 0.04);
 }
-.talk-list li { padding: 20px 0; border-top: 1px solid #eef1f8; }
+.talk-list li { padding: 24px 0; border-top: 1px solid #eef1f8; }
 .talk-list li:first-child { border-top: 0; }
 .talk-list__no { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: var(--blue-deep); }
 .talk-list strong { display: block; margin-top: 6px; font-size: 16.5px; line-height: 1.45; }
+.talk-side .more-link { margin-top: 0; padding-left: 4px; }
 .reviews { padding-top: 0; }
 .rv-flow { margin-top: 0; }
 
