@@ -288,7 +288,7 @@ figure { margin: 0; }
   box-shadow: 0 2px 10px rgba(40, 60, 140, 0.06);
 }
 .stat__label { font-size: 18px; font-weight: 600; color: #3c4a75; }
-.stat__num { margin: 10px 0 8px; font-size: clamp(34px, 3.4vw, 46px); font-weight: 500; color: var(--yellow-bright); letter-spacing: -0.03em; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.04); }
+.stat__num { margin: 10px 0 8px; font-size: clamp(34px, 3.4vw, 46px); font-weight: 500; color: #c19600; letter-spacing: -0.03em; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.04); }
 .stat__desc { font-size: 13.5px; color: #5a6a95; line-height: 1.6; }
 
 /* ============================ 후기 ============================ */
@@ -739,12 +739,17 @@ section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px)
 .section-links { display: flex; flex-wrap: wrap; gap: 26px; margin-top: 30px; }
 .section-links .more-link { margin-top: 0; }
 
+/* 대표강의·후기 묶음 */
+.talk-block { padding-bottom: 26px; }
+.reviews { padding-top: 0; }
+
 /* 교육의뢰 */
 .request-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 26px; align-items: start; }
 .request-side { display: grid; gap: 20px; position: sticky; top: calc(var(--header-h) + 20px); }
 .request-side .panel__btns { flex-wrap: wrap; }
 .docs__grid--stack { grid-template-columns: 1fr; gap: 12px; }
 .docs__grid--stack .doc { padding: 14px 16px; }
+.request-side .docs h2 { text-align: left; font-size: 20px; margin-bottom: 16px; }
 
 @media (max-width: 1180px) {
   .about-grid { grid-template-columns: 1fr; gap: 36px; }
