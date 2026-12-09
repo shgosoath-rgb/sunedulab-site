@@ -19,13 +19,14 @@ from email.utils import parsedate_to_datetime
 from html import unescape
 
 BLOG_ID = "sunedukr"
-CATEGORY_NAME = "교육현장 르포"      # site '최신 글' 에 노출할 카테고리
-CATEGORY_NO = 58                     # 위 카테고리의 네이버 카테고리 번호
+PARENT_CATEGORY_NAME = "현장 속으로"     # site '최신 글' 이 보는 상위 카테고리
+PARENT_CATEGORY_NO = 155                 # 위 카테고리 번호 (교육현장 르포·강연 소식·배움의 동행 등을 포함)
+# 상위 카테고리에는 개인 기록(대학원 로그·커리어 여정)도 섞여 있어 '강연·교육 현장' 글만 남깁니다.
+EXCLUDE_CATEGORIES = {"대학원 로그", "커리어 여정"}
+CATEGORY_NAME = PARENT_CATEGORY_NAME     # (기존 코드 호환용 이름)
+CATEGORY_NO = PARENT_CATEGORY_NO
+PAGES_TO_READ = 4                        # 최신순으로 이만큼 페이지를 읽으며 MAX_ITEMS 개를 모읍니다
 RSS_URL = f"https://rss.blog.naver.com/{BLOG_ID}.xml"
-CATEGORY_API = (
-    f"https://m.blog.naver.com/api/blogs/{BLOG_ID}/post-list"
-    f"?categoryNo={CATEGORY_NO}&countPerPage=12&page=1"
-)
 BLOG_HOME = f"https://blog.naver.com/{BLOG_ID}"
 OUT_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "blog-posts.json")
 MAX_ITEMS = 12
@@ -106,44 +107,55 @@ def iso_date(pub: str) -> str:
 
 
 def from_category_api() -> list:
-    """모바일 글목록 API — 카테고리 글을 최신순으로 준다."""
-    raw = fetch(CATEGORY_API, accept="application/json")
-    data = json.loads(raw)
-    result = data.get("result") or {}
-    posts = []
-    for it in (result.get("items") or [])[:MAX_ITEMS]:
-        log_no = it.get("logNo")
-        title = text_of(it.get("titleWithInspectMessage") or it.get("title") or "")
-        if not log_no or not title:
-            continue
-        thumbs = it.get("thumbnailList") or []
-        thumb = ""
-        for t in thumbs:
-            if t.get("encodedThumbnailUrl"):
-                thumb = t["encodedThumbnailUrl"]
-                break
-        if not thumb:
-            thumb = it.get("thumbnailUrl") or ""
-        posts.append({
-            "title": title,
-            "link": f"{BLOG_HOME}/{log_no}",
-            "date": iso_from_ms(it.get("addDate")),
-            "category": it.get("categoryName") or CATEGORY_NAME,
-            "summary": summary_of(text_of(it.get("briefContents") or "")),
-            "tags": [],
-            "thumbnail": big_thumb(thumb),
-        })
-    return posts
+    """모바일 글목록 API — 상위 카테고리 글을 최신순으로, 개인 기록 카테고리는 빼고."""
+    posts, seen = [], set()
+    for page in range(1, PAGES_TO_READ + 1):
+        url = (f"https://m.blog.naver.com/api/blogs/{BLOG_ID}/post-list"
+               f"?categoryNo={PARENT_CATEGORY_NO}&countPerPage=10&page={page}")
+        raw = fetch(url, accept="application/json")
+        data = json.loads(raw)
+        items = (data.get("result") or {}).get("items") or []
+        if not items:
+            break
+        for it in items:
+            log_no = it.get("logNo")
+            title = text_of(it.get("titleWithInspectMessage") or it.get("title") or "")
+            cat = (it.get("categoryName") or "").strip()
+            if not log_no or not title or log_no in seen:
+                continue
+            if cat in EXCLUDE_CATEGORIES:
+                continue
+            seen.add(log_no)
+            thumbs = it.get("thumbnailList") or []
+            thumb = ""
+            for t in thumbs:
+                if t.get("encodedThumbnailUrl"):
+                    thumb = t["encodedThumbnailUrl"]
+                    break
+            if not thumb:
+                thumb = it.get("thumbnailUrl") or ""
+            posts.append({
+                "title": title,
+                "link": f"{BLOG_HOME}/{log_no}",
+                "date": iso_from_ms(it.get("addDate")),
+                "category": cat or PARENT_CATEGORY_NAME,
+                "summary": summary_of(text_of(it.get("briefContents") or "")),
+                "tags": [],
+                "thumbnail": big_thumb(thumb),
+            })
+        if len(posts) >= MAX_ITEMS:
+            break
+    return posts[:MAX_ITEMS]
 
 
 def from_rss() -> list:
-    """RSS 전체 글에서 카테고리 이름이 같은 글만 (API가 막힐 때 대비)."""
+    """RSS 전체 글에서 '현장 속으로' 계열 카테고리만 (API가 막힐 때 대비)."""
     xml = fetch(RSS_URL, accept="application/rss+xml, application/xml, text/xml")
     posts = []
     for block in re.findall(r"<item>(.*?)</item>", xml, re.S):
         category = text_of(cdata(r"<category><!\[CDATA\[(.*?)\]\]></category>", block)
                            or cdata(r"<category>(.*?)</category>", block))
-        if category.replace(" ", "") != CATEGORY_NAME.replace(" ", ""):
+        if category.strip() in EXCLUDE_CATEGORIES:
             continue
         title = text_of(cdata(r"<title><!\[CDATA\[(.*?)\]\]></title>", block)
                         or cdata(r"<title>(.*?)</title>", block))
@@ -180,15 +192,16 @@ def main() -> int:
         posts = from_rss()
         via = "RSS"
     if not posts:
-        print("'%s' 카테고리 글을 찾지 못했습니다. 기존 파일을 유지합니다." % CATEGORY_NAME, file=sys.stderr)
+        print("'%s' 카테고리 글을 찾지 못했습니다. 기존 파일을 유지합니다." % PARENT_CATEGORY_NAME, file=sys.stderr)
         return 1
 
     posts.sort(key=lambda p: p.get("date") or "", reverse=True)
     data = {
-        "source": CATEGORY_API,
+        "source": f"https://m.blog.naver.com/api/blogs/{BLOG_ID}/post-list?categoryNo={PARENT_CATEGORY_NO}",
         "blog": BLOG_HOME,
-        "category": CATEGORY_NAME,
-        "categoryNo": CATEGORY_NO,
+        "category": PARENT_CATEGORY_NAME,
+        "categoryNo": PARENT_CATEGORY_NO,
+        "excludeCategories": sorted(EXCLUDE_CATEGORIES),
         "updated": datetime.now(KST).isoformat(timespec="seconds"),
         "count": len(posts),
         "items": posts,
@@ -200,7 +213,7 @@ def main() -> int:
         json.dump(data, f, ensure_ascii=False, indent=2)
         f.write("\n")
     os.replace(tmp, OUT_PATH)
-    print(f"{OUT_PATH} ← '{CATEGORY_NAME}' {len(posts)}개 글 갱신 완료 ({via})")
+    print(f"{OUT_PATH} ← '{PARENT_CATEGORY_NAME}' {len(posts)}개 글 갱신 완료 ({via})")
     return 0
 
 

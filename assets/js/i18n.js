@@ -459,6 +459,10 @@
     "소식 전체 보기 →": "All posts →",
     "배리어프리 세계여행": "Barrier-Free Travel",
     "교육현장 르포": "Field Notes from the Classroom",
+    "강연 소식": "Lecture Notes",
+    "배움의 동행": "Learning Together",
+    "전시 프로젝트": "Exhibition Project",
+    "커리어 여정": "Career Journey",
     "함께 해온 클라이언트": "Organizations We Have Worked With",
 
     /* FAQ */

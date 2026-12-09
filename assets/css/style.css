@@ -893,58 +893,44 @@ section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px)
   transform: rotate(-4deg);
   transform-origin: 50% 85%;
 }
-/* '함께' 위 생동감 있는 노란 점(방점) */
-.about-quote__dot {
+/* '함께' 위 정지한 점 2개 (함 · 께) — 움직이지 않는 브랜딩 포인트 */
+.about-quote__dots {
   position: absolute;
-  left: calc((100% - 0.34em) / 2);
-  bottom: calc(100% - 0.24em);
-  width: 0.20em;
-  height: 0.20em;
-  border-radius: 50%;
-  background: radial-gradient(circle at 34% 28%, #FEF9C3 0%, #FDE047 40%, #FACC15 74%, #F59E0B 100%);
-  box-shadow: 0 0 0.10em rgba(94, 131, 230, 0.22), 0 2px 5px rgba(250, 204, 21, 0.30);
-  transform: translateX(-50%);
-  animation: together-dot-bob 2.4s ease-in-out infinite;
+  left: -0.04em;
+  width: calc(100% - 0.34em);
+  top: -0.16em;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  justify-items: center;
   pointer-events: none;
 }
-/* '함께' 오른쪽 위 브랜딩 선화 나비 */
+.about-quote__dots i {
+  display: block;
+  width: 0.19em;
+  height: 0.19em;
+  border-radius: 50%;
+}
+.about-quote__dots i:nth-child(1) {
+  background: radial-gradient(circle at 34% 28%, #FEF9C3 0%, #FDE047 40%, #FACC15 74%, #F59E0B 100%);
+  box-shadow: 0 0 0.08em rgba(250, 204, 21, 0.35);
+}
+.about-quote__dots i:nth-child(2) {
+  background: radial-gradient(circle at 34% 28%, #EEF3FF 0%, #C7D5FA 45%, #799BF2 100%);
+  box-shadow: 0 0 0.08em rgba(121, 155, 242, 0.35);
+}
+/* '함께' 오른쪽 위 브랜딩 선화 나비 (정지) */
 .about-quote__bfly {
   position: absolute;
-  left: calc(100% - 0.44em);
-  top: -0.34em;
-  width: 0.76em;
-  height: 0.76em;
+  left: calc(100% - 0.50em);
+  top: -0.96em;
+  width: 1.30em;
+  height: 1.30em;
   overflow: visible;
   transform: rotate(-10deg);
-  transform-origin: 50% 70%;
-  animation: together-bfly-float 4.8s ease-in-out infinite;
   pointer-events: none;
 }
-.about-quote__bfly .bfly-l,
-.about-quote__bfly .bfly-r {
-  transform-box: fill-box;
-  animation: together-wing 3.2s ease-in-out infinite;
-}
-.about-quote__bfly .bfly-l { transform-origin: 100% 55%; }
-.about-quote__bfly .bfly-r { transform-origin: 0% 55%; }
-@keyframes together-dot-bob {
-  0%, 100% { transform: translate(-50%, 0) scale(1); }
-  50% { transform: translate(-50%, -5px) scale(1.06); }
-}
-@keyframes together-bfly-float {
-  0%, 100% { transform: rotate(-10deg) translateY(1px); }
-  50% { transform: rotate(-14deg) translateY(-4px); }
-}
-@keyframes together-wing {
-  0%, 100% { transform: scaleX(1); }
-  50% { transform: scaleX(0.9); }
-}
 @media (max-width: 640px) {
-  .about-quote__bfly { top: -0.40em; width: 0.70em; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .about-quote__dot, .about-quote__bfly,
-  .about-quote__bfly .bfly-l, .about-quote__bfly .bfly-r { animation: none; }
+  .about-quote__bfly { top: -0.74em; width: 1.18em; height: 1.18em; }
 }
 .about-body > p { margin-top: 16px; color: #4a4a4a; font-size: 15.5px; line-height: 1.85; }
 .about-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 20px; }

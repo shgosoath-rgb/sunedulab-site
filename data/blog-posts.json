@@ -1,11 +1,87 @@
 {
-  "source": "https://m.blog.naver.com/api/blogs/sunedukr/post-list?categoryNo=58&countPerPage=12&page=1",
+  "source": "https://m.blog.naver.com/api/blogs/sunedukr/post-list?categoryNo=155",
   "blog": "https://blog.naver.com/sunedukr",
-  "category": "교육현장 르포",
-  "categoryNo": 58,
-  "updated": "2026-12-10T04:06:54+09:00",
-  "count": 10,
+  "category": "현장 속으로",
+  "categoryNo": 155,
+  "excludeCategories": [
+    "대학원 로그",
+    "커리어 여정"
+  ],
+  "updated": "2026-12-10T04:30:15+09:00",
+  "count": 12,
   "items": [
+    {
+      "title": "요즘 성수에서 가장 주목받는 그곳! 소통이 흐르는 밤에서 찾은 나만의 용기",
+      "link": "https://blog.naver.com/sunedukr/224461992481",
+      "date": "2026-11-02T10:51:53.589000+09:00",
+      "category": "강연 소식",
+      "summary": "여러분은 삶을 살아가면서 '용기'가 가장 필요한 순간이 언제인가요? 글로벌 소통의 장을 넓히고 다양한 가치를 나누는 에이유디(AUD) 사회적협동조합에서 주최·주관하는 특별한 행사가 열립니다. 바로 '2026 소통이 흐르는 밤 용기의 정석'인데요! 📌 행사 기본 정보 행사명: 2026 소통이 흐르는 밤 일…",
+      "tags": [],
+      "thumbnail": "https://blogthumb.pstatic.net/MjAyNjExMDJfMTU2/MDAxNzkzNTgzNjY4NTM4.JUkILrZvqWQi0mhJIYdp7j32dH7NbWkvBiDfLq74oegg.FOccNq0ubwJjdLfXo4ob9VyBP3Cy4cbvcdadAo_5o8Ug.PNG/900_1793583620288.png?type=s3"
+    },
+    {
+      "title": "서울대 수어동아리 손말사랑과 함께하는 노선영 강사의 농문화 특강",
+      "link": "https://blog.naver.com/sunedukr/224057761513",
+      "date": "2025-10-29T15:25:36.221000+09:00",
+      "category": "강연 소식",
+      "summary": "서울대학교 수어동아리 손말사랑에서 준비한 특별한 강연이 열립니다. ⏰ 2025년 11월 6일(수) 오후 7시 📍 서울대학교 관악캠퍼스 사범대 10동 105호 ALC 강의실 🎙 강연자: 노선영 (서울대 교육학과 석사과정 / 농인) 이번 특강은 ‘농문화(Deaf Culture)’를 주제로, 수어와 시각적 언…",
+      "tags": [],
+      "thumbnail": "https://blogthumb.pstatic.net/MjAyNTEwMjlfMzYg/MDAxNzYxNzE4NzcyMDQw.9agt6V4auxsDmm38uGyjaoSsnmkyqwp095O4n3AM1_gg.j-njfVWgyzI0XnAXUXRDfKF2ZG2fYtahqcr4m7RG3tIg.PNG/KakaoTalk_20251029_141129190.png?type=s3"
+    },
+    {
+      "title": "서울광역청년센터 연구 발표자 노선영",
+      "link": "https://blog.naver.com/sunedukr/224021024703",
+      "date": "2025-09-25T10:02:39.086000+09:00",
+      "category": "강연 소식",
+      "summary": "2025 서울이슈 청년포럼 미래를 여는 답, 청년정책을 찾다 청년 실무자, 전문가, 연구자가 함께 모여 청년정책의 미래를 논의하는 자리, 「2025 서울이슈 청년포럼」에 여러분을 초대합니다. 일시: 2025년 9월 25일(목) 14:00 ~ 17:00 장소: 동대문디자인플라자(DDP) 서울-온 화상스튜디…",
+      "tags": [],
+      "thumbnail": "https://blogthumb.pstatic.net/MjAyNTA5MjVfMjIg/MDAxNzU4NzYxNjkyNTY5.TJnJBMGIQklJOkP_kLCNbfQaqV61-TD3MsiyM21r-AAg.2C4rTRJHYZGYE-_PWsXLeMNJoSQc9Znfl8r5NOjc-3Ag.JPEG/insta_01_thumbnail_1.jpg?type=s3"
+    },
+    {
+      "title": "하늘의 별이 된 S, 마지막 편지로 다시 만난 너",
+      "link": "https://blog.naver.com/sunedukr/223996247444",
+      "date": "2025-09-05T12:02:11.400000+09:00",
+      "category": "배움의 동행",
+      "summary": "아일랜드 유학 시절, 룸메이트 S와 수어로 소통하며 함께 살던 때는 내게 참 행복한 시간이었다. S는 예술을 사랑하는 사람이었다. 런던과 파리를 오가며 그림을 그렸고, 때로는 촬영감독으로 프랑스 칸느영화제에 진출하기도 했다. 놀라울 만큼 재능이 많은 친구였다. 더블린에서의 S와의 추억들 템플 바의 불빛,…",
+      "tags": [],
+      "thumbnail": "https://blogthumb.pstatic.net/MjAyNTA5MDVfNTIg/MDAxNzU3MDIzNzY4NzAw.0X05Co2xnQupkeB5Z2dFTMOfs1jbFa_rH-oUxy8Sfuog.93p5ZdsDMZ77i94fX5ZPcA69C6rn2N5i_cDc2aMbskcg.GIF/1757023762173.gif?type=s3"
+    },
+    {
+      "title": "장애와 비장애의 경계를 허문 4일, 《마음의 대화》 체험전시를 마치며",
+      "link": "https://blog.naver.com/sunedukr/223972616704",
+      "date": "2025-08-16T20:37:27.205000+09:00",
+      "category": "전시 프로젝트",
+      "summary": "짧지만 깊었던 4일간의 여정, 《마음의 대화》 체험전시가 성공적으로 막을 내렸습니다. 서울에서 시작해 의정부를 거쳐, 이번에는 대전까지 왔습니다. 앞으로 얼마나 많은 지역에서 이 전시를 이어갈 수 있을지 모르지만, 힘이 닿는 데까지 걸어가 보려 합니다. 왜 《마음의 대화》였을까 전시를 준비하며 제가 가장…",
+      "tags": [],
+      "thumbnail": "https://blogthumb.pstatic.net/MjAyNTA4MTZfMjE4/MDAxNzU1MzQ0OTk5MzYx.ZEfBpG3CJYZENDNfhpf73TiQEiP-jh5kucTE8Rd4weMg.PKc4T6G5eq6q6JgvdadyBj3QtoXcUnnlX0Gf9V0BHT4g.JPEG/KakaoTalk_20250816_204923267.jpg?type=s3"
+    },
+    {
+      "title": "청각장애 특수교사들과의 만남, 함께한 배움의 시간",
+      "link": "https://blog.naver.com/sunedukr/223972215048",
+      "date": "2025-08-16T11:45:38.730000+09:00",
+      "category": "배움의 동행",
+      "summary": "🌱 D와 S, 두 사람의 이야기 D를 처음 만난 것은 에이유디 펠로우십 농인 대상 영어교육 프로그램을 런칭했을 때였다. D는 첫인상부터 열정이 넘쳤다. 일과 학업을 함께 해내는 멋진 친구였다.여러 번 약속이 미뤄져 시간이 흘렀고, 결국 여의도 한복판에서야 다시 만날 수 있었다. S는 D의 친밀한 후배로…",
+      "tags": [],
+      "thumbnail": "https://blogthumb.pstatic.net/MjAyNTA4MTZfMTc1/MDAxNzU1MzEyMjM4MDUw.36f9VUmJDJK3t7KWCadIcG4wRxpz0JeZaR_tagsufdgg.DGmCNur4D6CeD5qM4pxRVaLOeMjL7WHiIVZ1r4Imd_Yg.JPEG/900%A3%DF1755306122152.jpg?type=s3"
+    },
+    {
+      "title": "[언론보도] 손으로 말하는 특별한 마음의 대화 체험전시 기획 by. 노선영교육연구소",
+      "link": "https://blog.naver.com/sunedukr/223959994528",
+      "date": "2025-08-05T17:43:07.578000+09:00",
+      "category": "전시 프로젝트",
+      "summary": "[대전=데일리한국 송민숙 기자]대전 대덕구(구청장 최충규)는 오는 8월 5일부터 8일까지 석봉복합문화센터 3층 평생학습관에서 '마음의 대화, 손으로 말하는 특별 체험전'을 개최한다고 23일 밝혔다. 이번 전시는 수어와 농문화를 오감으로 체험하며 언어와 감각의 차이를 넘어서는 새로운 소통 방식을 경험하고장…",
+      "tags": [],
+      "thumbnail": "https://blogthumb.pstatic.net/MjAyNTA4MDVfMjM5/MDAxNzU0MzgzNDUwODMz.v349RhwywRknAGKGrpIgzG8_AthesF7gniPW9VPf9L8g.L00lYDXMyUGHQ6DoTZ1zQBQMHv7qtW4h-54Okzazgvkg.PNG/702642_320911_4216.png?type=s3"
+    },
+    {
+      "title": "약점이 무기가 된다? 세계지식포럼 말콤 글래드웰와의 만남",
+      "link": "https://blog.naver.com/sunedukr/223957879537",
+      "date": "2025-08-04T04:34:52.115000+09:00",
+      "category": "배움의 동행",
+      "summary": "2010년, 비가 추적추적 내리던 어느 가을날. 세계지식포럼(World Knowledge Forum)의 강연장에서 나는 말콤 글래드웰(Malcolm Gladwell)을 처음 만났다. 그의 헤어스타일만큼 독창적인 사고방식, 그리고 약자에 대한 비범한 사유는 내 마음을 오래 흔들어 놓았다. 그가 말하던 메시…",
+      "tags": [],
+      "thumbnail": "https://blogthumb.pstatic.net/MjAyNTA4MDJfODQg/MDAxNzU0MTA3NDk3MTM4.5cQlzC443BkjSDwHvUVII29tpF_QoYWJ95-YopzzqUYg.n94LvvhdqjWlMD6hq8G5IAF_4y9W5j3om-_syabFZ-0g.JPEG/284132_285922688184917_1601399139_n.jpg?type=s3"
+    },
     {
       "title": "한강 덕은중에서 감동받은 이야기(ft. 장애공감 교육, 그리고 우리가 연결되는 순간)",
       "link": "https://blog.naver.com/sunedukr/223951438084",
@@ -16,85 +92,31 @@
       "thumbnail": "https://blogthumb.pstatic.net/MjAyNTA3MjlfOTUg/MDAxNzUzNzc1NTkyNDI5.BRyl4gZ6DPLXxjs30mOx7GLGo3lLR_NZ7jLSycsuq2kg.btQ-VM7yXCTAiTDIgyaY5wd9lsDAu7jknbfLAWLILuQg.PNG/content_%282%29.png?type=s3"
     },
     {
-      "title": "[에이유디 펠로우십] 수어로 영어를 배우는 시간 – 농인 강사와 함께한 1년의 여정",
-      "link": "https://blog.naver.com/sunedukr/223927078364",
-      "date": "2025-07-09T10:03:02.607000+09:00",
-      "category": "교육현장 르포",
-      "summary": "“청각장애인도 영어를 배울 수 있나요?” 이 질문을 처음 들었을 때, 마음이 아팠다. 왜냐하면 그 질문은 곧 “우리가 얼마나 자주 배움에서 밀려났는가”를 되묻는 말처럼 느껴졌기 때문이다. 2024년, 나는 미국 미시간대학교로 교육 연수를 떠났다. 설레는 마음으로 장애학생지원센터에 문자통역을 요청했지만,…",
+      "title": "전시홍보물 끝판왕 조합! 픽셀서브 X 비즈하우스 제작후기",
+      "link": "https://blog.naver.com/sunedukr/223945356138",
+      "date": "2025-07-24T13:59:40.904000+09:00",
+      "category": "전시 프로젝트",
+      "summary": "전시는 ‘내용’만큼이나 ‘형태’가 중요합니다. 어떤 톤의 이미지로 사람을 초대하고, 어떤 결의 인쇄물로 메시지를 전할 것인가. 그 질문 앞에서, 이번 전시의 얼굴이 되어준 두 파트너를 소개합니다. 🎨 디자인은 감각적으로, 픽셀서브 처음엔 한 디자인 업체에 포스터 작업을 맡겼는데, 아래와 같이 나왔지 뭐예…",
       "tags": [],
-      "thumbnail": "https://blogthumb.pstatic.net/MjAyNTA3MDlfMTIz/MDAxNzUyMDI1MDQ2ODkx.0SRsaiVscvuWrbALTK5bMKJUGpCRBoIMPOK49k4PmSsg.yLTn2bTewg8A9uw5VeNyhVeGvU0bjrMucIn2wyFPJtcg.PNG/content_%281%29.png?type=s3"
+      "thumbnail": "https://blogthumb.pstatic.net/MjAyNTA3MjRfMTE1/MDAxNzUzMzMzNDY3MzY2.5qdU3QVCxxstwV8XMrza3dBngq2FNTn4k0fLwtEGsFQg._4JD_E-EeUgkmMlPD5Ari4juI2hkTA1MXdlRh7Mz07Eg.PNG/image.png?type=s3"
     },
     {
-      "title": "노선영 작가의 학교장 장애공감문화 워크숍 현장 보고 (ft. 횡성교육지원청)",
-      "link": "https://blog.naver.com/sunedukr/223926554710",
-      "date": "2025-07-08T20:21:44.223000+09:00",
-      "category": "교육현장 르포",
-      "summary": "2025년 7월, 강원도 횡성. 맑은 산공기 속에서 진행된 이번 학교장 워크숍은 장애공감문화를 교실에, 학교에, 지역에 퍼뜨리기 위한 첫 걸음이었습니다. 이해는 머리로 할 수 있습니다. 하지만 공감은, 몸과 삶 전체로 맞닿아야 가능한 감각입니다. 청각장애인의 일상을 주제로 한 이번 강연에서 참석한 교장선…",
+      "title": "카드뉴스로 알아보는 손으로 말하는 특별한 《마음의 대화》 체험전시",
+      "link": "https://blog.naver.com/sunedukr/223938339896",
+      "date": "2025-07-18T14:18:39.584000+09:00",
+      "category": "전시 프로젝트",
+      "summary": "카드뉴스로 알아보는 손으로 말하는 특별한 《마음의 대화》 체험전시 《마음의 대화》 감각 체험展 ✔ 일시: 2025. 8. 5(화) ~ 8. 8(금) ✔ 시간: 오전 10시 ~ 오후 4시 (선착순 무료입장) ✔ 장소: 석봉복합문화센터 3층 (대전 대덕구) ✔ 기획: 노선영교육연구소 × 대덕구청 이 전시는…",
       "tags": [],
-      "thumbnail": "https://blogthumb.pstatic.net/MjAyNTA3MDhfOTYg/MDAxNzUxOTc0NjgyMTMx.KdwzG-tD24pXw_6kRU6ArrQEnPo7t7kLEkafANMC1iIg.PiwG3QqKBiZCSwbYDuxCFWqJqtUQ-GKr4mpbD3SmD9Eg.PNG/content_%283%29.png?type=s3"
+      "thumbnail": "https://blogthumb.pstatic.net/MjAyNTA3MThfMTkw/MDAxNzUyODE1NjczNjUx.FWA7G0mYRPZmYat6UvG6fNfzjG3DseEpzAmNAjB9LhYg.4i4zYUnm29S019aFHRg0Y65Nb4JKqqBxlzXpaKyZZbAg.PNG/KakaoTalk_20250718_135858075_02.png?type=s3"
     },
     {
-      "title": "노선영 작가와의 만남 강남구립논현도서관 × 강남구수어통역센터 특강 후기",
-      "link": "https://blog.naver.com/sunedukr/223923948014",
-      "date": "2025-07-06T20:16:30.739000+09:00",
-      "category": "교육현장 르포",
-      "summary": "강남구립논현도서관 X 강남구수어통역센터가 함께 마련한 ‘노선영 작가와의 만남’ 특강. 저는 저의 이야기를 들려드리기 위해 이 자리에 섰습니다. 작가로서의 삶, 청각장애인이자 농인으로서의 여정, 그리고 아일랜드에서 경험했던 감각의 전환들까지. 수어로, 몸짓으로, 말로 그 모든 것들로 제 시간을 전했습니다.…",
+      "title": "손으로 말하는 특별한 《마음의 대화》 소개",
+      "link": "https://blog.naver.com/sunedukr/223938330232",
+      "date": "2025-07-18T14:11:08.450000+09:00",
+      "category": "전시 프로젝트",
+      "summary": "손으로 말하는 특별한 체험 전시, 《마음의 대화》 수어, 표정, 시선, 그리고 침묵으로 이어지는 감각의 언어. 《마음의 대화》는 청각장애인의 소통 방식을 예술로 풀어낸 체험형 전시입니다. 감각을 통해 소통의 본질을 새롭게 경험하고, 말 없이 전해지는 마음의 깊이를 함께 느껴보세요. 《마음의 대화》 감각…",
       "tags": [],
-      "thumbnail": "https://blogthumb.pstatic.net/MjAyNTA3MDZfMzIg/MDAxNzUxODAyMjA0ODMx.ZZwfC4uKgUiNyulwo2pfJzm8QYNSDIP7nU1ZpOSqoKMg.4gz5CxZOsYbMaf6GH-aRfTLywifMcZBYXZUWPpUeE8Ug.PNG/content_%282%29.png?type=s3"
-    },
-    {
-      "title": "잊지 못할 성환초 그날의 교감, 아이들이 먼저 달라졌어요! (ft. 사회적 장애인식개선교육)",
-      "link": "https://blog.naver.com/sunedukr/223863588547",
-      "date": "2025-05-12T23:53:11.214000+09:00",
-      "category": "교육현장 르포",
-      "summary": "🏫 100년이 넘는 전통, 성환초등학교 강의 후기 선생님 후기 너무 좋은 강의를 해주셔서 감사합니다. 빠르게 소비되는 미디어에 익숙한 아이들이, 강의 덕분에 새로운 어른과 차분하게 대화하는 경험을 할 수 있었던 것이 감사했습니다. 또 좋은 기회가 있다면 꼭 다시 모시고 싶습니다. 선생님께서 건네주신 한마…",
-      "tags": [],
-      "thumbnail": "https://blogthumb.pstatic.net/MjAyNTA1MTJfODQg/MDAxNzQ3MDYwNzQzNjUw.NLVhEZWm5bXOqu8Mwq-Asl5OH0CI-3DhqyhU8GIiHQwg.kCt5q03HuSzosRK2zk65K4pZ0G3ccamzeyKh-j7C84Mg.PNG/content_%281%29.png?type=s3"
-    },
-    {
-      "title": "도봉육아종합지원센터 · 군포육아종합지원센터 온라인 장애인식개선교육 후기",
-      "link": "https://blog.naver.com/sunedukr/223847064767",
-      "date": "2025-04-26T16:41:09.025000+09:00",
-      "category": "교육현장 르포",
-      "summary": "얼마 전, 도봉육아종합지원센터와 군포육아종합지원센터에서 온라인 장애인식개선교육을 진행했습니다. 청각장애를 가진 강사로서, 제 삶의 이야기를 담아 여러분과 진심을 나누고자 했습니다. 이번 교육을 준비하며 가장 고민했던 것은 ‘온라인이다보니 어떻게 하면 조금 더 쉽게, 그리고 마음에 닿게 전달할 수 있을까’…",
-      "tags": [],
-      "thumbnail": "https://blogthumb.pstatic.net/MjAyNTA0MjZfMjE2/MDAxNzQ1NjUyNDgwMzQ4.8Dbyqnf32rLgs_UR96YU0GBOzokPbUHbZYqS5dIA8TMg.YCcb7Zluh7YScdvdJQJOLy5tadgOBdxybcXGYzUcGXgg.PNG/content.png?type=s3"
-    },
-    {
-      "title": "아이들과 함께하는 시간, 체력보다 마음으로 채우는 에너지의 샘 (초등학생 장애이해교육 후기)",
-      "link": "https://blog.naver.com/sunedukr/223823193173",
-      "date": "2025-04-05T17:45:24.054000+09:00",
-      "category": "교육현장 르포",
-      "summary": "초등학교 장애이해교육, 진심이 닿을 때 아이들은 이렇게 반응합니다. 저는 ‘단골 학교’를 소중히 여깁니다. 한 번 인연이 된 곳은 꼭 다시 찾아가고 싶어요. 한 학교, 한 아이와의 만남도 흘려보내지 않습니다. 그들이 있는 그대로의 저를 받아줄 때, 진심은 통한다는 걸 느낍니다. 왜 초등학교 강의를 좋아하…",
-      "tags": [],
-      "thumbnail": "https://blogthumb.pstatic.net/MjAyNTA0MDVfMTA4/MDAxNzQzODQxOTcwMDc5.5RIhXMJH5A5xwaZm4DLs8zADSe0tEaDIMxe8NW4mYRcg.b3PViRKyUgWwD09tMUjIIlgc4IWfejhHE3zFhWngLdkg.PNG/content_%288%29.png?type=s3"
-    },
-    {
-      "title": "서울 인헌고에서 펼쳐진 감동의 장애이해교육! 강연이 바꾼 학생들의 마음",
-      "link": "https://blog.naver.com/sunedukr/223788985367",
-      "date": "2025-03-08T22:08:14.769000+09:00",
-      "category": "교육현장 르포",
-      "summary": "최근 노선영교육연구소에서 서울 관악구에 위치한 인헌고등학교에서 장애이해교육 강연을 진행했어요. 이 학교는 서울대학교 사범대학과 협력하여 현장실습을 진행하는 곳으로, 교육의 질을 높이기 위한 새로운 시도들이 활발히 이루어지고 있다고 합니다. 학생들의 반응 및 설문 결과 이날 저의 교육 주제는 '장애를 이해…",
-      "tags": [],
-      "thumbnail": "https://blogthumb.pstatic.net/MjAyNTAzMDdfMTA3/MDAxNzQxMzM3MjgzNzMy.CO3o6DuFyn_YdSNq0mFYTvMCvjIubhRLTdpW3w2msB0g.AMpaPwEx6cthvQkFy8cCrYrv59fuNO7Y7oUOmqn98PQg.PNG/content_%289%29.png?type=s3"
-    },
-    {
-      "title": "또또또또또또또또 앵콜! 행정안전부 지방자치인재개발원에서 진행한 장애인식개선교육 후기",
-      "link": "https://blog.naver.com/sunedukr/223764017887",
-      "date": "2025-02-17T21:56:01.322000+09:00",
-      "category": "교육현장 르포",
-      "summary": "안녕하세요, 오늘은 여러분과 지방자치인재개발원에서의 특별한 강의 경험을 나누고자 합니다. 벌써 이곳에서 여덟 번째 강의를 마치고 왔네요. 각 강의는 저에게도 새로운 도전이자 배움의 시간이었습니다. 최상위 점수, 초빙 1순위로 인정받다 이번 방문은 특히 더 특별했습니다. 강의 후 담당자와의 대화에서 제 강…",
-      "tags": [],
-      "thumbnail": "https://blogthumb.pstatic.net/MjAyNTAyMTdfMTQg/MDAxNzM5Nzk3MDQyNDkz.tK53owBwqbZUv8XyulzyPjbs1GLuWsQBLTC_ADPlqzcg.yBuFyLHQ4Beh6h3G6DlfgmQym1tTLGDcSsfuhMdfHT0g.PNG/content_%282%29.png?type=s3"
-    },
-    {
-      "title": "아이들의 눈빛이 바뀌는 순간, 진짜 교육이 시작됩니다 (ft. 해든초 장애이해교육)",
-      "link": "https://blog.naver.com/sunedukr/223762828869",
-      "date": "2025-02-16T22:47:07.964000+09:00",
-      "category": "교육현장 르포",
-      "summary": "해든초등학교 장애이해교육 후기 강사님 오늘 강의 너무 재미있었습니다^^학생들도 너무 좋아했구요. 담임선생님들께서도 즐거웠다고 합니다. ㅎㅎ 강사님이 수업을 재밌게 해주셔서 학생들이 집중을 잘했어요 ㅎㅎ 이번에 두번째 해든초 방문! 첫 번째 강연후 아이들과 선생님들의 반응이 너무 좋아서, 다시 초대받은 순…",
-      "tags": [],
-      "thumbnail": "https://blogthumb.pstatic.net/MjAyNTAyMTZfMjk5/MDAxNzM5NzEyNjI4MDc3.NtOJQyaESSgiywAEqB9stbjO4ZuSK6RBSD7-YgBoLOgg.emKXJO1_32bTgmNY5AvAOQQyKrJb9LaKsAgQVAOP9Dgg.PNG/content_%281%29.png?type=s3"
+      "thumbnail": "https://blogthumb.pstatic.net/MjAyNTA3MThfMTI1/MDAxNzUyODE1MzA5MDQ2.IkKHpchub2IsHAWqtj1j3TXWam3KnUmro9zRZPqsqAwg.QRwBfhTQMaibWTpnFY0t6H05V-RPmKVqcLbqFX-eDV8g.PNG/f50509c8-842e-471a-9379-6f6367648eea.png?type=s3"
     }
   ]
 }

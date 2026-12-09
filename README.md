@@ -64,11 +64,12 @@ python3 -m http.server 8000
 - **이미지 교체** : `assets/img/` 에 같은 파일명으로 넣으면 그대로 반영
 - **블로그 글** : 손으로 고치지 않습니다 — 아래 4번 참고
 
-## 4. 네이버 블로그 최신 글 자동 반영 ('교육현장 르포' 카테고리)
+## 4. 네이버 블로그 최신 글 자동 반영 ('현장 속으로' 카테고리)
 
-1. `data/blog-posts.json` — `sunedukr` 블로그의 **`교육현장 르포`(카테고리 58)** 글만 최신순으로 저장 (최대 12개)
+1. `data/blog-posts.json` — `sunedukr` 블로그의 **`현장 속으로`(카테고리 155)** 글을 최신순으로 저장 (최대 12개)
+   - 상위 카테고리에 섞여 있는 개인 기록(`대학원 로그`·`커리어 여정`)은 빼고, 강연·교육 현장 글만 남깁니다 (`EXCLUDE_CATEGORIES`)
    - `scripts/update_blog.py` 가 네이버 블로그 모바일 글목록 API 로 카테고리 글을 읽고, 막히면 RSS 에서 같은 카테고리 이름만 걸러 냅니다
-   - 카테고리를 바꾸려면 `update_blog.py` 상단의 `CATEGORY_NAME` · `CATEGORY_NO` 두 줄만 고칩니다
+   - 카테고리를 바꾸려면 `update_blog.py` 상단의 `PARENT_CATEGORY_NO` 와 `EXCLUDE_CATEGORIES` 만 고칩니다
 2. `index.html` 은 4개, `news.html` 은 6개 카드를 이 JSON 으로 그림
    (JS 가 꺼져 있어도 보이도록 같은 카드가 HTML 에도 심어져 있음)
 3. `.github/workflows/update-blog.yml` — **매일 07:00(KST)** 에 다시 읽어 JSON 과 HTML 카드를 갱신하고 자동 커밋·푸시
