@@ -33,14 +33,6 @@
 </head>
 <body>
 
-<!-- ===== 상단 띠 배너 ===== -->
-<div class="ticker" aria-hidden="true">
-  <div class="ticker__track">
-    <span>눈과 마음으로 소통하는 배움</span><span>눈과 마음으로 소통하는 배움</span><span>눈과 마음으로 소통하는 배움</span><span>눈과 마음으로 소통하는 배움</span><span>눈과 마음으로 소통하는 배움</span><span>눈과 마음으로 소통하는 배움</span><span>눈과 마음으로 소통하는 배움</span><span>눈과 마음으로 소통하는 배움</span>
-    <span>눈과 마음으로 소통하는 배움</span><span>눈과 마음으로 소통하는 배움</span><span>눈과 마음으로 소통하는 배움</span><span>눈과 마음으로 소통하는 배움</span><span>눈과 마음으로 소통하는 배움</span><span>눈과 마음으로 소통하는 배움</span><span>눈과 마음으로 소통하는 배움</span><span>눈과 마음으로 소통하는 배움</span>
-  </div>
-</div>
-
 <!-- ===== 헤더 ===== -->
 <header class="site-header">
   <div class="site-header__inner">
@@ -49,33 +41,15 @@
     </a>
     <nav class="gnb" aria-label="주 메뉴">
       <ul>
-        <li class="has-sub"><a href="about.html">ABOUT<span class="caret"></span></a>
-          <ul class="sub">
-            <li><a href="director.html">노선영 소장</a></li>
-            <li><a href="books.html">저서출간</a></li>
-            <li><a href="research.html">연구소 소개</a></li>
-            <li><a href="story.html">스토리</a></li>
-          </ul>
-        </li>
-        <li class="has-sub"><a href="services.html">교육서비스 소개<span class="caret"></span></a>
-          <ul class="sub">
-            <li><a href="programs.html">프로그램 내용</a></li>
-            <li><a href="gallery.html">강의 활동 사진</a></li>
-          </ul>
-        </li>
-        <li class="has-sub"><a href="news.html">소식<span class="caret"></span></a>
-          <ul class="sub">
-            <li><a href="ask.html">작가에게 물어보기</a></li>
-            <li><a href="faq.html">자주 묻는 질문</a></li>
-            <li><a href="press.html">언론보도 및 후기</a></li>
-            <li><a href="index.html#blog">최신 블로그 글</a></li>
-          </ul>
-        </li>
-        <li><a href="request.html">교육의뢰</a></li>
+        <li><a href="#about">소개</a></li>
+        <li><a href="#programs">프로그램</a></li>
+        <li><a href="#reviews">후기</a></li>
+        <li><a href="#blog">소식</a></li>
+        <li><a href="#request" class="nav-cta">교육의뢰</a></li>
       </ul>
     </nav>
     <div class="header-actions">
-      <a class="head-link" href="request.html">교육문의</a>
+      <a class="head-link" href="#request">교육문의</a>
       <button class="icon-btn js-open-search" aria-label="사이트 검색">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
       </button>
@@ -97,7 +71,7 @@
   </div>
   <nav>
     <ul>
-      <li><a href="about.html">ABOUT</a>
+      <li><a href="#about">소개</a>
         <ul>
           <li><a href="director.html">노선영 소장</a></li>
           <li><a href="books.html">저서출간</a></li>
@@ -105,21 +79,30 @@
           <li><a href="story.html">스토리</a></li>
         </ul>
       </li>
-      <li><a href="services.html">교육서비스 소개</a>
+      <li><a href="#programs">프로그램</a>
         <ul>
+          <li><a href="services.html">교육서비스 소개</a></li>
           <li><a href="programs.html">프로그램 내용</a></li>
           <li><a href="gallery.html">강의 활동 사진</a></li>
         </ul>
       </li>
-      <li><a href="news.html">소식</a>
+      <li><a href="#reviews">후기</a>
         <ul>
-          <li><a href="ask.html">작가에게 물어보기</a></li>
-          <li><a href="faq.html">자주 묻는 질문</a></li>
           <li><a href="press.html">언론보도 및 후기</a></li>
-          <li><a href="index.html#blog">최신 블로그 글</a></li>
         </ul>
       </li>
-      <li><a href="request.html">교육의뢰</a></li>
+      <li><a href="#blog">소식</a>
+        <ul>
+          <li><a href="news.html">소식</a></li>
+          <li><a href="ask.html">작가에게 물어보기</a></li>
+          <li><a href="faq.html">자주 묻는 질문</a></li>
+        </ul>
+      </li>
+      <li><a href="#request">교육의뢰</a>
+        <ul>
+          <li><a href="request.html">교육의뢰 신청서</a></li>
+        </ul>
+      </li>
     </ul>
   </nav>
 </aside>
@@ -137,22 +120,29 @@
 
 <main>
 
-  <!-- ===== 히어로 ===== -->
-  <section class="hero" aria-label="대표 메시지">
-    <div class="hero__slide is-active" style="background-image:url('assets/img/723dc430f68c4.png')">
+  <!-- ===== ① 히어로 ===== -->
+  <section class="hero" id="top" aria-label="대표 메시지">
+    <div class="hero__slide is-active" style="background-image:url('assets/img/08c50f063d854.jpg')">
       <div class="hero__inner">
         <div class="hero__text">
-          <h1>교육이야말로<br><strong>'다름'</strong>을 연결하고 이어주는<br><strong>가장 강력한 다리</strong>가 될 수 있다고 믿습니다.</h1>
-          <a class="btn-hero" href="services.html">자세히보기</a>
+          <p class="hero__eyebrow">청각장애 당사자 전문 강사 · 노선영교육연구소</p>
+          <h1><strong>노력</strong>하고 선한<br><strong>영향력</strong>을 전하며<br>날개짓할 수 있도록</h1>
+          <p>세바시 무대에서 전한 메시지를, 이제 우리 기관의 교육으로 만나보세요.<br>이론이 아닌 삶으로 증명하는 장애인식개선교육.</p>
+          <div class="hero__actions">
+            <a class="btn-hero btn-hero--primary" href="#request">교육의뢰 하기</a>
+            <a class="btn-hero" href="#programs">프로그램 보기</a>
+          </div>
         </div>
       </div>
     </div>
-    <div class="hero__slide" style="background-image:url('assets/img/08c50f063d854.jpg')">
+    <div class="hero__slide" style="background-image:url('assets/img/723dc430f68c4.png')">
       <div class="hero__inner">
         <div class="hero__text">
-          <h1><strong>노력</strong>하고 선한<br><strong>영향력</strong>을 전하며<br>날개짓할 수 있도록</h1>
-          <p>노선영교육연구소는 노력하고(노) 선한(선) 영향력을(영) 전하며<br>누구나 자신만의 방식으로 날개짓할 수 있도록 돕습니다.</p>
-          <a class="btn-hero" href="research.html">자세히보기</a>
+          <h1>교육이야말로<br><strong>'다름'</strong>을 연결하고 이어주는<br><strong>가장 강력한 다리</strong>가 될 수 있다고 믿습니다.</h1>
+          <div class="hero__actions">
+            <a class="btn-hero btn-hero--primary" href="#programs">프로그램 보기</a>
+            <a class="btn-hero" href="#about">소개 보기</a>
+          </div>
         </div>
       </div>
     </div>
@@ -160,7 +150,9 @@
       <div class="hero__inner">
         <div class="hero__text">
           <h1>교육을 통해<br>더 많은 사람들이 세상을 향해<br><strong>날갯짓을 할 수 있도록</strong></h1>
-          <a class="btn-hero" href="request.html">자세히보기</a>
+          <div class="hero__actions">
+            <a class="btn-hero btn-hero--primary" href="#request">교육의뢰 하기</a>
+          </div>
         </div>
       </div>
     </div>
@@ -173,108 +165,77 @@
     </div>
   </section>
 
-  <!-- ===== 누구를 위한 교육인가 ===== -->
+<!-- ===== 누구를 위한 교육인가 ===== -->
   <section class="audience" aria-label="교육 대상">
     <h2 class="sr-only">강의를 어떻게 들어야 할지 모르겠다면? — 공공기관·조직 대상, 초중고 학생 대상, 장애인 당사자, 장애 자녀 부모</h2>
     <img src="assets/img/5bc05c8a92c33.jpg" alt="공공기관·조직 대상, 초중고 학생 대상, 장애인 당사자, 장애 자녀 부모를 위한 장애인식개선교육 안내 이미지">
   </section>
 
-  <!-- ===== 월계수 배지 ===== -->
-  <section class="badges" aria-label="노선영교육연구소의 이력">
+  <!-- ===== ② 소개 ===== -->
+  <section class="section" id="about" aria-labelledby="aboutTitle">
     <div class="wrap">
-      <ul class="badges__grid">
-        <li class="badge-item">
-          <img src="assets/img/a53e12e7c0f01.png" alt="">
-          <div class="badge-item__txt"><div class="t1">전국 1호</div>
-          <div class="t2">청각장애 당사자<br>전문 강사</div></div>
-        </li>
-        <li class="badge-item">
-          <img src="assets/img/a53e12e7c0f01.png" alt="">
-          <div class="badge-item__txt"><div class="t1">서울대 교육학</div>
-          <div class="t2">학문과 현장<br>잇는 리더</div></div>
-        </li>
-        <li class="badge-item">
-          <img src="assets/img/a53e12e7c0f01.png" alt="">
-          <div class="badge-item__txt"><div class="t1">세바시</div>
-          <div class="t2">감동을 전한<br>강연자</div></div>
-        </li>
-        <li class="badge-item">
-          <img src="assets/img/a53e12e7c0f01.png" alt="">
-          <div class="badge-item__txt"><div class="t1">국제무대</div>
-          <div class="t2">KBS·미디어가<br>주목한 스토리</div></div>
-        </li>
-        <li class="badge-item">
-          <img src="assets/img/a53e12e7c0f01.png" alt="">
-          <div class="badge-item__txt"><div class="t1">연수 이수</div>
-          <div class="t2">미국·영국·<br>아일랜드 현장경험</div></div>
-        </li>
-        <li class="badge-item">
-          <img src="assets/img/a53e12e7c0f01.png" alt="">
-          <div class="badge-item__txt"><div class="t1">저서 3권</div>
-          <div class="t2">전문저서<br>출간</div></div>
-        </li>
-      </ul>
-    </div>
-  </section>
+      <p class="eyebrow">ABOUT</p>
+      <h2 class="sec-title" id="aboutTitle">노선영 소장</h2>
+      <p class="sec-sub">청각장애 당사자로서 10년 넘게 교육과 문화로 ‘다름’을 연결해 왔습니다. 세바시 강연과 KBS 방송, 서울대학교 교육학 연구까지 — 삶으로 증명해 온 기록입니다.</p>
 
-  <section class="badges badges--yellow" aria-label="대표 인증">
-    <div class="wrap">
-      <ul class="badges__grid">
-        <li class="badge-item"><img src="assets/img/a9e0e0fc441c5.png" alt="전국 1호 청각장애 당사자 전문 강사 배지"></li>
-        <li class="badge-item"><img src="assets/img/3e33c550710db.png" alt="서울대 교육학 학문과 현장 잇는 리더 배지"></li>
-        <li class="badge-item"><img src="assets/img/33ea24ed6554d.png" alt="세바시 감동을 전한 강연자 배지"></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ===== 대표강의 ===== -->
-  <section class="section" aria-labelledby="talkTitle">
-    <div class="wrap">
-      <h2 class="sec-title" id="talkTitle">대표강의</h2>
-      <div class="media-row">
-        <a class="video-card js-play-video" href="https://www.youtube.com/watch?v=J-McF2S2PUE" data-video="J-McF2S2PUE" aria-label="세바시 378회 강연 영상 재생">
-          <img src="assets/img/ba7d4c2ab93bb.jpg" alt="세바시 378회 도전하는 열정에 장애는 없다 강연 영상 썸네일">
-          <span class="video-card__play"><span></span></span>
-        </a>
-        <div class="media-side">
-          <img src="assets/img/590136a466b05.png" alt="KBS 여유만만 2688회 한계를 넘어 꿈을 이뤄낸 사람들 방송 화면">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 저서 + 언론보도 ===== -->
-  <section class="section section--gray" aria-labelledby="booksTitle">
-    <div class="wrap books-row">
-      <div>
-        <h2 class="sec-title" id="booksTitle">노선영 저서</h2>
-        <div class="book-grid">
-          <a class="book" href="books.html">
-            <img src="assets/img/b4bba014eb3d8.png" alt="국제수어를 배우고 세계로 GO 표지">
-            <div class="book__meta"><strong>『국제수어를 배우고 세계로 GO』</strong><span>2024 · 교우사</span></div>
-          </a>
-          <a class="book" href="books.html">
-            <img src="assets/img/ed96fc01d9e4b.jpg" alt="고요 속의 대화 표지">
-            <div class="book__meta"><strong>『고요 속의 대화』</strong><span>2018 · 세종도서 선정</span></div>
-          </a>
-          <a class="book" href="books.html">
-            <img src="assets/img/dea835fb5f7d8.jpg" alt="보이는 소리 들리는 마음 표지">
-            <div class="book__meta"><strong>『보이는 소리 들리는 마음』</strong><span>2014 · 교과서 수록</span></div>
-          </a>
-        </div>
-        <a class="more-link" href="books.html">저서 자세히 보기 →</a>
-      </div>
-      <div>
-        <h2 class="sec-title">언론보도 및 후기</h2>
-        <figure class="press-collage">
-          <img src="assets/img/c04a6751a9293.png" alt="노선영 작가 언론보도 모음 — KBS, 에스24, 아시아경제, 여성신문 등">
+      <div class="about-grid">
+        <figure class="about-photo">
+          <img src="assets/img/c35eab15be8b1.png" alt="강의 중인 노선영 소장">
         </figure>
-        <a class="more-link" href="press.html">언론보도 및 후기 더보기 →</a>
+        <div class="about-body">
+          <h3>“들리지 않아도, 표현하고 가르칠 수 있습니다.”</h3>
+          <p>태어날 때부터 소리가 들리지 않는 청각장애인으로, 인공와우와 보청기, 수어·문자통역으로 세상과 소통해 왔습니다. 그 경험을 그대로 강의로 옮겨 전국 1,000곳 이상의 기관에서 장애인식개선교육을 진행해 왔습니다.</p>
+          <ul class="prose about-career">
+            <li><strong>서울대학교 교육학과 평생교육전공 박사과정</strong> (2026.9~)</li>
+            <li>노선영교육연구소 대표 · 장애인식개선교육 전문강사</li>
+            <li>세바시(세상을 바꾸는 시간 15분) 378회 · 525회 강연</li>
+            <li>KBS 「여유만만」 2688회 출연 — 한계를 넘어 꿈을 이뤄낸 사람들</li>
+            <li>저서 3권 — 『국제수어를 배우고 세계로 GO』(2024), 『고요 속의 대화』(2018 세종도서), 『보이는 소리 들리는 마음』(2014 교과서 수록)</li>
+            <li>서울대학교 인권센터 옴부즈퍼슨 · UNESCO Irish Writers Centre 연수</li>
+          </ul>
+          <ul class="cert-row" aria-label="전문성 인증">
+            <li>보건복지부 장애인식개선 전문강사</li>
+            <li>한국장애인고용공단 직장 내 장애인식개선 전문강사</li>
+            <li>장애인개발원·보건복지부 1기 우수강사</li>
+            <li>장애 당사자 강사 가산점</li>
+          </ul>
+          <a class="more-link" href="about.html">소장 소개와 전체 경력 자세히 보기 →</a>
+        </div>
+      </div>
+
+      <div class="about-badges">
+        <!-- 월계수 이력 배지 -->
+        <ul class="badges__grid badges__grid--inline">
+          <li class="badge-item">
+            <img src="assets/img/a53e12e7c0f01.png" alt="">
+            <div class="badge-item__txt"><div class="t1">전국 1호</div><div class="t2">청각장애 당사자<br>전문 강사</div></div>
+          </li>
+          <li class="badge-item">
+            <img src="assets/img/a53e12e7c0f01.png" alt="">
+            <div class="badge-item__txt"><div class="t1">서울대 교육학</div><div class="t2">학문과 현장<br>잇는 리더</div></div>
+          </li>
+          <li class="badge-item">
+            <img src="assets/img/a53e12e7c0f01.png" alt="">
+            <div class="badge-item__txt"><div class="t1">세바시</div><div class="t2">감동을 전한<br>강연자</div></div>
+          </li>
+          <li class="badge-item">
+            <img src="assets/img/a53e12e7c0f01.png" alt="">
+            <div class="badge-item__txt"><div class="t1">국제무대</div><div class="t2">KBS·미디어가<br>주목한 스토리</div></div>
+          </li>
+          <li class="badge-item">
+            <img src="assets/img/a53e12e7c0f01.png" alt="">
+            <div class="badge-item__txt"><div class="t1">연수 이수</div><div class="t2">미국·영국·<br>아일랜드 현장경험</div></div>
+          </li>
+          <li class="badge-item">
+            <img src="assets/img/a53e12e7c0f01.png" alt="">
+            <div class="badge-item__txt"><div class="t1">저서 3권</div><div class="t2">전문저서<br>출간</div></div>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- ===== 숫자 ===== -->
+<!-- ===== 숫자 ===== -->
   <section class="stats" aria-label="교육 실적">
     <div class="wrap">
       <div class="stats__grid">
@@ -302,10 +263,123 @@
     </div>
   </section>
 
-  <!-- ===== 후기 ===== -->
-  <section class="section reviews" id="reviewArea" aria-labelledby="reviewTitle">
+  <!-- ===== ③ 프로그램 ===== -->
+  <section class="section section--gray" id="programs" aria-labelledby="programsTitle">
     <div class="wrap">
-      <h2 class="sr-only" id="reviewTitle">교육 후기</h2>
+      <p class="eyebrow">PROGRAM</p>
+      <h2 class="sec-title" id="programsTitle">교육 프로그램</h2>
+      <p class="sec-sub">당사자만이 전할 수 있는 이야기로, 기관의 목적과 대상에 맞춰 설계합니다.</p>
+
+      <div class="card-grid card-grid--3 program-grid">
+        <article class="card program-card">
+          <span class="program-card__tag">공공기관 · 기업</span>
+          <h3>장애인식개선교육</h3>
+          <p>법정 의무교육부터 관리자 워크숍까지. 당사자가 직접 전하는 60분의 강연으로 편견의 껍질을 깹니다.</p>
+          <ul class="prose program-meta">
+            <li>대상 : 공공기관 · 기업 · 병원 · 협회</li>
+            <li>시간 : 60~120분</li>
+            <li>구성 : 당사자 강연 + 체험형 활동</li>
+          </ul>
+        </article>
+        <article class="card program-card">
+          <span class="program-card__tag">학교</span>
+          <h3>학생 장애이해 · 감각다양성</h3>
+          <p>수어·문자통역·보청기·인공와우. ‘듣는 방식’의 다양성을 학생 눈높이에서 만납니다.</p>
+          <ul class="prose program-meta">
+            <li>대상 : 초 · 중 · 고 · 대학</li>
+            <li>시간 : 40~90분</li>
+            <li>구성 : 감각 체험 + 질의응답</li>
+          </ul>
+        </article>
+        <article class="card program-card">
+          <span class="program-card__tag">진로 · 리더십</span>
+          <h3>도전하는 열정에 장애는 없다</h3>
+          <p>세바시 378회 강연의 메시지. 두려움을 넘어 자기 방식으로 날갯짓하는 법을 이야기합니다.</p>
+          <ul class="prose program-meta">
+            <li>대상 : 중 · 고 · 대학 · 청년 기관</li>
+            <li>시간 : 60분</li>
+            <li>구성 : 강연 + 토크</li>
+          </ul>
+        </article>
+        <article class="card program-card">
+          <span class="program-card__tag">작가와의 만남</span>
+          <h3>독서 토론 · 북콘서트</h3>
+          <p>『고요 속의 대화』를 함께 읽고, 책 너머의 삶을 나눕니다. 도서관과 평생학습 기관에 오래 남는 시간.</p>
+          <ul class="prose program-meta">
+            <li>대상 : 도서관 · 학교 · 평생학습기관</li>
+            <li>시간 : 60~90분</li>
+            <li>구성 : 낭독 + 대화 + 사인회</li>
+          </ul>
+        </article>
+        <article class="card program-card">
+          <span class="program-card__tag">평생교육</span>
+          <h3>농인 영어교육 · 학습 설계</h3>
+          <p>청각장애 성인이 영어를 배울 때 마주치는 어려움과, 시각 중심으로 넘어서는 학습 전략을 다룹니다.</p>
+          <ul class="prose program-meta">
+            <li>대상 : 농인 성인 · 특수·평생교육 관계자</li>
+            <li>시간 : 기관 맞춤</li>
+            <li>구성 : 특강 · 연수 · 프로그램 기획</li>
+          </ul>
+        </article>
+        <article class="card program-card">
+          <span class="program-card__tag">부모 · 가족</span>
+          <h3>장애 자녀와 함께 성장하는 부모교육</h3>
+          <p>불안을 정보로 바꾸고, 가족이 함께 설계하는 다음 걸음을 함께 그립니다.</p>
+          <ul class="prose program-meta">
+            <li>대상 : 부모 · 가족 · 특수교육 관계자</li>
+            <li>시간 : 90분</li>
+            <li>구성 : 강연 + 사례 나눔</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="format-grid">
+        <div class="format-item">
+          <h4>온라인</h4>
+          <p>실시간 화상 강의. 문자통역·자막 등 접근성을 함께 설계합니다.</p>
+        </div>
+        <div class="format-item">
+          <h4>오프라인</h4>
+          <p>전국 출장 강연. 기관의 공간과 일정에 맞춰 진행합니다.</p>
+        </div>
+        <div class="format-item">
+          <h4>매체 · 준비물</h4>
+          <p>PPT 빔프로젝터와 칠판(화이트보드)만 준비해 주세요. 그 외 교구와 자료는 연구소에서 준비합니다.</p>
+        </div>
+      </div>
+
+      <div class="section-links">
+        <a class="more-link" href="programs.html">프로그램 내용 자세히 보기 →</a>
+        <a class="more-link" href="services.html">교육서비스 소개 →</a>
+        <a class="more-link" href="gallery.html">강의 활동 사진 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ④ 대표강의 · 후기 · 파트너 ===== -->
+<span id="reviews" aria-hidden="true"></span>
+<!-- ===== 대표강의 ===== -->
+  <section class="section" aria-labelledby="talkTitle">
+    <div class="wrap">
+      <p class="eyebrow">TALK</p>
+      <h2 class="sec-title" id="talkTitle">대표 강의</h2>
+      <div class="media-row">
+        <a class="video-card js-play-video" href="https://www.youtube.com/watch?v=J-McF2S2PUE" data-video="J-McF2S2PUE" aria-label="세바시 378회 강연 영상 재생">
+          <img src="assets/img/ba7d4c2ab93bb.jpg" alt="세바시 378회 도전하는 열정에 장애는 없다 강연 영상 썸네일">
+          <span class="video-card__play"><span></span></span>
+        </a>
+        <div class="media-side">
+          <img src="assets/img/590136a466b05.png" alt="KBS 여유만만 2688회 한계를 넘어 꿈을 이뤄낸 사람들 방송 화면">
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- ===== 후기 ===== -->
+  <section class="section reviews" aria-labelledby="reviewTitle">
+    <div class="wrap">
+      <p class="eyebrow">REVIEW</p>
+      <h2 class="sec-title" id="reviewTitle">기관 후기</h2>
       <div class="reviews__top">
         <a class="btn btn--blue" href="press.html">후기보기</a>
       </div>
@@ -427,7 +501,7 @@
     </div>
   </section>
 
-  <!-- ===== 클라이언트 ===== -->
+<!-- ===== 클라이언트 ===== -->
   <section class="clients" aria-labelledby="clientTitle">
     <div class="wrap">
       <h2 class="sr-only" id="clientTitle">함께 해온 클라이언트</h2>
@@ -464,67 +538,7 @@
     </div>
   </section>
 
-  <!-- ===== CTA ===== -->
-  <section class="cta" style="background-image:url('assets/img/1b95400e79eda.png')">
-    <div class="cta__inner">
-      <h2>작가 <em>노선영</em> 에게 물어보세요</h2>
-      <p>궁금한 것이 있으시다면 언제든 편하게 문의해주세요</p>
-      <p class="accent">따뜻한 마음으로 답변드리겠습니다</p>
-      <div class="cta__line"></div>
-      <a class="btn-cta" href="ask.html">물어보기</a>
-    </div>
-  </section>
-
-  <!-- ===== 키워드 띠 ===== -->
-  <div class="keyword-marquee" aria-hidden="true">
-    <div class="keyword-marquee__track">
-      <span>전국 1호 청각장애 당사자 전문 강사 • 99.2% 참가자 만족도 • 378회 세바시 강연 완료 • 서울대학교 교육학 연구 기반 • 체험형 장애인식개선 교육 • 보건복지부 인증 우수 강사 • 6년+ 지속 운영 검증된 안정성 • 94% 인식 변화율 달성 • 당사자 직접 경험담 강연 • 맞춤형 교육 커리큘럼 설계 • 눈과 마음으로 소통하는 배움 • 3권 저서 출간 작가 • 미국 미시간대학교 연구 참여 • Learning by Doing 실제 경험 학습 • 게이미피케이션 교육 솔루션 • 노력하고(노) 선한(선) 영향력을(영) • 스토리텔링 기반 체험형 교육 • 67% 감동 지수 눈물의 교육 • LABS 시스템 변화 창출 교육 • 전국 다양한 기관 검증된 교육 품질 •&nbsp;</span>
-      <span>전국 1호 청각장애 당사자 전문 강사 • 99.2% 참가자 만족도 • 378회 세바시 강연 완료 • 서울대학교 교육학 연구 기반 • 체험형 장애인식개선 교육 • 보건복지부 인증 우수 강사 • 6년+ 지속 운영 검증된 안정성 • 94% 인식 변화율 달성 • 당사자 직접 경험담 강연 • 맞춤형 교육 커리큘럼 설계 • 눈과 마음으로 소통하는 배움 • 3권 저서 출간 작가 • 미국 미시간대학교 연구 참여 • Learning by Doing 실제 경험 학습 • 게이미피케이션 교육 솔루션 • 노력하고(노) 선한(선) 영향력을(영) • 스토리텔링 기반 체험형 교육 • 67% 감동 지수 눈물의 교육 • LABS 시스템 변화 창출 교육 • 전국 다양한 기관 검증된 교육 품질 •&nbsp;</span>
-    </div>
-  </div>
-
-  <!-- ===== CS · 자료실 ===== -->
-  <section class="support" aria-label="상담 안내 및 자료실">
-    <div class="wrap support__grid">
-      <div class="panel">
-        <h2>CS CENTER</h2>
-        <a class="phone" href="tel:010-2025-9684">010-2025-9684</a>
-        <p class="hours">평일 10:00 ~ 18:00 / 점심 12:00 ~ 13:00</p>
-        <p class="hours">토, 일, 공휴일 휴무</p>
-        <div class="panel__btns">
-          <a class="a1" href="request.html">강연문의</a>
-          <a class="a2" href="http://pf.kakao.com/_KxoSws" target="_blank" rel="noopener">채팅상담</a>
-        </div>
-      </div>
-      <div class="panel docs">
-        <h2>빠른 자료실</h2>
-        <div class="docs__grid">
-          <a class="doc" href="request.html#docs">
-            <span class="doc__ico" aria-hidden="true">📄</span>
-            <span class="doc__body"><h3>회사소개서</h3><p>PDF · 요청 시 발송</p></span>
-            <span class="doc__arrow" aria-hidden="true">⬇</span>
-          </a>
-          <a class="doc" href="request.html#docs">
-            <span class="doc__ico" aria-hidden="true">📋</span>
-            <span class="doc__body"><h3>사전기획안</h3><p>PDF · 요청 시 발송</p></span>
-            <span class="doc__arrow" aria-hidden="true">⬇</span>
-          </a>
-          <a class="doc" href="request.html#docs">
-            <span class="doc__ico" aria-hidden="true">🏦</span>
-            <span class="doc__body"><h3>통장사본</h3><p>PDF · 요청 시 발송</p></span>
-            <span class="doc__arrow" aria-hidden="true">⬇</span>
-          </a>
-          <a class="doc" href="request.html#docs">
-            <span class="doc__ico" aria-hidden="true">📜</span>
-            <span class="doc__body"><h3>사업자등록증</h3><p>PDF · 요청 시 발송</p></span>
-            <span class="doc__arrow" aria-hidden="true">⬇</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 최신 블로그 글 ===== -->
+<!-- ===== ⑤ 최신 블로그 글 ===== -->
   <section class="blog-latest" id="blog" aria-labelledby="blogTitle">
     <div class="wrap">
       <div class="sec-head">
@@ -550,31 +564,206 @@
     </div>
   </section>
 
-  <!-- ===== 3개 카드 ===== -->
-  <section class="quick-cards" aria-label="바로가기">
+  <!-- ===== ⑥ 교육의뢰 ===== -->
+  <section class="section" id="request" aria-labelledby="requestTitle">
     <div class="wrap">
-      <div class="quick-cards__grid">
-        <div class="qcard qcard--blog">
-          <div class="qcard__ico" aria-hidden="true">N</div>
-          <h3>네이버 블로그</h3>
-          <p>최신 업데이트 소식을<br><strong>가장 빠르게</strong> 받아보세요!</p>
-          <a class="btn" href="https://blog.naver.com/sunedukr" target="_blank" rel="noopener">블로그 바로가기 →</a>
-        </div>
-        <div class="qcard qcard--talk">
-          <div class="qcard__ico" aria-hidden="true">🎤</div>
-          <h3>강연의뢰 문의</h3>
-          <p><strong>99.2% 만족도</strong> 강연을<br>우리 기관에서도 만나보세요!</p>
-          <a class="btn" href="request.html">강연의뢰 신청하기 →</a>
-        </div>
-        <div class="qcard qcard--kakao">
-          <div class="qcard__ico" aria-hidden="true">💬</div>
-          <h3>카카오톡 상담</h3>
-          <p>궁금한 점을<br><strong>바로 문의</strong>하세요!</p>
-          <a class="btn" href="http://pf.kakao.com/_KxoSws" target="_blank" rel="noopener">채팅 시작하기 →</a>
+      <p class="eyebrow">CONTACT</p>
+      <h2 class="sec-title" id="requestTitle">교육의뢰</h2>
+      <p class="sec-sub">꼼꼼히 작성하신 만큼, 자세한 상담 도와드리겠습니다. 페이지를 옮기지 않고 이 자리에서 바로 의뢰하세요.</p>
+
+      <div class="notice" style="margin:22px 0 26px">
+        ✨ <strong>99.2% 만족 교육 지금 예약하세요</strong> — 세바시 강연 · 서울대 교육학 연구 · 보건복지부 인증
+      </div>
+
+      <div class="request-grid">
+        <div class="request-form-col">
+<form class="form-card" id="requestForm" novalidate>
+      <div class="form-row">
+        <label class="form-label">희망하시는 교육 주제를 선택해주세요.<span class="req">*</span></label>
+        <div class="radio-list">
+          <label><input type="checkbox" name="topic" value="동기부여·리더십 / 소통 교육" checked> 동기부여·리더십 / 소통 교육</label>
+          <label><input type="checkbox" name="topic" value="공공기관/학교 대상 장애인식개선 교육"> 공공기관 / 학교 대상 장애인식개선 교육</label>
+          <label><input type="checkbox" name="topic" value="학생 대상 장애이해 및 감각 다양성 교육"> 학생 대상 장애이해 및 감각 다양성 교육 (초등~대학생 포함)</label>
+          <label><input type="checkbox" name="topic" value="장애인 대상 진로 및 커리어 코칭"> 장애인 대상 진로 및 커리어 코칭</label>
+          <label><input type="checkbox" name="topic" value="장애인 대상 리더십 및 자기회복 교육"> 장애인 대상 리더십 및 자기회복 교육</label>
+          <label><input type="checkbox" name="topic" value="장애 자녀와 함께 성장하는 부모 교육"> 장애 자녀와 함께 성장하는 부모 교육</label>
+          <label><input type="checkbox" name="topic" value="작가와의 만남 & 창작 글쓰기 체험"> 작가와의 만남 &amp; 창작 글쓰기 체험</label>
+          <label><input type="checkbox" name="topic" value="인터뷰 및 방송섭외 건"> 인터뷰 및 방송섭외 건</label>
+          <label><input type="checkbox" name="topic" id="topicEtcCheck"> 기타 :
+            <input class="form-control" type="text" name="topicEtc" placeholder="직접 입력" style="margin-top:-4px;max-width:320px">
+          </label>
         </div>
       </div>
+
+      <div class="form-row">
+        <label class="form-label">강연 형태는 어떻게 진행하길 원하시나요? (1개 선택)<span class="req">*</span></label>
+        <div class="radio-list">
+          <label><input type="radio" name="format" value="온라인 교육" checked> 온라인 교육</label>
+          <label><input type="radio" name="format" value="오프라인 교육"> 오프라인 교육</label>
+          <label><input type="radio" name="format" value="기타"> 기타 :
+            <input class="form-control" type="text" name="formatEtc" placeholder="직접 입력" style="margin-top:-4px;max-width:320px">
+          </label>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label class="form-label" for="place">강연 장소와 학교 및 기관명<span class="req">*</span></label>
+        <input class="form-control" id="place" name="place" type="text" placeholder="예: 서울 ○○구청 대강당 / ○○중학교">
+      </div>
+
+      <div class="form-row">
+        <label class="form-label" for="budget">교육을 위해 준비된 예산을 알려주세요.</label>
+        <input class="form-control" id="budget" name="budget" type="text" placeholder="예: 총 예산 50만 원 / 1회당 30만 원 등">
+      </div>
+
+      <div class="form-row">
+        <label class="form-label" for="context">교육을 기획하게 된 배경, 현재의 어려움, 기대하는 효과</label>
+        <textarea class="form-control" id="context" name="context" placeholder="예: 장애학생과의 소통에 어려움을 느껴 교사 대상 교육을 기획하게 되었습니다."></textarea>
+      </div>
+
+      <div class="form-row">
+        <label class="form-label">필요한 교육 매체는 다음과 같습니다.</label>
+        <p class="form-hint" style="margin-bottom:10px">[1] PPT 빔프로젝터 [2] 칠판 또는 화이트보드 — 이 외의 교구와 자료는 노선영교육연구소에서 준비합니다. 해당 사항을 확인해 주세요. (1개 선택)</p>
+        <div class="radio-list">
+          <label><input type="radio" name="media" value="네, 확인했습니다" checked> 네, 확인했습니다</label>
+          <label><input type="radio" name="media" value="기타"> 기타 :
+            <input class="form-control" type="text" name="mediaEtc" placeholder="직접 입력" style="margin-top:-4px;max-width:320px">
+          </label>
+        </div>
+      </div>
+
+      <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+        <div>
+          <label class="form-label" for="name">성함<span class="req">*</span></label>
+          <input class="form-control" id="name" name="name" type="text" placeholder="성함을 알려주세요">
+        </div>
+        <div>
+          <label class="form-label" for="phone">연락처<span class="req">*</span></label>
+          <input class="form-control" id="phone" name="phone" type="tel" placeholder="숫자만 입력">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label class="form-label" for="email">이메일<span class="req">*</span></label>
+        <input class="form-control" id="email" name="email" type="email" placeholder="이메일 주소를 입력해 주세요">
+        <p class="form-hint">강사카드, 교육 계획서, 원고, 동의서, 프로필, 증빙서류 등을 발송해드립니다.</p>
+      </div>
+
+      <div class="form-row">
+        <label class="form-label">개인정보 수집 및 이용 동의<span class="req">*</span></label>
+        <div class="agree-box">
+          <p><strong>노선영교육연구소 개인정보처리방침 요약</strong></p>
+          <p>1. 수집 항목 : 성명, 연락처, 이메일, 소속 기관명, 교육 요청 내용</p>
+          <p>2. 이용 목적 : 교육 상담, 견적 안내, 일정 협의, 관련 자료 발송</p>
+          <p>3. 보유 기간 : 상담 완료 후 3년(관련 법령에 따른 보존 기간 제외)</p>
+          <p>4. 동의를 거부할 권리가 있으며, 거부 시 상담이 제한될 수 있습니다.</p>
+          <p>자세한 내용은 <a href="privacy.html" target="_blank" style="color:#799bf2">개인정보처리방침</a>을 확인해 주세요.</p>
+        </div>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:15px">
+          <input type="checkbox" id="agree" name="agree" style="accent-color:#799bf2"> 개인정보 수집 및 이용에 동의합니다.
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn--submit">작성</button>
+        <a class="btn btn--gray" href="http://pf.kakao.com/_KxoSws" target="_blank" rel="noopener">카카오톡으로 문의</a>
+      </div>
+      <p class="form-note">‘작성’을 누르면 작성하신 내용이 담긴 메일이 열립니다. 메일 앱에서 <strong>보내기</strong>만 눌러 주시면 접수됩니다. (수신 : souldeaf@naver.com)</p>
+    </form>
+        </div>
+        <aside class="request-side">
+          <div class="panel">
+            <h2>CS CENTER</h2>
+            <a class="phone" href="tel:010-2025-9684">010-2025-9684</a>
+            <p class="hours">평일 10:00 ~ 18:00 / 점심 12:00 ~ 13:00</p>
+            <p class="hours">토, 일, 공휴일 휴무</p>
+            <p class="hours">이메일 : <a href="mailto:souldeaf@naver.com" style="color:#799bf2">souldeaf@naver.com</a></p>
+            <div class="panel__btns">
+              <a class="a1" href="http://pf.kakao.com/_KxoSws" target="_blank" rel="noopener">카카오톡 상담</a>
+              <a class="a2" href="faq.html">자주 묻는 질문</a>
+            </div>
+          </div>
+          <div class="panel docs" id="docs">
+            <h2>빠른 자료실</h2>
+            <div class="docs__grid docs__grid--stack">
+              <a class="doc" href="mailto:souldeaf@naver.com?subject=%5B%EC%9E%90%EB%A3%8C%20%EC%9A%94%EC%B2%AD%5D%20%ED%9A%8C%EC%82%AC%EC%86%8C%EA%B0%9C%EC%84%9C">
+                <span class="doc__ico" aria-hidden="true">📄</span>
+                <span class="doc__body"><h3>회사소개서</h3><p>PDF · 요청 시 메일 발송</p></span>
+                <span class="doc__arrow" aria-hidden="true">⬇</span>
+              </a>
+              <a class="doc" href="mailto:souldeaf@naver.com?subject=%5B%EC%9E%90%EB%A3%8C%20%EC%9A%94%EC%B2%AD%5D%20%EC%82%AC%EC%A0%84%EA%B8%B0%ED%9A%8D%EC%95%88">
+                <span class="doc__ico" aria-hidden="true">📋</span>
+                <span class="doc__body"><h3>사전기획안</h3><p>PDF · 요청 시 메일 발송</p></span>
+                <span class="doc__arrow" aria-hidden="true">⬇</span>
+              </a>
+              <a class="doc" href="mailto:souldeaf@naver.com?subject=%5B%EC%9E%90%EB%A3%8C%20%EC%9A%94%EC%B2%AD%5D%20%ED%86%B5%EC%9E%A5%EC%82%AC%EB%B3%B8">
+                <span class="doc__ico" aria-hidden="true">🏦</span>
+                <span class="doc__body"><h3>통장사본</h3><p>PDF · 요청 시 메일 발송</p></span>
+                <span class="doc__arrow" aria-hidden="true">⬇</span>
+              </a>
+              <a class="doc" href="mailto:souldeaf@naver.com?subject=%5B%EC%9E%90%EB%A3%8C%20%EC%9A%94%EC%B2%AD%5D%20%EC%82%AC%EC%97%85%EC%9E%90%EB%93%B1%EB%A1%9D%EC%A6%9D">
+                <span class="doc__ico" aria-hidden="true">📜</span>
+                <span class="doc__body"><h3>사업자등록증</h3><p>PDF · 요청 시 메일 발송</p></span>
+                <span class="doc__arrow" aria-hidden="true">⬇</span>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div id="formResult" style="display:none;margin-top:20px"></div>
     </div>
   </section>
+<script>
+(function () {
+  var form = document.getElementById("requestForm");
+  if (!form) return;
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var out = document.getElementById("formResult");
+    function val(n) { var el = form.elements[n]; return el ? String(el.value || "").trim() : ""; }
+    function radio(n) { var el = form.querySelector('input[name="' + n + '"]:checked'); return el ? el.value : ""; }
+    var topics = [].slice.call(form.querySelectorAll('input[name="topic"]:checked')).map(function (c) { return c.value; });
+    if (form.elements.topicEtc && form.elements.topicEtc.value.trim()) topics.push("기타: " + form.elements.topicEtc.value.trim());
+    var format = radio("format");
+    if (format === "기타" && form.elements.formatEtc.value.trim()) format = "기타: " + form.elements.formatEtc.value.trim();
+    var media = radio("media");
+    if (media === "기타" && form.elements.mediaEtc.value.trim()) media = "기타: " + form.elements.mediaEtc.value.trim();
+
+    if (!topics.length) return alert("희망하시는 교육 주제를 하나 이상 선택해 주세요.");
+    if (!val("place")) { form.elements.place.focus(); return alert("강연 장소와 기관명을 입력해 주세요."); }
+    if (!val("name")) { form.elements.name.focus(); return alert("성함을 입력해 주세요."); }
+    if (!val("phone")) { form.elements.phone.focus(); return alert("연락처를 입력해 주세요."); }
+    if (!val("email")) { form.elements.email.focus(); return alert("이메일을 입력해 주세요."); }
+    if (!document.getElementById("agree").checked) return alert("개인정보 수집 및 이용에 동의해 주세요.");
+
+    var body = [
+      "[노선영교육연구소 교육의뢰]",
+      "",
+      "· 교육 주제 : " + topics.join(", "),
+      "· 강연 형태 : " + format,
+      "· 장소/기관명 : " + val("place"),
+      "· 예산 : " + (val("budget") || "미정"),
+      "· 교육 배경 및 기대효과 : " + (val("context") || "-"),
+      "· 교육 매체 확인 : " + media,
+      "",
+      "· 성함 : " + val("name"),
+      "· 연락처 : " + val("phone"),
+      "· 이메일 : " + val("email"),
+      "",
+      "개인정보 수집 및 이용에 동의합니다."
+    ].join("\n");
+
+    var href = "mailto:souldeaf@naver.com?subject=" + encodeURIComponent("[교육의뢰] " + val("place") + " / " + val("name")) + "&body=" + encodeURIComponent(body);
+    out.style.display = "block";
+    out.innerHTML = '<div class="notice">메일 앱이 열리지 않으면 아래 내용을 복사해 <strong>souldeaf@naver.com</strong> 으로 보내 주세요.<br><br><pre style="white-space:pre-wrap;font-size:13px;background:#fff;border:1px solid #dbe2f1;border-radius:8px;padding:12px;margin-top:10px">' +
+      body.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</pre>" +
+      '<div style="margin-top:12px"><a class="btn btn--blue" href="' + href + '">메일 앱으로 보내기</a> ' +
+      '<a class="btn btn--yellow" href="http://pf.kakao.com/_KxoSws" target="_blank" rel="noopener">카카오톡으로 보내기</a></div></div>';
+    window.location.href = href;
+  });
+})();
+</script>
 
 </main>
 
@@ -593,17 +782,18 @@
       </a>
     </div>
     <nav class="footer-nav" aria-label="푸터 메뉴">
-      <a href="about.html">ABOUT</a>
-      <a href="services.html">교육서비스 소개</a>
-      <a href="news.html">소식</a>
-      <a href="request.html">교육의뢰</a>
+      <a href="#about">소개</a>
+      <a href="#programs">프로그램</a>
+      <a href="#reviews">후기</a>
+      <a href="#blog">소식</a>
+      <a href="#request">교육의뢰</a>
       <a href="faq.html">자주 묻는 질문</a>
       <a href="press.html">언론보도 및 후기</a>
     </nav>
     <div class="footer-info">
       <div>노선영교육연구소</div>
       <div class="biz">대표자 : 노선영 | 소재지 : 서울 마포구 서교동 월드컵북로 45 | 사업자 등록번호 : 219-30-42902</div>
-      <div>개인정보관리책임자 : 김윤정 | 문의 : <a href="tel:010-2025-9684">010-2025-9684</a> | 이메일 : <a href="mailto:souldeaf@naver.com">souldeaf@naver.com</a></div>
+      <div>개인정보관리책임자 : 노선영 | 문의 : <a href="tel:010-2025-9684">010-2025-9684</a> | 이메일 : <a href="mailto:souldeaf@naver.com">souldeaf@naver.com</a></div>
     </div>
     <div class="footer-legal">
       <a href="policy.html">이용약관</a>
@@ -645,6 +835,10 @@ window.SITE_SEARCH_INDEX = [
   { u: "faq.html", t: "자주 묻는 질문", d: "소식", k: "FAQ 교육비 예약 지역 출장 온라인 준비사항 일정 변경 환불 설득 자료 견적" },
   { u: "press.html", t: "언론보도 및 후기", d: "소식", k: "후기 인터뷰 언론 보도 KBS 에스24 아시아경제 여성신문 감동 만족도" },
   { u: "request.html", t: "교육의뢰", d: "교육의뢰", k: "강연 의뢰 신청서 견적 상담 예약 문의 폼 자료실 회사소개서 사전기획안 통장사본 사업자등록증" },
+  { u: "index.html#about", t: "노선영 소개", d: "메인", k: "노선영 소장 서울대 박사과정 연구소 대표 세바시 저서 경력 인증" },
+  { u: "index.html#programs", t: "교육 프로그램", d: "메인", k: "장애인식개선 감각다양성 진로 리더십 작가와의 만남 온라인 오프라인" },
+  { u: "index.html#reviews", t: "기관 후기", d: "메인", k: "후기 만족도 감동 재초청 대표강의 클라이언트" },
+  { u: "index.html#request", t: "교육의뢰 신청", d: "메인", k: "교육의뢰 신청서 자료실 회사소개서 사전기획안 통장사본 사업자등록증" },
   { u: "index.html#blog", t: "최신 블로그 글", d: "메인", k: "네이버 블로그 최신 글 포스팅" },
   { u: "index.html#reviewArea", t: "교육 후기", d: "메인", k: "후기 만족도 감동 재초청" },
   { u: "policy.html", t: "이용약관", d: "약관", k: "약관 계약 취소 환불 저작권" },

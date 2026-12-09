@@ -71,33 +71,6 @@ figure { margin: 0; }
 .sec-sub { color: var(--gray); font-size: 17px; }
 .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 
-/* ============================ 상단 띠 배너 ============================ */
-.ticker {
-  background: var(--yellow);
-  color: #5d5a1e;
-  font-size: 12.5px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  height: 34px;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  position: relative;
-  z-index: 60;
-}
-.ticker__track {
-  display: flex;
-  white-space: nowrap;
-  animation: ticker-move 90s linear infinite;
-  will-change: transform;
-}
-.ticker__track > span { padding: 0 42px; opacity: 0.9; }
-.ticker:hover .ticker__track { animation-play-state: paused; }
-@keyframes ticker-move {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
 /* ============================ 헤더 ============================ */
 .site-header {
   position: sticky; top: 0; z-index: 50;
@@ -391,11 +364,17 @@ figure { margin: 0; }
 .btn-cta { margin-top: 30px; background: var(--blue); color: #fff; padding: 13px 40px; border-radius: 4px; font-size: 15px; font-weight: 600; display: inline-block; }
 .btn-cta:hover { background: #5f84e8; }
 
+/* 공통 가로 흐름 애니메이션(키워드 마퀴) */
+@keyframes marquee-move {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
 /* ============================ 키워드 마퀴 ============================ */
 .keyword-marquee {
   background: var(--blue); color: #fff; overflow: hidden; padding: 13px 0; font-size: 14px;
 }
-.keyword-marquee__track { display: flex; white-space: nowrap; animation: ticker-move 60s linear infinite; }
+.keyword-marquee__track { display: flex; white-space: nowrap; animation: marquee-move 60s linear infinite; }
 .keyword-marquee__track span { padding-right: 10px; }
 
 /* ============================ CS · 자료실 ============================ */
@@ -708,4 +687,79 @@ textarea.form-control { min-height: 130px; resize: vertical; }
 /* 서브페이지 콘텐츠 카드 안의 표지 이미지 */
 @media (max-width: 760px) {
   .card[style*="grid-template-columns:260px"] { grid-template-columns: 1fr !important; }
+}
+
+/* ==========================================================================
+   원페이지(index.html) 섹션 — 2026-12 개편
+   ========================================================================== */
+.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; color: var(--blue); text-transform: uppercase; }
+.section .sec-sub { margin-top: 16px; }
+section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
+
+/* 히어로 */
+.hero__eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.86); margin-bottom: 14px; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+.hero__actions .btn-hero { margin-top: 0; }
+.btn-hero--primary { background: var(--blue); border-color: var(--blue); }
+.btn-hero--primary:hover { background: #5f84e8; border-color: #5f84e8; }
+
+/* 소개 */
+.about-grid { display: grid; grid-template-columns: 0.82fr 1.18fr; gap: 52px; align-items: start; margin-top: 44px; }
+.about-photo img { width: 100%; border-radius: 18px; box-shadow: var(--shadow); }
+.about-body h3 { font-size: 23px; font-weight: 800; color: var(--ink-soft); letter-spacing: -0.02em; }
+.about-body > p { margin-top: 16px; color: #4a4a4a; font-size: 15.5px; line-height: 1.85; }
+.about-career { margin-top: 22px; }
+.about-career li { font-size: 15px; color: #333; line-height: 1.7; }
+.cert-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.cert-row li { font-size: 12.5px; font-weight: 600; color: #3f528f; background: var(--blue-pale); border-radius: 20px; padding: 7px 13px; }
+.about-badges {
+  margin-top: 56px; padding: 26px 18px; border-radius: 20px;
+  background: linear-gradient(115deg, #7d97e8 0%, #5a71cd 48%, #4a5cb8 100%);
+}
+.badges__grid--inline { grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.about-badges .badge-item { min-height: 168px; padding: 20px 2px; }
+
+/* 프로그램 */
+.program-grid { margin-top: 40px; }
+.program-card { display: flex; flex-direction: column; transition: transform 0.25s, box-shadow 0.25s; }
+.program-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+.program-card__tag {
+  align-self: flex-start; font-size: 11.5px; font-weight: 700; color: #fff;
+  background: var(--blue); border-radius: 4px; padding: 4px 10px; letter-spacing: 0.02em;
+}
+.program-card h3 { margin-top: 14px; font-size: 20px; }
+.program-card > p { font-size: 14.5px; color: #555; line-height: 1.75; }
+.program-meta { margin-top: 14px; }
+.program-meta li { font-size: 13.5px; color: #5a5a5a; margin-bottom: 4px; }
+.program-meta li::before { top: 9px; width: 4px; height: 4px; }
+.format-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; }
+.format-item { background: #fff; border: 1px solid #e6ebf6; border-radius: 14px; padding: 24px; box-shadow: 0 2px 12px rgba(30, 50, 110, 0.04); }
+.format-item h4 { font-size: 16px; font-weight: 800; color: var(--blue-deep); }
+.format-item p { margin-top: 8px; font-size: 14px; color: #5d5d5d; line-height: 1.75; }
+.section-links { display: flex; flex-wrap: wrap; gap: 26px; margin-top: 30px; }
+.section-links .more-link { margin-top: 0; }
+
+/* 교육의뢰 */
+.request-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 26px; align-items: start; }
+.request-side { display: grid; gap: 20px; position: sticky; top: calc(var(--header-h) + 20px); }
+.request-side .panel__btns { flex-wrap: wrap; }
+.docs__grid--stack { grid-template-columns: 1fr; gap: 12px; }
+.docs__grid--stack .doc { padding: 14px 16px; }
+
+@media (max-width: 1180px) {
+  .about-grid { grid-template-columns: 1fr; gap: 36px; }
+  .about-photo img { max-width: 520px; }
+  .badges__grid--inline { grid-template-columns: repeat(3, 1fr); row-gap: 10px; }
+  .request-grid { grid-template-columns: 1fr; }
+  .request-side { position: static; }
+}
+@media (max-width: 900px) {
+  .format-grid { grid-template-columns: 1fr; }
+  .about-badges { padding: 18px 10px; }
+  .about-badges .badge-item { min-height: 132px; }
+}
+@media (max-width: 640px) {
+  .hero__actions .btn-hero { padding: 12px 26px; font-size: 15px; }
+  .about-body h3 { font-size: 20px; }
+  .badges__grid--inline { grid-template-columns: repeat(2, 1fr); }
 }

@@ -116,6 +116,10 @@ def main():
         html = re.sub(r'<meta property="og:url" content=".*?">',
                       '<meta property="og:url" content="' + canon + '">', html, count=1)
 
+        # 원페이지 앵커(#about 등)는 하위 페이지에서는 메인으로 이동하도록 절대 링크로 바꾼다
+        html = re.sub(r'href="#(about|programs|reviews|blog|request)"',
+                      r'href="index.html#\1"', html)
+
         # 현재 메뉴 강조
         if group and group in NAV_MARK:
             html = html.replace(NAV_MARK[group], 'class="is-active" ' + NAV_MARK[group], 1)

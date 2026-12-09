@@ -33,14 +33,6 @@
 </head>
 <body>
 
-<!-- ===== 상단 띠 배너 ===== -->
-<div class="ticker" aria-hidden="true">
-  <div class="ticker__track">
-    <span>눈과 마음으로 소통하는 배움</span><span>눈과 마음으로 소통하는 배움</span><span>눈과 마음으로 소통하는 배움</span><span>눈과 마음으로 소통하는 배움</span><span>눈과 마음으로 소통하는 배움</span><span>눈과 마음으로 소통하는 배움</span><span>눈과 마음으로 소통하는 배움</span><span>눈과 마음으로 소통하는 배움</span>
-    <span>눈과 마음으로 소통하는 배움</span><span>눈과 마음으로 소통하는 배움</span><span>눈과 마음으로 소통하는 배움</span><span>눈과 마음으로 소통하는 배움</span><span>눈과 마음으로 소통하는 배움</span><span>눈과 마음으로 소통하는 배움</span><span>눈과 마음으로 소통하는 배움</span><span>눈과 마음으로 소통하는 배움</span>
-  </div>
-</div>
-
 <!-- ===== 헤더 ===== -->
 <header class="site-header">
   <div class="site-header__inner">
@@ -49,33 +41,15 @@
     </a>
     <nav class="gnb" aria-label="주 메뉴">
       <ul>
-        <li class="has-sub"><a href="about.html">ABOUT<span class="caret"></span></a>
-          <ul class="sub">
-            <li><a href="director.html">노선영 소장</a></li>
-            <li><a href="books.html">저서출간</a></li>
-            <li><a href="research.html">연구소 소개</a></li>
-            <li><a href="story.html">스토리</a></li>
-          </ul>
-        </li>
-        <li class="has-sub"><a href="services.html">교육서비스 소개<span class="caret"></span></a>
-          <ul class="sub">
-            <li><a href="programs.html">프로그램 내용</a></li>
-            <li><a href="gallery.html">강의 활동 사진</a></li>
-          </ul>
-        </li>
-        <li class="has-sub"><a class="is-active" href="news.html">소식<span class="caret"></span></a>
-          <ul class="sub">
-            <li><a href="ask.html">작가에게 물어보기</a></li>
-            <li><a href="faq.html">자주 묻는 질문</a></li>
-            <li><a href="press.html">언론보도 및 후기</a></li>
-            <li><a href="index.html#blog">최신 블로그 글</a></li>
-          </ul>
-        </li>
-        <li><a href="request.html">교육의뢰</a></li>
+        <li><a href="index.html#about">소개</a></li>
+        <li><a href="index.html#programs">프로그램</a></li>
+        <li><a href="index.html#reviews">후기</a></li>
+        <li><a href="index.html#blog">소식</a></li>
+        <li><a href="index.html#request" class="nav-cta">교육의뢰</a></li>
       </ul>
     </nav>
     <div class="header-actions">
-      <a class="head-link" href="request.html">교육문의</a>
+      <a class="head-link" href="index.html#request">교육문의</a>
       <button class="icon-btn js-open-search" aria-label="사이트 검색">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
       </button>
@@ -97,7 +71,7 @@
   </div>
   <nav>
     <ul>
-      <li><a href="about.html">ABOUT</a>
+      <li><a href="index.html#about">소개</a>
         <ul>
           <li><a href="director.html">노선영 소장</a></li>
           <li><a href="books.html">저서출간</a></li>
@@ -105,21 +79,30 @@
           <li><a href="story.html">스토리</a></li>
         </ul>
       </li>
-      <li><a href="services.html">교육서비스 소개</a>
+      <li><a href="index.html#programs">프로그램</a>
         <ul>
+          <li><a href="services.html">교육서비스 소개</a></li>
           <li><a href="programs.html">프로그램 내용</a></li>
           <li><a href="gallery.html">강의 활동 사진</a></li>
         </ul>
       </li>
-      <li><a href="news.html">소식</a>
+      <li><a href="index.html#reviews">후기</a>
         <ul>
-          <li><a href="ask.html">작가에게 물어보기</a></li>
-          <li><a href="faq.html">자주 묻는 질문</a></li>
           <li><a href="press.html">언론보도 및 후기</a></li>
-          <li><a href="index.html#blog">최신 블로그 글</a></li>
         </ul>
       </li>
-      <li><a href="request.html">교육의뢰</a></li>
+      <li><a href="index.html#blog">소식</a>
+        <ul>
+          <li><a class="is-active" href="news.html">소식</a></li>
+          <li><a href="ask.html">작가에게 물어보기</a></li>
+          <li><a href="faq.html">자주 묻는 질문</a></li>
+        </ul>
+      </li>
+      <li><a href="index.html#request">교육의뢰</a>
+        <ul>
+          <li><a href="request.html">교육의뢰 신청서</a></li>
+        </ul>
+      </li>
     </ul>
   </nav>
 </aside>
@@ -310,17 +293,18 @@
       </a>
     </div>
     <nav class="footer-nav" aria-label="푸터 메뉴">
-      <a href="about.html">ABOUT</a>
-      <a href="services.html">교육서비스 소개</a>
-      <a href="news.html">소식</a>
-      <a href="request.html">교육의뢰</a>
+      <a href="index.html#about">소개</a>
+      <a href="index.html#programs">프로그램</a>
+      <a href="index.html#reviews">후기</a>
+      <a href="index.html#blog">소식</a>
+      <a href="index.html#request">교육의뢰</a>
       <a href="faq.html">자주 묻는 질문</a>
       <a href="press.html">언론보도 및 후기</a>
     </nav>
     <div class="footer-info">
       <div>노선영교육연구소</div>
       <div class="biz">대표자 : 노선영 | 소재지 : 서울 마포구 서교동 월드컵북로 45 | 사업자 등록번호 : 219-30-42902</div>
-      <div>개인정보관리책임자 : 김윤정 | 문의 : <a href="tel:010-2025-9684">010-2025-9684</a> | 이메일 : <a href="mailto:souldeaf@naver.com">souldeaf@naver.com</a></div>
+      <div>개인정보관리책임자 : 노선영 | 문의 : <a href="tel:010-2025-9684">010-2025-9684</a> | 이메일 : <a href="mailto:souldeaf@naver.com">souldeaf@naver.com</a></div>
     </div>
     <div class="footer-legal">
       <a href="policy.html">이용약관</a>
@@ -362,6 +346,10 @@ window.SITE_SEARCH_INDEX = [
   { u: "faq.html", t: "자주 묻는 질문", d: "소식", k: "FAQ 교육비 예약 지역 출장 온라인 준비사항 일정 변경 환불 설득 자료 견적" },
   { u: "press.html", t: "언론보도 및 후기", d: "소식", k: "후기 인터뷰 언론 보도 KBS 에스24 아시아경제 여성신문 감동 만족도" },
   { u: "request.html", t: "교육의뢰", d: "교육의뢰", k: "강연 의뢰 신청서 견적 상담 예약 문의 폼 자료실 회사소개서 사전기획안 통장사본 사업자등록증" },
+  { u: "index.html#about", t: "노선영 소개", d: "메인", k: "노선영 소장 서울대 박사과정 연구소 대표 세바시 저서 경력 인증" },
+  { u: "index.html#programs", t: "교육 프로그램", d: "메인", k: "장애인식개선 감각다양성 진로 리더십 작가와의 만남 온라인 오프라인" },
+  { u: "index.html#reviews", t: "기관 후기", d: "메인", k: "후기 만족도 감동 재초청 대표강의 클라이언트" },
+  { u: "index.html#request", t: "교육의뢰 신청", d: "메인", k: "교육의뢰 신청서 자료실 회사소개서 사전기획안 통장사본 사업자등록증" },
   { u: "index.html#blog", t: "최신 블로그 글", d: "메인", k: "네이버 블로그 최신 글 포스팅" },
   { u: "index.html#reviewArea", t: "교육 후기", d: "메인", k: "후기 만족도 감동 재초청" },
   { u: "policy.html", t: "이용약관", d: "약관", k: "약관 계약 취소 환불 저작권" },
