@@ -580,7 +580,7 @@ figure { margin: 0; }
 }
 .float-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(0, 0, 0, 0.22); }
 .float-btn svg { display: block; width: 100%; height: 100%; }
-.float-btn--inquiry { background: #1f3b7a; color: #fff; letter-spacing: -0.02em; }
+.float-btn--inquiry { background: #1f3b7a; color: #fff; font-size: 14.5px; letter-spacing: -0.02em; }
 .float-btn--kakao { background: #fee500; }
 .float-btn--blog { background: #03c75a; }
 .float-btn--top { background: #fff; color: #555; border: 1px solid #e0e0e0; width: 46px; height: 46px; font-size: 16px; }
