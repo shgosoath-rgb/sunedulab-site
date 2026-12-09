@@ -20,7 +20,7 @@
     var dots = [].slice.call(root.querySelectorAll(".hero__dots button"));
     if (slides.length < 2) return;
     var i = 0, timer = null, paused = false;
-    var AUTO_MS = 2500;   // 2.5초 간격으로 여유 있게 (2026-12-10 "너무 급박하게 넘기네")
+    var AUTO_MS = 3000;   // 3초 간격 · 확대 없이 부드러운 크로스페이드 (2026-12-10 확정)
 
     function show(n) {
       i = (n + slides.length) % slides.length;
