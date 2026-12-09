@@ -1056,7 +1056,7 @@ html[lang="en"] .about-quote::after {
 }
 /* 사진별 초점: 인물이 잘리지 않도록 원본에서 크롭해 두고, 프레임 비율 차이는 object-position으로 보정 */
 .about-gallery__item--hand img { object-position: 50% 45%; }
-.about-gallery__item--concert img { object-position: 50% 50%; }
+.about-gallery__item--smile img { object-position: 50% 38%; }
 .about-gallery__item--caption img { object-position: 50% 50%; }
 .about-gallery__item--forum img { object-position: 50% 50%; }
 .badges__grid--inline { grid-template-columns: repeat(6, 1fr); gap: 6px; }
@@ -1096,10 +1096,35 @@ html[lang="en"] .about-quote::after {
 .reviews { padding-top: 0; }
 .rv-flow { margin-top: 0; }
 
-/* 교육의뢰 */
-.request-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 26px; align-items: start; }
-.request-side { display: grid; gap: 20px; position: sticky; top: calc(var(--header-h) + 20px); }
-.request-side .panel__btns { flex-wrap: wrap; }
+/* 교육의뢰 — 왼쪽 폼 · 오른쪽(위 FAQ + 아래 CS CENTER) (2026-12-10) */
+.request-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 26px; align-items: stretch; }
+.request-side { display: flex; flex-direction: column; gap: 20px; position: static; }
+/* 오른쪽 위: 자주 묻는 질문 (원페이지 #faq) */
+.req-faq {
+  padding: 22px 22px 8px; background: #fff; border: 1px solid #e6ecf9; border-radius: 18px;
+  box-shadow: 0 10px 30px -24px rgba(30, 50, 110, 0.45);
+}
+.req-faq .eyebrow { font-size: 11px; letter-spacing: 0.16em; }
+.req-faq__title { margin-top: 6px; font-size: 20px; font-weight: 800; color: #243055; letter-spacing: -0.02em; }
+.req-faq__sub { margin-top: 6px; font-size: 13px; line-height: 1.65; color: #7a86a0; }
+.req-faq .qa-list { margin-top: 14px; border-top: 1px solid #eef2fb; }
+.req-faq .qa { border-bottom: 1px solid #eef2fb; }
+.req-faq .qa:last-child { border-bottom: 0; }
+.req-faq .qa__q { padding: 14px 0; gap: 9px; font-size: 14.5px; line-height: 1.45; }
+.req-faq .qa__ico { width: 19px; font-size: 14px; }
+.req-faq .qa__a-in { padding: 0 2px 16px 28px; font-size: 13.5px; line-height: 1.8; }
+/* 오른쪽 아래: CS CENTER */
+.cs-card {
+  display: flex; flex-direction: column; justify-content: space-between; flex: 1 1 auto;
+  padding: 24px 24px 22px; background: #fff; border: 1px solid #e6ecf9; border-radius: 18px;
+  box-shadow: 0 10px 30px -24px rgba(30, 50, 110, 0.45);
+}
+.cs-card h2 { font-size: 13.5px; letter-spacing: 0.12em; color: #4e63be; margin-bottom: 10px; }
+.cs-card .phone { font-size: 30px; font-weight: 800; color: #1f2a44; letter-spacing: -0.02em; }
+.cs-card .hours { margin-top: 8px; font-size: 13.5px; color: #5c6479; }
+.cs-card .hours + .hours { margin-top: 3px; }
+.cs-card .panel__btns { flex-direction: column; gap: 10px; margin-top: 18px; }
+.cs-card .panel__btns a { flex: none; min-height: 52px; font-size: 15px; }
 .docs__grid--stack { grid-template-columns: 1fr; gap: 12px; }
 .docs__grid--stack .doc { padding: 14px 16px; }
 .request-side .docs h2 { text-align: left; font-size: 20px; margin-bottom: 16px; }
@@ -1113,6 +1138,10 @@ html[lang="en"] .about-quote::after {
   .badges__grid--inline { grid-template-columns: repeat(3, 1fr); row-gap: 10px; }
   .request-grid { grid-template-columns: 1fr; }
   .request-side { position: static; }
+  .req-faq { padding: 20px 18px 6px; }
+  .req-faq__title { font-size: 18px; }
+  .req-faq .qa__q { padding: 13px 0; font-size: 14px; }
+  .cs-card { padding: 20px 18px; }
 }
 @media (max-width: 900px) {
   .format-grid { grid-template-columns: 1fr; }
