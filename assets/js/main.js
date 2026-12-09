@@ -224,6 +224,45 @@
       .catch(function () { /* 오프라인/파일 직접 열기: 미리 렌더된 카드를 그대로 둡니다. */ });
   })();
 
+  /* ---------------- 원페이지 탭 · 아코디언 ---------------- */
+  (function tabsAccordion() {
+    function activate(root, key) {
+      if (!root || !key) return;
+      [].slice.call(root.querySelectorAll("[data-tab]")).forEach(function (b) {
+        var on = b.getAttribute("data-tab") === key;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      [].slice.call(root.querySelectorAll("[data-panel]")).forEach(function (p) {
+        p.classList.toggle("is-active", p.getAttribute("data-panel") === key);
+      });
+    }
+    document.addEventListener("click", function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+
+      var head = t.closest("[data-acc-head]");
+      if (head) {
+        var box = head.closest("[data-acc]");
+        if (box) {
+          var open = box.classList.toggle("is-open");
+          head.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+        return;
+      }
+
+      var btn = t.closest("[data-tab]");
+      if (btn) { activate(btn.closest("[data-tabs]"), btn.getAttribute("data-tab")); return; }
+
+      var jump = t.closest("[data-open-tab]");
+      if (jump) {
+        var name = jump.getAttribute("data-tabs-of") || "programs";
+        var target = document.querySelector('[data-tabs="' + name + '"]');
+        activate(target, jump.getAttribute("data-open-tab"));
+      }
+    });
+  })();
+
   /* ---------------- 맨 위로 ---------------- */
   (function toTop() {
     var b = document.querySelector(".js-top");

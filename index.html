@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=20261209t">
+<link rel="stylesheet" href="assets/css/style.css?v=20261210a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -75,15 +75,15 @@
       <li><a href="#about">소개</a>
         <ul>
           <li><a href="director.html">노선영 소장</a></li>
-          <li><a href="books.html">저서출간</a></li>
+          <li><a href="#books">저서출간</a></li>
           <li><a href="research.html">연구소 소개</a></li>
           <li><a href="story.html">스토리</a></li>
         </ul>
       </li>
       <li><a href="#programs">프로그램</a>
         <ul>
-          <li><a href="services.html">교육서비스 소개</a></li>
-          <li><a href="programs.html">프로그램 내용</a></li>
+          <li><a href="#programs" data-open-tab="service" data-tabs-of="programs">교육서비스 소개</a></li>
+          <li><a href="#programs" data-open-tab="inclusion" data-tabs-of="programs">프로그램 내용</a></li>
           <li><a href="gallery.html">강의 활동 사진</a></li>
         </ul>
       </li>
@@ -204,6 +204,104 @@
           <img src="assets/img/stage-forum.webp?v=2" alt="2025 서울청년이슈리서치 포럼에서 문자통역·수어통역과 함께한 청년 연구자와의 대화" width="900" height="675" loading="lazy" decoding="async">
         </figure>
       </div>
+
+      <!-- 전체 이력 아코디언 -->
+      <div class="acc" data-acc>
+        <button class="acc__head" type="button" data-acc-head aria-expanded="false" aria-controls="aboutFull">
+          <span>전체 경력 · 학력 · 자격 · 수상 더보기<small>연구 · 전시 · 해외연수까지</small></span>
+          <span class="acc__chev" aria-hidden="true"></span>
+        </button>
+        <div class="acc__panel" id="aboutFull">
+          <div class="tabs" data-tabs="about">
+            <div class="tabs__bar" role="tablist" aria-label="노선영 소장 이력">
+              <button class="tabs__btn is-active" type="button" role="tab" aria-selected="true" data-tab="career">경력</button>
+              <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-tab="edu">학력</button>
+              <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-tab="research">연구 · 전시</button>
+              <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-tab="award">자격 · 수상</button>
+              <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-tab="abroad">해외연수</button>
+            </div>
+
+            <div class="tabs__panel is-active" role="tabpanel" data-panel="career">
+              <ul class="timeline">
+                <li><div class="when">2019.05 ~ 현재</div><div class="what">노선영교육연구소 소장</div><div class="desc">교육서비스 콘텐츠 개발 및 전시</div></li>
+                <li><div class="when">2024.04 ~ 현재</div><div class="what">서울대학교 인권센터 옴부즈퍼슨</div></li>
+                <li><div class="when">2018.04 ~ 2022.10</div><div class="what">(주) BOIDA 보이다 대표</div><div class="desc">교육·전시 기업</div></li>
+                <li><div class="when">2019.03 ~ 2020.05</div><div class="what">UNESCO Irish Writers Centre</div><div class="desc">교육콘텐츠 제작 및 기획</div></li>
+                <li><div class="when">2016.12 ~ 2017.12</div><div class="what">한국여성정책연구원</div></li>
+                <li><div class="when">2012.06 ~ 2014.06</div><div class="what">롯데정보통신</div></li>
+              </ul>
+            </div>
+
+            <div class="tabs__panel" role="tabpanel" data-panel="edu">
+              <ul class="timeline">
+                <li><div class="when">2026.09 ~ 현재</div><div class="what">서울대학교 사범대학 교육학과 평생교육전공 박사과정</div><div class="desc">연구주제 : 장애인식개선교육, 장애인 평생교육</div></li>
+                <li><div class="when">2024.03 ~ 2026.08</div><div class="what">서울대학교 사범대학 교육학과 석사</div><div class="desc">학위논문 : 청각장애 성인의 학습 경험에 관한 질적 연구</div></li>
+                <li><div class="when">2023.10 ~ 2023.12</div><div class="what">성균관대학교 영상예술학과 이음 예술창작자 과정</div></li>
+                <li><div class="when">2013.09 ~ 2013.12</div><div class="what">동국대학교 창작작가과정</div></li>
+              </ul>
+            </div>
+
+            <div class="tabs__panel" role="tabpanel" data-panel="research">
+              <p class="paper">수어 예술과 ICT 융·복합 기술을 기반으로 한 체험형 전시 공간의 교육적 효과 및 활용 가능성에 대한 연구<em>인문사회 21, 14(1), 147-162 (KCI 등재) · 2023</em></p>
+              <h4 class="sub-h">전시 기획</h4>
+              <ul class="timeline">
+                <li><div class="when">2025</div><div class="what">대덕구청 《마음의 대화》</div></li>
+                <li><div class="when">2021.11 ~ 12</div><div class="what">국립한글박물관 《7부 편안케 하고자 할 따름이니라》</div><div class="desc">용산</div></li>
+                <li><div class="when">2021.12</div><div class="what">의정부시 《장애인 평생학습 공유회》</div><div class="desc">의정부 예술의 전당</div></li>
+                <li><div class="when">2020.10</div><div class="what">온라인 VR 체험교육 전시 《같은사람, 다른감각》</div><div class="desc">종로</div></li>
+                <li><div class="when">2020.09</div><div class="what">《헬로미디어아트전》 프로젝션맵핑 디지털미디어아트</div><div class="desc">혜화</div></li>
+                <li><div class="when">2019.06</div><div class="what">ICT융복합 미디어아트 체험교육 전시</div><div class="desc">대학로</div></li>
+              </ul>
+              <h4 class="sub-h">교육콘텐츠 제작 · 기획</h4>
+              <ul class="timeline">
+                <li><div class="when">2022</div><div class="what">문화체육관광부 한국장애인예술문화원 인문예술 연구</div></li>
+                <li><div class="when">2021.03 ~ 11</div><div class="what">창작공연예술특성화지원사업 공연개발 워크숍 기획</div></li>
+                <li><div class="when">2020.11 ~ 2022.07</div><div class="what">서대문농아인복지관 문자해득교육프로그램 기획</div></li>
+                <li><div class="when">2020.02 ~ 2021.03</div><div class="what">서울시 장애체험 증강현실(VR) 교육서비스 전시 기획</div></li>
+                <li><div class="when">2019.09 ~ 2021.02</div><div class="what">문화체육관광부 비대면 장애인 예술 활동지원사업 제작</div></li>
+                <li><div class="when">2019.09 ~ 11</div><div class="what">서울도서관 서울청각장애인학습지원센터 북콘서트 기획</div></li>
+                <li><div class="when">2019.04 ~ 2021.12</div><div class="what">한국출판산업진흥원 모바일 학습 앱 개발 사업 제작</div></li>
+                <li><div class="when">2019.03 ~ 12</div><div class="what">함께일하는재단 장애인식개선 교육 콘텐츠 제작</div></li>
+                <li><div class="when">2018.10 ~ 11</div><div class="what">하이런 EBS 영어학습 영상 콘텐츠 기획</div></li>
+                <li><div class="when">2018.03 ~ 12</div><div class="what">한국장애인예술문화원 예술교육프로그램 기획</div></li>
+                <li><div class="when">2018.01 ~ 2019.08</div><div class="what">중소벤처기업부 기술혁신형 지원사업 수행</div></li>
+              </ul>
+            </div>
+
+            <div class="tabs__panel" role="tabpanel" data-panel="award">
+              <h4 class="sub-h">자격증</h4>
+              <ul class="timeline">
+                <li><div class="when">2023.07 ~ 2026.07</div><div class="what">한국장애인고용공단 직장 내 장애인식개선 전문 강사</div></li>
+                <li><div class="when">2024.01 ~ 2025.12</div><div class="what">보건복지부 장애인식개선전문강사</div></li>
+                <li><div class="when">2024.03</div><div class="what">SMAT 서비스</div></li>
+                <li><div class="when">2024.02</div><div class="what">CS 리더스 관리사</div></li>
+                <li><div class="when">-</div><div class="what">사무자동화산업기사 · 워드프로세서 1급 · 한자 2급</div></li>
+              </ul>
+              <h4 class="sub-h">수상 내역</h4>
+              <ul class="timeline">
+                <li><div class="when">2019</div><div class="what">평창올림픽 세계문화오픈대회 본상</div></li>
+                <li><div class="when">2019</div><div class="what">도전! K-Startup 경진대회 본선</div></li>
+                <li><div class="when">2018</div><div class="what">서울대학교 QoLT 산업기술지원센터 ICT 창업캠프 최우수상</div></li>
+                <li><div class="when">2014</div><div class="what">국제수어 통역사 양성 교육 프로그램 최우수상</div></li>
+              </ul>
+            </div>
+
+            <div class="tabs__panel" role="tabpanel" data-panel="abroad">
+              <ul class="overseas">
+                <li><strong>호주</strong>Shinhan Global Youth with Disabilities</li>
+                <li><strong>일본</strong>Innofashion Institute research Study Education</li>
+                <li><strong>그리스</strong>Athens Authentic Marathon Project</li>
+                <li><strong>벨기에</strong>EUD The European Union of the Deaf</li>
+                <li><strong>터키</strong>XVII WFD World Federation of the Deaf</li>
+                <li><strong>영국</strong>Sync British Council Leadership Training Program</li>
+                <li><strong>독일</strong>Dialogue Social Enterprise Training</li>
+                <li><strong>베트남</strong>Reaching out Vietnam research</li>
+                <li><strong>필리핀</strong>Deaf Culture Center</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -296,33 +394,228 @@
       <h2 class="sec-title" id="programsTitle">교육 프로그램</h2>
       <p class="sec-sub">당사자만이 전할 수 있는 이야기로, 삶과 책 이야기를 담은 스토리텔링 강연을 기관의 목적과 대상에 맞춰 설계합니다.</p>
 
-      <div class="card-grid card-grid--3 program-grid">
-        <article class="card program-card">
-          <span class="program-card__tag">공공기관 · 기업</span>
-          <h3>장애인식개선교육</h3>
-          <p>법정 의무교육부터 관리자 워크숍까지, 당사자가 직접 전하는 60분의 강연.</p>
-          <p class="program-card__meta">공공기관 · 기업 · 병원 · 협회 · 60~120분</p>
+      <div class="ptabs" data-tabs="programs">
+        <div class="tabs__bar" role="tablist" aria-label="프로그램 분류">
+          <button class="tabs__btn is-active" type="button" role="tab" aria-selected="true" data-tab="inclusion">장애인식개선</button>
+          <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-tab="motivation">동기부여 · 리더십</button>
+          <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-tab="sign">한국수어</button>
+          <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-tab="writing">창작 글쓰기</button>
+          <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-tab="exhibit">전시 · 행사</button>
+          <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-tab="service">교육 서비스 소개</button>
+        </div>
+
+        <div class="tabs__panel is-active" role="tabpanel" data-panel="inclusion">
+          <div class="card-grid card-grid--3 program-grid">
+            <article class="card program-card">
+              <span class="program-card__tag">공공기관 · 기업</span>
+              <h3>장애인식개선교육</h3>
+              <p>법정 의무교육부터 관리자 워크숍까지, 당사자가 직접 전하는 60분의 강연.</p>
+              <p class="program-card__meta">공공기관 · 기업 · 병원 · 협회 · 60~120분</p>
+            </article>
+            <article class="card program-card">
+              <span class="program-card__tag">학교</span>
+              <h3>학생 장애이해 · 감각다양성</h3>
+              <p>수어·문자통역·보청기·인공와우 — ‘듣는 방식’의 다양성을 학생 눈높이에서.</p>
+              <p class="program-card__meta">초 · 중 · 고 · 대학 · 40~90분</p>
+            </article>
+            <article class="card program-card">
+              <span class="program-card__tag">체험형</span>
+              <h3>감각다양성 워크숍</h3>
+              <p>소리 대신 눈과 손으로 대화하는 체험. 교실과 조직에서 바로 쓰는 소통법.</p>
+              <p class="program-card__meta">전 대상 · 90~120분</p>
+            </article>
+          </div>
+          <ul class="points">
+            <li>장애는 몸이 아니라 환경에 있다</li>
+            <li>내가 몰랐던 ‘듣는 방식’의 다양성</li>
+            <li>상황별 소통법 — 입모양 · 글씨 · 수어 · 통역</li>
+            <li>함께 만드는 포용 문화</li>
+          </ul>
+        </div>
+
+        <div class="tabs__panel" role="tabpanel" data-panel="motivation">
+          <div class="card-grid card-grid--3 program-grid">
+            <article class="card program-card">
+              <span class="program-card__tag">진로 · 리더십</span>
+              <h3>도전하는 열정에 장애는 없다</h3>
+              <p>세바시 378회의 메시지. 두려움을 넘어 자기 방식으로 날갯짓하는 법.</p>
+              <p class="program-card__meta">중 · 고 · 대학 · 청년 기관 · 60분</p>
+            </article>
+            <article class="card program-card">
+              <span class="program-card__tag">자기회복</span>
+              <h3>장애인 리더십 · 자기회복</h3>
+              <p>당사자의 다음 걸음을 함께 설계하는 시간. 강점을 언어로 바꿉니다.</p>
+              <p class="program-card__meta">장애인 당사자 · 기관 · 60~120분</p>
+            </article>
+            <article class="card program-card">
+              <span class="program-card__tag">부모 · 가족</span>
+              <h3>장애 자녀와 함께 성장하는 부모 교육</h3>
+              <p>불안 대신 가능성을 이야기합니다. 가족이 함께 걷는 방법.</p>
+              <p class="program-card__meta">부모 · 가족 · 60~120분</p>
+            </article>
+          </div>
+          <ul class="points">
+            <li>이론이 아닌 삶으로 증명하는 이야기</li>
+            <li>실패와 재도전을 함께 말합니다</li>
+            <li>강연 언어 — 한국어 · 영어 · 일본어 · 프랑스어</li>
+            <li>기관의 목적에 맞춘 맞춤 구성</li>
+          </ul>
+        </div>
+
+        <div class="tabs__panel" role="tabpanel" data-panel="sign">
+          <div class="card-grid card-grid--3 program-grid">
+            <article class="card program-card">
+              <span class="program-card__tag">수어 · 농문화</span>
+              <h3>수어로 만나는 감각다양성</h3>
+              <p>손으로 전하는 언어, 마음으로 전하는 소통. 수어 첫걸음과 농 문화 이야기.</p>
+              <p class="program-card__meta">초 · 중 · 고 · 대학 · 기관 · 40~90분</p>
+            </article>
+            <article class="card program-card">
+              <span class="program-card__tag">국제수어</span>
+              <h3>국제수어 첫걸음</h3>
+              <p>『국제수어를 배우고 세계로 GO』 기반. 여행·국제 교류 현장에서 바로 쓰는 표현.</p>
+              <p class="program-card__meta">성인 · 기관 · 60~120분</p>
+            </article>
+            <article class="card program-card">
+              <span class="program-card__tag">농인 교육</span>
+              <h3>농인의 영어교육 · 킥오프특강</h3>
+              <p>영어를 배우는 데 장애가 걸림돌이 되지 않는다는 것을 경험으로 보여 줍니다.</p>
+              <p class="program-card__meta">농인 성인 학습자 · 관계자 · 60분</p>
+            </article>
+          </div>
+          <ul class="points">
+            <li>시각 중심 학습 설계 — 문자 · 그림 · 영상</li>
+            <li>수어통역·문자통역과 함께하는 수업</li>
+            <li>세계 농인 공동체와 국제 교류</li>
+            <li>『고요 속의 대화』로 이어지는 교사·부모 대상 안내</li>
+          </ul>
+        </div>
+
+        <div class="tabs__panel" role="tabpanel" data-panel="writing">
+          <div class="card-grid card-grid--3 program-grid">
+            <article class="card program-card">
+              <span class="program-card__tag">북콘서트</span>
+              <h3>작가와의 만남 · 북콘서트</h3>
+              <p>『고요 속의 대화』를 함께 읽고 이야기하는 시간. 독서 토론과 낭독.</p>
+              <p class="program-card__meta">학교 · 도서관 · 기관 · 60~90분</p>
+            </article>
+            <article class="card program-card">
+              <span class="program-card__tag">글쓰기</span>
+              <h3>창작 글쓰기 체험</h3>
+              <p>삶의 한 장면을 글로 남기는 워크숍. 잘 쓰기보다 오래 남기기.</p>
+              <p class="program-card__meta">청소년 · 성인 · 90~120분</p>
+            </article>
+            <article class="card program-card">
+              <span class="program-card__tag">집필 협업</span>
+              <h3>인터뷰 · 원고 협업</h3>
+              <p>인터뷰, 원고, 감수까지. 기록이 필요한 기관과 함께합니다.</p>
+              <p class="program-card__meta">기관 · 출판사 · 협의</p>
+            </article>
+          </div>
+          <ul class="points">
+            <li>읽고, 쓰고, 이야기하는 3단 구성</li>
+            <li>『보이는 소리 들리는 마음』 국어 교과서 수록</li>
+            <li>『고요 속의 대화』 세종도서 선정</li>
+            <li>수어·문자통역과 함께 진행 가능</li>
+          </ul>
+        </div>
+
+        <div class="tabs__panel" role="tabpanel" data-panel="exhibit">
+          <p class="tabs__lead">전시와 행사는 ‘다름’을 직접 만지고 느끼게 하는 방식으로 기획해 왔습니다. 기관의 공간과 예산에 맞춰 함께 설계합니다.</p>
+          <ul class="timeline">
+            <li><div class="when">2025</div><div class="what">대덕구청 《마음의 대화》</div></li>
+            <li><div class="when">2021.11 ~ 12</div><div class="what">국립한글박물관 《7부 편안케 하고자 할 따름이니라》</div><div class="desc">용산</div></li>
+            <li><div class="when">2021.12</div><div class="what">의정부시 《장애인 평생학습 공유회》</div><div class="desc">의정부 예술의 전당</div></li>
+            <li><div class="when">2020.10</div><div class="what">온라인 VR 체험교육 전시 《같은사람, 다른감각》</div><div class="desc">종로</div></li>
+            <li><div class="when">2020.09</div><div class="what">《헬로미디어아트전》 프로젝션맵핑 디지털미디어아트</div><div class="desc">혜화</div></li>
+            <li><div class="when">2019.06</div><div class="what">ICT융복합 미디어아트 체험교육 전시</div><div class="desc">대학로</div></li>
+          </ul>
+          <div class="notice">행사·포럼 강연 — 북포럼 톡스, 2025 서울청년이슈리서치 포럼, 세바시 378·525회. 기획·자문 문의는 <a href="#request">교육의뢰</a>로 주세요.</div>
+        </div>
+
+        <div class="tabs__panel" role="tabpanel" data-panel="service">
+          <p class="tabs__lead">이론이 아닌 삶으로 증명하는 장애인식개선교육. 대상과 목적에 맞춰 1:1로 설계합니다.</p>
+          <div class="card-grid card-grid--3">
+            <div class="card"><h3>공공기관 · 조직</h3><p>동기부여·리더십 / 소통 교육, 공공기관·학교 대상 장애인식개선 교육. 조직 문화를 바꾸는 첫 시간.</p><div class="value-tags"><span>공공기관</span><span>직원교육</span><span>리더십</span></div></div>
+            <div class="card"><h3>초 · 중 · 고 · 대학</h3><p>학생 대상 장애이해 및 감각 다양성 교육. 교실에서 만나는 ‘다름’을 함께 이야기합니다.</p><div class="value-tags"><span>학교</span><span>특수교육</span><span>장애이해</span></div></div>
+            <div class="card"><h3>장애인 당사자</h3><p>진로 및 커리어 코칭, 리더십 및 자기회복 교육. 당사자의 다음 걸음을 함께 설계합니다.</p><div class="value-tags"><span>장애인교육</span><span>평생교육</span><span>진로</span></div></div>
+            <div class="card"><h3>장애 자녀 부모</h3><p>장애 자녀와 함께 성장하는 부모 교육. 불안 대신 가능성을 이야기합니다.</p><div class="value-tags"><span>부모교육</span><span>가족</span></div></div>
+            <div class="card"><h3>작가와의 만남 · 글쓰기</h3><p>작가와의 만남 &amp; 창작 글쓰기 체험. 책을 읽고, 쓰고, 이야기하는 시간.</p><div class="value-tags"><span>북콘서트</span><span>글쓰기</span></div></div>
+            <div class="card"><h3>인터뷰 · 방송 섭외</h3><p>세바시 378·525회, KBS 《여유만만》 등 방송 경험 다수.</p><div class="value-tags"><span>인터뷰</span><span>방송</span></div></div>
+          </div>
+          <ul class="times">
+            <li><strong>40분</strong>핵심 체험 · 소규모 · 간단 진행</li>
+            <li><strong>60분</strong>표준 과정 · 가장 많이 선택</li>
+            <li><strong>120분</strong>심화 과정 · 깊이 있는 변화</li>
+          </ul>
+          <ul class="proc">
+            <li><span>STEP 1</span><b>간편 신청</b>온라인 폼 / 이메일 / 카카오톡</li>
+            <li><span>STEP 2</span><b>맞춤 상담</b>교육 목표와 대상 파악</li>
+            <li><span>STEP 3</span><b>일정 협의</b>날짜·시간·장소 확정</li>
+            <li><span>STEP 4</span><b>계약 체결</b>명확한 조건으로 안심</li>
+            <li><span>STEP 5</span><b>사전 준비</b>자료·교구 모두 준비</li>
+            <li><span>STEP 6</span><b>교육 진행</b>40 / 60 / 120분</li>
+            <li><span>STEP 7</span><b>만족도 조사</b>효과 측정과 피드백</li>
+            <li><span>STEP 8</span><b>사후 지원</b>궁금증 해소와 지속 관리</li>
+          </ul>
+          <div class="notice">교육 장소, 마이크, 화이트보드(또는 칠판)만 준비해 주세요. 콘텐츠와 교구·활동 자료·수료증 템플릿은 저희가 전부 준비합니다.</div>
+        </div>
+      </div>
+
+      <p class="program-note">온라인·오프라인 모두 가능하며, 준비물은 빔프로젝터와 칠판(화이트보드)뿐입니다. 기관의 목적과 대상에 맞춰 맞춤 설계합니다.</p>
+    </div>
+  </section>
+
+
+  <!-- ===== 저서 ===== -->
+  <section class="section" id="books" aria-labelledby="booksTitle">
+    <div class="wrap">
+      <p class="eyebrow">BOOKS</p>
+      <h2 class="sec-title" id="booksTitle">저서 소개</h2>
+      <p class="sec-sub">나비와 책을 모티브로 살아온 세 권의 기록. 교사, 부모, 그리고 ‘다름’을 이해하고 싶은 모든 이에게 건네는 책입니다.</p>
+
+      <div class="book-grid3">
+        <article class="bcard">
+          <a class="bcard__cover" href="https://search.shopping.naver.com/book/catalog/49980835622" target="_blank" rel="noopener">
+            <img src="assets/img/b4bba014eb3d8.png" alt="『국제수어를 배우고 세계로 GO』 표지" loading="lazy">
+          </a>
+          <div class="bcard__body">
+            <p class="bcard__tag">NEW · 2024</p>
+            <h3>『국제수어를 배우고 세계로 GO』</h3>
+            <p class="bcard__meta">노선영 · 조희경 공저 | 교우사</p>
+            <p class="bcard__desc">국제수어에 처음 입문하는 분들을 위한 안내서. 여행과 국제 교류 현장에서 바로 쓰는 표현, 세계 농인 문화를 담았습니다.</p>
+            <a class="bcard__link" href="https://search.shopping.naver.com/book/catalog/49980835622" target="_blank" rel="noopener">구매하기 →</a>
+          </div>
         </article>
-        <article class="card program-card">
-          <span class="program-card__tag">학교</span>
-          <h3>학생 장애이해 · 감각다양성</h3>
-          <p>수어·문자통역 등 ‘듣는 방식’의 다양성을 학생 눈높이에서.</p>
-          <p class="program-card__meta">초 · 중 · 고 · 대학 · 40~90분</p>
+
+        <article class="bcard">
+          <a class="bcard__cover" href="mailto:souldeaf@naver.com">
+            <img src="assets/img/ed96fc01d9e4b.jpg" alt="『고요 속의 대화』 표지" loading="lazy">
+          </a>
+          <div class="bcard__body">
+            <p class="bcard__tag">세종도서 선정 · 2018</p>
+            <h3>『고요 속의 대화』</h3>
+            <p class="bcard__meta">노선영 | 좋은땅</p>
+            <p class="bcard__desc">교사와 청각장애 학생이 함께 읽는 24가지 질문과 대답. 교사들이 가장 많이 묻는 질문에 당사자가 직접 답했습니다.</p>
+            <a class="bcard__link" href="#request">단체 구매 문의 →</a>
+          </div>
         </article>
-        <article class="card program-card">
-          <span class="program-card__tag">진로 · 리더십</span>
-          <h3>도전하는 열정에 장애는 없다</h3>
-          <p>세바시 378회의 메시지. 두려움을 넘어 자기 방식으로 날갯짓하는 법.</p>
-          <p class="program-card__meta">중 · 고 · 대학 · 청년 기관 · 60분</p>
+
+        <article class="bcard">
+          <a class="bcard__cover" href="mailto:souldeaf@naver.com">
+            <img src="assets/img/dea835fb5f7d8.jpg" alt="『보이는 소리 들리는 마음』 표지" loading="lazy">
+          </a>
+          <div class="bcard__body">
+            <p class="bcard__tag">교과서 수록 · 2014</p>
+            <h3>『보이는 소리 들리는 마음』</h3>
+            <p class="bcard__meta">노선영 | 가교출판</p>
+            <p class="bcard__desc">국어 교과서에도 실린 노선영 작가의 첫 이야기. 들리지 않는 세계에서 눈으로 읽고 마음으로 듣는 삶의 기록입니다.</p>
+            <a class="bcard__link" href="#request">단체 구매 문의 →</a>
+          </div>
         </article>
       </div>
 
-      <p class="program-note">온라인·오프라인 모두 가능하며, 준비물은 빔프로젝터와 칠판(화이트보드)뿐입니다. 북콘서트·부모교육·농인 영어교육 등은 <a href="programs.html">프로그램 내용</a>에서 보실 수 있습니다.</p>
-
-      <div class="section-links">
-        <a class="more-link" href="programs.html">프로그램 내용 자세히 보기 →</a>
-        <a class="more-link" href="services.html">교육서비스 소개 →</a>
-      </div>
+      <p class="book-note">단체 구매와 작가와의 만남(북콘서트)은 <a href="#request">교육의뢰</a> 또는 <a href="mailto:souldeaf@naver.com">souldeaf@naver.com</a>으로 문의해 주세요.</p>
     </div>
   </section>
 
@@ -575,9 +868,6 @@
         </div>
       </div>
     </div>
-    <div class="wrap">
-      <p class="reviews__more"><a href="press.html">후기 전체 보기 →</a></p>
-    </div>
   </section>
 
 
@@ -659,103 +949,16 @@
     <div class="wrap">
       <p class="eyebrow">CONTACT</p>
       <h2 class="sec-title" id="requestTitle">교육의뢰</h2>
-      <p class="sec-sub">아래 항목만 적어 주시면 빠르게 상담·회신드리겠습니다.</p>
+      <p class="sec-sub">단계별로 나눠 여쭙습니다. 스크롤 없이 책장을 넘기듯 적어 주시면 빠르게 상담·회신드리겠습니다.</p>
 
       <div class="request-grid">
         <div class="request-form-col">
-<form class="form-card" id="requestForm" novalidate>
-      <div class="form-row">
-        <label class="form-label">희망하시는 교육 주제를 선택해주세요.<span class="req">*</span></label>
-        <div class="radio-list">
-          <label><input type="checkbox" name="topic" value="동기부여·리더십 / 소통 교육" checked> 동기부여·리더십 / 소통 교육</label>
-          <label><input type="checkbox" name="topic" value="공공기관/학교 대상 장애인식개선 교육"> 공공기관 / 학교 대상 장애인식개선 교육</label>
-          <label><input type="checkbox" name="topic" value="학생 대상 장애이해 및 감각 다양성 교육"> 학생 대상 장애이해 및 감각 다양성 교육 (초등~대학생 포함)</label>
-          <label><input type="checkbox" name="topic" value="장애인 대상 진로 및 커리어 코칭"> 장애인 대상 진로 및 커리어 코칭</label>
-          <label><input type="checkbox" name="topic" value="장애인 대상 리더십 및 자기회복 교육"> 장애인 대상 리더십 및 자기회복 교육</label>
-          <label><input type="checkbox" name="topic" value="장애 자녀와 함께 성장하는 부모 교육"> 장애 자녀와 함께 성장하는 부모 교육</label>
-          <label><input type="checkbox" name="topic" value="작가와의 만남 & 창작 글쓰기 체험"> 작가와의 만남 &amp; 창작 글쓰기 체험</label>
-          <label><input type="checkbox" name="topic" value="인터뷰 및 방송섭외 건"> 인터뷰 및 방송섭외 건</label>
-          <label><input type="checkbox" name="topic" id="topicEtcCheck"> 기타 :
-            <input class="form-control" type="text" name="topicEtc" placeholder="직접 입력" style="margin-top:-4px;max-width:320px">
-          </label>
-        </div>
-      </div>
-
-      <div class="form-row">
-        <label class="form-label">강연 형태는 어떻게 진행하길 원하시나요? (1개 선택)<span class="req">*</span></label>
-        <div class="radio-list">
-          <label><input type="radio" name="format" value="온라인 교육" checked> 온라인 교육</label>
-          <label><input type="radio" name="format" value="오프라인 교육"> 오프라인 교육</label>
-          <label><input type="radio" name="format" value="기타"> 기타 :
-            <input class="form-control" type="text" name="formatEtc" placeholder="직접 입력" style="margin-top:-4px;max-width:320px">
-          </label>
-        </div>
-      </div>
-
-      <div class="form-row">
-        <label class="form-label" for="place">강연 장소와 학교 및 기관명<span class="req">*</span></label>
-        <input class="form-control" id="place" name="place" type="text" placeholder="예: 서울 ○○구청 대강당 / ○○중학교">
-      </div>
-
-      <div class="form-row">
-        <label class="form-label" for="budget">교육을 위해 준비된 예산을 알려주세요.</label>
-        <input class="form-control" id="budget" name="budget" type="text" placeholder="예: 총 예산 50만 원 / 1회당 30만 원 등">
-      </div>
-
-      <div class="form-row">
-        <label class="form-label" for="context">교육을 기획하게 된 배경, 현재의 어려움, 기대하는 효과</label>
-        <textarea class="form-control" id="context" name="context" placeholder="예: 장애학생과의 소통에 어려움을 느껴 교사 대상 교육을 기획하게 되었습니다."></textarea>
-      </div>
-
-      <div class="form-row">
-        <label class="form-label">필요한 교육 매체는 다음과 같습니다.</label>
-        <p class="form-hint" style="margin-bottom:10px">빔프로젝터와 칠판(화이트보드)만 준비해 주세요. 나머지는 연구소에서 준비합니다. (1개 선택)</p>
-        <div class="radio-list">
-          <label><input type="radio" name="media" value="네, 확인했습니다" checked> 네, 확인했습니다</label>
-          <label><input type="radio" name="media" value="기타"> 기타 :
-            <input class="form-control" type="text" name="mediaEtc" placeholder="직접 입력" style="margin-top:-4px;max-width:320px">
-          </label>
-        </div>
-      </div>
-
-      <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
-        <div>
-          <label class="form-label" for="name">성함<span class="req">*</span></label>
-          <input class="form-control" id="name" name="name" type="text" placeholder="성함을 알려주세요">
-        </div>
-        <div>
-          <label class="form-label" for="phone">연락처<span class="req">*</span></label>
-          <input class="form-control" id="phone" name="phone" type="tel" placeholder="숫자만 입력">
-        </div>
-      </div>
-
-      <div class="form-row">
-        <label class="form-label" for="email">이메일<span class="req">*</span></label>
-        <input class="form-control" id="email" name="email" type="email" placeholder="이메일 주소를 입력해 주세요">
-        <p class="form-hint">강사카드, 교육 계획서, 원고, 동의서, 프로필, 증빙서류 등을 발송해드립니다.</p>
-      </div>
-
-      <div class="form-row">
-        <label class="form-label">개인정보 수집 및 이용 동의<span class="req">*</span></label>
-        <div class="agree-box">
-          <p><strong>노선영교육연구소 개인정보처리방침 요약</strong></p>
-          <p>1. 수집 항목 : 성명, 연락처, 이메일, 소속 기관명, 교육 요청 내용</p>
-          <p>2. 이용 목적 : 교육 상담, 견적 안내, 일정 협의, 관련 자료 발송</p>
-          <p>3. 보유 기간 : 상담 완료 후 3년(관련 법령에 따른 보존 기간 제외)</p>
-          <p>4. 동의를 거부할 권리가 있으며, 거부 시 상담이 제한될 수 있습니다.</p>
-          <p>자세한 내용은 <a href="privacy.html" target="_blank" style="color:#799bf2">개인정보처리방침</a>을 확인해 주세요.</p>
-        </div>
-        <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:15px">
-          <input type="checkbox" id="agree" name="agree" style="accent-color:#799bf2"> 개인정보 수집 및 이용에 동의합니다.
-        </label>
-      </div>
-
-      <div class="form-actions">
-        <button type="submit" class="btn btn--submit">작성</button>
-        <a class="btn btn--gray" href="https://open.kakao.com/o/sXm1f1cd" target="_blank" rel="noopener">카카오톡으로 문의</a>
-      </div>
-      <p class="form-note">‘작성’을 누르면 메일이 열립니다 — <strong>보내기</strong>만 누르면 접수됩니다. (souldeaf@naver.com)</p>
-    </form>
+          <div class="tally-wrap">
+            <iframe data-tally-src="https://tally.so/embed/LDbNNv?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1"
+              loading="lazy" width="100%" height="720" frameborder="0" marginheight="0" marginwidth="0"
+              title="강연 · 교육 의뢰 신청서"></iframe>
+            <p class="tally-fallback">신청서가 보이지 않으면 <a href="https://tally.so/r/LDbNNv" target="_blank" rel="noopener">여기서 열기 →</a></p>
+          </div>
         </div>
         <aside class="request-side">
           <div class="panel">
@@ -771,60 +974,10 @@
           </div>
         </aside>
       </div>
-
-      <div id="formResult" style="display:none;margin-top:20px"></div>
     </div>
   </section>
-<script>
-(function () {
-  var form = document.getElementById("requestForm");
-  if (!form) return;
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var out = document.getElementById("formResult");
-    function val(n) { var el = form.elements[n]; return el ? String(el.value || "").trim() : ""; }
-    function radio(n) { var el = form.querySelector('input[name="' + n + '"]:checked'); return el ? el.value : ""; }
-    var topics = [].slice.call(form.querySelectorAll('input[name="topic"]:checked')).map(function (c) { return c.value; });
-    if (form.elements.topicEtc && form.elements.topicEtc.value.trim()) topics.push("기타: " + form.elements.topicEtc.value.trim());
-    var format = radio("format");
-    if (format === "기타" && form.elements.formatEtc.value.trim()) format = "기타: " + form.elements.formatEtc.value.trim();
-    var media = radio("media");
-    if (media === "기타" && form.elements.mediaEtc.value.trim()) media = "기타: " + form.elements.mediaEtc.value.trim();
-
-    if (!topics.length) return alert("희망하시는 교육 주제를 하나 이상 선택해 주세요.");
-    if (!val("place")) { form.elements.place.focus(); return alert("강연 장소와 기관명을 입력해 주세요."); }
-    if (!val("name")) { form.elements.name.focus(); return alert("성함을 입력해 주세요."); }
-    if (!val("phone")) { form.elements.phone.focus(); return alert("연락처를 입력해 주세요."); }
-    if (!val("email")) { form.elements.email.focus(); return alert("이메일을 입력해 주세요."); }
-    if (!document.getElementById("agree").checked) return alert("개인정보 수집 및 이용에 동의해 주세요.");
-
-    var body = [
-      "[노선영교육연구소 교육의뢰]",
-      "",
-      "· 교육 주제 : " + topics.join(", "),
-      "· 강연 형태 : " + format,
-      "· 장소/기관명 : " + val("place"),
-      "· 예산 : " + (val("budget") || "미정"),
-      "· 교육 배경 및 기대효과 : " + (val("context") || "-"),
-      "· 교육 매체 확인 : " + media,
-      "",
-      "· 성함 : " + val("name"),
-      "· 연락처 : " + val("phone"),
-      "· 이메일 : " + val("email"),
-      "",
-      "개인정보 수집 및 이용에 동의합니다."
-    ].join("\n");
-
-    var href = "mailto:souldeaf@naver.com?subject=" + encodeURIComponent("[교육의뢰] " + val("place") + " / " + val("name")) + "&body=" + encodeURIComponent(body);
-    out.style.display = "block";
-    out.innerHTML = '<div class="notice">메일 앱이 열리지 않으면 아래 내용을 복사해 <strong>souldeaf@naver.com</strong> 으로 보내 주세요.<br><br><pre style="white-space:pre-wrap;font-size:13px;background:#fff;border:1px solid #dbe2f1;border-radius:8px;padding:12px;margin-top:10px">' +
-      body.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</pre>" +
-      '<div style="margin-top:12px"><a class="btn btn--blue" href="' + href + '">메일 앱으로 보내기</a> ' +
-      '<a class="btn btn--yellow" href="https://open.kakao.com/o/sXm1f1cd" target="_blank" rel="noopener">카카오톡으로 보내기</a></div></div>';
-    window.location.href = href;
-  });
-})();
-</script>
+<!-- Tally 폼 임베드 -->
+<script async src="https://tally.so/widgets/embed.js"></script>
 
 </main>
 
@@ -848,7 +1001,7 @@
       <a href="#reviews">후기</a>
       <a href="#blog">소식</a>
       <a href="#request">교육의뢰</a>
-      <a href="books.html">저서출간</a>
+      <a href="#books">저서출간</a>
       <a href="faq.html">자주 묻는 질문</a>
       <a href="ask.html">작가에게 물어보기</a>
       <a href="press.html">언론보도 및 후기</a>
@@ -911,6 +1064,6 @@ window.SITE_SEARCH_INDEX = [
   { u: "privacy.html", t: "개인정보처리방침", d: "약관", k: "개인정보 처리방침 보호" }
 ];
 </script>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v=20261210a"></script>
 </body>
 </html>
