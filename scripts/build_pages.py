@@ -60,7 +60,10 @@ def render_news_blog():
 
     cards = []
     for it in items:
-        thumb = ('<img src="' + esc(it.get("thumbnail")) + '" alt="" loading="lazy">') if it.get("thumbnail") else '<div class="noimg">N</div>'
+        thumb = (
+            '<img src="' + esc(it.get("thumbnail")) + '" alt="" loading="lazy" referrerpolicy="no-referrer" '
+            'onerror="this.parentNode.innerHTML=\'<div class=&quot;noimg&quot;>N</div>\'">'
+        ) if it.get("thumbnail") else '<div class="noimg">N</div>'
         cat = ('<span class="blog-card__cat">' + esc(it.get("category")) + "</span>") if it.get("category") else ""
         cards.append(
             '<a class="blog-card" href="' + esc(it.get("link")) + '" target="_blank" rel="noopener">'
