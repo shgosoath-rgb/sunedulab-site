@@ -350,6 +350,37 @@
     });
   })();
 
+  /* ---------------- 브랜드 스토리 접이식 (기본 접힘) ---------------- */
+  (function storyFold() {
+    var box = document.querySelector("[data-story]");
+    if (!box) return;
+    var head = box.querySelector("[data-story-head]");
+    var pnl = box.querySelector(".story__panel");
+    if (!head || !pnl) return;
+
+    document.documentElement.classList.add("story-js");
+    pnl.style.maxHeight = "0px";
+
+    head.addEventListener("click", function () {
+      var open = !box.classList.contains("is-open");
+      box.classList.toggle("is-open", open);
+      head.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        pnl.style.maxHeight = pnl.scrollHeight + "px";
+      } else {
+        pnl.style.maxHeight = pnl.scrollHeight + "px";
+        void pnl.offsetHeight;
+        pnl.style.maxHeight = "0px";
+      }
+    });
+
+    // 다 펼쳐진 뒤에는 높이 고정을 풀어 두어 글자가 커져도 잘리지 않게 한다
+    pnl.addEventListener("transitionend", function (e) {
+      if (e.propertyName !== "max-height") return;
+      if (box.classList.contains("is-open")) pnl.style.maxHeight = "none";
+    });
+  })();
+
   /* ---------------- 스크롤 등장 · 숫자 카운트업 ---------------- */
   (function motion() {
     var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;

@@ -1192,6 +1192,45 @@ html[lang="en"] .about-quote::after {
 .acc.is-open .acc__chev { transform: rotate(-135deg); margin-top: 4px; }
 .acc__panel { display: none; padding: 2px 24px 26px; border-top: 1px solid #eef2fb; }
 .acc.is-open .acc__panel { display: block; }
+/* ---- 브랜드 스토리 접이식 카드 (2026-12-10) — 기본 접힘, 누르면 부드럽게 펼침 ---- */
+.story {
+  margin-top: 26px; border: 1px solid #e3eaf8; border-radius: 16px; background: #fff;
+  box-shadow: 0 2px 10px rgba(33, 33, 33, 0.03); overflow: hidden;
+}
+.story__head {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  width: 100%; padding: 19px 24px; border: 0; background: none; cursor: pointer;
+  font-size: 15.5px; font-weight: 700; color: #2f3a5c; text-align: left; letter-spacing: -0.01em;
+  transition: background 0.18s;
+}
+.story__head:hover { background: #f7faff; }
+.story__title { display: flex; align-items: center; }
+.story__chev {
+  width: 9px; height: 9px; flex-shrink: 0; margin-top: -5px;
+  border-right: 1.8px solid #799bf2; border-bottom: 1.8px solid #799bf2;
+  transform: rotate(45deg); transition: transform 0.25s, margin-top 0.25s;
+}
+.story.is-open .story__chev { transform: rotate(-135deg); margin-top: 4px; }
+.story__panel { overflow: hidden; transition: max-height 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+/* JS가 켜졌을 때만 접힌 내용을 읽기 도구에서도 감춘다 (스크립트가 없으면 그대로 보이게) */
+.story-js .story__panel { visibility: hidden; transition: max-height 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.6s; }
+.story-js .story.is-open .story__panel { visibility: visible; transition: max-height 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s; }
+.story__inner {
+  padding: 4px 26px 26px; border-top: 1px solid #eef2fb;
+  background: linear-gradient(180deg, #fbfdff 0%, #ffffff 78%);
+}
+.story__inner p { margin: 14px 0 0; font-size: 15.5px; line-height: 1.95; color: #4a4a4a; word-break: keep-all; }
+.story__inner .story__lead { margin-top: 18px; font-size: 18px; line-height: 1.6; font-weight: 800; color: #4E63BE; letter-spacing: -0.01em; }
+@media (max-width: 640px) {
+  .story__head { padding: 17px 18px; font-size: 14.5px; }
+  .story__inner { padding: 2px 18px 22px; }
+  .story__inner p { font-size: 14.5px; line-height: 1.9; }
+  .story__inner .story__lead { font-size: 16.5px; margin-top: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story__panel, .story__chev { transition: none; }
+}
+
 
 /* ---- 탭 ---- */
 .tabs__bar {
