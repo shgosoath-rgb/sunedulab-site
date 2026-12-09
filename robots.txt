@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /_backup/
 Disallow: /_src/
+Disallow: /preview/
 
 Sitemap: https://sunedu.kr/sitemap.xml

@@ -27,8 +27,9 @@ sunedulab-site/
 ├── privacy.html            개인정보처리방침
 ├── assets/
 │   ├── css/style.css       디자인 시스템(색·서체·섹션·반응형)
-│   ├── js/main.js          히어로 슬라이드, 모바일 메뉴, 검색, 후기 필터·슬라이더,
+│   ├── js/main.js          히어로 슬라이드(1초 자동·스와이프), 모바일 메뉴, 검색, 후기 필터·슬라이더,
 │   │                       클라이언트 마퀴, 유튜브 모달, 최신 글 로딩
+│   ├── js/i18n.js          KOR / ENG 전환 사전과 동작(문장 단위 교체, 선택은 localStorage 저장)
 │   └── img/                원본 사이트에서 내려받은 이미지 51개 (19MB)
 ├── data/blog-posts.json    네이버 블로그 최신 글 (자동 갱신 데이터)
 ├── scripts/
@@ -63,12 +64,14 @@ python3 -m http.server 8000
 - **이미지 교체** : `assets/img/` 에 같은 파일명으로 넣으면 그대로 반영
 - **블로그 글** : 손으로 고치지 않습니다 — 아래 4번 참고
 
-## 4. 네이버 블로그 최신 글 자동 반영
+## 4. 네이버 블로그 최신 글 자동 반영 ('교육현장 르포' 카테고리)
 
-1. `data/blog-posts.json` — `https://rss.blog.naver.com/sunedukr.xml` 에서 제목·날짜·요약·링크·썸네일을 뽑아 저장 (최신 12개)
-2. `news.html`(카드 6개)이 이 JSON 을 읽어 그림 — 메인의 **최신 글** 섹션은 2026-12-09 제거되어 스크립트가 자동으로 건너뜁니다
+1. `data/blog-posts.json` — `sunedukr` 블로그의 **`교육현장 르포`(카테고리 58)** 글만 최신순으로 저장 (최대 12개)
+   - `scripts/update_blog.py` 가 네이버 블로그 모바일 글목록 API 로 카테고리 글을 읽고, 막히면 RSS 에서 같은 카테고리 이름만 걸러 냅니다
+   - 카테고리를 바꾸려면 `update_blog.py` 상단의 `CATEGORY_NAME` · `CATEGORY_NO` 두 줄만 고칩니다
+2. `index.html` 은 4개, `news.html` 은 6개 카드를 이 JSON 으로 그림
    (JS 가 꺼져 있어도 보이도록 같은 카드가 HTML 에도 심어져 있음)
-3. `.github/workflows/update-blog.yml` — **매일 07:00(KST)** 에 RSS 를 다시 읽어 JSON 과 HTML 카드를 갱신하고 자동 커밋·푸시
+3. `.github/workflows/update-blog.yml` — **매일 07:00(KST)** 에 다시 읽어 JSON 과 HTML 카드를 갱신하고 자동 커밋·푸시
    - 수동 실행: GitHub 저장소 → Actions → `네이버 블로그 최신 글 자동 갱신` → Run workflow
    - 로컬 갱신: `python3 scripts/update_blog.py && python3 scripts/render_blog_html.py`
 

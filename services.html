@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-en-title="Sun Education Research Institute | Disability Awareness Education">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=20261210f">
+<link rel="stylesheet" href="assets/css/style.css?v=20261210g">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -51,6 +51,7 @@
     </nav>
     <div class="header-actions">
       <a class="head-link" href="index.html#request">교육 문의</a>
+      <div class="lang-switch" role="group" aria-label="Language / 언어"><button type="button" data-lang="ko" class="is-active" aria-pressed="true">KOR</button><span class="lang-switch__sep" aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false">ENG</button></div>
       <button class="icon-btn js-open-search" aria-label="사이트 검색">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
       </button>
@@ -66,6 +67,7 @@
 <aside class="mobile-menu" id="mobileMenu" aria-label="모바일 메뉴">
   <div class="mobile-menu__head">
     <img src="assets/img/logo-wordmark.png" alt="노선영교육연구소">
+    <div class="lang-switch" role="group" aria-label="Language / 언어"><button type="button" data-lang="ko" class="is-active" aria-pressed="true">KOR</button><span class="lang-switch__sep" aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false">ENG</button></div>
     <button class="icon-btn js-close-menu" aria-label="메뉴 닫기">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg>
     </button>
@@ -111,7 +113,7 @@
 <!-- ===== 검색 패널 ===== -->
 <div class="search-panel" role="dialog" aria-label="사이트 검색">
   <div class="search-panel__box">
-    <input type="search" placeholder="무엇을 찾으시나요? (예: 장애인식개선, 강연의뢰, 저서)" aria-label="검색어">
+    <input type="search" placeholder="무엇을 찾으시나요? (예: 장애인식개선, 강연의뢰, 저서)" data-en-placeholder="What are you looking for? (e.g. disability awareness, lectures, books)" aria-label="검색어">
     <div class="search-results"></div>
     <div style="text-align:right;margin-top:14px">
       <button class="btn btn--gray js-close-search">닫기</button>
@@ -233,7 +235,7 @@
     <div class="footer-info">
       <div>노선영교육연구소</div>
       <div class="biz">대표자 : 노선영 | 소재지 : 서울 마포구 서교동 월드컵북로 45 | 사업자 등록번호 : 219-30-42902</div>
-      <div>개인정보관리책임자 : 김윤정 | 문의 : <a href="tel:010-2025-9684">010-2025-9684</a> | 이메일 : <a href="mailto:souldeaf@naver.com">souldeaf@naver.com</a></div>
+      <div data-en-html="Privacy officer: Yunjung Kim | Tel. <a href=&quot;tel:010-2025-9684&quot;>010-2025-9684</a> | Email: <a href=&quot;mailto:souldeaf@naver.com&quot;>souldeaf@naver.com</a>">개인정보관리책임자 : 김윤정 | 문의 : <a href="tel:010-2025-9684">010-2025-9684</a> | 이메일 : <a href="mailto:souldeaf@naver.com">souldeaf@naver.com</a></div>
     </div>
     <div class="footer-legal">
       <a href="policy.html">이용약관</a>
@@ -288,6 +290,7 @@ window.SITE_SEARCH_INDEX = [
   { u: "privacy.html", t: "개인정보처리방침", d: "약관", k: "개인정보 처리방침 보호" }
 ];
 </script>
-<script src="assets/js/main.js?v=20261210f"></script>
+<script src="assets/js/i18n.js?v=20261210g"></script>
+<script src="assets/js/main.js?v=20261210g"></script>
 </body>
 </html>

@@ -20,6 +20,7 @@
     var dots = [].slice.call(root.querySelectorAll(".hero__dots button"));
     if (slides.length < 2) return;
     var i = 0, timer = null, paused = false;
+    var AUTO_MS = 1000;   // 3장이 1초 간격으로 경쾌하게 넘어간다 (사용자 요청: "3초말고 1초")
 
     function show(n) {
       i = (n + slides.length) % slides.length;
@@ -28,7 +29,7 @@
     }
     function play() {
       stop();
-      timer = setInterval(function () { if (!paused) show(i + 1); }, 6000);
+      timer = setInterval(function () { if (!paused) show(i + 1); }, AUTO_MS);
     }
     function stop() { if (timer) clearInterval(timer); timer = null; }
 
@@ -42,6 +43,24 @@
     root.addEventListener("mouseenter", function () { paused = true; });
     root.addEventListener("mouseleave", function () { paused = false; });
     document.addEventListener("visibilitychange", function () { paused = document.hidden; });
+
+    /* 터치 좌우 스와이프 — 모바일에서도 손으로 넘길 수 있게 */
+    var tx = 0, ty = 0, tracking = false;
+    root.addEventListener("touchstart", function (e) {
+      if (!e.touches || e.touches.length !== 1) return;
+      tx = e.touches[0].clientX; ty = e.touches[0].clientY; tracking = true;
+    }, { passive: true });
+    root.addEventListener("touchend", function (e) {
+      if (!tracking || !e.changedTouches || !e.changedTouches.length) return;
+      tracking = false;
+      var dx = e.changedTouches[0].clientX - tx;
+      var dy = e.changedTouches[0].clientY - ty;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        show(dx < 0 ? i + 1 : i - 1);
+        play();
+      }
+    }, { passive: true });
+    root.addEventListener("touchcancel", function () { tracking = false; }, { passive: true });
 
     show(0);
     play();
@@ -67,6 +86,8 @@
     if (closeBtn) closeBtn.addEventListener("click", close);
     if (overlay) overlay.addEventListener("click", close);
     menu.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", close); });
+    // 모바일 메뉴 안의 검색 버튼: 메뉴를 먼저 닫고 검색 패널을 연다
+    menu.querySelectorAll(".js-open-search").forEach(function (b) { b.addEventListener("click", close); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
   })();
 
@@ -189,6 +210,9 @@
     if (!grid) return;
     var updated = document.querySelector("[data-blog-updated]");
     var url = "data/blog-posts.json";
+    function isEN() {
+      return !!(window.SunEduI18N && window.SunEduI18N.lang && window.SunEduI18N.lang() === "en");
+    }
 
     function fmt(d) {
       if (!d) return "";
@@ -196,6 +220,8 @@
       return p.length === 3 ? p[0] + "." + Number(p[1]) + "." + Number(p[2]) : d;
     }
     function card(post) {
+      var cat = post.category || "";
+      if (cat && window.SunEduI18N) cat = window.SunEduI18N.category(cat);
       var thumb = post.thumbnail
         ? '<img src="' + post.thumbnail + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML=\'<div class=&quot;noimg&quot;>N</div>\'">'
         : '<div class="noimg">N</div>';
@@ -203,7 +229,7 @@
         '<a class="blog-card" href="' + post.link + '" target="_blank" rel="noopener">' +
           '<div class="blog-card__thumb">' + thumb + "</div>" +
           '<div class="blog-card__body">' +
-            (post.category ? '<span class="blog-card__cat">' + post.category + "</span>" : "") +
+            (cat ? '<span class="blog-card__cat">' + cat + "</span>" : "") +
             '<h3 class="blog-card__title">' + post.title + "</h3>" +
             '<p class="blog-card__desc">' + (post.summary || "") + "</p>" +
             '<span class="blog-card__date">' + fmt(post.date) + "</span>" +
@@ -218,8 +244,12 @@
         if (!items.length) return;
         grid.innerHTML = items.map(card).join("");
         if (updated) {
-          updated.textContent = "최신 글 자동 반영 · 기준 " + fmt(data.updated || (items[0] && items[0].date));
+          var stamp = fmt(data.updated || (items[0] && items[0].date));
+          updated.textContent = isEN()
+            ? "Updated automatically · " + stamp
+            : "최신 글 자동 반영 · 기준 " + stamp;
         }
+        if (window.SunEduI18N && window.SunEduI18N.apply) window.SunEduI18N.apply();
       })
       .catch(function () { /* 오프라인/파일 직접 열기: 미리 렌더된 카드를 그대로 둡니다. */ });
   })();
