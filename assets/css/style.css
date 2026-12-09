@@ -86,7 +86,7 @@ figure { margin: 0; }
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
 }
 .brand { display: flex; align-items: center; flex-shrink: 0; }
-.brand img { height: 46px; width: auto; max-width: 220px; }
+.brand img { height: 46px; width: auto; max-width: 300px; }
 
 .gnb > ul { display: flex; align-items: center; gap: 46px; }
 .gnb > ul > li { position: relative; }
@@ -118,14 +118,14 @@ figure { margin: 0; }
 .header-actions .head-link {
   display: inline-flex; align-items: center; justify-content: center;
   font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em; line-height: 1;
-  color: #fff; background: #5b82e8; border-radius: 999px;
+  color: #fff; background: var(--blue); border-radius: 999px;
   padding: 11px 20px 12px; white-space: nowrap;
-  box-shadow: 0 6px 16px -6px rgba(75, 110, 220, 0.6);
+  box-shadow: 0 6px 16px -6px rgba(121, 155, 242, 0.75);
   transition: background 0.18s, transform 0.18s, box-shadow 0.18s;
 }
 .header-actions .head-link:hover {
-  color: #fff; background: #4a72dd; transform: translateY(-1px);
-  box-shadow: 0 10px 20px -8px rgba(75, 110, 220, 0.7);
+  color: #fff; background: #6d8be3; transform: translateY(-1px);
+  box-shadow: 0 10px 20px -8px rgba(121, 155, 242, 0.85);
 }
 .icon-btn {
   background: none; border: 0; padding: 6px; display: inline-flex; align-items: center; justify-content: center;
@@ -329,13 +329,13 @@ figure { margin: 0; }
 .stats { background: #eef3fe; padding: 64px 0; }
 .stats__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .stat {
-  background: linear-gradient(145deg, #7b9df4 0%, #5b82e8 52%, #4d75e2 100%);
+  background: linear-gradient(150deg, #8aa7f4 0%, #799bf2 55%, #6d8be3 100%);
   border-radius: 16px; padding: 34px 20px 30px; text-align: center; color: #fff;
-  box-shadow: 0 12px 26px -16px rgba(52, 86, 190, 0.65);
+  box-shadow: 0 12px 26px -16px rgba(121, 155, 242, 0.7);
 }
 .stat__label { font-size: 18px; font-weight: 700; color: #fff; }
-.stat__num { margin: 10px 0 10px; font-size: clamp(36px, 3.6vw, 48px); font-weight: 700; color: #fde047; letter-spacing: -0.03em; text-shadow: 0 2px 6px rgba(30, 55, 130, 0.18); }
-.stat__desc { font-size: 13.5px; color: rgba(255, 255, 255, 0.9); line-height: 1.6; }
+.stat__num { margin: 10px 0 10px; font-size: clamp(36px, 3.6vw, 48px); font-weight: 700; color: #fff176; letter-spacing: -0.03em; text-shadow: 0 2px 8px rgba(60, 80, 160, 0.28); }
+.stat__desc { font-size: 13.5px; color: rgba(255, 255, 255, 0.92); line-height: 1.6; }
 
 /* ============================ 후기 ============================ */
 .reviews { background: #fff; padding-bottom: 24px; }
@@ -740,11 +740,12 @@ textarea.form-control { min-height: 130px; resize: vertical; }
 
 @media (max-width: 900px) {
   .gnb { display: none; }
-  .header-actions { gap: 8px; }
-  .header-actions .head-link { display: inline-flex; font-size: 12.5px; padding: 9px 14px 10px; }
+  .header-actions { gap: 6px; }
+  .header-actions .head-link { display: inline-flex; font-size: 12px; padding: 8px 13px 9px; }
   .menu-btn { display: inline-flex; }
-  .site-header__inner { padding: 0 16px; height: 76px; }
-  .brand img { height: 36px; max-width: 168px; }
+  .site-header__inner { padding: 0 14px; height: 76px; }
+  .brand img { height: 30px; max-width: 200px; }
+  .mobile-menu__head img { height: 30px; }
   :root { --header-h: 76px; }
   .section { padding: 64px 0; }
   .hero__inner { padding: 0 24px; }
@@ -931,6 +932,11 @@ section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px)
   .about-body .about-quote { font-size: 21px; line-height: 1.6; }
   .about-quote__hand { font-size: 1.4em; -webkit-text-stroke: 0.01em currentColor; vertical-align: -0.08em; }
   .badges__grid--inline { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 400px) {
+  .brand img { height: 27px; max-width: 180px; }
+  .header-actions .head-link { font-size: 11.5px; padding: 7px 11px 8px; }
+  .icon-btn svg { width: 19px; height: 19px; }
 }
 
 /* 모바일: 히어로 프레이밍과 플로팅 버튼 정리 */
