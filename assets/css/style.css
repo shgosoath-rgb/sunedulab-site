@@ -193,9 +193,11 @@ figure { margin: 0; }
 .hero { position: relative; height: clamp(520px, 86vh, 900px); overflow: hidden; background: #111; }
 .hero__slide {
   position: absolute; inset: 0; background-size: cover; background-position: 50% 50%;
-  opacity: 0; transition: opacity 0.45s ease; display: flex; align-items: center;
+  opacity: 0; display: flex; align-items: center;
+  transform: scale(1.06); transform-origin: 50% 50%;
+  transition: opacity 1s ease-in-out, transform 1.2s ease-out;
 }
-.hero__slide.is-active { opacity: 1; }
+.hero__slide.is-active { opacity: 1; transform: scale(1); }
 .hero__slide::after {
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(90deg, rgba(8, 10, 20, 0.72) 0%, rgba(8, 10, 20, 0.42) 45%, rgba(8, 10, 20, 0.10) 100%);

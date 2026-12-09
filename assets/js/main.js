@@ -20,7 +20,7 @@
     var dots = [].slice.call(root.querySelectorAll(".hero__dots button"));
     if (slides.length < 2) return;
     var i = 0, timer = null, paused = false;
-    var AUTO_MS = 1000;   // 3장이 1초 간격으로 경쾌하게 넘어간다 (사용자 요청: "3초말고 1초")
+    var AUTO_MS = 2500;   // 2.5초 간격으로 여유 있게 (2026-12-10 "너무 급박하게 넘기네")
 
     function show(n) {
       i = (n + slides.length) % slides.length;
