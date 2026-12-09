@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=20261210w">
+<link rel="stylesheet" href="assets/css/style.css?v=20261210x">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -207,11 +207,11 @@
       </div>
 
       <div class="about-gallery">
-        <figure class="about-gallery__item about-gallery__item--piano">
-          <img src="assets/img/stage-piano.webp" alt="강연 무대에서 환하게 웃고 있는 노선영 소장" width="859" height="644" loading="lazy" decoding="async">
+        <figure class="about-gallery__item about-gallery__item--hand">
+          <img src="assets/img/stage-sebasi-hand.webp" alt="세바시 무대에서 손으로 수어를 표현하며 이야기하는 노선영 소장" width="373" height="280" loading="lazy" decoding="async">
         </figure>
-        <figure class="about-gallery__item about-gallery__item--sebasi">
-          <img src="assets/img/stage-sebasi.webp?v=2" alt="세바시 무대에서 환하게 웃으며 강연하는 노선영 소장" width="900" height="675" loading="lazy" decoding="async">
+        <figure class="about-gallery__item about-gallery__item--concert">
+          <img src="assets/img/stage-concert.webp" alt="수화 북콘서트 무대에서 손짓으로 관객과 소통하는 노선영 소장" width="481" height="361" loading="lazy" decoding="async">
         </figure>
         <figure class="about-gallery__item about-gallery__item--caption">
           <img src="assets/img/stage-caption.webp?v=2" alt="실시간 문자통역 화면 앞에서 특강하는 노선영 소장과 청중" width="900" height="675" loading="lazy" decoding="async">
@@ -224,7 +224,7 @@
       <!-- 브랜드 스토리 — 왜 나비일까요? (기본 접힘, 국문만 · 영문은 ENG 전환 시) -->
       <div class="story" data-story>
         <button class="story__head" type="button" data-story-head aria-expanded="false" aria-controls="aboutStory">
-          <span class="story__title" data-en-html="🦋 Why a butterfly? · The Sun Education Research Institute story">🦋 왜 나비일까요? · 노선영교육연구소 브랜드 스토리</span>
+          <span class="story__title" data-en-html="🦋 Why a Butterfly? · Brand Story">🦋 왜 나비일까요? · 브랜드 스토리</span>
           <span class="story__chev" aria-hidden="true"></span>
         </button>
         <div class="story__panel" id="aboutStory">
@@ -241,7 +241,7 @@
       <!-- 전체 이력 아코디언 -->
       <div class="acc" data-acc>
         <button class="acc__head" type="button" data-acc-head aria-expanded="false" aria-controls="aboutFull">
-          <span>전체 경력 · 학력 · 자격 · 수상 더보기<small>연구 · 전시 · 해외연수까지</small></span>
+          <span data-en-html="📋 Career &amp; Credentials">📋 주요 경력 · 자격 더보기</span>
           <span class="acc__chev" aria-hidden="true"></span>
         </button>
         <div class="acc__panel" id="aboutFull">
@@ -653,20 +653,23 @@
     <div class="wrap">
       <p class="eyebrow">TALK</p>
       <h2 class="sec-title" id="talkTitle">대표 강의</h2>
-      <div class="talk-row">
-        <a class="video-card js-play-video" href="https://www.youtube.com/watch?v=J-McF2S2PUE" data-video="J-McF2S2PUE" aria-label="세바시 378회 강연 영상 재생">
-          <img src="assets/img/ba7d4c2ab93bb.jpg" alt="세바시 378회 도전하는 열정에 장애는 없다 강연 영상 썸네일">
-          <span class="video-card__play"><span></span></span>
-        </a>
-        <div class="talk-side">
-          <ul class="talk-list">
-            <li><span class="talk-list__no">세바시 525회</span><strong>보이는 소리 들리는 마음</strong></li>
-            <li><span class="talk-list__no">KBS 「여유만만」 2688회</span><strong>한계를 넘어 꿈을 이뤄낸 사람들</strong></li>
-            <li><span class="talk-list__no">강연 언어</span><strong>한국어 · 영어 · 일본어 · 프랑스어</strong></li>
-          </ul>
-          <a class="more-link" href="about.html">대표강의 전체 보기 →</a>
-        </div>
+      <div class="talk-videos">
+        <figure class="talk-video">
+          <a class="video-card js-play-video" href="https://www.youtube.com/watch?v=J-McF2S2PUE" data-video="J-McF2S2PUE" aria-label="세바시 378회 「도전하는 열정에 장애는 없다」 강연 영상 재생">
+            <img src="assets/img/ba7d4c2ab93bb.jpg" alt="세바시 378회 도전하는 열정에 장애는 없다 강연 영상 썸네일" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="video-card__play"><span></span></span>
+          </a>
+          <figcaption data-en-html="<span class='talk-video__no'>Sebasi #378 </span>Passion That Defies Disability"><span class="talk-video__no">세바시 378회 </span>도전하는 열정에 장애는 없다</figcaption>
+        </figure>
+        <figure class="talk-video">
+          <a class="video-card js-play-video" href="https://www.youtube.com/watch?v=0jcyICXWSBs" data-video="0jcyICXWSBs" aria-label="세바시 525회 「보이는 소리 들리는 마음」 강연 영상 재생">
+            <img src="assets/img/962fc84ac620b.jpg" alt="세바시 525회 보이는 소리 들리는 마음 강연 영상 썸네일" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="video-card__play"><span></span></span>
+          </a>
+          <figcaption data-en-html="<span class='talk-video__no'>Sebasi #525 </span>Visible Sound, Audible Heart"><span class="talk-video__no">세바시 525회 </span>보이는 소리 들리는 마음</figcaption>
+        </figure>
       </div>
+      <a class="more-link" href="about.html">대표강의 전체 보기 →</a>
     </div>
   </section>
 
@@ -1199,6 +1202,6 @@ window.SITE_SEARCH_INDEX = [
 ];
 </script>
 <script src="assets/js/i18n.js?v=20261210s"></script>
-<script src="assets/js/main.js?v=20261210n"></script>
+<script src="assets/js/main.js?v=20261210x"></script>
 </body>
 </html>

@@ -299,7 +299,7 @@ figure { margin: 0; }
 /* ============================ 대표강의 ============================ */
 .media-row { display: grid; grid-template-columns: 1.32fr 1fr; gap: 24px; align-items: start; }
 .video-card { position: relative; border-radius: 4px; overflow: hidden; box-shadow: var(--shadow); background: #000; }
-.video-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform 0.4s; }
+.video-card img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: transform 0.4s; }
 .video-card:hover img { transform: scale(1.03); }
 .video-card__play {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
@@ -1055,8 +1055,8 @@ html[lang="en"] .about-quote::after {
   object-fit: cover; object-position: 50% 50%;
 }
 /* 사진별 초점: 인물이 잘리지 않도록 원본에서 크롭해 두고, 프레임 비율 차이는 object-position으로 보정 */
-.about-gallery__item--piano img { object-position: 50% 40%; }
-.about-gallery__item--sebasi img { object-position: 50% 32%; }
+.about-gallery__item--hand img { object-position: 50% 45%; }
+.about-gallery__item--concert img { object-position: 50% 50%; }
 .about-gallery__item--caption img { object-position: 50% 50%; }
 .about-gallery__item--forum img { object-position: 50% 50%; }
 .badges__grid--inline { grid-template-columns: repeat(6, 1fr); gap: 6px; }
@@ -1086,17 +1086,13 @@ html[lang="en"] .about-quote::after {
 
 /* 대표강의·후기 묶음 */
 .talk-block { padding-bottom: 26px; }
-.talk-row { display: grid; grid-template-columns: 1.32fr 1fr; gap: 24px; align-items: stretch; margin-top: 26px; }
-.talk-side { display: flex; flex-direction: column; gap: 14px; }
-.talk-list {
-  flex: 1; list-style: none; margin: 0; padding: 6px 24px; display: flex; flex-direction: column; justify-content: center;
-  background: #fff; border: 1px solid #e6ebf6; border-radius: 14px; box-shadow: 0 2px 12px rgba(30, 50, 110, 0.04);
-}
-.talk-list li { padding: 24px 0; border-top: 1px solid #eef1f8; }
-.talk-list li:first-child { border-top: 0; }
-.talk-list__no { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: var(--blue-deep); }
-.talk-list strong { display: block; margin-top: 6px; font-size: 16.5px; line-height: 1.45; }
-.talk-side .more-link { margin-top: 0; padding-left: 4px; }
+/* 대표강의 — 세바시 영상 2편 (2026-12-10) */
+.talk-videos { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 28px; }
+.talk-video { margin: 0; }
+.talk-video .video-card { display: block; border-radius: 12px; }
+.talk-video figcaption { margin-top: 12px; font-size: 14.5px; line-height: 1.55; font-weight: 600; color: #2f3a5c; letter-spacing: -0.01em; }
+.talk-video__no { margin-right: 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; color: var(--blue-deep); }
+.talk-block .more-link { margin-top: 22px; }
 .reviews { padding-top: 0; }
 .rv-flow { margin-top: 0; }
 
@@ -1120,7 +1116,7 @@ html[lang="en"] .about-quote::after {
 }
 @media (max-width: 900px) {
   .format-grid { grid-template-columns: 1fr; }
-  .talk-row { grid-template-columns: 1fr; }
+  .talk-videos { grid-template-columns: 1fr; gap: 26px; }
   .about-body .about-quote { font-size: 20px; line-height: 1.6; }
 }
 @media (max-width: 640px) {

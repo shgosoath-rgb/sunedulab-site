@@ -395,7 +395,7 @@
       ".aud-card", ".stat",
       ".tabs__bar", ".program-card", ".points",
       ".bcard", ".book-note",
-      ".talk-list li", ".video-card",
+      ".talk-video", ".video-card",
       ".press-collage", ".press-caps li",
       ".blog-card", ".blog-latest .updated",
       ".qa", ".faq-more",
