@@ -18,7 +18,7 @@ SRC = os.path.join(ROOT, "_src")
 PAGES = [
     # file, title, description, nav-group, source-fragment, canonical(optional)
     ("about.html", "노선영 소장 | 노선영교육연구소", "청각장애 당사자 전문 강사 노선영 소장의 프로필, 대표강의, 경력, 학력, 수상, 해외 연수, 저서.", "about", "about.html", None),
-    ("director.html", "노선영 소장 소개 | 노선영교육연구소", "노선영 소장의 대표강의와 경력, 학력, 연구활동, 저서를 소개합니다.", "about", "about.html", "about.html"),
+    ("director.html", "노선영 소장 소개 | 노선영교육연구소", "노선영 소장의 소개, 핵심 경력과 대표강의. 청각장애 당사자 강사·작가.", "about", "director.html", None),
     ("books.html", "저서출간 | 노선영교육연구소", "『국제수어를 배우고 세계로 GO』(2024), 『고요 속의 대화』(2018, 세종도서), 『보이는 소리 들리는 마음』(2014, 교과서 수록).", "about", "books.html", None),
     ("research.html", "연구소 소개 | 노선영교육연구소", "나비와 책을 모티브로 한 노선영교육연구소의 브랜드 스토리, 보이스, 아이덴티티와 컬러.", "about", "research.html", None),
     ("story.html", "스토리 | 노선영교육연구소", "장애는 결핍이 아니라 세상을 다른 방식으로 마주하는 또 하나의 가능성 — 노선영교육연구소 브랜드 스토리.", "about", "story.html", None),

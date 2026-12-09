@@ -11,7 +11,7 @@
 sunedulab-site/
 ├── index.html              메인 = 원페이지 (히어로 → 소개·저서·배지 → 프로그램 → 대표강의·후기·클라이언트 → 교육의뢰 폼·CS·자료실)
 ├── about.html              ABOUT (노선영 소장 프로필)
-├── director.html           노선영 소장 (about.html 과 같은 내용, canonical → about.html)
+├── director.html           노선영 소장 소개 (소개·핵심 경력·대표강의, 전체 이력은 about.html)
 ├── books.html              저서출간 (3권)
 ├── research.html           연구소 소개 (About Us · Brand Voice · Brand Identity · Colors)
 ├── story.html              스토리
