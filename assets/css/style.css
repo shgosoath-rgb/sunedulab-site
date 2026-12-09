@@ -333,7 +333,13 @@ figure { margin: 0; }
 
 /* ============================ 후기 ============================ */
 .reviews { background: #fff; padding-bottom: 24px; }
-.reviews__top { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+.reviews__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 30px; }
+.reviews__more { margin-top: 24px; text-align: center; }
+.reviews__more a {
+  font-size: 13.5px; font-weight: 600; color: #7a86a0;
+  border-bottom: 1px solid #dfe5f2; padding-bottom: 2px; transition: color 0.2s, border-color 0.2s;
+}
+.reviews__more a:hover { color: var(--blue); border-color: var(--blue); }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   padding: 11px 26px; border-radius: 30px; font-size: 14px; font-weight: 600;
@@ -345,16 +351,7 @@ figure { margin: 0; }
 .btn--yellow { background: var(--yellow); color: #2a2a10; }
 .btn--outline { border-color: var(--blue); color: var(--blue); background: #fff; }
 
-.tag-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 36px; }
-.tag-filters button {
-  padding: 7px 15px; border-radius: 20px; border: 1px solid #dfe4ef; background: #fff;
-  font-size: 13px; color: #555; transition: all 0.18s;
-}
-.tag-filters button:hover { border-color: var(--blue); color: var(--blue); }
-.tag-filters button.is-active { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 600; }
-
-.review-viewport { overflow: hidden; }
-.review-track { display: flex; gap: 24px; transition: transform 0.45s ease; }
+/* 후기 카드 (언론보도 및 후기 페이지 그리드에서도 사용) */
 .review {
   flex: 0 0 calc((100% - 48px) / 3);
   background: #fdf6a8; border-radius: 14px; padding: 30px 28px 26px; position: relative;
@@ -368,13 +365,46 @@ figure { margin: 0; }
 .review__author { margin-top: 20px; font-size: 13px; font-weight: 700; color: #4a4a30; }
 .review__tags { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
 .review__tags span { font-size: 11.5px; color: #6d6d45; background: rgba(255, 255, 255, 0.7); padding: 2px 8px; border-radius: 10px; }
-.review-nav { display: flex; justify-content: center; gap: 12px; margin-top: 26px; }
-.review-nav button {
-  width: 42px; height: 42px; border-radius: 50%; border: 1px solid #dfe4ef; background: #fff; font-size: 15px; color: #4a5a86;
+
+/* 원페이지: 후기만 가로로 계속 흐르는 흐름(마키) */
+.rv-flow { --rv-w: 320px; --rv-gap: 20px; }
+.rv-flow__row {
+  overflow: hidden; padding: 6px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
 }
-.review-nav button:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); }
-.review-nav button:disabled { opacity: 0.35; cursor: default; }
-.review-empty { padding: 40px; text-align: center; color: var(--gray-light); width: 100%; }
+.rv-flow__row + .rv-flow__row { margin-top: 10px; }
+.rv-flow__track { display: flex; width: max-content; animation: rv-flow 70s linear infinite; }
+.rv-flow__track--reverse { animation-direction: reverse; animation-duration: 84s; }
+.rv-flow:hover .rv-flow__track,
+.rv-flow:focus-within .rv-flow__track,
+.rv-flow.is-paused .rv-flow__track,
+.rv-flow.is-offscreen .rv-flow__track { animation-play-state: paused; }
+.rv-flow__group { display: flex; gap: var(--rv-gap); padding-right: var(--rv-gap); }
+@keyframes rv-flow {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.rv-flow .review--flow {
+  flex: 0 0 var(--rv-w); min-height: 0; align-self: stretch;
+  background: #fff; border: 1px solid #e6ecf9; border-radius: 16px;
+  padding: 26px 24px 20px; box-shadow: 0 8px 22px rgba(38, 62, 120, 0.05);
+}
+.rv-flow .review--flow:nth-child(even) { background: #f6f9ff; border-color: #e2eafb; }
+.rv-flow .review--flow::before { content: "\201C"; left: 20px; top: 4px; font-size: 40px; color: rgba(121, 155, 242, 0.42); }
+.rv-flow .review__text { font-size: 14px; line-height: 1.8; color: #3a4157; margin-top: 12px; }
+.rv-flow .review__author { margin-top: 16px; font-size: 12.5px; color: #5b6b95; }
+.rv-flow .review__author::before { content: "— "; color: #9fb0d6; }
+.rv-flow .review__tags { display: none; }
+@media (max-width: 640px) {
+  .rv-flow { --rv-w: 268px; --rv-gap: 12px; }
+  .rv-flow .review__text { font-size: 13.5px; line-height: 1.75; }
+  .rv-flow .review--flow { padding: 22px 20px 18px; border-radius: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv-flow__track { animation: none; }
+  .rv-flow__row { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
 
 /* ============================ 클라이언트 ============================ */
 .clients { padding: 44px 0 48px; background: #fff; }
@@ -809,6 +839,7 @@ section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px)
 /* 대표강의·후기 묶음 */
 .talk-block { padding-bottom: 26px; }
 .reviews { padding-top: 0; }
+.rv-flow { margin-top: 0; }
 
 /* 교육의뢰 */
 .request-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 26px; align-items: start; }

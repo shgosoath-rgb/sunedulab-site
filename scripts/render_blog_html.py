@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-data/blog-posts.json → news.html·index.html 의 최신 블로그 글 카드(정적 폴백) 렌더링
+data/blog-posts.json → news.html·index.html 의 최신 글 카드(정적 폴백) 렌더링
 
 - 자바스크립트가 켜져 있으면 main.js 가 최신 JSON 으로 다시 그립니다.
 - 이 스크립트는 JS 없이도(검색엔진 포함) 최신 글이 보이도록 HTML에도 심어 둡니다.
@@ -109,7 +109,7 @@ def render_file(fname: str, limit: int, end_marker: str, items: list, stamp: str
 
     html = re.sub(
         r'(<p class="updated" data-blog-updated[^>]*>).*?(</p>)',
-        lambda mm: mm.group(1) + f"네이버 블로그(sunedukr) 최신 글 자동 반영 · 기준 {stamp}" + mm.group(2),
+        lambda mm: mm.group(1) + f"최신 글 자동 반영 · 기준 {stamp}" + mm.group(2),
         html,
         flags=re.S,
     )

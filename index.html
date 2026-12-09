@@ -44,7 +44,7 @@
         <li><a href="#about">소개</a></li>
         <li><a href="#programs">프로그램</a></li>
         <li><a href="#reviews">후기</a></li>
-        <li><a href="news.html">소식</a></li>
+        <li><a href="#blog">소식</a></li>
         <li><a href="#request" class="nav-cta">교육의뢰</a></li>
       </ul>
     </nav>
@@ -91,9 +91,9 @@
           <li><a href="press.html">언론보도 및 후기</a></li>
         </ul>
       </li>
-      <li><a href="news.html">소식</a>
+      <li><a href="#blog">소식</a>
         <ul>
-          <li><a href="news.html">블로그·소식</a></li>
+          <li><a href="news.html">소식 전체</a></li>
           <li><a href="ask.html">작가에게 물어보기</a></li>
           <li><a href="faq.html">자주 묻는 질문</a></li>
         </ul>
@@ -419,127 +419,192 @@
 
 <!-- ===== 후기 ===== -->
   <section class="section reviews" aria-labelledby="reviewTitle">
-    <div class="wrap">
-      <p class="eyebrow">REVIEW</p>
-      <h2 class="sec-title" id="reviewTitle">기관 후기</h2>
-      <div class="reviews__top">
-        <a class="btn btn--blue" href="press.html">후기보기</a>
+    <div class="wrap reviews__head">
+      <div>
+        <p class="eyebrow">REVIEW</p>
+        <h2 class="sec-title" id="reviewTitle">기관 후기</h2>
       </div>
-      <div class="tag-filters" role="group" aria-label="후기 태그 필터">
-        <button class="is-active" data-tag="전체보기">전체보기</button>
-        <button data-tag="감동후기">감동후기</button>
-        <button data-tag="고위과정">고위과정</button>
-        <button data-tag="공공기관">공공기관</button>
-        <button data-tag="교사피드백">교사피드백</button>
-        <button data-tag="교육">교육</button>
-        <button data-tag="교육기관">교육기관</button>
-        <button data-tag="대학교">대학교</button>
-        <button data-tag="리더십">리더십</button>
-        <button data-tag="법조계">법조계</button>
-        <button data-tag="연수">연수</button>
-        <button data-tag="영어교육">영어교육</button>
-        <button data-tag="자기성찰">자기성찰</button>
-        <button data-tag="장애인교육">장애인교육</button>
-        <button data-tag="장애인식개선">장애인식개선</button>
-        <button data-tag="정기강연">정기강연</button>
-        <button data-tag="정책과정">정책과정</button>
-        <button data-tag="정책연구">정책연구</button>
-        <button data-tag="직원교육">직원교육</button>
-        <button data-tag="특강">특강</button>
-        <button data-tag="특수교육">특수교육</button>
-        <button data-tag="평생교육">평생교육</button>
-        <button data-tag="포럼">포럼</button>
-        <button data-tag="피드백">피드백</button>
-        <button data-tag="학교">학교</button>
-      </div>
-      <div class="review-viewport">
-        <div class="review-track">
-          <article class="review" data-tags="공공기관|교육|리더십">
+    </div>
+    <div class="rv-flow" role="region" tabindex="0" aria-label="기관 후기 모음">
+      <div class="rv-flow__row">
+        <div class="rv-flow__track">
+          <div class="rv-flow__group">
+            <article class="review review--flow">
             <p class="review__text">강연이 너무 퀄리티가 좋아 감동적이었다고 생각합니다. 강의 비용 대비 강연 내용의 깊이와 감동이 훨씬 컸습니다. 이런 명강연을 들을 수 있어 매우 뜻깊은 시간이었습니다. 앞으로도 이런 강연이 지속되길 바랍니다.</p>
             <p class="review__author">국방부 교육담당자</p>
             <p class="review__tags"><span>#공공기관</span><span>#교육</span><span>#리더십</span></p>
-          </article>
-          <article class="review" data-tags="공공기관|정책과정|고위과정">
+            </article>
+            <article class="review review--flow">
             <p class="review__text">2024.5.24(금) 행안부 지방자치인재개발원 고위정책과정~ 명강연 감사드립니다~ 😊👍👏✌️ 늘 건행하시길요 🍀🍀🍀</p>
             <p class="review__author">행안부 지방자치인재개발원 관계자</p>
             <p class="review__tags"><span>#공공기관</span><span>#정책과정</span><span>#고위과정</span></p>
-          </article>
-          <article class="review" data-tags="포럼|장애인식개선|감동후기">
+            </article>
+            <article class="review review--flow">
             <p class="review__text">어제 저의 찌그러진 한 부분이 퍼졌답니다. 장애는 그렇게 우리의 시각을 비추는 존재들이더군요. 감사했고, 여태 알고 있던 편견의 껍질들이 우르르 떨어져나가는 소리에 가슴 벅찼습니다!</p>
             <p class="review__author">북포럼 톡스 후기 (1)</p>
             <p class="review__tags"><span>#포럼</span><span>#장애인식개선</span><span>#감동후기</span></p>
-          </article>
-          <article class="review" data-tags="공공기관|연수|감동후기">
+            </article>
+            <article class="review review--flow">
             <p class="review__text">좋은 강의를 해 주셔서 제가 감사드립니다. 연수생들이 강의에 깊은 감동을 받았습니다.</p>
             <p class="review__author">충남인재개발원 관계자</p>
             <p class="review__tags"><span>#공공기관</span><span>#연수</span><span>#감동후기</span></p>
-          </article>
-          <article class="review" data-tags="교육기관|직원교육|피드백">
+            </article>
+            <article class="review review--flow">
             <p class="review__text">오늘 강의를 통해 직원들이 정말 많은 것을 배웠습니다. 반응도 너무 좋았고, 강의 내용 또한 유익하고 흥미로웠다는 피드백이 이어졌습니다. 강사님의 명강의 덕분에 모두에게 의미 있는 시간이 되었습니다. 정말 감사드립니다!</p>
             <p class="review__author">수원교육지원청 담당자</p>
             <p class="review__tags"><span>#교육기관</span><span>#직원교육</span><span>#피드백</span></p>
-          </article>
-          <article class="review" data-tags="포럼|감동후기|자기성찰">
+            </article>
+            <article class="review review--flow">
             <p class="review__text">제 삶을 진지하게 되돌아보게 되었고, 글로는 표현할 수 없는 정말 큰 감동을 느꼈습니다. 이런 좋은 강연을 해주셔서 진심으로 고맙습니다.</p>
             <p class="review__author">북포럼 톡스 후기 (2)</p>
             <p class="review__tags"><span>#포럼</span><span>#감동후기</span><span>#자기성찰</span></p>
-          </article>
-          <article class="review" data-tags="공공기관|법조계|감동후기">
+            </article>
+            <article class="review review--flow">
             <p class="review__text">오늘 서울고검에서 강연해주신 것을 보고 너무 감동받고 감사해서 마음 전하고 싶어 연락드렸습니다. 마음에 남는 좋은 강연 말씀해주셔서 정말 감사합니다.</p>
             <p class="review__author">서울고등검찰청 관계자</p>
             <p class="review__tags"><span>#공공기관</span><span>#법조계</span><span>#감동후기</span></p>
-          </article>
-          <article class="review" data-tags="공공기관|장애인식개선|정책연구">
+            </article>
+            <article class="review review--flow">
             <p class="review__text">장애에 대해 더 이해가 되었다면서 앞으로 장애인을 대상으로 하는 보건 정책 연구 수립에 큰 도움이 되겠습니다. 좋은 강의를 통해 신규 입사자분들에게 유의미한 시간을 제공해주셔서 다시 한번 너무 감사합니다, 강사님^^</p>
             <p class="review__author">한국보건의료연구원 교육담당자</p>
             <p class="review__tags"><span>#공공기관</span><span>#장애인식개선</span><span>#정책연구</span></p>
-          </article>
-          <article class="review" data-tags="포럼|감동후기|자기성찰">
+            </article>
+          </div>
+          <div class="rv-flow__group" aria-hidden="true">
+            <article class="review review--flow">
+            <p class="review__text">강연이 너무 퀄리티가 좋아 감동적이었다고 생각합니다. 강의 비용 대비 강연 내용의 깊이와 감동이 훨씬 컸습니다. 이런 명강연을 들을 수 있어 매우 뜻깊은 시간이었습니다. 앞으로도 이런 강연이 지속되길 바랍니다.</p>
+            <p class="review__author">국방부 교육담당자</p>
+            <p class="review__tags"><span>#공공기관</span><span>#교육</span><span>#리더십</span></p>
+            </article>
+            <article class="review review--flow">
+            <p class="review__text">2024.5.24(금) 행안부 지방자치인재개발원 고위정책과정~ 명강연 감사드립니다~ 😊👍👏✌️ 늘 건행하시길요 🍀🍀🍀</p>
+            <p class="review__author">행안부 지방자치인재개발원 관계자</p>
+            <p class="review__tags"><span>#공공기관</span><span>#정책과정</span><span>#고위과정</span></p>
+            </article>
+            <article class="review review--flow">
+            <p class="review__text">어제 저의 찌그러진 한 부분이 퍼졌답니다. 장애는 그렇게 우리의 시각을 비추는 존재들이더군요. 감사했고, 여태 알고 있던 편견의 껍질들이 우르르 떨어져나가는 소리에 가슴 벅찼습니다!</p>
+            <p class="review__author">북포럼 톡스 후기 (1)</p>
+            <p class="review__tags"><span>#포럼</span><span>#장애인식개선</span><span>#감동후기</span></p>
+            </article>
+            <article class="review review--flow">
+            <p class="review__text">좋은 강의를 해 주셔서 제가 감사드립니다. 연수생들이 강의에 깊은 감동을 받았습니다.</p>
+            <p class="review__author">충남인재개발원 관계자</p>
+            <p class="review__tags"><span>#공공기관</span><span>#연수</span><span>#감동후기</span></p>
+            </article>
+            <article class="review review--flow">
+            <p class="review__text">오늘 강의를 통해 직원들이 정말 많은 것을 배웠습니다. 반응도 너무 좋았고, 강의 내용 또한 유익하고 흥미로웠다는 피드백이 이어졌습니다. 강사님의 명강의 덕분에 모두에게 의미 있는 시간이 되었습니다. 정말 감사드립니다!</p>
+            <p class="review__author">수원교육지원청 담당자</p>
+            <p class="review__tags"><span>#교육기관</span><span>#직원교육</span><span>#피드백</span></p>
+            </article>
+            <article class="review review--flow">
+            <p class="review__text">제 삶을 진지하게 되돌아보게 되었고, 글로는 표현할 수 없는 정말 큰 감동을 느꼈습니다. 이런 좋은 강연을 해주셔서 진심으로 고맙습니다.</p>
+            <p class="review__author">북포럼 톡스 후기 (2)</p>
+            <p class="review__tags"><span>#포럼</span><span>#감동후기</span><span>#자기성찰</span></p>
+            </article>
+            <article class="review review--flow">
+            <p class="review__text">오늘 서울고검에서 강연해주신 것을 보고 너무 감동받고 감사해서 마음 전하고 싶어 연락드렸습니다. 마음에 남는 좋은 강연 말씀해주셔서 정말 감사합니다.</p>
+            <p class="review__author">서울고등검찰청 관계자</p>
+            <p class="review__tags"><span>#공공기관</span><span>#법조계</span><span>#감동후기</span></p>
+            </article>
+            <article class="review review--flow">
+            <p class="review__text">장애에 대해 더 이해가 되었다면서 앞으로 장애인을 대상으로 하는 보건 정책 연구 수립에 큰 도움이 되겠습니다. 좋은 강의를 통해 신규 입사자분들에게 유의미한 시간을 제공해주셔서 다시 한번 너무 감사합니다, 강사님^^</p>
+            <p class="review__author">한국보건의료연구원 교육담당자</p>
+            <p class="review__tags"><span>#공공기관</span><span>#장애인식개선</span><span>#정책연구</span></p>
+            </article>
+          </div>
+        </div>
+      </div>
+      <div class="rv-flow__row">
+        <div class="rv-flow__track rv-flow__track--reverse">
+          <div class="rv-flow__group">
+            <article class="review review--flow">
             <p class="review__text">혼자 간직하고 행동으로 표현하려다 고백드립니다~^^ 너무도 훌륭한 감동을 주셨습니다. 오랜만에 눈에서 뜨거운 액체가 몇 cc 흘러내렸습니다.</p>
             <p class="review__author">북포럼 톡스 후기 (3)</p>
             <p class="review__tags"><span>#포럼</span><span>#감동후기</span><span>#자기성찰</span></p>
-          </article>
-          <article class="review" data-tags="대학교|교육|정기강연">
+            </article>
+            <article class="review review--flow">
             <p class="review__text">오늘 명강의 감사합니다. 내년에 또 봬요.</p>
             <p class="review__author">가톨릭대학교 교육담당자</p>
             <p class="review__tags"><span>#대학교</span><span>#교육</span><span>#정기강연</span></p>
-          </article>
-          <article class="review" data-tags="대학교|특강|장애인식개선">
+            </article>
+            <article class="review review--flow">
             <p class="review__text">녹화하여 재학생들에게 보여주고 싶을 정도로 완벽한 특강이었습니다. '장애는 몸이 아니라 환경에 있다'는 말이 가장 와닿았습니다. 장애인을 위한 환경을 만들기 위해 더욱 노력하겠습니다.</p>
             <p class="review__author">성신여대 특강 강연 후기</p>
             <p class="review__tags"><span>#대학교</span><span>#특강</span><span>#장애인식개선</span></p>
-          </article>
-          <article class="review" data-tags="학교|장애인식개선|감동후기">
+            </article>
+            <article class="review review--flow">
             <p class="review__text">저도 오랜만에 따뜻한 사람을 만나 감동이었습니다. 함께 감사한 시간을 갖게 된 것만으로도 큰 선물의 하루였어요.</p>
             <p class="review__author">고척고등학교 장애인식 강연</p>
             <p class="review__tags"><span>#학교</span><span>#장애인식개선</span><span>#감동후기</span></p>
-          </article>
-          <article class="review" data-tags="학교|특수교육|교사피드백">
+            </article>
+            <article class="review review--flow">
             <p class="review__text">선생님 안녕하세요, 신능초 특수교사입니다. 이번에도 와주셔서 너무 감사드립니다. 선생님들도 엄청 좋다고 하셨어요. 아이들 집중하는 모습도 너무 예쁘네요^^</p>
             <p class="review__author">신능초등학교 특수교사</p>
             <p class="review__tags"><span>#학교</span><span>#특수교육</span><span>#교사피드백</span></p>
-          </article>
-          <article class="review" data-tags="학교|교육|피드백">
+            </article>
+            <article class="review review--flow">
             <p class="review__text">강사님~ 덕풍중학교입니다. 오늘 고생 많으셨어요. 재미있고 유익한 강의 감사합니다.</p>
             <p class="review__author">덕풍중학교</p>
             <p class="review__tags"><span>#학교</span><span>#교육</span><span>#피드백</span></p>
-          </article>
-          <article class="review" data-tags="평생교육|장애인교육|피드백">
+            </article>
+            <article class="review review--flow">
             <p class="review__text">노선영 강사님의 강연이 재미있었고 유익했습니다. 유익한 시간이었습니다. 노선영 선생님 짱~</p>
             <p class="review__author">장애인 평생교육 관계자</p>
             <p class="review__tags"><span>#평생교육</span><span>#장애인교육</span><span>#피드백</span></p>
-          </article>
-          <article class="review" data-tags="특강|영어교육|장애인교육">
+            </article>
+            <article class="review review--flow">
             <p class="review__text">영어를 배우는 데 장애가 더 이상 걸림돌이 되지 않는다는 점을 깨달았습니다. 특히 강사님의 경험담은 제가 영어를 도전해볼 용기를 얻는 데 큰 힘이 되었습니다.</p>
             <p class="review__author">킥오프 특강: 농인 대상 영어교육 프로그램 수강생</p>
             <p class="review__tags"><span>#특강</span><span>#영어교육</span><span>#장애인교육</span></p>
-          </article>
+            </article>
+          </div>
+          <div class="rv-flow__group" aria-hidden="true">
+            <article class="review review--flow">
+            <p class="review__text">혼자 간직하고 행동으로 표현하려다 고백드립니다~^^ 너무도 훌륭한 감동을 주셨습니다. 오랜만에 눈에서 뜨거운 액체가 몇 cc 흘러내렸습니다.</p>
+            <p class="review__author">북포럼 톡스 후기 (3)</p>
+            <p class="review__tags"><span>#포럼</span><span>#감동후기</span><span>#자기성찰</span></p>
+            </article>
+            <article class="review review--flow">
+            <p class="review__text">오늘 명강의 감사합니다. 내년에 또 봬요.</p>
+            <p class="review__author">가톨릭대학교 교육담당자</p>
+            <p class="review__tags"><span>#대학교</span><span>#교육</span><span>#정기강연</span></p>
+            </article>
+            <article class="review review--flow">
+            <p class="review__text">녹화하여 재학생들에게 보여주고 싶을 정도로 완벽한 특강이었습니다. '장애는 몸이 아니라 환경에 있다'는 말이 가장 와닿았습니다. 장애인을 위한 환경을 만들기 위해 더욱 노력하겠습니다.</p>
+            <p class="review__author">성신여대 특강 강연 후기</p>
+            <p class="review__tags"><span>#대학교</span><span>#특강</span><span>#장애인식개선</span></p>
+            </article>
+            <article class="review review--flow">
+            <p class="review__text">저도 오랜만에 따뜻한 사람을 만나 감동이었습니다. 함께 감사한 시간을 갖게 된 것만으로도 큰 선물의 하루였어요.</p>
+            <p class="review__author">고척고등학교 장애인식 강연</p>
+            <p class="review__tags"><span>#학교</span><span>#장애인식개선</span><span>#감동후기</span></p>
+            </article>
+            <article class="review review--flow">
+            <p class="review__text">선생님 안녕하세요, 신능초 특수교사입니다. 이번에도 와주셔서 너무 감사드립니다. 선생님들도 엄청 좋다고 하셨어요. 아이들 집중하는 모습도 너무 예쁘네요^^</p>
+            <p class="review__author">신능초등학교 특수교사</p>
+            <p class="review__tags"><span>#학교</span><span>#특수교육</span><span>#교사피드백</span></p>
+            </article>
+            <article class="review review--flow">
+            <p class="review__text">강사님~ 덕풍중학교입니다. 오늘 고생 많으셨어요. 재미있고 유익한 강의 감사합니다.</p>
+            <p class="review__author">덕풍중학교</p>
+            <p class="review__tags"><span>#학교</span><span>#교육</span><span>#피드백</span></p>
+            </article>
+            <article class="review review--flow">
+            <p class="review__text">노선영 강사님의 강연이 재미있었고 유익했습니다. 유익한 시간이었습니다. 노선영 선생님 짱~</p>
+            <p class="review__author">장애인 평생교육 관계자</p>
+            <p class="review__tags"><span>#평생교육</span><span>#장애인교육</span><span>#피드백</span></p>
+            </article>
+            <article class="review review--flow">
+            <p class="review__text">영어를 배우는 데 장애가 더 이상 걸림돌이 되지 않는다는 점을 깨달았습니다. 특히 강사님의 경험담은 제가 영어를 도전해볼 용기를 얻는 데 큰 힘이 되었습니다.</p>
+            <p class="review__author">킥오프 특강: 농인 대상 영어교육 프로그램 수강생</p>
+            <p class="review__tags"><span>#특강</span><span>#영어교육</span><span>#장애인교육</span></p>
+            </article>
+          </div>
         </div>
       </div>
-      <div class="review-nav">
-        <button class="js-review-prev" aria-label="이전 후기">&#10094;</button>
-        <button class="js-review-next" aria-label="다음 후기">&#10095;</button>
-      </div>
+    </div>
+    <div class="wrap">
+      <p class="reviews__more"><a href="press.html">후기 전체 보기 →</a></p>
     </div>
   </section>
 
@@ -577,6 +642,28 @@
           <img src="assets/img/6f549a4c3738a.png" alt="에이유디 사회적협동조합" loading="lazy">
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== ⑤ 최신 글 ===== -->
+  <section class="blog-latest" id="blog" aria-labelledby="blogTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title" id="blogTitle">최신 글</h2>
+        </div>
+        <a class="btn btn--outline" href="https://blog.naver.com/sunedukr" target="_blank" rel="noopener">소식 전체 보기 →</a>
+      </div>
+      <div class="blog-grid" data-blog-grid data-blog-limit="4">
+        <a class="blog-card" href="https://blog.naver.com/sunedukr/224509891071" target="_blank" rel="noopener"><div class="blog-card__thumb"><img src="https://blogthumb.pstatic.net/MjAyNjEyMDlfMjQ5/MDAxNzk2NzkzNDQ1MTg0.a2TxxcY-nZN2V2FTMsKz-I8oe-NKc0C2QVnMJzFyqU4g.hKPMAAVEDRz2uU4T0zJN9PKXSqAw7BVoiIkM1aXsVaYg.PNG/thumbnail-italy-1-grandma-flag.png?type=s3" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;noimg&quot;>N</div>'"></div><div class="blog-card__body"><span class="blog-card__cat">배리어프리 세계여행</span><h3 class="blog-card__title">에스프레소와 수어로 마음을 나눈 날, 이탈리아 농인 할머니의 부엌</h3><p class="blog-card__desc">지난 여름, 두 달 동안 유럽을 한 바퀴 돌았어요. 그 여행에서 지금도 가장 자주 떠오르는 장면은 유명한 성당도, 미술관도 아니에요. 베네치아에서 멀지 않은 조용한 동네, 어느 할머니의 부엌이거든요. 여행을 다니며 K-할머니만 있는 게 아니라는 걸 알았어요. 이탈리아에도 손재주가 좋고, 손수 밥을 차려…</p><span class="blog-card__date">2026.12.9</span></div></a>
+        <a class="blog-card" href="https://blog.naver.com/sunedukr/224508404168" target="_blank" rel="noopener"><div class="blog-card__thumb"><img src="https://blogthumb.pstatic.net/MjAyNjEyMDhfMjMz/MDAxNzk2Njk4OTk5NjU2.lR2cwU9Ft_jHh3JBBukOyKhHJIghHm6gLQOG94Sq9mIg.WXJdRA9OtWIWZM0fiHZYB8NWtIDMvFHPMcv44w2kQucg.PNG/thumbnail-ny-p3-v8.png?type=s3" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;noimg&quot;>N</div>'"></div><div class="blog-card__body"><span class="blog-card__cat">배리어프리 세계여행</span><h3 class="blog-card__title">뉴욕 식당에서 미국 청각장애인 앱 P3 직접 써본 후기 (손말이음센터 vs AI 전화 비서 비교)</h3><p class="blog-card__desc">뉴욕 식당에서 바로 꺼내 쓴 수어통역 앱, P3 Mobile 뉴욕에서 한식당에 갔을 때, 지인이 P3 Mobile(Purple Communications) 앱을 켜자 통역사가 바로 연결돼 식당과의 통화를 도와주더라구요! 한국거랑 비교해서 어떤게 다르고 같은지 기록해보고자 합니다 :) 이 앱은 미국 연방통…</p><span class="blog-card__date">2026.12.8</span></div></a>
+        <a class="blog-card" href="https://blog.naver.com/sunedukr/224504001659" target="_blank" rel="noopener"><div class="blog-card__thumb"><img src="https://blogthumb.pstatic.net/MjAyNjEyMDJfNjQg/MDAxNzk2MTgxNjk3NzM0.IYDVRaPzbKqcmzBTIbfnTrfOvwoQ7uyjLvQ8BwxSIP0g.WHkMPuOwFT2UOPsynBBhC098UkfpPYnZAWnQmUx1KHwg.JPEG/photo_7.jpg?type=s3" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;noimg&quot;>N</div>'"></div><div class="blog-card__body"><span class="blog-card__cat">배리어프리 세계여행</span><h3 class="blog-card__title">영국 통합교육 초등학교 직접 가보니, 전교생이 수어를 배우는 이유 (James Wolfe School in UK)</h3><p class="blog-card__desc">런던 남동쪽 그리니치(Greenwich)에는 청인 아이와 농인 아이가 함께 배우고, 전교생이 수어를 익히는 초등학교가 있어요. 바로 1954년에 문을 연 제임스 울프 초등학교 및 농아동 센터(James Wolfe Primary School and Centre for Deaf Children)예요. 이 학…</p><span class="blog-card__date">2026.12.4</span></div></a>
+        <a class="blog-card" href="https://blog.naver.com/sunedukr/224502954377" target="_blank" rel="noopener"><div class="blog-card__thumb"><img src="https://blogthumb.pstatic.net/MjAyNjEyMDFfMzcg/MDAxNzk2MTA0MTc4NTIx.wUeVrM4h05U7DvnDiXJg7fs7RocO9VkCFqesDvdt1dsg.U44sCYpWcc7LMQe0jYeSntKicI3mDSsyl-vnkH2I9xUg.PNG/thumbnail-norway-series2-signo.png?type=s3" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;noimg&quot;>N</div>'"></div><div class="blog-card__body"><span class="blog-card__cat">배리어프리 세계여행</span><h3 class="blog-card__title">노르웨이 올(Ål) 농인 돌봄·연수 센터 방문기｜수어로 소통하는 노후, 한국엔 왜 없을까?</h3><p class="blog-card__desc">지난 편에서는 오슬로 농아인협회(NDF) 이야기를 나눴어요. 이번 편에서는 그 여정에서 만난 또 하나의 공간, 노르웨이 올(Ål) 농인 돌봄·연수 센터(Ål folkehøyskole og kurssenter for døve)와 노르웨이의 수어 돌봄 이야기를 들려드릴게요. 노르웨이에는 하루의 시작부터 잠자…</p><span class="blog-card__date">2026.12.3</span></div></a>
+        </div>
+      <div class="blog-latest__foot">
+        <a class="btn btn--blue" href="https://blog.naver.com/sunedukr" target="_blank" rel="noopener">새 글 더 보기</a>
+      </div>
+      <p class="updated" data-blog-updated>최신 글 자동 반영 · 기준 2026.12.9</p>
     </div>
   </section>
 
@@ -787,7 +874,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-sns">
-      <a href="https://blog.naver.com/sunedukr" target="_blank" rel="noopener" aria-label="네이버 블로그">
+      <a href="https://blog.naver.com/sunedukr" target="_blank" rel="noopener" aria-label="네이버">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h5.2l5.1 7.4V4H20v16h-5.2l-5.1-7.4V20H4z"/></svg>
       </a>
       <a href="https://www.facebook.com/sunyoung87" target="_blank" rel="noopener" aria-label="페이스북">
@@ -801,7 +888,7 @@
       <a href="#about">소개</a>
       <a href="#programs">프로그램</a>
       <a href="#reviews">후기</a>
-      <a href="news.html">소식</a>
+      <a href="#blog">소식</a>
       <a href="#request">교육의뢰</a>
       <a href="books.html">저서출간</a>
       <a href="faq.html">자주 묻는 질문</a>
@@ -826,7 +913,7 @@
   <a class="float-btn float-btn--ask" href="request.html" aria-label="강연 문의">
     <img src="assets/img/649c56aba3814.png" alt="" style="width:100%;height:100%;border-radius:50%">
   </a>
-  <a class="float-btn float-btn--blog" href="https://blog.naver.com/sunedukr" target="_blank" rel="noopener" aria-label="네이버 블로그">blog</a>
+  <a class="float-btn float-btn--blog" href="https://blog.naver.com/sunedukr" target="_blank" rel="noopener" aria-label="새 소식">소식</a>
   <button class="float-btn float-btn--top js-top" aria-label="맨 위로">↑</button>
 </div>
 
@@ -848,7 +935,8 @@ window.SITE_SEARCH_INDEX = [
   { u: "services.html", t: "교육서비스 소개", d: "교육서비스", k: "장애인식개선교육 프로그램 대상별 공공기관 기업 학교 대학 장애인 부모 강연 시간 40분 60분 120분 과정" },
   { u: "programs.html", t: "프로그램 내용", d: "교육서비스", k: "프로그램 커리큘럼 킥오프특강 농인의 영어교육 감각다양성 진로 리더십 특강" },
   { u: "gallery.html", t: "강의 활동 사진", d: "교육서비스", k: "사진 갤러리 강연 현장" },
-  { u: "news.html", t: "소식", d: "소식", k: "블로그 최신 글 카카오톡 채널 업데이트 게시판" },
+  { u: "index.html#blog", t: "최신 글", d: "메인", k: "최신 글 새 소식 포스팅" },
+  { u: "news.html", t: "소식", d: "소식", k: "최신 글 카카오톡 채널 업데이트 게시판" },
   { u: "ask.html", t: "작가에게 물어보기", d: "소식", k: "문의 질문 인터뷰 원고 협업 제안" },
   { u: "faq.html", t: "자주 묻는 질문", d: "소식", k: "FAQ 교육비 예약 지역 출장 온라인 준비사항 일정 변경 환불 설득 자료 견적" },
   { u: "press.html", t: "언론보도 및 후기", d: "소식", k: "후기 인터뷰 언론 보도 KBS 에스24 아시아경제 여성신문 감동 만족도" },

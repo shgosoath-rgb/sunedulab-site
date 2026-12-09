@@ -25,7 +25,7 @@ PAGES = [
     ("services.html", "교육서비스 소개 | 노선영교육연구소", "공공기관·학교·기업·장애인 당사자·부모 대상 장애인식개선교육과 맞춤 프로그램, 교육 시간, 강연 과정 안내.", "service", "services.html", None),
     ("programs.html", "프로그램 내용 | 노선영교육연구소", "킥오프특강, 농인의 영어교육 등 현재 운영 중인 교육 프로그램과 자주 요청받는 주제.", "service", "programs.html", None),
     ("gallery.html", "강의 활동 사진 | 노선영교육연구소", "전국 기관에서 진행한 장애인식개선교육·강연 현장 사진.", "service", "gallery.html", None),
-    ("news.html", "소식 | 노선영교육연구소", "네이버 블로그 최신 글과 카카오톡 채널 소식, 게시판 안내.", "news", "news.html", None),
+    ("news.html", "소식 | 노선영교육연구소", "최신 글과 카카오톡 채널 소식, 게시판 안내.", "news", "news.html", None),
     ("ask.html", "작가에게 물어보기 | 노선영교육연구소", "작가 노선영에게 강연·책·인터뷰·연구 관련 질문을 남기는 방법 안내.", "news", "ask.html", None),
     ("faq.html", "자주 묻는 질문 | 노선영교육연구소", "맞춤 구성, 지역, 준비사항, 온라인 교육, 일정 변경, 예약 시기, 교육비, 설득 자료 등 9가지 질문과 답변.", "news", "faq.html", None),
     ("press.html", "언론보도 및 후기 | 노선영교육연구소", "KBS·에스24·아시아경제·여성신문 등 언론보도와 교육 현장 후기 3,000+.", "news", "press.html", None),
@@ -37,7 +37,7 @@ PAGES = [
 NAV_MARK = {
     "about": 'href="about.html">ABOUT',
     "service": 'href="services.html">교육서비스 소개',
-    "news": 'href="news.html">소식',
+    "news": 'href="index.html#blog">소식',
     "request": 'href="request.html">교육의뢰',
 }
 
@@ -78,7 +78,7 @@ def render_news_blog():
     html = re.sub(r'(<div class="blog-grid" data-blog-grid>)(.*?)(</div>\s*\n\s*<p class="updated")',
                   lambda m: m.group(1) + block + m.group(3), html, flags=re.S)
     html = re.sub(r'(<p class="updated" data-blog-updated[^>]*>).*?(</p>)',
-                  lambda m: m.group(1) + "네이버 블로그(sunedukr) 최신 글 자동 반영 · 기준 " + fmt(data.get("updated")) + m.group(2),
+                  lambda m: m.group(1) + "최신 글 자동 반영 · 기준 " + fmt(data.get("updated")) + m.group(2),
                   html, flags=re.S, count=1)
     open(np_, "w", encoding="utf-8").write(html)
 
@@ -117,7 +117,7 @@ def main():
                       '<meta property="og:url" content="' + canon + '">', html, count=1)
 
         # 원페이지 앵커(#about 등)는 하위 페이지에서는 메인으로 이동하도록 절대 링크로 바꾼다
-        html = re.sub(r'href="#(about|programs|reviews|request)"',
+        html = re.sub(r'href="#(about|programs|reviews|request|blog)"',
                       r'href="index.html#\1"', html)
 
         # 현재 메뉴 강조
@@ -129,7 +129,7 @@ def main():
             f.write(html)
         made.append(fname)
 
-    # news.html 은 블로그 카드도 정적 렌더
+    # news.html 은 최신 글 카드도 정적 렌더
     render_news_blog()
     print("생성:", ", ".join(made))
     return 0

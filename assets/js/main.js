@@ -108,69 +108,34 @@
     input.addEventListener("input", function () { render(input.value); });
   })();
 
-  /* ---------------- 후기 필터 + 슬라이더 ---------------- */
-  (function reviews() {
-    var root = document.querySelector(".reviews");
-    if (!root) return;
-    var track = root.querySelector(".review-track");
-    var cards = [].slice.call(root.querySelectorAll(".review"));
-    if (!track || !cards.length) return;
-    var filters = [].slice.call(root.querySelectorAll(".tag-filters button"));
-    var prev = root.querySelector(".js-review-prev");
-    var next = root.querySelector(".js-review-next");
-    var index = 0;
-    var visible = cards;
+  /* ---------------- 후기 가로 흐름(마키) ---------------- */
+  (function reviewFlow() {
+    var flows = [].slice.call(document.querySelectorAll(".rv-flow"));
+    if (!flows.length) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    function perView() {
-      if (window.innerWidth <= 640) return 1;
-      if (window.innerWidth <= 1180) return 2;
-      return 3;
-    }
-    function maxIndex() { return Math.max(0, visible.length - perView()); }
-
-    function layout() {
-      var pv = perView();
-      cards.forEach(function (c) { c.style.display = "none"; });
-      visible.forEach(function (c) { c.style.display = "flex"; });
-      if (visible.length < pv) {
-        // 카드 수가 적을 때는 빈 공간을 채우지 않고 그대로 표시
-      }
-      if (index > maxIndex()) index = maxIndex();
-      var cardW = visible.length ? visible[0].getBoundingClientRect().width : 0;
-      track.style.transform = "translateX(" + (-index * (cardW + 24)) + "px)";
-      if (prev) prev.disabled = index <= 0;
-      if (next) next.disabled = index >= maxIndex();
-    }
-
-    function filter(tag) {
-      visible = tag === "전체보기" ? cards : cards.filter(function (c) {
-        return (c.dataset.tags || "").split("|").indexOf(tag) !== -1;
+    flows.forEach(function (flow) {
+      // 터치 기기: 한 번 누르면 멈추고, 다시 누르면 이어서 흐른다.
+      flow.addEventListener("click", function () {
+        if (reduce && reduce.matches) return;
+        flow.classList.toggle("is-paused");
       });
-      index = 0;
-      if (!visible.length) {
-        track.innerHTML = '<p class="review-empty">해당 태그의 후기가 아직 없습니다.</p>';
-        if (prev) prev.disabled = true;
-        if (next) next.disabled = true;
-        return;
-      }
-      if (!track.querySelector(".review")) {
-        track.innerHTML = "";
-        cards.forEach(function (c) { track.appendChild(c); });
-      }
-      layout();
-    }
-
-    filters.forEach(function (b) {
-      b.addEventListener("click", function () {
-        filters.forEach(function (x) { x.classList.remove("is-active"); });
-        b.classList.add("is-active");
-        filter(b.dataset.tag || b.textContent.trim());
+      flow.addEventListener("keydown", function (e) {
+        if (e.key === " " || e.key === "Enter") {
+          e.preventDefault();
+          flow.classList.toggle("is-paused");
+        }
       });
+      // 화면 밖에 있을 때는 애니메이션을 세워 둔다.
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            flow.classList.toggle("is-offscreen", !en.isIntersecting);
+          });
+        }, { threshold: 0 });
+        io.observe(flow);
+      }
     });
-    if (prev) prev.addEventListener("click", function () { index = Math.max(0, index - 1); layout(); });
-    if (next) next.addEventListener("click", function () { index = Math.min(maxIndex(), index + 1); layout(); });
-    window.addEventListener("resize", layout);
-    layout();
   })();
 
   /* ---------------- 클라이언트 로고 슬라이더 ---------------- */
