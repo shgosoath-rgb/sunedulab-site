@@ -915,6 +915,9 @@ section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px)
   grid-template-columns: 1fr 1fr;
   justify-items: center;
   pointer-events: none;
+  /* '함께'가 -4deg 기울어 있어도 두 점은 같은 수평선에 놓이도록 회전을 상쇄한다 */
+  transform: rotate(4deg);
+  transform-origin: 50% 50%;
 }
 .about-quote__dots i {
   display: block;
@@ -957,33 +960,27 @@ html[lang="en"] .about-quote::after {
 @media (max-width: 640px) {
   .about-quote__bfly { top: -1.46em; left: calc(100% - 0.28em); width: 1.14em; }
 }
-/* 인용구 모션 (2026-12-10) — '함께' 아래 브랜딩 2색 형광펜이 좌→우로 그어지고, 나비가 둥실 날갯짓한다 */
-.about-quote__hand::after {
-  content: "";
-  position: absolute;
-  left: 0.02em;
-  right: 0.34em;
-  bottom: 0.10em;
-  height: 0.35em;
-  border-radius: 0.18em;
-  background: linear-gradient(90deg,
-      rgba(121, 155, 242, 0.52) 0%,
-      rgba(150, 172, 236, 0.47) 44%,
-      rgba(255, 241, 118, 0.50) 100%);
-  transform: scaleX(1);
-  transform-origin: 0% 60%;
-  pointer-events: none;
-  mix-blend-mode: multiply;
+/* 인용구 모션 (2026-12-10) — 리드문 핵심 단어에 브랜딩 2색 형광펜이 좌→우로 그어지고, 나비가 둥실 날갯짓한다 */
+.about-lead .hl {
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0 46%, var(--hl) 46% 100%);
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 100% 100%;
+  padding: 0 0.06em;
+  border-radius: 0.08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: none;
 }
+.about-lead .hl--yellow { --hl: rgba(255, 241, 118, 0.62); }
+.about-lead .hl--blue { --hl: rgba(121, 155, 242, 0.46); }
 /* JS가 .rv를 붙인 경우: 화면에 들어오기 전에는 아직 그어지지 않은 상태로 둔다 */
-.rv .about-quote__hand::after { transform: scaleX(0); }
-.rv.is-in .about-quote__hand::after {
-  animation: quote-marker 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
-}
-@keyframes quote-marker {
-  from { transform: scaleX(0); }
-  70%  { transform: scaleX(1.012); }
-  to   { transform: scaleX(1); }
+.rv .about-lead .hl { background-size: 0% 100%; }
+.rv.is-in .about-lead .hl { animation: hl-sweep 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both; }
+.rv.is-in .about-lead .hl--blue { animation-delay: 0.82s; }
+@keyframes hl-sweep {
+  from { background-size: 0% 100%; }
+  to   { background-size: 100% 100%; }
 }
 /* 수채화 나비 — 실제 나비처럼 살짝 떠오르며 날갯짓 */
 .about-quote__bfly {
@@ -1343,7 +1340,7 @@ html.qa-js .qa.is-open .qa__a { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
   .rv, .rv--fade { opacity: 1 !important; translate: none !important; animation: none !important; }
-  .about-quote__hand::after { transform: scaleX(1) !important; animation: none !important; }
+  .rv .about-lead .hl, .about-lead .hl { background-size: 100% 100% !important; animation: none !important; }
   .about-quote__bfly, html[lang="en"] .about-quote::after { animation: none !important; }
   .stat::after { display: none; }
   html.qa-js .qa__a { transition: none; }
