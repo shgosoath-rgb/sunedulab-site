@@ -380,8 +380,8 @@ figure { margin: 0; }
   mask-image: linear-gradient(90deg, transparent, #000 64px, #000 calc(100% - 64px), transparent);
 }
 .rv-flow__row + .rv-flow__row { margin-top: 10px; }
-.rv-flow__track { display: flex; width: max-content; animation: rv-flow 70s linear infinite; }
-.rv-flow__track--reverse { animation-direction: reverse; animation-duration: 84s; }
+.rv-flow__track { display: flex; width: max-content; animation: rv-flow 42s linear infinite; }
+.rv-flow__track--reverse { animation-direction: reverse; animation-duration: 50s; }
 .rv-flow:hover .rv-flow__track,
 .rv-flow:focus-within .rv-flow__track,
 .rv-flow.is-paused .rv-flow__track,
