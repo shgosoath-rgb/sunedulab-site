@@ -830,14 +830,42 @@ section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px)
 .about-career { margin-top: 24px; }.about-career li { font-size: 15px; color: #333; line-height: 1.7; }
 .cert-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 .cert-row li { font-size: 12.5px; font-weight: 600; color: #3f528f; background: var(--blue-pale); border-radius: 20px; padding: 7px 13px; }
+/* 소개 — 전문성 3단 카드 (흰 카드 + 그레이 엠블럼 워터마크) */
 .about-badges {
-  margin-top: 56px; padding: 40px 26px; border-radius: 20px;
-  background: linear-gradient(115deg, #4b3a86 0%, #33265f 55%, #241a4d 100%);
+  margin-top: 52px; padding: 14px; border-radius: 20px;
+  background: #f8fafc; border: 1px solid #edf1f6;
 }
-.about-badges__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 780px; margin: 0 auto; }
-.about-badges__grid img { width: 100%; max-width: 190px; margin: 0 auto; }
+.about-badges__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .badges__grid--inline { grid-template-columns: repeat(6, 1fr); gap: 6px; }
-.about-badges .badge-item { min-height: 168px; padding: 20px 2px; }
+.about-badge {
+  position: relative; overflow: hidden; display: flex; flex-direction: column;
+  min-height: 150px; padding: 24px 26px 22px;
+  background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 10px 28px -22px rgba(15, 23, 42, 0.22);
+  transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s;
+}
+.about-badge:hover {
+  transform: translateY(-3px); border-color: #cbd5e1;
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.04), 0 16px 32px -20px rgba(15, 23, 42, 0.24);
+}
+.about-badge__no {
+  position: relative; z-index: 1; font-size: 11.5px; font-weight: 800;
+  letter-spacing: 0.1em; color: var(--blue); font-variant-numeric: tabular-nums;
+}
+.about-badge__wm {
+  position: absolute; right: -24px; bottom: -44px; width: 182px; height: 182px;
+  color: #0f172a; opacity: 0.07; pointer-events: none;
+}
+.about-badge__wm svg { display: block; width: 100%; height: 100%; }
+.about-badge__title {
+  position: relative; z-index: 1; margin-top: auto; padding-top: 18px;
+  font-size: 20px; font-weight: 800; color: #1e293b;
+  letter-spacing: -0.02em; line-height: 1.35;
+}
+.about-badge__sub {
+  position: relative; z-index: 1; margin-top: 6px;
+  font-size: 13.5px; font-weight: 500; color: #64748b; line-height: 1.55;
+}
 
 /* 프로그램 */
 .program-grid { margin-top: 40px; }
@@ -888,7 +916,8 @@ section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px)
 
 @media (max-width: 1180px) {
   .about-grid { grid-template-columns: 1fr; gap: 36px; }
-  .about-badges__grid { gap: 18px; }
+  .about-badges__grid { gap: 12px; }
+  .about-badge { padding: 22px 22px 20px; }
   .about-photo img { max-width: 520px; }
   .badges__grid--inline { grid-template-columns: repeat(3, 1fr); row-gap: 10px; }
   .request-grid { grid-template-columns: 1fr; }
@@ -897,13 +926,20 @@ section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px)
 @media (max-width: 900px) {
   .format-grid { grid-template-columns: 1fr; }
   .talk-row { grid-template-columns: 1fr; }
-  .about-badges { padding: 18px 10px; }
-  .about-badges .badge-item { min-height: 132px; }
+  .about-badges { padding: 10px; }
+  .about-badge { min-height: 0; padding: 20px 20px 18px; }
+  .about-badge__wm { width: 148px; height: 148px; right: -32px; bottom: -44px; opacity: 0.06; }
   .about-body .about-quote { font-size: 20px; line-height: 1.6; }
 }
 @media (max-width: 640px) {
   .hero__actions .btn-hero { padding: 12px 26px; font-size: 15px; }
   .about-body h3 { font-size: 20px; }
+  .about-badges { margin-top: 36px; padding: 8px; border-radius: 16px; }
+  .about-badges__grid { grid-template-columns: 1fr; gap: 8px; }
+  .about-badge { padding: 16px 18px 15px; border-radius: 12px; }
+  .about-badge__title { padding-top: 10px; font-size: 17px; }
+  .about-badge__sub { margin-top: 3px; font-size: 13px; }
+  .about-badge__wm { width: 124px; height: 124px; right: -24px; bottom: -34px; }
   .about-body .about-quote { font-size: 21px; line-height: 1.6; }
   .about-quote__hand { font-size: 1.4em; -webkit-text-stroke: 0.01em currentColor; vertical-align: -0.08em; }
   .badges__grid--inline { grid-template-columns: repeat(2, 1fr); }
@@ -917,7 +953,7 @@ section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px)
   .hero__slide::after {
     background: linear-gradient(180deg, rgba(8, 10, 20, 0.55) 0%, rgba(8, 10, 20, 0.74) 48%, rgba(8, 10, 20, 0.9) 100%);
   }
-  .about-badges__grid img { max-width: 150px; }
+
 }
 @media (max-width: 640px) {
   .float-stack { right: 10px; bottom: 14px; gap: 8px; }
