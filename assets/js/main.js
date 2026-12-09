@@ -221,7 +221,7 @@
     }
     function card(post) {
       var cat = post.category || "";
-      if (cat && window.SunEduI18N) cat = window.SunEduI18N.category(cat);
+      if (cat && isEN() && window.SunEduI18N) cat = window.SunEduI18N.category(cat);
       var thumb = post.thumbnail
         ? '<img src="' + post.thumbnail + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML=\'<div class=&quot;noimg&quot;>N</div>\'">'
         : '<div class="noimg">N</div>';
