@@ -962,7 +962,7 @@ html[lang="en"] .about-quote::after {
 }
 /* 인용구 모션 (2026-12-10) — 리드문 핵심 단어에 브랜딩 2색 형광펜이 좌→우로 그어지고, 나비가 둥실 날갯짓한다 */
 .about-lead .hl {
-  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0 46%, var(--hl) 46% 100%);
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0 34%, var(--hl) 34% 100%);
   background-repeat: no-repeat;
   background-position: left center;
   background-size: 100% 100%;
@@ -973,7 +973,7 @@ html[lang="en"] .about-quote::after {
   transition: none;
 }
 .about-lead .hl--yellow { --hl: rgba(255, 241, 118, 0.62); }
-.about-lead .hl--blue { --hl: rgba(121, 155, 242, 0.46); }
+.about-lead .hl--blue { --hl: rgba(121, 155, 242, 0.50); }
 /* JS가 .rv를 붙인 경우: 화면에 들어오기 전에는 아직 그어지지 않은 상태로 둔다 */
 .rv .about-lead .hl { background-size: 0% 100%; }
 .rv.is-in .about-lead .hl { animation: hl-sweep 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both; }
