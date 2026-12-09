@@ -66,10 +66,10 @@ python3 -m http.server 8000
 
 ## 4. 네이버 블로그 최신 글 자동 반영 ('현장 속으로' 카테고리)
 
-1. `data/blog-posts.json` — `sunedukr` 블로그의 **`현장 속으로`(카테고리 155)** 글을 최신순으로 저장 (최대 12개)
-   - 상위 카테고리에 섞여 있는 개인 기록(`대학원 로그`·`커리어 여정`)은 빼고, 강연·교육 현장 글만 남깁니다 (`EXCLUDE_CATEGORIES`)
+1. `data/blog-posts.json` — `sunedukr` 블로그의 **`강연 소식` + `교육현장 르포`** 글만 최신순으로 저장 (최대 12개)
+   - 두 카테고리는 상위 `현장 속으로`(155) 아래에 있고, 스크립트가 상위 목록을 읽어 `INCLUDE_CATEGORIES` 두 개만 남깁니다
    - `scripts/update_blog.py` 가 네이버 블로그 모바일 글목록 API 로 카테고리 글을 읽고, 막히면 RSS 에서 같은 카테고리 이름만 걸러 냅니다
-   - 카테고리를 바꾸려면 `update_blog.py` 상단의 `PARENT_CATEGORY_NO` 와 `EXCLUDE_CATEGORIES` 만 고칩니다
+   - 카테고리를 바꾸려면 `update_blog.py` 상단의 `PARENT_CATEGORY_NO` 와 `INCLUDE_CATEGORIES` 만 고칩니다
 2. `index.html` 은 4개, `news.html` 은 6개 카드를 이 JSON 으로 그림
    (JS 가 꺼져 있어도 보이도록 같은 카드가 HTML 에도 심어져 있음)
 3. `.github/workflows/update-blog.yml` — **매일 07:00(KST)** 에 다시 읽어 JSON 과 HTML 카드를 갱신하고 자동 커밋·푸시
