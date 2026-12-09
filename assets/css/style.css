@@ -788,3 +788,8 @@ section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px)
   .float-btn--blog, .float-btn--ask { display: none; }
   .float-btn--top { width: 38px; height: 38px; font-size: 14px; }
 }
+
+/* 데스크톱: 히어로 좌우 화살표가 제목과 겹치지 않도록 여백 확보 */
+@media (min-width: 901px) {
+  .hero__inner { padding: 0 96px; }
+}
