@@ -1515,3 +1515,63 @@ img.book-cover--mock,
 @media (max-width: 640px) {
   .bcard__cover img.bcard__img--mock { border-radius: 5px; }
 }
+
+/* ==========================================================================
+   노란 포인트 (2026-12-10) — 대상 카드 번호·아이콘 / 프로그램 탭·대상 배지
+   ========================================================================== */
+:root {
+  --gold: #b45309;
+  --gold-deep: #92400e;
+  --gold-line: rgba(202, 138, 4, 0.48);
+}
+
+/* 1) 대상별 맞춤 교육 — 01~04 번호를 골드로 */
+.aud-card__no { color: #ca8a04; }
+
+/* 아이콘 박스 — 부드러운 노란 배경 + 진한 골드 아이콘 */
+.aud-card__ico {
+  background: linear-gradient(140deg, #fef9c3 0%, #fde047 100%);
+  color: #a16207;
+  box-shadow: inset 0 0 0 1px rgba(202, 138, 4, 0.28);
+}
+
+/* 카드에 마우스를 올리거나 누를 때 — 은은한 골드 테두리·그림자 */
+.aud-card:hover,
+.aud-card:active {
+  border-color: var(--gold-line);
+  box-shadow: 0 16px 32px rgba(180, 83, 9, 0.14);
+}
+@media (hover: none) {
+  .aud-card:hover { transform: none; box-shadow: none; border-color: rgba(33, 33, 33, 0.1); }
+  .aud-card:active { border-color: var(--gold-line); box-shadow: 0 10px 22px rgba(180, 83, 9, 0.13); }
+}
+
+/* 2) 교육 프로그램 — 선택된 탭을 노란색으로 */
+.ptabs .tabs__btn:hover { border-color: #f5cf4d; color: var(--gold-deep); }
+.ptabs .tabs__btn.is-active,
+.ptabs .tabs__btn.is-active:hover {
+  background: linear-gradient(180deg, #fde047 0%, #facc15 100%);
+  border-color: #eab308;
+  color: #1e293b;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(234, 179, 8, 0.3);
+}
+
+/* 프로그램 카드 대상 배지 — 노란 박스 + 다크 네이비 글자 */
+.program-card__tag {
+  background: #fef08a;
+  color: #1e293b;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px rgba(234, 179, 8, 0.5);
+}
+
+/* 프로그램 카드 — 올리거나 누를 때 골드 라인 */
+.program-card:hover,
+.program-card:active {
+  border-color: var(--gold-line);
+  box-shadow: 0 18px 36px rgba(180, 83, 9, 0.13);
+}
+@media (hover: none) {
+  .program-card:hover { transform: none; box-shadow: 0 2px 12px rgba(30, 50, 110, 0.04); border-color: #edf0f7; }
+  .program-card:active { border-color: var(--gold-line); box-shadow: 0 10px 22px rgba(180, 83, 9, 0.12); }
+}
