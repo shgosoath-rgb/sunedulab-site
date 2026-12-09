@@ -9,7 +9,7 @@
 
 ```
 sunedulab-site/
-├── index.html              메인 (히어로·배지·대표강의·저서·언론보도·숫자·후기·클라이언트·CTA·CS·자료실·최신 블로그 글·바로가기)
+├── index.html              메인 = 원페이지 (히어로 → 소개·저서·배지 → 프로그램 → 대표강의·후기·클라이언트 → 최신 블로그 글 → 교육의뢰 폼·CS·자료실)
 ├── about.html              ABOUT (노선영 소장 프로필)
 ├── director.html           노선영 소장 (about.html 과 같은 내용, canonical → about.html)
 ├── books.html              저서출간 (3권)
@@ -58,6 +58,7 @@ python3 -m http.server 8000
 
 - **페이지 내용** : `_src/*.html` 을 고친 뒤 `python3 scripts/build_pages.py`
 - **헤더·푸터·메인** : `index.html` 직접 수정 (다른 페이지는 빌드 시 이 헤더/푸터를 공유합니다)
+- **메인 구간** : `index.html` 의 `id="about" / "programs" / "reviews" / "blog" / "request"` 섹션이 원페이지 앵커입니다. 헤더·푸터의 `#about` 앵커는 하위 페이지에서 `index.html#about` 로 자동 변환됩니다(build_pages.py).
 - **색·여백·버튼** : `assets/css/style.css` 상단 `:root` 변수
 - **이미지 교체** : `assets/img/` 에 같은 파일명으로 넣으면 그대로 반영
 - **블로그 글** : 손으로 고치지 않습니다 — 아래 4번 참고
