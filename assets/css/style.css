@@ -930,8 +930,17 @@ section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px)
   user-select: none;
   filter: drop-shadow(0 2px 5px rgba(94, 131, 230, 0.13));
 }
+/* ENG 로 전환하면 인용구 문장이 통째로 바뀌므로, 같은 자리에 나비를 따로 그린다 */
+html[lang="en"] .about-quote { position: relative; }
+html[lang="en"] .about-quote::after {
+  content: ""; position: absolute; top: -1.60em; right: 8%;
+  width: 1.40em; height: 1.40em; transform: rotate(-6deg);
+  background: url(../img/about-butterfly.png) center / contain no-repeat;
+  pointer-events: none;
+}
 @media (max-width: 900px) {
   .about-quote__bfly { top: -1.54em; left: calc(100% - 0.32em); width: 1.24em; }
+  html[lang="en"] .about-quote::after { top: -1.30em; right: 4%; width: 1.20em; height: 1.20em; }
 }
 @media (max-width: 640px) {
   .about-quote__bfly { top: -1.46em; left: calc(100% - 0.28em); width: 1.14em; }
