@@ -491,7 +491,20 @@
     "평일 10:00 ~ 18:00 / 점심 12:00 ~ 13:00": "Weekdays 10:00–18:00 / lunch 12:00–13:00",
     "토, 일, 공휴일 휴무": "Closed Saturdays, Sundays and public holidays",
     "이메일 :": "Email:",
-    "카카오톡 상담": "KakaoTalk chat"
+    "카카오톡 상담": "KakaoTalk chat",
+
+    /* 미니앱 신청 카드 */
+    "신청서는 단계별로 나눠 여쭙니다": "The form asks a few things, step by step",
+    "스크롤 없이 책장을 넘기듯 적어 주세요. 약 2분.": "Fill it in as you would turn the pages of a book — about two minutes.",
+    "기본 정보": "Basics",
+    "기관명 · 담당자 · 연락처 · 이메일": "Organization · contact · phone · email",
+    "교육 내용": "The program",
+    "주제 · 대상 · 인원 · 예산": "Topic · audience · size · budget",
+    "일정 · 요청": "Dates · requests",
+    "희망 일시 · 장소 · 문의사항": "Preferred date · venue · questions",
+    "신청서 열기 →": "Open the form →",
+    "버튼을 누르면 브라우저에서 신청서가 열립니다. 접수 후": "The form opens in your browser. Once you send it, a confirmation arrives by",
+    "으로 알림이 오고, 하루 안에 회신드립니다.": "and we reply within a day.",
   };
 
   /* ---------------- 문장 틀 (날짜·숫자가 섞인 문장) ---------------- */
