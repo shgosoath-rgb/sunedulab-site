@@ -465,19 +465,24 @@ figure { margin: 0; }
 
 /* ============================ 클라이언트 ============================ */
 .clients {
-  padding: 28px 0 30px;
-  background: linear-gradient(180deg, #f7f9fd 0, #f7f9fd 1px, #fff 28px, #fff calc(100% - 30px), #f7f9fd 100%);
+  padding: 16px 0 18px;
+  background: #f7f9fd;
 }
 .clients__viewport { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
 .clients__track { display: flex; align-items: center; gap: 52px; width: max-content; animation: clients-marquee 46s linear infinite; }
 .clients:hover .clients__track { animation-play-state: paused; }
-.clients__track img { height: 44px; width: auto; max-width: none; object-fit: contain; filter: grayscale(1); opacity: 0.82; }
+.clients__track img { height: 44px; width: auto; max-width: none; object-fit: contain; filter: grayscale(1); opacity: 0.82; mix-blend-mode: multiply; }
 .clients__track img:hover { filter: none; opacity: 1; }
 @keyframes clients-marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
 .clients__dots { display: none; }
+/* 최신 글 ↔ 기관 로고 ↔ FAQ 사이를 좁게 이어 붙임 */
+#blog.blog-latest { padding-bottom: 44px; }
+#faq { padding-top: 56px; }
+@media (max-width: 900px) { #blog.blog-latest { padding-bottom: 38px; } #faq { padding-top: 48px; } }
+@media (max-width: 640px) { #blog.blog-latest { padding-bottom: 32px; } #faq { padding-top: 42px; } }
 
 /* ============================ CTA ============================ */
 .cta {
@@ -789,7 +794,7 @@ textarea.form-control { min-height: 130px; resize: vertical; }
   .blog-grid { grid-template-columns: repeat(2, 1fr); }
   .quick-cards__grid { grid-template-columns: 1fr; max-width: 620px; }
   .support__grid { grid-template-columns: 1fr; }
-  .clients { padding: 24px 0 26px; background: linear-gradient(180deg, #f7f9fd 0, #f7f9fd 1px, #fff 24px, #fff calc(100% - 26px), #f7f9fd 100%); }
+  .clients { padding: 14px 0 16px; }
   .clients__track { gap: 38px; }
   .clients__track img { height: 36px; }
 }
@@ -827,7 +832,7 @@ textarea.form-control { min-height: 130px; resize: vertical; }
   .stats__grid { grid-template-columns: 1fr 1fr; gap: 12px; }
   .stat { padding: 24px 10px 26px; gap: 12px; }
   .review { flex: 0 0 100%; }
-  .clients { padding: 20px 0 22px; background: linear-gradient(180deg, #f7f9fd 0, #f7f9fd 1px, #fff 20px, #fff calc(100% - 22px), #f7f9fd 100%); }
+  .clients { padding: 12px 0 14px; }
   .clients__track { gap: 16px; }
   .clients__track img { height: 24px; }
   .docs__grid { grid-template-columns: 1fr; }
