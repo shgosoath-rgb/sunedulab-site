@@ -713,9 +713,11 @@ section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px)
 .cert-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
 .cert-row li { font-size: 12.5px; font-weight: 600; color: #3f528f; background: var(--blue-pale); border-radius: 20px; padding: 7px 13px; }
 .about-badges {
-  margin-top: 56px; padding: 26px 18px; border-radius: 20px;
-  background: linear-gradient(115deg, #7d97e8 0%, #5a71cd 48%, #4a5cb8 100%);
+  margin-top: 56px; padding: 40px 26px; border-radius: 20px;
+  background: linear-gradient(115deg, #4b3a86 0%, #33265f 55%, #241a4d 100%);
 }
+.about-badges__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 780px; margin: 0 auto; }
+.about-badges__grid img { width: 100%; max-width: 190px; margin: 0 auto; }
 .badges__grid--inline { grid-template-columns: repeat(6, 1fr); gap: 6px; }
 .about-badges .badge-item { min-height: 168px; padding: 20px 2px; }
 
@@ -753,6 +755,7 @@ section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px)
 
 @media (max-width: 1180px) {
   .about-grid { grid-template-columns: 1fr; gap: 36px; }
+  .about-badges__grid { gap: 18px; }
   .about-photo img { max-width: 520px; }
   .badges__grid--inline { grid-template-columns: repeat(3, 1fr); row-gap: 10px; }
   .request-grid { grid-template-columns: 1fr; }
@@ -767,4 +770,21 @@ section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px)
   .hero__actions .btn-hero { padding: 12px 26px; font-size: 15px; }
   .about-body h3 { font-size: 20px; }
   .badges__grid--inline { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* 모바일: 히어로 프레이밍과 플로팅 버튼 정리 */
+@media (max-width: 900px) {
+  .hero { height: clamp(520px, 74vh, 760px); }
+  .hero__slide { background-position: 50% 32%; }
+  .hero__slide { background-position: 50% 26%; }
+  .hero__slide::after {
+    background: linear-gradient(180deg, rgba(8, 10, 20, 0.55) 0%, rgba(8, 10, 20, 0.74) 48%, rgba(8, 10, 20, 0.9) 100%);
+  }
+  .about-badges__grid img { max-width: 150px; }
+}
+@media (max-width: 640px) {
+  .float-stack { right: 10px; bottom: 14px; gap: 8px; }
+  .float-btn { width: 44px; height: 44px; font-size: 10px; }
+  .float-btn--blog { display: none; }
+  .float-btn--top { width: 38px; height: 38px; font-size: 14px; }
 }
