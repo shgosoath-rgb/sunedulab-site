@@ -957,6 +957,49 @@ html[lang="en"] .about-quote::after {
 @media (max-width: 640px) {
   .about-quote__bfly { top: -1.46em; left: calc(100% - 0.28em); width: 1.14em; }
 }
+/* 인용구 모션 (2026-12-10) — '함께' 아래 브랜딩 2색 형광펜이 좌→우로 그어지고, 나비가 둥실 날갯짓한다 */
+.about-quote__hand::after {
+  content: "";
+  position: absolute;
+  left: 0.02em;
+  right: 0.34em;
+  bottom: 0.10em;
+  height: 0.35em;
+  border-radius: 0.18em;
+  background: linear-gradient(90deg,
+      rgba(121, 155, 242, 0.52) 0%,
+      rgba(150, 172, 236, 0.47) 44%,
+      rgba(255, 241, 118, 0.50) 100%);
+  transform: scaleX(1);
+  transform-origin: 0% 60%;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+/* JS가 .rv를 붙인 경우: 화면에 들어오기 전에는 아직 그어지지 않은 상태로 둔다 */
+.rv .about-quote__hand::after { transform: scaleX(0); }
+.rv.is-in .about-quote__hand::after {
+  animation: quote-marker 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+@keyframes quote-marker {
+  from { transform: scaleX(0); }
+  70%  { transform: scaleX(1.012); }
+  to   { transform: scaleX(1); }
+}
+/* 수채화 나비 — 실제 나비처럼 살짝 떠오르며 날갯짓 */
+.about-quote__bfly {
+  transform-origin: 62% 74%;
+  animation: bfly-flutter 3.8s ease-in-out infinite;
+  will-change: transform;
+}
+html[lang="en"] .about-quote::after { animation: bfly-flutter 3.8s ease-in-out infinite; }
+@keyframes bfly-flutter {
+  0%   { transform: translate3d(0, 0, 0) rotate(-6deg) scaleX(1); }
+  22%  { transform: translate3d(0.03em, -0.16em, 0) rotate(-9.5deg) scaleX(0.952); }
+  46%  { transform: translate3d(0.06em, -0.24em, 0) rotate(-3deg) scaleX(1.018); }
+  70%  { transform: translate3d(0.03em, -0.11em, 0) rotate(-8deg) scaleX(0.965); }
+  86%  { transform: translate3d(0.01em, -0.03em, 0) rotate(-5deg) scaleX(1.006); }
+  100% { transform: translate3d(0, 0, 0) rotate(-6deg) scaleX(1); }
+}
 .about-body > p { margin-top: 16px; color: #4a4a4a; font-size: 15.5px; line-height: 1.85; }
 .about-body .about-lead { margin: 18px 0 0; font-size: 16px; line-height: 1.9; color: #333c52; font-weight: 500; letter-spacing: -0.005em; }
 @media (max-width: 640px) { .about-body .about-lead { font-size: 15px; line-height: 1.85; } }
@@ -1300,6 +1343,8 @@ html.qa-js .qa.is-open .qa__a { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
   .rv, .rv--fade { opacity: 1 !important; translate: none !important; animation: none !important; }
+  .about-quote__hand::after { transform: scaleX(1) !important; animation: none !important; }
+  .about-quote__bfly, html[lang="en"] .about-quote::after { animation: none !important; }
   .stat::after { display: none; }
   html.qa-js .qa__a { transition: none; }
 }

@@ -80,8 +80,8 @@
     "교육콘텐츠 제작 및 기획": "Education content production and planning",
     "한국여성정책연구원": "Korean Women's Development Institute",
     "롯데정보통신": "Lotte Information & Communication",
-    "서울대학교 사범대학 교육학과 평생교육전공 박사과정":
-      "PhD in Education (Lifelong Education), College of Education, Seoul National University",
+    "서울대학교 사범대학 교육학과 박사과정":
+      "PhD in Education, College of Education, Seoul National University",
     "연구주제 : 장애인식개선교육, 장애인 평생교육":
       "Research: disability-awareness education, lifelong education for people with disabilities",
     "서울대학교 사범대학 교육학과 석사":
