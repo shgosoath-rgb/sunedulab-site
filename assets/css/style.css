@@ -1833,6 +1833,7 @@ html[data-a11y-contrast="on"] .a11y-switch__sw { background: #fff; border: 2px s
 html[data-a11y-contrast="on"] .a11y-switch[aria-pressed="true"] .a11y-switch__sw { background: #000; border-color: #000; }
 html[data-a11y-contrast="on"] .a11y-switch[aria-pressed="true"] .a11y-switch__sw::after { background: #ffe600; }
 html[data-a11y-contrast="on"] .a11y-panel__link { background: #fff; border: 1px solid #000; color: #0033cc; }
+html[data-a11y-contrast="on"] .a11y-switch[aria-pressed="true"] .a11y-switch__t::after { background: #000; color: #fff; }
 
 /* 히어로: 사진 위 글자 대신 검은 바탕에 흰 글자 */
 html[data-a11y-contrast="on"] .hero,
