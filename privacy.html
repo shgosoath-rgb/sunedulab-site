@@ -3,6 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* 접근성 설정을 화면이 그려지기 전에 되살린다 (깜빡임 방지) */
+(function () {
+  try {
+    var r = document.documentElement, g = function (k) { return localStorage.getItem(k); };
+    var size = g("sunedu_a11y_size");
+    if (size === "lg" || size === "xl") r.setAttribute("data-a11y-size", size);
+    if (g("sunedu_a11y_contrast") === "on") r.setAttribute("data-a11y-contrast", "on");
+    if (g("sunedu_a11y_motion") === "on") r.setAttribute("data-a11y-motion", "on");
+    if (g("sunedu_a11y_reading") === "on") r.setAttribute("data-a11y-reading", "on");
+  } catch (e) {}
+})();
+</script>
 <title>개인정보처리방침 | 노선영교육연구소</title>
 <meta name="description" content="노선영교육연구소 개인정보처리방침.">
 <meta name="keywords" content="노선영, 노선영교육연구소, 장애인식개선교육, 청각장애 강사, 세바시, 장애인 평생교육, 강연의뢰">
@@ -47,6 +60,8 @@
 </head>
 <body>
 
+<a class="skip-link" href="#main">본문 바로가기</a>
+
 <!-- ===== 헤더 ===== -->
 <header class="site-header">
   <div class="site-header__inner">
@@ -64,6 +79,42 @@
     <div class="header-actions">
       <a class="head-link" href="index.html#request">교육 문의</a>
       <div class="lang-switch" role="group" aria-label="Language / 언어"><button type="button" data-lang="ko" class="is-active" aria-pressed="true">KOR</button><span class="lang-switch__sep" aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false">ENG</button></div>
+      <div class="a11y" data-a11y>
+        <button type="button" class="a11y-toggle" data-a11y-toggle aria-expanded="false" aria-controls="a11yPanel" aria-label="웹 접근성 설정 열기" data-en-aria="Open accessibility settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="4.3" r="2.1" fill="currentColor" stroke="none"/><path d="M4.6 8.4c2.3.9 4.8 1.3 7.4 1.3s5.1-.4 7.4-1.3"/><path d="M12 9.7v5M12 14.7l-3.1 6M12 14.7l3.1 6"/></svg>
+          <span class="a11y-toggle__label" data-en="Accessibility">접근성</span>
+        </button>
+        <div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="웹 접근성 설정" data-en-aria="Accessibility settings" hidden>
+          <div class="a11y-panel__head">
+            <p class="a11y-panel__title" data-en="Accessibility">웹 접근성</p>
+            <button type="button" class="a11y-panel__close" data-a11y-close aria-label="접근성 설정 닫기" data-en-aria="Close accessibility settings">✕</button>
+          </div>
+          <p class="a11y-panel__sub" data-en="Turn on what makes this page easier to read. Your choices are saved on this device.">읽기 편한 방법을 골라 켜 두세요. 선택은 이 기기에 저장됩니다.</p>
+          <div class="a11y-row">
+            <span class="a11y-row__label" id="a11ySizeLabel" data-en="Text size">글자 크기</span>
+            <div class="a11y-seg" role="group" aria-labelledby="a11ySizeLabel">
+              <button type="button" data-a11y-size="md" aria-pressed="true" data-en="Default">기본</button>
+              <button type="button" data-a11y-size="lg" aria-pressed="false" data-en="Large">크게</button>
+              <button type="button" data-a11y-size="xl" aria-pressed="false" data-en="Larger">더 크게</button>
+            </div>
+          </div>
+          <button type="button" class="a11y-switch" data-a11y-key="contrast" aria-pressed="false">
+            <span class="a11y-switch__t" data-en="High contrast">고대비 모드</span><span class="a11y-switch__sw" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="a11y-switch" data-a11y-key="motion" aria-pressed="false">
+            <span class="a11y-switch__t" data-en="Pause motion">움직임 정지</span><span class="a11y-switch__sw" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="a11y-switch" data-a11y-key="reading" aria-pressed="false">
+            <span class="a11y-switch__t" data-en="Comfortable spacing">읽기 편한 간격</span><span class="a11y-switch__sw" aria-hidden="true"></span>
+          </button>
+          <a class="a11y-panel__link" href="index.html#faq" data-a11y-close>
+            <span data-en="Sign language &amp; captioning support">수어·자막 소통 안내</span><span aria-hidden="true">→</span>
+          </a>
+          <p class="a11y-status" data-a11y-status></p>
+        </div>
+        <p class="sr-only" role="status" aria-live="polite" data-a11y-live></p>
+      </div>
+
       <button class="icon-btn js-open-search" aria-label="사이트 검색">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
       </button>
@@ -135,7 +186,7 @@
 </div>
 
 
-<main>
+<main id="main" tabindex="-1">
 <section class="page-hero">
   <div class="wrap">
     <p class="eyebrow">LEGAL</p>
