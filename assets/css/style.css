@@ -1807,16 +1807,6 @@ html[data-a11y-motion="on"] .bcard { transition: none; }
   white-space: nowrap; transition: color 0.18s, text-decoration-color 0.18s;
 }
 .subscribe__policy:hover { color: #2c3a78; text-decoration-color: currentColor; }
-/* 아주 짧은 안내 한 줄 */
-.newsletter__note {
-  margin-top: 14px;
-  font-size: calc(11.5px * var(--a11y-scale, 1)); color: #6b7492; line-height: 1.7;
-}
-.newsletter__note a {
-  color: var(--blue-deep); font-weight: 700; white-space: nowrap; text-decoration: underline;
-  text-underline-offset: 2px; text-decoration-color: rgba(78, 99, 190, 0.35);
-}
-.newsletter__note a:hover { color: #2c3a78; text-decoration-color: currentColor; }
 
 /* ── 반응형: 1080px 이하 한 단 ──────────────────────────────────────────── */
 @media (max-width: 1080px) {
@@ -1844,12 +1834,11 @@ html[data-a11y-contrast="on"] .newsletter__letter .eyebrow { color: #000; }
 html[data-a11y-contrast="on"] .newsletter__letter .eyebrow::before { background: #000; }
 html[data-a11y-contrast="on"] .newsletter__title .nl-hl { background-image: none !important; padding: 0; }
 html[data-a11y-contrast="on"] .subscribe__field input[type="email"] { background: #fff; border: 2px solid #000; color: #000; }
-html[data-a11y-contrast="on"] .newsletter__title, html[data-a11y-contrast="on"] .newsletter__desc, html[data-a11y-contrast="on"] .newsletter__note,
+html[data-a11y-contrast="on"] .newsletter__title, html[data-a11y-contrast="on"] .newsletter__desc,
 html[data-a11y-contrast="on"] .subscribe__consent label { color: #000 !important; }
 html[data-a11y-contrast="on"] .subscribe__field input[type="email"]::placeholder { color: #333; }
 html[data-a11y-contrast="on"] .subscribe__consent input[type="checkbox"] { accent-color: #000; outline: 2px solid #000; outline-offset: 1px; }
-html[data-a11y-contrast="on"] .subscribe__policy,
-html[data-a11y-contrast="on"] .newsletter__note a { color: #0033cc !important; }
+html[data-a11y-contrast="on"] .subscribe__policy { color: #0033cc !important; }
 html[data-a11y-contrast="on"] .subscribe__submit {
   background: #0033cc !important; border: 2px solid #0033cc !important; color: #fff !important;
   box-shadow: none !important; transform: none !important;
