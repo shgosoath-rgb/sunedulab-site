@@ -1722,6 +1722,55 @@ html[data-a11y-motion="on"] .bcard { transition: none; }
   .req-summary__dot { display: none; }
 }
 
+
+/* ==========================================================================
+   유용한 소식 듣기 (스티비 구독) — 2026-12-10
+   ========================================================================== */
+.newsletter { padding: 0 0 76px; }
+.newsletter__card {
+  padding: 32px 34px 30px; border-radius: 20px;
+  background: linear-gradient(120deg, #f2f6ff 0%, #fbfdff 62%, #fffdf4 100%);
+  border: 1px solid #e2eafa;
+}
+.newsletter__head { max-width: 660px; }
+.newsletter__title { margin-top: 8px; font-size: calc(22px * var(--a11y-scale, 1)); font-weight: 800; color: #243055; letter-spacing: -0.02em; }
+.newsletter__desc { margin-top: 9px; font-size: calc(14px * var(--a11y-scale, 1)); color: #3f4b6b; line-height: 1.8; }
+.subscribe { display: flex; flex-wrap: wrap; gap: 14px 16px; align-items: flex-end; margin-top: 22px; }
+.subscribe__field { flex: 1 1 300px; min-width: 0; }
+.subscribe__field label { display: block; margin-bottom: 6px; font-size: calc(12.5px * var(--a11y-scale, 1)); font-weight: 700; color: #3d4a70; }
+.subscribe__field input[type="email"] {
+  width: 100%; padding: 12px 14px; border: 1px solid #d7e1f4; border-radius: 10px;
+  background: #fff; font-family: inherit; font-size: calc(15px * var(--a11y-scale, 1)); color: var(--ink);
+}
+.subscribe__field input[type="email"]::placeholder { color: #6b7794; }
+.subscribe__field input[type="email"]:hover { border-color: #b9cbf3; }
+.subscribe__consent { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 8px; flex: 1 1 100%; order: 3; }
+.subscribe__consent input[type="checkbox"] {
+  width: 18px; height: 18px; margin: 3px 0 0; flex: 0 0 auto; accent-color: #4e63be;
+}
+.subscribe__consent label { font-size: calc(12.5px * var(--a11y-scale, 1)); color: #4a5678; line-height: 1.6; }
+.subscribe__policy { flex: 0 0 100%; margin-left: 26px; font-size: calc(12px * var(--a11y-scale, 1)); color: #4e63be; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+.subscribe .btn { flex: 0 0 auto; order: 2; }
+.subscribe__submit { background: #4e63be; border-color: #4e63be; }
+.subscribe__submit:hover { background: #3f52a6; }
+.newsletter__note { margin-top: 14px; font-size: calc(12px * var(--a11y-scale, 1)); color: #566180; line-height: 1.7; }
+.newsletter__note a { color: #4e63be; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 900px) {
+  .newsletter { padding-bottom: 60px; }
+  .newsletter__card { padding: 24px 20px 22px; }
+  .subscribe { gap: 12px; }
+  .subscribe__field { flex: 1 1 100%; }
+  .subscribe .btn { order: 2; width: 100%; justify-content: center; text-align: center; }
+  .subscribe__consent { order: 3; }
+}
+html[data-a11y-contrast="on"] .newsletter__card { background: #fff !important; border: 2px solid #000; box-shadow: none; }
+html[data-a11y-contrast="on"] .subscribe__field input[type="email"] { background: #fff; border: 2px solid #000; color: #000; }
+html[data-a11y-contrast="on"] .newsletter__title, html[data-a11y-contrast="on"] .newsletter__desc, html[data-a11y-contrast="on"] .newsletter__note,
+html[data-a11y-contrast="on"] .subscribe__field label, html[data-a11y-contrast="on"] .subscribe__consent label { color: #000 !important; }
+html[data-a11y-contrast="on"] .subscribe__field input[type="email"]::placeholder { color: #333; }
+html[data-a11y-contrast="on"] .subscribe__consent input[type="checkbox"] { accent-color: #000; outline: 2px solid #000; outline-offset: 1px; }
+html[data-a11y-contrast="on"] .subscribe__submit { background: #0033cc !important; border-color: #0033cc !important; color: #fff !important; }
+
 /* ==========================================================================
    고대비 모드 — 흰 바탕 · 검정 글자 · 검정 테두리 · 파란 링크
    ========================================================================== */
