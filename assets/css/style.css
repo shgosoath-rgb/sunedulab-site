@@ -1801,7 +1801,7 @@ html[data-a11y-motion="on"] .bcard { transition: none; }
   font-family: inherit; font-size: calc(15px * var(--a11y-scale, 1)); color: var(--ink);
   transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
 }
-.subscribe__field input[type="email"]::placeholder { color: #7b88a6; }
+.subscribe__field input[type="email"]::placeholder { color: #6b7899; }
 .subscribe__field input[type="email"]:hover { border-color: #b9cbf3; background: #fff; }
 .subscribe__field input[type="email"]:focus { background: #fff; }
 .subscribe__submit {
