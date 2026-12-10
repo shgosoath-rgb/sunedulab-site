@@ -21,6 +21,10 @@
     if (slides.length < 2) return;
     var i = 0, timer = null, paused = false;
     var AUTO_MS = 2500;   // 2.5초 간격 · 확대 없이 부드러운 크로스페이드 (2026-12-10 확정)
+    var reduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    function motionOff() {
+      return !!(reduce && reduce.matches) || document.documentElement.hasAttribute("data-a11y-motion");
+    }
 
     function show(n) {
       i = (n + slides.length) % slides.length;
@@ -29,7 +33,7 @@
     }
     function play() {
       stop();
-      timer = setInterval(function () { if (!paused) show(i + 1); }, AUTO_MS);
+      timer = setInterval(function () { if (!paused && !motionOff()) show(i + 1); }, AUTO_MS);
     }
     function stop() { if (timer) clearInterval(timer); timer = null; }
 
@@ -262,6 +266,7 @@
         var on = b.getAttribute("data-tab") === key;
         b.classList.toggle("is-active", on);
         b.setAttribute("aria-selected", on ? "true" : "false");
+        b.tabIndex = on ? 0 : -1;
       });
       [].slice.call(root.querySelectorAll("[data-panel]")).forEach(function (p) {
         p.classList.toggle("is-active", p.getAttribute("data-panel") === key);
@@ -293,6 +298,46 @@
         var target = document.querySelector('[data-tabs="' + name + '"]');
         activate(target, jump.getAttribute("data-open-tab"));
       }
+    });
+  })();
+
+  /* ---------------- 탭 키보드 이동 (← → · Home · End) ---------------- */
+  (function tabKeyboard() {
+    var bars = [].slice.call(document.querySelectorAll('[role="tablist"]'));
+    if (!bars.length) return;
+    bars.forEach(function (bar) {
+      var tabs = [].slice.call(bar.querySelectorAll('[role="tab"]'));
+      tabs.forEach(function (t, i) { t.tabIndex = t.classList.contains("is-active") ? 0 : -1; });
+    });
+    document.addEventListener("keydown", function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var tab = t.closest('[role="tab"]');
+      if (!tab) return;
+      var bar = tab.closest('[role="tablist"]');
+      if (!bar) return;
+      var tabs = [].slice.call(bar.querySelectorAll('[role="tab"]'));
+      var i = tabs.indexOf(tab), n = null;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") n = tabs[(i + 1) % tabs.length];
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") n = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if (e.key === "Home") n = tabs[0];
+      else if (e.key === "End") n = tabs[tabs.length - 1];
+      if (!n) return;
+      e.preventDefault();
+      var root = n.closest("[data-tabs]");
+      if (root) {
+        var key = n.getAttribute("data-tab");
+        [].slice.call(root.querySelectorAll("[data-tab]")).forEach(function (b) {
+          var on = b.getAttribute("data-tab") === key;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+          b.tabIndex = on ? 0 : -1;
+        });
+        [].slice.call(root.querySelectorAll("[data-panel]")).forEach(function (p) {
+          p.classList.toggle("is-active", p.getAttribute("data-panel") === key);
+        });
+      }
+      n.focus();
     });
   })();
 
@@ -537,4 +582,131 @@
     }, { threshold: [0, 0.12, 0.4] });
     cIO.observe(statsSection);
   })();
+
+  /* ---------------- 접근성 패널 (글자 크기 · 고대비 · 움직임 정지 · 읽기 간격) ---------------- */
+  (function a11yPanel() {
+    var root = document.documentElement;
+    var box = document.querySelector("[data-a11y]");
+    if (!box) return;
+    var toggle = box.querySelector("[data-a11y-toggle]");
+    var panel = box.querySelector("#a11yPanel");
+    var status = box.querySelector("[data-a11y-status]");
+    var live = box.querySelector("[data-a11y-live]");
+    if (!toggle || !panel) return;
+
+    var KEYS = { size: "sunedu_a11y_size", contrast: "sunedu_a11y_contrast", motion: "sunedu_a11y_motion", reading: "sunedu_a11y_reading" };
+    var SIZE_LABEL = { md: { ko: "기본", en: "Default" }, lg: { ko: "크게", en: "Large" }, xl: { ko: "더 크게", en: "Larger" } };
+    function isEN() { return root.getAttribute("data-lang") === "en" || root.lang === "en"; }
+    function say(ko, en) {
+      var msg = isEN() ? en : ko;
+      if (status) status.textContent = msg;
+      if (live) {
+        live.textContent = "";
+        window.setTimeout(function () { live.textContent = msg; }, 40);
+      }
+    }
+    function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+    /* --- 글자 크기 --- */
+    var sizeBtns = [].slice.call(box.querySelectorAll("[data-a11y-size]"));
+    var size = root.getAttribute("data-a11y-size");
+    if (size !== "lg" && size !== "xl") size = "md";
+    function applySize(v, announce) {
+      size = (v === "lg" || v === "xl") ? v : "md";
+      if (size === "md") root.removeAttribute("data-a11y-size");
+      else root.setAttribute("data-a11y-size", size);
+      store(KEYS.size, size);
+      sizeBtns.forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-a11y-size") === size ? "true" : "false");
+      });
+      refreshMark();
+      if (announce) {
+        var msg = {
+          md: ["글자 크기를 기본으로 바꿨습니다.", "Text size set to default."],
+          lg: ["글자 크기를 크게로 바꿨습니다.", "Text size set to large."],
+          xl: ["글자 크기를 더 크게로 바꿨습니다.", "Text size set to larger."]
+        }[size];
+        say(msg[0], msg[1]);
+      }
+    }
+
+    /* --- 켜고 끄는 항목 --- */
+    var SWITCHES = {
+      contrast: { on: ["고대비 모드를 켰습니다.", "High contrast on."], off: ["고대비 모드를 껐습니다.", "High contrast off."] },
+      motion: { on: ["자동 넘김과 로고 흐름을 멈췄습니다.", "Automatic slides and logo motion paused."], off: ["자동 넘김과 로고 흐름을 다시 시작했습니다.", "Automatic slides and logo motion resumed."] },
+      reading: { on: ["읽기 편한 간격으로 넓혔습니다.", "Comfortable spacing on."], off: ["기본 간격으로 되돌렸습니다.", "Comfortable spacing off."] }
+    };
+    var switchBtns = [].slice.call(box.querySelectorAll("[data-a11y-key]"));
+    function isOn(key) { return root.getAttribute("data-a11y-" + key) === "on"; }
+    function applyKey(key, on, announce) {
+      if (on) root.setAttribute("data-a11y-" + key, "on");
+      else root.removeAttribute("data-a11y-" + key);
+      store(KEYS[key], on ? "on" : "off");
+      switchBtns.forEach(function (b) {
+        if (b.getAttribute("data-a11y-key") === key) b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      refreshMark();
+      if (announce) {
+        var n = SWITCHES[key][on ? "on" : "off"];
+        say(n[0], n[1]);
+      }
+    }
+
+    /* 패널이 닫혀 있어도 켜 둔 항목이 있으면 버튼에 표시 */
+    function refreshMark() {
+      var any = size !== "md" || isOn("contrast") || isOn("motion") || isOn("reading");
+      toggle.classList.toggle("has-on", any);
+    }
+
+    /* --- 열고 닫기 --- */
+    var lastFocus = null;
+    function open() {
+      lastFocus = document.activeElement;
+      panel.hidden = false;
+      toggle.setAttribute("aria-expanded", "true");
+      var first = panel.querySelector("[data-a11y-size]");
+      if (first) first.focus();
+      document.addEventListener("keydown", onKey, true);
+    }
+    function close(returnFocus) {
+      panel.hidden = true;
+      toggle.setAttribute("aria-expanded", "false");
+      document.removeEventListener("keydown", onKey, true);
+      if (returnFocus) toggle.focus();
+    }
+    function onKey(e) {
+      if (e.key === "Escape") { e.stopPropagation(); close(true); }
+    }
+    toggle.addEventListener("click", function () {
+      if (panel.hidden) open(); else close(true);
+    });
+    box.querySelectorAll("[data-a11y-close]").forEach(function (b) {
+      b.addEventListener("click", function () { close(false); });
+    });
+    document.addEventListener("click", function (e) {
+      if (panel.hidden) return;
+      if (box.contains(e.target)) return;
+      close(false);
+    });
+
+    sizeBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-a11y-size") === size ? "true" : "false");
+      b.addEventListener("click", function () { applySize(b.getAttribute("data-a11y-size"), true); });
+    });
+    switchBtns.forEach(function (b) {
+      var key = b.getAttribute("data-a11y-key");
+      b.setAttribute("aria-pressed", isOn(key) ? "true" : "false");
+      b.addEventListener("click", function () { applyKey(key, !isOn(key), true); });
+    });
+    refreshMark();
+
+    /* 다른 탭에서 바뀐 설정도 따라간다 */
+    window.addEventListener("storage", function (e) {
+      if (!e.key || e.key.indexOf("sunedu_a11y_") !== 0) return;
+      var s = localStorage.getItem(KEYS.size);
+      applySize(s === "lg" || s === "xl" ? s : "md", false);
+      Object.keys(SWITCHES).forEach(function (k) { applyKey(k, localStorage.getItem(KEYS[k]) === "on", false); });
+    });
+  })();
+
 })();

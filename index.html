@@ -3,6 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* 접근성 설정을 화면이 그려지기 전에 되살린다 (깜빡임 방지) */
+(function () {
+  try {
+    var r = document.documentElement, g = function (k) { return localStorage.getItem(k); };
+    var size = g("sunedu_a11y_size");
+    if (size === "lg" || size === "xl") r.setAttribute("data-a11y-size", size);
+    if (g("sunedu_a11y_contrast") === "on") r.setAttribute("data-a11y-contrast", "on");
+    if (g("sunedu_a11y_motion") === "on") r.setAttribute("data-a11y-motion", "on");
+    if (g("sunedu_a11y_reading") === "on") r.setAttribute("data-a11y-reading", "on");
+  } catch (e) {}
+})();
+</script>
 <title>노선영교육연구소 | 청각장애 당사자 장애인식개선교육</title>
 <meta name="description" content="노선영교육연구소 소장 · 서울대 교육학 박사과정 · 누적 1,000회+ 강연 · 장애인식개선·DEI·조직 소통 교육">
 <meta name="keywords" content="노선영, 노선영교육연구소, 장애인식개선교육, 청각장애 강사, 세바시, 장애인 평생교육, 강연의뢰">
@@ -47,6 +60,8 @@
 </head>
 <body>
 
+<a class="skip-link" href="#main">본문 바로가기</a>
+
 <!-- ===== 헤더 ===== -->
 <header class="site-header">
   <div class="site-header__inner">
@@ -64,6 +79,41 @@
     <div class="header-actions">
       <a class="head-link" href="#request">교육 문의</a>
       <div class="lang-switch" role="group" aria-label="Language / 언어"><button type="button" data-lang="ko" class="is-active" aria-pressed="true">KOR</button><span class="lang-switch__sep" aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false">ENG</button></div>
+      <div class="a11y" data-a11y>
+        <button type="button" class="a11y-toggle" data-a11y-toggle aria-expanded="false" aria-controls="a11yPanel" aria-label="웹 접근성 설정 열기" data-en-aria="Open accessibility settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="4.3" r="2.1" fill="currentColor" stroke="none"/><path d="M4.6 8.4c2.3.9 4.8 1.3 7.4 1.3s5.1-.4 7.4-1.3"/><path d="M12 9.7v5M12 14.7l-3.1 6M12 14.7l3.1 6"/></svg>
+          <span class="a11y-toggle__label" data-en="Accessibility">접근성</span>
+        </button>
+        <div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="웹 접근성 설정" data-en-aria="Accessibility settings" hidden>
+          <div class="a11y-panel__head">
+            <p class="a11y-panel__title" data-en="Accessibility">웹 접근성</p>
+            <button type="button" class="a11y-panel__close" data-a11y-close aria-label="접근성 설정 닫기" data-en-aria="Close accessibility settings">✕</button>
+          </div>
+          <p class="a11y-panel__sub" data-en="Turn on what makes this page easier to read. Your choices are saved on this device.">읽기 편한 방법을 골라 켜 두세요. 선택은 이 기기에 저장됩니다.</p>
+          <div class="a11y-row">
+            <span class="a11y-row__label" id="a11ySizeLabel" data-en="Text size">글자 크기</span>
+            <div class="a11y-seg" role="group" aria-labelledby="a11ySizeLabel">
+              <button type="button" data-a11y-size="md" aria-pressed="true" data-en="Default">기본</button>
+              <button type="button" data-a11y-size="lg" aria-pressed="false" data-en="Large">크게</button>
+              <button type="button" data-a11y-size="xl" aria-pressed="false" data-en="Larger">더 크게</button>
+            </div>
+          </div>
+          <button type="button" class="a11y-switch" data-a11y-key="contrast" aria-pressed="false">
+            <span class="a11y-switch__t" data-en="High contrast">고대비 모드</span><span class="a11y-switch__sw" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="a11y-switch" data-a11y-key="motion" aria-pressed="false">
+            <span class="a11y-switch__t" data-en="Pause motion">움직임 정지</span><span class="a11y-switch__sw" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="a11y-switch" data-a11y-key="reading" aria-pressed="false">
+            <span class="a11y-switch__t" data-en="Comfortable spacing">읽기 편한 간격</span><span class="a11y-switch__sw" aria-hidden="true"></span>
+          </button>
+          <a class="a11y-panel__link" href="#faq" data-a11y-close>
+            <span data-en="Sign language &amp; captioning support">수어·자막 소통 안내</span><span aria-hidden="true">→</span>
+          </a>
+          <p class="a11y-status" data-a11y-status></p>
+        </div>
+        <p class="sr-only" role="status" aria-live="polite" data-a11y-live></p>
+      </div>
       <button class="icon-btn js-open-search" aria-label="사이트 검색">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
       </button>
@@ -134,7 +184,7 @@
   </div>
 </div>
 
-<main>
+<main id="main" tabindex="-1">
 
   <!-- ===== ① 히어로 ===== -->
   <section class="hero" id="top" aria-label="대표 메시지">
@@ -147,6 +197,7 @@
           <div class="hero__actions">
             <a class="btn-hero btn-hero--primary" href="#request">교육의뢰 하기</a>
             <a class="btn-hero" href="#programs">프로그램 보기</a>
+            <a class="btn-hero btn-hero--kakao" href="https://pf.kakao.com/_KxoSws" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4 5.6A2.6 2.6 0 0 1 6.6 3h10.8A2.6 2.6 0 0 1 20 5.6v7.8a2.6 2.6 0 0 1-2.6 2.6h-7.1l-4.4 3.1c-.4.3-.9 0-.9-.5v-2.6A2.6 2.6 0 0 1 4 13.4V5.6Z"/></svg><span data-en="KakaoTalk">카카오톡 상담</span></a>
           </div>
         </div>
       </div>
@@ -418,6 +469,7 @@
           <div class="stat__num">1,000+</div>
         </div>
       </div>
+      <p class="stats__note" data-en="Based on talks given and institution satisfaction surveys from 2015 to 2026.">※ 2015~2026년 누적 강연 및 기관 만족도 조사 집계 기준</p>
     </div>
   </section>
 
@@ -941,19 +993,19 @@
           <img src="assets/img/clients/warm.webp" alt="따뜻한동행" loading="lazy">
           <img src="assets/img/clients/kofrd.webp" alt="한국장애인재활협회" loading="lazy">
           <img src="assets/img/clients/aud.webp" alt="에이유디 사회적협동조합" loading="lazy">
-          <img src="assets/img/clients/milal.webp" alt="밀알복지재단" loading="lazy">
-          <img src="assets/img/clients/mcst.webp" alt="문화체육관광부" loading="lazy">
-          <img src="assets/img/clients/ewha.webp" alt="이화여자대학교" loading="lazy">
-          <img src="assets/img/clients/koada.webp" alt="한국장애인문화예술원" loading="lazy">
-          <img src="assets/img/clients/sungshin.webp" alt="성신여자대학교" loading="lazy">
-          <img src="assets/img/clients/sesang.webp" alt="세상을 바꾸는 시간 15분" loading="lazy">
-          <img src="assets/img/clients/mohw.webp" alt="보건복지부" loading="lazy">
-          <img src="assets/img/clients/snu.webp" alt="서울대학교" loading="lazy">
-          <img src="assets/img/clients/sen.webp" alt="서울특별시교육청" loading="lazy">
-          <img src="assets/img/clients/gangnam.webp" alt="강남구" loading="lazy">
-          <img src="assets/img/clients/warm.webp" alt="따뜻한동행" loading="lazy">
-          <img src="assets/img/clients/kofrd.webp" alt="한국장애인재활협회" loading="lazy">
-          <img src="assets/img/clients/aud.webp" alt="에이유디 사회적협동조합" loading="lazy">
+          <img src="assets/img/clients/milal.webp" alt="" aria-hidden="true" loading="lazy">
+          <img src="assets/img/clients/mcst.webp" alt="" aria-hidden="true" loading="lazy">
+          <img src="assets/img/clients/ewha.webp" alt="" aria-hidden="true" loading="lazy">
+          <img src="assets/img/clients/koada.webp" alt="" aria-hidden="true" loading="lazy">
+          <img src="assets/img/clients/sungshin.webp" alt="" aria-hidden="true" loading="lazy">
+          <img src="assets/img/clients/sesang.webp" alt="" aria-hidden="true" loading="lazy">
+          <img src="assets/img/clients/mohw.webp" alt="" aria-hidden="true" loading="lazy">
+          <img src="assets/img/clients/snu.webp" alt="" aria-hidden="true" loading="lazy">
+          <img src="assets/img/clients/sen.webp" alt="" aria-hidden="true" loading="lazy">
+          <img src="assets/img/clients/gangnam.webp" alt="" aria-hidden="true" loading="lazy">
+          <img src="assets/img/clients/warm.webp" alt="" aria-hidden="true" loading="lazy">
+          <img src="assets/img/clients/kofrd.webp" alt="" aria-hidden="true" loading="lazy">
+          <img src="assets/img/clients/aud.webp" alt="" aria-hidden="true" loading="lazy">
         </div>
       </div>
     </div>
@@ -966,6 +1018,43 @@
       <p class="eyebrow">CONTACT</p>
       <h2 class="sec-title" id="requestTitle">교육의뢰</h2>
       <p class="sec-sub" data-en="Our staff will reach out to you via email shortly.">빠른 시일 내에 직원을 통해 메일로 연락드리겠습니다.</p>
+
+      <div class="req-summary" aria-labelledby="reqSummaryTitle">
+        <div class="req-summary__head">
+          <h3 class="req-summary__title" id="reqSummaryTitle" data-en="At a glance">의뢰 전 한눈에 보기</h3>
+          <span class="req-summary__hint" data-en="No fixed price list — fees are quoted to fit your budget and schedule.">정가표는 두지 않고, 기관 예산·대상·시간에 맞춰 견적을 드립니다.</span>
+        </div>
+        <div class="req-summary__grid">
+          <div class="req-summary__item">
+            <b data-en="TIME · FEE">시간 · 강연료</b>
+            <strong data-en-html="40 min (focused) · 60 min (standard) · 90–120 min (workshop)">40분(집중) · 60분(기본) · 90~120분(워크숍)</strong>
+            <p data-en="A tailored quotation based on budget, audience and length.">기관 예산·대상·시간에 맞춘 맞춤 견적 협의</p>
+          </div>
+          <div class="req-summary__item">
+            <b data-en="TRAVEL · REGION">출장 · 지역</b>
+            <strong data-en="Nationwide, on-site or online">전국 출장 가능</strong>
+            <p data-en="No travel fee in Seoul and the metropolitan area; elsewhere at actual cost.">서울·수도권 출장비 없음, 지방은 실비 정산</p>
+          </div>
+          <div class="req-summary__item">
+            <b data-en="ONLINE · RECORDING">온라인 · 녹화</b>
+            <strong data-en="Zoom · Teams live, recording by arrangement">Zoom · Teams 실시간 라이브</strong>
+            <p data-en="Recorded versions can be produced for later viewing.">녹화본 제작 협의 가능</p>
+          </div>
+          <div class="req-summary__item">
+            <b data-en="BOOKING">예약 권장 시기</b>
+            <strong data-en="At least 2 weeks ahead">최소 2주 전 권장</strong>
+            <p data-en="In peak season (Mar–Jun, Sep–Nov), one month ahead is safer.">성수기(3~6월 · 9~11월)는 1개월 전</p>
+          </div>
+        </div>
+        <p class="req-summary__foot">
+          <b data-en="Quick contact">빠른 상담</b>
+          <a href="https://pf.kakao.com/_KxoSws" target="_blank" rel="noopener" data-en="KakaoTalk channel">카카오톡 채널</a>
+          <span class="req-summary__dot" aria-hidden="true">·</span>
+          <a href="mailto:contact@sunedu.kr" data-en="contact@sunedu.kr">contact@sunedu.kr</a>
+          <span class="req-summary__dot" aria-hidden="true">·</span>
+          <a href="sms:010-2025-9684" data-en="Text 010-2025-9684">문자 010-2025-9684</a>
+        </p>
+      </div>
 
       <div class="request-grid">
         <div class="request-form-col">
@@ -1148,7 +1237,7 @@
 </div>
 
 <!-- ===== 영상 모달 ===== -->
-<div class="video-modal" role="dialog" aria-label="대표강의 영상">
+<div class="video-modal" role="dialog" aria-modal="true" aria-label="대표강의 영상">
   <div class="video-modal__inner">
     <button class="video-modal__close js-close-video" aria-label="닫기">✕</button>
     <iframe src="" data-src="" title="대표강의 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
