@@ -1077,7 +1077,7 @@ html[lang="en"] .about-quote::after {
 .program-card > p { font-size: 14.5px; color: #555; line-height: 1.75; }
 .program-card__meta { margin-top: auto; padding-top: 16px; font-size: 13px; color: #8a8a8a; }
 .program-card__spec { margin: 16px 0 0; padding: 0; list-style: none; }
-.program-card__spec li { display: grid; grid-template-columns: 46px 1fr; gap: 6px; font-size: 13px; line-height: 1.7; color: #5d6a8c; }
+.program-card__spec li { display: grid; grid-template-columns: 56px 1fr; gap: 8px; font-size: 13px; line-height: 1.7; color: #5d6a8c; }
 .program-card__spec li + li { margin-top: 7px; }
 .program-card__spec b { padding-top: 2px; font-size: 11px; font-weight: 800; line-height: 1.5; letter-spacing: -0.02em; color: #799bf2; }
 @media (max-width: 640px) { .program-card__spec li { font-size: 12.5px; line-height: 1.65; } }
