@@ -186,6 +186,17 @@
     "창작 글쓰기": "Creative Writing",
     "전시 · 행사": "Exhibitions & Events",
     "교육 서비스 소개": "Education Services",
+    "수어 · 북콘서트 · 글쓰기": "Sign Language · Book Concerts · Writing",
+    "진행 방식 · 맞춤 설계": "How It Runs · Tailored Design",
+    "교육 시간": "Session length",
+    "진행 절차 · STEP 1–8": "How it runs · STEP 1–8",
+    "준비물": "What to prepare",
+    "전시 · 포럼 기획 이력": "Exhibitions & forums we have planned",
+    "전시": "Exhibition",
+    "KCI 등재 논문 발표 · VR·미디어아트 전시와 맞춤형 교육콘텐츠 기획":
+      "KCI-indexed article · VR/media-art exhibitions and tailored education content",
+    "KCI 등재 논문 발표 · VR·미디어아트 전시와 맞춤형 교육콘텐츠 다수 기획":
+      "KCI-indexed article · VR/media-art exhibitions and tailored education content",
     "작가와의 만남 & 창작 글쓰기 체험. 책을 읽고, 쓰고, 이야기하는 시간.":
       "Meeting the author and a creative writing workshop — a time to read, write and tell.",
     "공공기관 · 기업": "Public Institutions & Companies",
