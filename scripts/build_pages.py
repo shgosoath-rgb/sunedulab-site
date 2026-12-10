@@ -6,6 +6,12 @@ _src/*.html 조각 + index.html 의 헤더/푸터로 정적 페이지를 생성�
 실행: python3 scripts/build_pages.py
 - index.html 은 손으로 관리(헤더/푸터/메인의 원본).
 - 나머지 페이지는 index.html 의 <main> 앞/뒤를 그대로 가져와 감쌉니다.
+
+⚠️ 2026-12 현재 이 스크립트는 최신 상태가 아닙니다(_src 조각과 생성본이 어긋남).
+   그대로 실행하면 하위 페이지에 직접 반영해 둔 접근성 수정
+   (<main id="main" tabindex="-1">, aria-modal, a11y 패널 절대 링크 등)이 되돌아갑니다.
+   다시 쓰기 전에 _src/*.html 을 현재 HTML 과 대조해 먼저 맞춰 주세요.
+   (방문자 통계 태그는 index.html 의 <head>/</body> 에 있으므로 재생성해도 유지됩니다.)
 """
 import json
 import os
