@@ -50,7 +50,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gaegu:wght@400;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=20261210z16">
+<link rel="stylesheet" href="assets/css/style.css?v=20261214z1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -204,8 +204,6 @@
           <p>이론이 아닌 삶으로 증명하는 교육.</p>
           <div class="hero__actions">
             <a class="btn-hero btn-hero--primary" href="#request">교육의뢰 하기</a>
-            <a class="btn-hero" href="#programs">프로그램 보기</a>
-            <a class="btn-hero btn-hero--kakao" href="https://pf.kakao.com/_KxoSws" target="_blank" rel="noopener"><span data-en="KakaoTalk">카카오톡 상담</span></a>
           </div>
         </div>
       </div>
@@ -215,8 +213,7 @@
         <div class="hero__text">
           <h1 data-en-html="Education, I believe,<br>is the <strong>strongest bridge</strong><br>that carries us across <strong>“difference”</strong>.">교육이야말로<br><strong>'다름'</strong>을 연결하고 이어주는<br><strong>가장 강력한 다리</strong>가 될 수 있다고 믿습니다.</h1>
           <div class="hero__actions">
-            <a class="btn-hero btn-hero--primary" href="#programs">프로그램 보기</a>
-            <a class="btn-hero" href="#about">소개 보기</a>
+            <a class="btn-hero btn-hero--primary" href="#request">교육의뢰 하기</a>
           </div>
         </div>
       </div>
@@ -1043,8 +1040,7 @@
     </div>
   </section>
 
-<!-- ===== 자주 묻는 질문 (교육의뢰 전) ===== -->
-  <!-- ===== ⑥ 교육의뢰 ===== -->
+  <!-- ===== ⑥ 교육의뢰 (FAQ → 신청서 → CS 순) ===== -->
   <section class="section" id="request" aria-labelledby="requestTitle">
     <div class="wrap">
       <p class="eyebrow">CONTACT</p>
@@ -1052,16 +1048,8 @@
       <p class="sec-sub" data-en="Our staff will reach out to you via email shortly.">빠른 시일 내에 직원을 통해 메일로 연락드리겠습니다.</p>
 
       <div class="request-grid">
-        <div class="request-form-col">
-          <div class="tally-wrap">
-            <iframe data-tally-src="https://tally.so/embed/LDbNNv?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1"
-              loading="lazy" width="100%" height="720" frameborder="0" marginheight="0" marginwidth="0"
-              title="강연 · 교육 의뢰 신청서" data-en-title-attr="Talk &amp; education request form"></iframe>
-            <p class="tally-fallback" data-en-html="If the form does not appear, <a href=&quot;https://tally.so/r/LDbNNv&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>open it here →</a>">신청서가 보이지 않으면 <a href="https://tally.so/r/LDbNNv" target="_blank" rel="noopener">여기서 열기 →</a></p>
-          </div>
-        </div>
-        <aside class="request-side">
-          <div class="req-faq" id="faq" aria-labelledby="faqTitle">
+        <!-- ===== 자주 묻는 질문 (교육의뢰 전) ===== -->
+        <div class="req-faq" id="faq" aria-labelledby="faqTitle">
             <p class="eyebrow">FAQ</p>
             <h3 class="req-faq__title" id="faqTitle" data-en="Frequently Asked Questions">자주 묻는 질문</h3>
             <p class="req-faq__sub">의뢰 전에 가장 많이 물어보시는 일곱 가지입니다. 궁금한 항목을 눌러 펼쳐 보세요.</p>
@@ -1160,8 +1148,16 @@
           </div>
         </div>
       </div>
+        </div>
+        <div class="request-form-col">
+          <div class="tally-wrap">
+            <iframe data-tally-src="https://tally.so/embed/LDbNNv?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1"
+              loading="lazy" width="100%" height="720" frameborder="0" marginheight="0" marginwidth="0"
+              title="강연 · 교육 의뢰 신청서" data-en-title-attr="Talk &amp; education request form"></iframe>
+            <p class="tally-fallback" data-en-html="If the form does not appear, <a href=&quot;https://tally.so/r/LDbNNv&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>open it here →</a>">신청서가 보이지 않으면 <a href="https://tally.so/r/LDbNNv" target="_blank" rel="noopener">여기서 열기 →</a></p>
           </div>
-          <div class="panel cs-card">
+        </div>
+        <div class="panel cs-card">
             <div class="cs-card__head">
               <h2>CS CENTER</h2>
               <a class="phone" href="tel:010-2025-9684">010-2025-9684</a>
@@ -1173,7 +1169,6 @@
               <a class="a1" href="https://pf.kakao.com/_KxoSws" target="_blank" rel="noopener" data-en="KakaoTalk">카카오톡 상담</a>
             </div>
           </div>
-        </aside>
       </div>
     </div>
   </section>
