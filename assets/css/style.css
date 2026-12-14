@@ -1109,8 +1109,8 @@ html[lang="en"] .about-quote::after {
    모바일에서는 FAQ → 신청서 → CS CENTER 순으로 위에서 아래로 쌓인다. (2026-12-14) */
 .request-grid {
   display: grid; grid-template-columns: 0.88fr 1.12fr; gap: 26px; align-items: stretch;
-  grid-template-areas: "faq form" "cs form";
-  grid-template-rows: auto 1fr;
+  grid-template-areas: "faq form" "kakao form" "cs form";
+  grid-template-rows: auto auto 1fr;
 }
 .request-form-col { grid-area: form; }
 /* 왼쪽 위: 자주 묻는 질문 (원페이지 #faq) */
@@ -1140,7 +1140,23 @@ html[lang="en"] .about-quote::after {
 .cs-card .hours { margin-top: 8px; font-size: calc(13.5px * var(--a11y-scale, 1)); color: #5c6479; }
 .cs-card .hours + .hours { margin-top: 3px; }
 .cs-card .panel__btns { flex-direction: column; gap: 10px; margin-top: 18px; }
-.cs-card .panel__btns a { flex: none; min-height: 52px; font-size: calc(15px * var(--a11y-scale, 1)); }
+/* 왼쪽 가운데: 카카오톡 채널 구독 유도 */
+.kakao-subs {
+  grid-area: kakao;
+  display: flex; align-items: center; gap: 12px;
+  padding: 15px 18px; background: #fffdf1; border: 1px solid #ffe98a; border-radius: 16px;
+  box-shadow: 0 10px 30px -26px rgba(30, 50, 110, 0.45);
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.kakao-subs:hover { transform: translateY(-2px); border-color: var(--yellow); box-shadow: 0 14px 28px -22px rgba(30, 50, 110, 0.5); }
+.kakao-subs__ico { font-size: calc(22px * var(--a11y-scale, 1)); line-height: 1; }
+.kakao-subs__txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.kakao-subs__txt b { font-size: calc(14px * var(--a11y-scale, 1)); font-weight: 800; color: #243055; letter-spacing: -0.01em; }
+.kakao-subs__txt span { font-size: calc(12.5px * var(--a11y-scale, 1)); color: #6b7280; line-height: 1.5; }
+.kakao-subs__go {
+  margin-left: auto; flex: 0 0 auto; padding: 9px 14px; border-radius: 20px;
+  background: var(--yellow); color: #2a2a10; font-size: calc(12.5px * var(--a11y-scale, 1)); font-weight: 800; white-space: nowrap;
+}
 .docs__grid--stack { grid-template-columns: 1fr; gap: 12px; }
 .docs__grid--stack .doc { padding: 14px 16px; }
 
@@ -1153,13 +1169,15 @@ html[lang="en"] .about-quote::after {
   .badges__grid--inline { grid-template-columns: repeat(3, 1fr); row-gap: 10px; }
   .request-grid {
     grid-template-columns: 1fr;
-    grid-template-areas: "faq" "form" "cs";
+    grid-template-areas: "faq" "kakao" "form" "cs";
     grid-template-rows: auto;
   }
   .req-faq { padding: 20px 18px 6px; }
   .req-faq__title { font-size: calc(18px * var(--a11y-scale, 1)); }
   .req-faq .qa__q { padding: 13px 0; font-size: calc(14px * var(--a11y-scale, 1)); }
   .cs-card { padding: 20px 18px; }
+  .kakao-subs { flex-wrap: wrap; gap: 8px 12px; padding: 14px 16px; }
+  .kakao-subs__go { margin-left: 0; flex: 1 1 100%; text-align: center; }
 }
 @media (max-width: 900px) {
   .format-grid { grid-template-columns: 1fr; }
