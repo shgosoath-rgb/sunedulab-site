@@ -1105,11 +1105,17 @@ html[lang="en"] .about-quote::after {
 .reviews { padding-top: 0; }
 .rv-flow { margin-top: 0; }
 
-/* 교육의뢰 — 왼쪽 폼 · 오른쪽(위 FAQ + 아래 CS CENTER) (2026-12-10) */
-.request-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 26px; align-items: stretch; }
-.request-side { display: flex; flex-direction: column; gap: 20px; position: static; }
-/* 오른쪽 위: 자주 묻는 질문 (원페이지 #faq) */
+/* 교육의뢰 — FAQ(왼쪽 위) · 신청서(오른쪽) · CS CENTER(왼쪽 아래)
+   모바일에서는 FAQ → 신청서 → CS CENTER 순으로 위에서 아래로 쌓인다. (2026-12-14) */
+.request-grid {
+  display: grid; grid-template-columns: 0.88fr 1.12fr; gap: 26px; align-items: stretch;
+  grid-template-areas: "faq form" "cs form";
+  grid-template-rows: auto 1fr;
+}
+.request-form-col { grid-area: form; }
+/* 왼쪽 위: 자주 묻는 질문 (원페이지 #faq) */
 .req-faq {
+  grid-area: faq;
   padding: 22px 22px 8px; background: #fff; border: 1px solid #e6ecf9; border-radius: 18px;
   box-shadow: 0 10px 30px -24px rgba(30, 50, 110, 0.45);
 }
@@ -1122,8 +1128,9 @@ html[lang="en"] .about-quote::after {
 .req-faq .qa__q { padding: 14px 0; gap: 9px; font-size: calc(14.5px * var(--a11y-scale, 1)); line-height: 1.45; }
 .req-faq .qa__ico { width: 19px; font-size: calc(14px * var(--a11y-scale, 1)); }
 .req-faq .qa__a-in { padding: 0 2px 16px 28px; font-size: calc(13.5px * var(--a11y-scale, 1)); line-height: 1.8; }
-/* 오른쪽 아래: CS CENTER */
+/* 왼쪽 아래: CS CENTER */
 .cs-card {
+  grid-area: cs;
   display: flex; flex-direction: column; justify-content: space-between; flex: 1 1 auto;
   padding: 24px 24px 22px; background: #fff; border: 1px solid #e6ecf9; border-radius: 18px;
   box-shadow: 0 10px 30px -24px rgba(30, 50, 110, 0.45);
@@ -1136,7 +1143,6 @@ html[lang="en"] .about-quote::after {
 .cs-card .panel__btns a { flex: none; min-height: 52px; font-size: calc(15px * var(--a11y-scale, 1)); }
 .docs__grid--stack { grid-template-columns: 1fr; gap: 12px; }
 .docs__grid--stack .doc { padding: 14px 16px; }
-.request-side .docs h2 { text-align: left; font-size: calc(20px * var(--a11y-scale, 1)); margin-bottom: 16px; }
 
 @media (max-width: 1180px) {
   .about-grid { grid-template-columns: 1fr; gap: 36px; }
@@ -1145,8 +1151,11 @@ html[lang="en"] .about-quote::after {
   .about-gallery { grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 44px; }
   .about-photo img { max-width: 520px; }
   .badges__grid--inline { grid-template-columns: repeat(3, 1fr); row-gap: 10px; }
-  .request-grid { grid-template-columns: 1fr; }
-  .request-side { position: static; }
+  .request-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas: "faq" "form" "cs";
+    grid-template-rows: auto;
+  }
   .req-faq { padding: 20px 18px 6px; }
   .req-faq__title { font-size: calc(18px * var(--a11y-scale, 1)); }
   .req-faq .qa__q { padding: 13px 0; font-size: calc(14px * var(--a11y-scale, 1)); }
