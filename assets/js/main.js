@@ -444,7 +444,7 @@
       ".press-collage", ".press-caps li",
       ".blog-card", ".blog-latest .updated",
       ".qa", ".faq-more",
-      ".request-form-col", ".request-side"
+      ".request-form-col", ".req-faq", ".cs-card"
     ];
     var targets = [];
     var initial = [];
