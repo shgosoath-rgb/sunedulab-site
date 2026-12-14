@@ -1156,9 +1156,9 @@ html[lang="en"] .about-quote::after {
 /* 뉴스레터 아래 CS CENTER (2026-12-14): 가로형 카드 한 장 */
 .cs-section { padding: 0 0 84px; }
 .cs-section .cs-card {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
   align-items: center; gap: 20px 36px;
-  max-width: 920px; margin: 0 auto; padding: 28px 32px;
+  padding: 28px 32px;
 }
 .cs-section .cs-card__head h2 { margin-bottom: 8px; }
 .cs-section .cs-card .panel__btns { margin-top: 0; }
