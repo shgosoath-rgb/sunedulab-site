@@ -1176,9 +1176,10 @@ html[lang="en"] .about-quote::after {
   .req-faq__title { font-size: calc(18px * var(--a11y-scale, 1)); }
   .req-faq .qa__q { padding: 13px 0; font-size: calc(14px * var(--a11y-scale, 1)); }
   .cs-card { padding: 20px 18px; }
-  .kakao-subs { flex-wrap: wrap; gap: 6px 12px; padding: 14px 16px; }
-  .kakao-subs__txt { flex: 1 1 calc(100% - 34px); }
-  .kakao-subs__go { margin-left: 34px; flex: 0 0 auto; }
+  .kakao-subs { flex-wrap: wrap; gap: 4px 12px; padding: 14px 16px; }
+  .kakao-subs__ico { display: none; }
+  .kakao-subs__txt { flex: 1 1 100%; }
+  .kakao-subs__go { margin-left: 0; margin-top: 6px; flex: 0 0 auto; }
 }
 @media (max-width: 900px) {
   .format-grid { grid-template-columns: 1fr; }
