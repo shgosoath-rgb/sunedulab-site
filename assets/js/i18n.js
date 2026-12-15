@@ -82,10 +82,14 @@
     "롯데정보통신": "Lotte Information & Communication",
     "서울대학교 사범대학 교육학과 박사과정":
       "PhD in Education, College of Education, Seoul National University",
+    "서울대학교 사범대학 교육학과 박사과정 재학 중":
+      "PhD in Education, College of Education, Seoul National University (in progress)",
     "연구주제 : 장애인식개선교육, 장애인 평생교육":
       "Research: disability-awareness education, lifelong education for people with disabilities",
     "서울대학교 사범대학 교육학과 석사":
       "MA in Education, College of Education, Seoul National University",
+    "서울대학교 사범대학 교육학과 석사 졸업":
+      "MA in Education, College of Education, Seoul National University (2026)",
     "학위논문 : 청각장애 성인의 학습 경험에 관한 질적 연구":
       "Thesis: A qualitative study of the learning experiences of Deaf adults",
     "성균관대학교 영상예술학과 이음 예술창작자 과정":
