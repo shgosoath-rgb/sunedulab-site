@@ -49,6 +49,8 @@
     "교육의뢰 하기": "Request a Program",
     "프로그램 보기": "Explore Programs",
     "소개 보기": "Meet the Director",
+    "강연과 책으로 소통과 포용의 교육, 장애인식개선교육을 전해 왔습니다. 서울대학교 교육학과 박사과정에 재학 중입니다.":
+      "I have been sharing education on communication, inclusion, and disability awareness through lectures and books, and I am currently a PhD student in Education at Seoul National University.",
 
     /* 소장 소개 */
     "서울대학교 교육학과 석사 졸업 · 박사과정": "MA in Education, Seoul National University · PhD candidate",
