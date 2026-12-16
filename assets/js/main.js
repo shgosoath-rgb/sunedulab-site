@@ -207,8 +207,9 @@
       var box = document.createElement("div");
       box.className = "video-card video-card--autoplay";
 
+      var start = card.getAttribute("data-start");
       var frame = document.createElement("iframe");
-      frame.src = "https://www.youtube.com/embed/" + id + "?autoplay=1&mute=1&playsinline=1&rel=0";
+      frame.src = "https://www.youtube.com/embed/" + id + "?autoplay=1&mute=1&playsinline=1&rel=0" + (start ? "&start=" + encodeURIComponent(start) : "");
       frame.title = labelFor(card);
       frame.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture");
       frame.setAttribute("allowfullscreen", "");
