@@ -184,6 +184,68 @@
     show(0); play();
   })();
 
+  /* ---------------- 대표강의 영상 · 화면에 보이면 무음 자동재생 ---------------- */
+  (function autoplayVideo() {
+    var cards = [].slice.call(document.querySelectorAll('.js-play-video[data-autoplay="true"]'));
+    if (!cards.length) return;
+
+    function isEN() {
+      return document.documentElement.getAttribute("data-lang") === "en";
+    }
+    function labelFor(card) {
+      var t = isEN() ? card.getAttribute("data-autoplay-title-en") : null;
+      return t || card.getAttribute("data-autoplay-title") || "대표 강의 영상";
+    }
+
+    var mounted = [];
+
+    function mount(card) {
+      var id = card.getAttribute("data-video");
+      if (!id || card.getAttribute("data-autoplay-done") === "true") return;
+      card.setAttribute("data-autoplay-done", "true");
+
+      var box = document.createElement("div");
+      box.className = "video-card video-card--autoplay";
+
+      var frame = document.createElement("iframe");
+      frame.src = "https://www.youtube.com/embed/" + id + "?autoplay=1&mute=1&playsinline=1&rel=0";
+      frame.title = labelFor(card);
+      frame.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture");
+      frame.setAttribute("allowfullscreen", "");
+      frame.setAttribute("frameborder", "0");
+
+      box.appendChild(frame);
+      card.parentNode.replaceChild(box, card);
+      mounted.push({ card: card, frame: frame });
+    }
+
+    // 언어를 바꾸면 iframe 설명(title)만 현재 언어로 맞춘다.
+    function syncLabels() {
+      mounted.forEach(function (m) {
+        var t = labelFor(m.card);
+        if (t && m.frame.getAttribute("title") !== t) m.frame.setAttribute("title", t);
+      });
+    }
+    if (window.MutationObserver) {
+      new MutationObserver(syncLabels).observe(document.documentElement, {
+        attributes: true, attributeFilter: ["data-lang"]
+      });
+    }
+
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          io.unobserve(en.target);
+          mount(en.target);
+        });
+      }, { threshold: 0.35 });
+      cards.forEach(function (c) { io.observe(c); });
+    } else {
+      cards.forEach(mount);   // IntersectionObserver 없는 브라우저: 바로 넣는다.
+    }
+  })();
+
   /* ---------------- 유튜브 모달 ---------------- */
   (function video() {
     var modal = document.querySelector(".video-modal");
@@ -202,6 +264,7 @@
       document.body.style.overflow = "";
     }
     document.querySelectorAll(".js-play-video").forEach(function (b) {
+      if (b.getAttribute("data-autoplay") === "true") return;   // 자동재생 카드는 iframe이 직접 재생
       b.addEventListener("click", function (e) { e.preventDefault(); open(b.dataset.video); });
     });
     modal.addEventListener("click", function (e) { if (e.target === modal || e.target.classList.contains("js-close-video")) close(); });
