@@ -1487,6 +1487,18 @@ html.qa-js .qa.is-open .qa__a { opacity: 1; }
 }
 .rv--fade { translate: none; }
 .rv--fade.is-in { animation-name: rv-fade; }
+
+/* 제목 밑줄(파랑→노랑 그라데이션)이 왼쪽에서 오른쪽으로 그어지는 모션 */
+.rv.sec-title:not(.sec-title--center) { background-size: 0% 4px; }
+.rv.is-in.sec-title:not(.sec-title--center) {
+  animation: rv-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--rv-d, 0s) both,
+             sec-line-sweep 0.85s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--rv-d, 0s) + 0.22s) both;
+}
+@keyframes sec-line-sweep {
+  from { background-size: 0% 4px; }
+  to { background-size: 100% 4px; }
+}
+
 @keyframes rv-in {
   from { opacity: 0; translate: 0 18px; }
   to { opacity: 1; translate: 0 0; }
@@ -1498,6 +1510,7 @@ html.qa-js .qa.is-open .qa__a { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
   .rv, .rv--fade { opacity: 1 !important; translate: none !important; animation: none !important; }
+  .rv.sec-title:not(.sec-title--center) { background-size: 100% 4px !important; animation: none !important; }
   .rv .about-lead .hl, .about-lead .hl { background-size: 100% 100% !important; animation: none !important; }
   .about-quote__bfly, html[lang="en"] .about-quote::after { animation: none !important; transform: rotate(-6deg) !important; }
   .stat::after { display: none; }
