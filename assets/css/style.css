@@ -1153,6 +1153,7 @@ html[lang="en"] .about-quote::after {
 }
 .cs-card h2 { font-size: calc(13.5px * var(--a11y-scale, 1)); letter-spacing: 0.12em; color: #4e63be; margin-bottom: 10px; }
 .cs-card .phone { font-size: calc(30px * var(--a11y-scale, 1)); font-weight: 800; color: #1f2a44; letter-spacing: -0.02em; }
+.cs-card .phone__label { font-size: calc(13.5px * var(--a11y-scale, 1)); font-weight: 800; color: #4e63be; margin-right: 8px; letter-spacing: 0; vertical-align: 3px; }
 .cs-card .hours { margin-top: 8px; font-size: calc(13.5px * var(--a11y-scale, 1)); color: #5c6479; }
 .cs-card .hours + .hours { margin-top: 3px; }
 .cs-card .panel__btns { flex-direction: column; gap: 10px; margin-top: 18px; }
