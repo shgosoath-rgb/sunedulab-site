@@ -645,7 +645,7 @@
   function apply(lang) {
     current = lang === "en" ? "en" : "ko";
     if (current === "en") toEN(); else toKO();
-    var btns = document.querySelectorAll("[data-lang]");
+    var btns = document.querySelectorAll("button[data-lang]");
     for (var i = 0; i < btns.length; i++) {
       var on = btns[i].getAttribute("data-lang") === current;
       btns[i].classList.toggle("is-active", on);
@@ -662,7 +662,11 @@
       document.documentElement.setAttribute("data-ko-title", document.title);
     }
     document.addEventListener("click", function (e) {
-      var b = e.target && e.target.closest ? e.target.closest("[data-lang]") : null;
+      /* 언어 버튼(button[data-lang])만 잡는다.
+         예전에는 [data-lang] 이라 <html data-lang="ko"> 까지 걸려서
+         언어를 한 번이라도 바꾼 뒤에는 페이지 안의 모든 링크 클릭이
+         preventDefault 되어 아무 데도 이동하지 않았다. (2026-12-17 수정) */
+      var b = e.target && e.target.closest ? e.target.closest("button[data-lang]") : null;
       if (!b) return;
       e.preventDefault();
       apply(b.getAttribute("data-lang"));

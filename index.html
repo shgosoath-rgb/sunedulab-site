@@ -51,7 +51,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gaegu:wght@400;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=20261217y1">
+<link rel="stylesheet" href="assets/css/style.css?v=20261217y2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -465,9 +465,6 @@
           <p class="hero__eyebrow">청각장애 당사자 교육전문가</p>
           <h1 data-en-html="<strong>Try</strong> with purpose.<br><strong>Spread</strong> what is <strong>good</strong>.<br>And take wing."><strong>노력</strong>하고 <strong>선한</strong><br><strong>영향력</strong>을 전하며<br>날개짓할 수 있도록</h1>
           <p>이론이 아닌 삶으로 증명하는 교육.</p>
-          <div class="hero__actions">
-            <a class="btn-hero btn-hero--primary" href="https://tally.so/r/LDbNNv" target="_blank" rel="noopener">교육의뢰 하기</a>
-          </div>
         </div>
       </div>
     </div>
@@ -475,9 +472,6 @@
       <div class="hero__inner">
         <div class="hero__text">
           <h1 data-en-html="Education, I believe,<br>is the <strong>strongest bridge</strong><br>that carries us across <strong>“difference”</strong>.">교육이야말로<br><strong>'다름'</strong>을 연결하고 이어주는<br><strong>가장 강력한 다리</strong>가 될 수 있다고 믿습니다.</h1>
-          <div class="hero__actions">
-            <a class="btn-hero btn-hero--primary" href="https://tally.so/r/LDbNNv" target="_blank" rel="noopener">교육의뢰 하기</a>
-          </div>
         </div>
       </div>
     </div>
@@ -485,9 +479,6 @@
       <div class="hero__inner">
         <div class="hero__text">
           <h1 data-en-html="Through education,<br>so that more people may<br><strong>take wing toward the world</strong>">교육을 통해<br>더 많은 사람들이 세상을 향해<br><strong>날갯짓을 할 수 있도록</strong></h1>
-          <div class="hero__actions">
-            <a class="btn-hero btn-hero--primary" href="https://tally.so/r/LDbNNv" target="_blank" rel="noopener">교육의뢰 하기</a>
-          </div>
         </div>
       </div>
     </div>
@@ -1285,8 +1276,10 @@
     </div>
   </section>
 
-  <!-- ===== ⑥ 교육의뢰 (FAQ → 신청서 순) ===== -->
-  <section class="section" id="request" aria-labelledby="requestTitle">
+  <!-- ===== ⑥ 교육의뢰 (FAQ → 신청서 순) =====
+       신청서는 섹션 맨 아래에 두고 id="request"를 준다.
+       상단 '교육 문의'·'교육의뢰' 링크가 이 신청서로 바로 이동한다. (2026-12-17) ===== -->
+  <section class="section" id="contact" aria-labelledby="requestTitle">
     <div class="wrap">
       <p class="eyebrow">CONTACT</p>
       <h2 class="sec-title" id="requestTitle">교육의뢰</h2>
@@ -1394,13 +1387,16 @@
         </div>
       </div>
         </div>
-        <div class="request-form-col">
-          <div class="tally-wrap">
+      </div>
+
+      <!-- 신청서 · 섹션 맨 아래 (상단 '교육 문의' 버튼의 이동 지점) -->
+      <div class="request-form-col" id="request">
+        <h3 class="req-form__title" data-en="Education request form">교육 의뢰 신청서</h3>
+        <div class="tally-wrap">
             <iframe data-tally-src="https://tally.so/embed/LDbNNv?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1"
               loading="lazy" width="100%" height="720" frameborder="0" marginheight="0" marginwidth="0"
               title="강연 · 교육 의뢰 신청서" data-en-title-attr="Talk &amp; education request form"></iframe>
             <p class="tally-fallback" data-en-html="If the form does not appear, <a href=&quot;https://tally.so/r/LDbNNv&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>open it here →</a>">신청서가 보이지 않으면 <a href="https://tally.so/r/LDbNNv" target="_blank" rel="noopener">여기서 열기 →</a></p>
-          </div>
         </div>
       </div>
     </div>
@@ -1513,7 +1509,7 @@ window.SITE_SEARCH_INDEX = [
   { u: "privacy.html", t: "개인정보처리방침", d: "약관", k: "개인정보 처리방침 보호" }
 ];
 </script>
-<script src="assets/js/i18n.js?v=20261215e1"></script>
+<script src="assets/js/i18n.js?v=20261217c1"></script>
 <script src="assets/js/main.js?v=20261216y2"></script>
 <script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>
 <script type="text/javascript">
