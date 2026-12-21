@@ -145,8 +145,6 @@
     "보건복지부 장애인식개선전문강사": "Disability-awareness instructor, Ministry of Health and Welfare",
     "SMAT 서비스": "SMAT Service",
     "CS 리더스 관리사": "CS Leaders Management",
-    "사무자동화산업기사 · 워드프로세서 1급 · 한자 2급":
-      "Office Automation Technician · Word Processing Level 1 · Chinese Characters Level 2",
     "수상 내역": "Awards",
     "평창올림픽 세계문화오픈대회 본상": "Main Prize, PyeongChang Olympics World Culture Open",
     "도전! K-Startup 경진대회 본선": "Finalist, K-Startup Challenge",
@@ -154,19 +152,19 @@
       "Grand Prize, ICT Startup Camp, SNU QoLT Center",
     "국제수어 통역사 양성 교육 프로그램 최우수상":
       "Grand Prize, International Sign Interpreter Training Program",
-    "호주": "Australia",
-    "일본": "Japan",
-    "미국": "United States",
-    "아일랜드": "Ireland",
-    "베트남·캄보디아": "Vietnam & Cambodia",
-    "북한": "North Korea",
-    "그리스": "Greece",
-    "벨기에": "Belgium",
-    "터키": "Türkiye",
-    "영국": "United Kingdom",
-    "독일": "Germany",
-    "베트남": "Vietnam",
-    "필리핀": "Philippines",
+    "🇦🇺 호주": "🇦🇺 Australia",
+    "🇯🇵 일본": "🇯🇵 Japan",
+    "🇺🇸 미국": "🇺🇸 United States",
+    "🇮🇪 아일랜드": "🇮🇪 Ireland",
+    "🇻🇳🇰🇭 베트남·캄보디아": "🇻🇳🇰🇭 Vietnam & Cambodia",
+    "🇰🇵 북한": "🇰🇵 North Korea",
+    "🇬🇷 그리스": "🇬🇷 Greece",
+    "🇧🇪 벨기에": "🇧🇪 Belgium",
+    "🇹🇷 터키": "🇹🇷 Türkiye",
+    "🇬🇧 영국": "🇬🇧 United Kingdom",
+    "🇩🇪 독일": "🇩🇪 Germany",
+    "🇻🇳 베트남": "🇻🇳 Vietnam",
+    "🇵🇭 필리핀": "🇵🇭 Philippines",
 
     /* 대상별 맞춤 교육 */
     "대상별 맞춤 교육": "Education Tailored to Each Audience",
@@ -341,9 +339,18 @@
     "세종도서 선정 · 2018": "Sejong Book · 2018",
     "『고요 속의 대화』": "“Conversations in Silence”",
     "노선영 | 좋은땅": "Sunyoung Roh | Joheunttang",
-    "교사와 청각장애 학생이 함께 읽는 24가지 질문과 대답. 교사들이 가장 많이 묻는 질문에 당사자가 직접 답했습니다.":
-      "Twenty-four questions and answers that teachers and Deaf students read together, answered by someone who has lived it.",
-    "단체 구매 문의 →": "Bulk orders →",
+    "아일랜드에서 작가 수업을 받으며 쓴 에세이. 다름을 넘어 마음으로 소통하는 유쾌하고 따뜻한 일상을 담았습니다.":
+      "An essay written during a writers' residency in Ireland, capturing joyful everyday moments of heart-to-heart communication beyond differences.",
+    "아일랜드 유네스코 작가센터에서 수업을 들으며 쓴 에세이집입니다. 한국 수어·아일랜드 수어·국제 수어를 익히며 넓혀 간 소통의 가능성과 아일랜드의 유쾌하고 따뜻한 일상을 담았습니다.":
+      "A collection of essays written while taking classes at the UNESCO Irish Writers Centre in Ireland. It captures the possibilities of communication broadened through Korean Sign Language, Irish Sign Language and International Sign, along with the joyful, warm everyday life of Ireland.",
+    "아일랜드 더블린 유학 시절의 작가 수업과 일상 기록":
+      "Writer's classes and everyday life while studying in Dublin, Ireland",
+    "한국·아일랜드·국제 수어를 아우르며 넓힌 소통의 시선":
+      "A view of communication broadened across Korean, Irish and International Sign",
+    "‘장애의 가능성’을 유쾌하고 따뜻하게 풀어낸 자전적 에세이":
+      "An autobiographical essay on “the possibilities of disability,” told with warmth and wit",
+    "노선영 | 좋은땅 | 2018": "Sunyoung Roh | Joheunttang | 2018",
+    "노선영 | 가교출판 | 2014": "Sunyoung Roh | Gagyopublishing | 2014",
     "교과서 수록 · 2014": "In the national textbook · 2014",
     "『보이는 소리 들리는 마음』": "“Visible Sound, Audible Heart”",
     "노선영 | 가교출판": "Sunyoung Roh | Gagyopublishing",
