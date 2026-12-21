@@ -918,27 +918,23 @@ section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px)
   letter-spacing: 0.02em;
   display: inline-block;
   position: relative;
-  padding: 0 0.34em 0 0.02em;
+  padding: 0 0.08em 0 0.02em;
   margin: 0;
   vertical-align: -0.06em;
   color: #5E83E6;
   -webkit-text-stroke: 0.012em currentColor;
-  transform: rotate(-4deg);
-  transform-origin: 50% 85%;
 }
 /* '함께' 위 정지한 점 2개 (함 · 께) — 움직이지 않는 브랜딩 포인트 */
 .about-quote__dots {
   position: absolute;
-  left: -0.04em;
-  width: calc(100% - 0.34em);
+  /* 함·께 두 글자(내용 폭 1.48em)의 가운데 위에 점이 오도록: 좌우 패딩 0.02em+0.08em을 뺀 폭 */
+  left: -0.03em;
+  width: calc(100% - 0.10em);
   top: -0.16em;
   display: grid;
   grid-template-columns: 1fr 1fr;
   justify-items: center;
   pointer-events: none;
-  /* '함께'가 -4deg 기울어 있어도 두 점은 같은 수평선에 놓이도록 회전을 상쇄한다 */
-  transform: rotate(4deg);
-  transform-origin: 50% 50%;
 }
 .about-quote__dots i {
   display: block;
@@ -957,7 +953,7 @@ section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px)
 /* '함께' 오른쪽 위 브랜딩 나비 (수채화, 정지) */
 .about-quote__bfly {
   position: absolute;
-  left: calc(100% - 0.36em);
+  left: calc(100% - 0.10em);
   top: -1.80em;
   width: 1.48em;
   height: auto;
@@ -975,11 +971,11 @@ html[lang="en"] .about-quote::after {
   pointer-events: none;
 }
 @media (max-width: 900px) {
-  .about-quote__bfly { top: -1.54em; left: calc(100% - 0.32em); width: 1.24em; }
+  .about-quote__bfly { top: -1.54em; left: calc(100% - 0.06em); width: 1.24em; }
   html[lang="en"] .about-quote::after { top: -1.30em; right: 4%; width: 1.20em; height: 1.20em; }
 }
 @media (max-width: 640px) {
-  .about-quote__bfly { top: -1.46em; left: calc(100% - 0.28em); width: 1.14em; }
+  .about-quote__bfly { top: -1.46em; left: calc(100% - 0.02em); width: 1.14em; }
 }
 /* 인용구 모션 (2026-12-10) — 리드문 핵심 단어에 브랜딩 2색 형광펜이 좌→우로 그어지고, 나비가 둥실 날갯짓한다 */
 .about-lead .hl {
