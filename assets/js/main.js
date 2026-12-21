@@ -202,33 +202,12 @@
     var players = [];   // { card, player, frame, inView }
 
     // 무음 자동재생 때 유튜브가 자막을 자동으로 켜는 것을 막는다.
-    // cc_load_policy:0 만으로는 막히지 않아(재생 중 자막이 다시 켜짐) 자막 모듈을 직접 내린다.
-    // 사용자가 플레이어 안(자막 버튼 포함)을 직접 클릭하면 그때부터는 자막을 건드리지 않는다.
-    var userControlsCC = false;
-    var ccTimer = null;
+    // cc_load_policy:0 만으로는 막히지 않아 자막 모듈을 내리고 자막 트랙을 비운다.
     function clearCaptions(p) {
       if (!p) return;
       try { p.setOption("captions", "track", {}); } catch (e) {}
       try { p.unloadModule("captions"); } catch (e) {}
       try { p.unloadModule("cc"); } catch (e) {}
-    }
-    function stopGuarding() {
-      if (userControlsCC) return;
-      userControlsCC = true;
-      if (ccTimer) { clearInterval(ccTimer); ccTimer = null; }
-    }
-    // 플레이어 iframe 안을 클릭하면 문서의 activeElement가 그 iframe이 되고 창이 blur된다.
-    window.addEventListener("blur", function () {
-      var ae = document.activeElement;
-      if (ae && ae.tagName === "IFRAME" && /youtube(-nocookie)?\.com/.test(ae.src || "")) stopGuarding();
-    });
-    // 유튜브는 이벤트 없이 자막을 다시 켜기도 해서, 재생 중에는 1초마다 확인해 내린다.
-    function startCCTimer() {
-      if (ccTimer || userControlsCC) return;
-      ccTimer = setInterval(function () {
-        if (userControlsCC || document.hidden) return;
-        players.forEach(function (p) { if (p.player) clearCaptions(p.player); });
-      }, 1000);
     }
 
     function originParam() {
@@ -288,11 +267,6 @@
       var entry = { card: card, player: null, frame: null, inView: false };
       players.push(entry);
 
-      function guardCaptions() {
-        if (userControlsCC) return;
-        clearCaptions(entry.player);
-      }
-
       entry.player = new YT.Player(host.id, {
         videoId: id,
         playerVars: vars,
@@ -309,16 +283,15 @@
               f.setAttribute("frameborder", "0");
             }
             try { p.mute(); p.playVideo(); } catch (e) {}
-            guardCaptions();
-            startCCTimer();
+            clearCaptions(p);
             if (entry.inView) nudge(entry);
           },
-          onApiChange: function () {
-            guardCaptions();
+          onApiChange: function (ev) {
+            clearCaptions(ev.target);
           },
           onStateChange: function (ev) {
             if (ev.data !== 1) return;   // 1 = YT.PlayerState.PLAYING
-            guardCaptions();
+            clearCaptions(ev.target);
           }
         }
       });
@@ -327,12 +300,7 @@
         var io = new IntersectionObserver(function (entries) {
           entries.forEach(function (en) {
             entry.inView = en.isIntersecting;
-            if (en.isIntersecting) {
-              nudge(entry);
-              // 화면에 들어온 직후 유튜브가 자막을 다시 켤 수 있어 몇 차례 더 내린다.
-              guardCaptions();
-              [300, 900, 2000, 3500].forEach(function (ms) { setTimeout(guardCaptions, ms); });
-            }
+            if (en.isIntersecting) nudge(entry);
           });
         }, { threshold: 0.15 });
         io.observe(box);
