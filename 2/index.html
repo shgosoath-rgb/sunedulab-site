@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>개인택시공제조합 장애인식개선교육 (137장)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #0d0d10; color: #f5f5f7;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow: hidden; user-select: none; -webkit-user-select: none;
+  }
+  #stage {
+    position: fixed; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+  #slide-box {
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    background-repeat: no-repeat;
+    background-color: #111;
+  }
+  #hud {
+    position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(20, 20, 26, 0.86);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 999px;
+    padding: 8px 14px;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 20;
+  }
+  #hud.hidden { opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(10px); }
+  .btn {
+    background: rgba(255,255,255,0.1); border: none; color: #fff;
+    min-width: 40px; height: 38px; padding: 0 12px;
+    border-radius: 999px; font-size: 14px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    font-family: inherit;
+  }
+  .btn:hover { background: rgba(255,255,255,0.22); }
+  .btn:active { transform: scale(0.95); }
+  #page-box {
+    display: flex; align-items: center; gap: 4px;
+    font-size: 14px; font-weight: 600; color: #e5e5ea;
+    padding: 0 6px;
+  }
+  #page-input {
+    width: 48px; height: 32px; text-align: center;
+    background: rgba(255,255,255,0.12); color: #fff;
+    border: 1px solid rgba(255,255,255,0.2); border-radius: 8px;
+    font-size: 14px; font-weight: 700; font-family: inherit;
+  }
+  #grid-modal {
+    position: fixed; inset: 0; background: rgba(10, 10, 14, 0.96);
+    z-index: 50; display: none; flex-direction: column;
+    padding: 20px; padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+  #grid-modal.open { display: flex; }
+  #grid-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 16px; flex-shrink: 0;
+  }
+  #grid-header h2 { font-size: 18px; font-weight: 700; }
+  #grid-body {
+    flex: 1; overflow-y: auto;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px; align-content: start;
+  }
+  .thumb {
+    background: #1c1c22; border: 2px solid transparent;
+    border-radius: 10px; overflow: hidden; cursor: pointer;
+    position: relative; aspect-ratio: 16 / 9;
+    background-repeat: no-repeat;
+  }
+  .thumb.active { border-color: #ffd60a; }
+  .thumb span {
+    position: absolute; left: 6px; top: 6px;
+    background: rgba(0,0,0,0.78); color: #fff;
+    font-size: 12px; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+  }
+</style>
+</head>
+<body>
+  <div id="stage" title="왼쪽 클릭: 이전 / 오른쪽 클릭: 다음">
+    <div id="slide-box"></div>
+  </div>
+
+  <div id="hud">
+    <button class="btn" id="prev-btn" aria-label="이전">◀</button>
+    <div id="page-box">
+      <input id="page-input" type="number" min="1" max="137" value="1" aria-label="슬라이드 번호">
+      <span>/ 137</span>
+    </div>
+    <button class="btn" id="next-btn" aria-label="다음">▶</button>
+    <button class="btn" id="grid-btn">목록</button>
+    <button class="btn" id="fs-btn">전체화면</button>
+  </div>
+
+  <div id="grid-modal">
+    <div id="grid-header">
+      <h2>전체 슬라이드 (137장)</h2>
+      <button class="btn" id="grid-close">닫기</button>
+    </div>
+    <div id="grid-body"></div>
+  </div>
+
+<script>
+  const TOTAL = 137;
+  const GROUP = 3;
+  const TOTAL_SHEETS = Math.ceil(TOTAL / GROUP);
+  let current = 1;
+  let hudTimer = null;
+  let gridBuilt = false;
+
+  const box = document.getElementById('slide-box');
+  const hud = document.getElementById('hud');
+  const pageInput = document.getElementById('page-input');
+  const gridModal = document.getElementById('grid-modal');
+  const gridBody = document.getElementById('grid-body');
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+
+  function slideStyle(k) {
+    const idx = k - 1;
+    const sheet = Math.floor(idx / GROUP) + 1;
+    const slot = idx % GROUP;
+    const rem = TOTAL - (sheet - 1) * GROUP;
+    const count = Math.min(GROUP, rem);
+    const posPct = count === 1 ? 0 : (slot / (count - 1)) * 100;
+    return {
+      url: `sheets/s${pad2(sheet)}.jpg`,
+      size: `100% ${count * 100}%`,
+      pos: `0% ${posPct}%`,
+      sheet
+    };
+  }
+
+  function showSlide(n) {
+    if (n < 1) n = 1;
+    if (n > TOTAL) n = TOTAL;
+    current = n;
+    const st = slideStyle(current);
+    box.style.backgroundImage = `url('${st.url}')`;
+    box.style.backgroundSize = st.size;
+    box.style.backgroundPosition = st.pos;
+    pageInput.value = current;
+    sessionStorage.setItem('taxi_slide', String(current));
+
+    [st.sheet + 1, st.sheet - 1].forEach(s => {
+      if (s >= 1 && s <= TOTAL_SHEETS) { const p = new Image(); p.src = `sheets/s${pad2(s)}.jpg`; }
+    });
+    if (gridBuilt) {
+      document.querySelectorAll('.thumb').forEach((el, idx) => {
+        el.classList.toggle('active', idx + 1 === current);
+      });
+    }
+  }
+
+  function wakeHud() {
+    hud.classList.remove('hidden');
+    clearTimeout(hudTimer);
+    hudTimer = setTimeout(() => {
+      if (document.activeElement !== pageInput) hud.classList.add('hidden');
+    }, 2600);
+  }
+
+  document.getElementById('stage').addEventListener('click', (e) => {
+    wakeHud();
+    const ratio = e.clientX / window.innerWidth;
+    if (ratio < 0.28) showSlide(current - 1);
+    else showSlide(current + 1);
+  });
+
+  document.getElementById('prev-btn').addEventListener('click', (e) => { e.stopPropagation(); showSlide(current - 1); wakeHud(); });
+  document.getElementById('next-btn').addEventListener('click', (e) => { e.stopPropagation(); showSlide(current + 1); wakeHud(); });
+
+  pageInput.addEventListener('change', () => {
+    const v = parseInt(pageInput.value, 10);
+    if (!isNaN(v)) showSlide(v);
+    pageInput.blur();
+    wakeHud();
+  });
+  pageInput.addEventListener('click', (e) => e.stopPropagation());
+
+  document.getElementById('fs-btn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+    wakeHud();
+  });
+
+  function openGrid() {
+    if (!gridBuilt) {
+      const frag = document.createDocumentFragment();
+      for (let i = 1; i <= TOTAL; i++) {
+        const st = slideStyle(i);
+        const d = document.createElement('div');
+        d.className = 'thumb' + (i === current ? ' active' : '');
+        d.style.backgroundImage = `url('${st.url}')`;
+        d.style.backgroundSize = st.size;
+        d.style.backgroundPosition = st.pos;
+        d.innerHTML = `<span>${i}</span>`;
+        d.addEventListener('click', () => { showSlide(i); gridModal.classList.remove('open'); });
+        frag.appendChild(d);
+      }
+      gridBody.appendChild(frag);
+      gridBuilt = true;
+    }
+    gridModal.classList.add('open');
+  }
+  document.getElementById('grid-btn').addEventListener('click', (e) => { e.stopPropagation(); openGrid(); });
+  document.getElementById('grid-close').addEventListener('click', () => gridModal.classList.remove('open'));
+
+  document.addEventListener('keydown', (e) => {
+    if (document.activeElement === pageInput) return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter' || e.key === 'PageDown') {
+      e.preventDefault(); showSlide(current + 1); wakeHud();
+    } else if (e.key === 'ArrowLeft' || e.key === 'Backspace' || e.key === 'PageUp') {
+      e.preventDefault(); showSlide(current - 1); wakeHud();
+    } else if (e.key === 'f' || e.key === 'F') {
+      document.getElementById('fs-btn').click();
+    } else if (e.key === 'g' || e.key === 'G') {
+      gridModal.classList.toggle('open');
+      if (gridModal.classList.contains('open') && !gridBuilt) openGrid();
+    } else if (e.key === 'Escape') {
+      gridModal.classList.remove('open');
+    }
+  });
+
+  let touchX = null;
+  document.getElementById('stage').addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  document.getElementById('stage').addEventListener('touchend', (e) => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 45) {
+      if (dx < 0) showSlide(current + 1);
+      else showSlide(current - 1);
+    }
+    touchX = null;
+  }, { passive: true });
+
+  document.addEventListener('mousemove', wakeHud);
+
+  const saved = parseInt(sessionStorage.getItem('taxi_slide') || '1', 10);
+  showSlide(isNaN(saved) ? 1 : saved);
+  wakeHud();
+</script>
+</body>
+</html>
