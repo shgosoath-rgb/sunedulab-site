@@ -201,6 +201,15 @@
     var apiReady = false;
     var players = [];   // { card, player, frame, inView }
 
+    // 무음 자동재생 때 유튜브가 자막을 자동으로 켜는 것을 막는다.
+    // 자막 모듈을 내리고 자막 트랙을 비운다(모듈이 아직 없으면 조용히 넘어간다).
+    function clearCaptions(p) {
+      if (!p) return;
+      try { p.setOption("captions", "track", {}); } catch (e) {}
+      try { p.unloadModule("captions"); } catch (e) {}
+      try { p.unloadModule("cc"); } catch (e) {}
+    }
+
     function originParam() {
       var loc = window.location;
       if (!loc || (loc.protocol !== "http:" && loc.protocol !== "https:")) return null;
@@ -249,7 +258,7 @@
       box.appendChild(host);
       card.parentNode.replaceChild(box, card);
 
-      var vars = { autoplay: 1, mute: 1, playsinline: 1, rel: 0, enablejsapi: 1 };
+      var vars = { autoplay: 1, mute: 1, playsinline: 1, rel: 0, enablejsapi: 1, cc_load_policy: 0 };
       var start = parseInt(card.getAttribute("data-start"), 10);
       if (!isNaN(start) && start > 0) vars.start = start;
       var origin = originParam();
@@ -257,6 +266,18 @@
 
       var entry = { card: card, player: null, frame: null, inView: false };
       players.push(entry);
+
+      // 자막 자동 켜짐 방지: 처음 자막을 내린 뒤 CC_GUARD_MS 동안만 다시 내린다.
+      // 그 뒤에는 사용자가 자막 버튼으로 직접 켜면 그대로 유지된다.
+      var CC_GUARD_MS = 15000;
+      var ccCleared = false;
+      var ccGuardUntil = 0;
+      function guardCaptions(p, force) {
+        if (!p) return;
+        if (!force && (!ccCleared || !ccGuardUntil || Date.now() > ccGuardUntil)) return;
+        clearCaptions(p);
+        ccCleared = true;
+      }
 
       entry.player = new YT.Player(host.id, {
         videoId: id,
@@ -274,7 +295,17 @@
               f.setAttribute("frameborder", "0");
             }
             try { p.mute(); p.playVideo(); } catch (e) {}
+            guardCaptions(p, true);
             if (entry.inView) nudge(entry);
+          },
+          onApiChange: function (ev) {
+            // 자막 모듈이 로드되면(무음 자동재생 시 유튜브가 켜는 경우) 즉시 내린다.
+            guardCaptions(ev.target, false);
+          },
+          onStateChange: function (ev) {
+            if (ev.data !== 1) return;   // 1 = YT.PlayerState.PLAYING
+            if (!ccGuardUntil) ccGuardUntil = Date.now() + CC_GUARD_MS;
+            guardCaptions(ev.target, false);
           }
         }
       });
