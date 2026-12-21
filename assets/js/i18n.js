@@ -339,10 +339,10 @@
     "세종도서 선정 · 2018": "Sejong Book · 2018",
     "『고요 속의 대화』": "“Conversations in Silence”",
     "노선영 | 좋은땅": "Sunyoung Roh | Joheunttang",
-    "아일랜드에서 작가 수업을 받으며 쓴 에세이. 다름을 넘어 마음으로 소통하는 유쾌하고 따뜻한 일상을 담았습니다.":
-      "An essay written during a writers' residency in Ireland, capturing joyful everyday moments of heart-to-heart communication beyond differences.",
-    "아일랜드 유네스코 작가센터에서 수업을 들으며 쓴 에세이집입니다. 한국 수어·아일랜드 수어·국제 수어를 익히며 넓혀 간 소통의 가능성과 아일랜드의 유쾌하고 따뜻한 일상을 담았습니다.":
-      "A collection of essays written while taking classes at the UNESCO Irish Writers Centre in Ireland. It captures the possibilities of communication broadened through Korean Sign Language, Irish Sign Language and International Sign, along with the joyful, warm everyday life of Ireland.",
+    "작가의 나라 아일랜드에서 작가 수업을 받으며 쓴 에세이. 다름을 넘어 마음으로 소통하는 유쾌하고 따뜻한 일상을 담았습니다.":
+      "An essay written during writing classes in Ireland, the land of writers, capturing joyful everyday moments of heart-to-heart communication beyond differences.",
+    "작가의 나라 아일랜드 유네스코 작가센터에서 수업을 들으며 쓴 에세이집입니다. 한국 수어·아일랜드 수어·국제 수어를 익히며 넓혀 간 소통의 가능성과 아일랜드의 유쾌하고 따뜻한 일상을 담았습니다.":
+      "A collection of essays written while taking classes at the UNESCO Irish Writers Centre in Ireland, the land of writers. It captures the possibilities of communication broadened through Korean Sign Language, Irish Sign Language and International Sign, along with the joyful, warm everyday life of Ireland.",
     "아일랜드 더블린 유학 시절의 작가 수업과 일상 기록":
       "Writer's classes and everyday life while studying in Dublin, Ireland",
     "한국·아일랜드·국제 수어를 아우르며 넓힌 소통의 시선":
