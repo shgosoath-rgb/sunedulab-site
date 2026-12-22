@@ -82,7 +82,7 @@
     "교육서비스 콘텐츠 개발 및 전시": "Education content development and exhibitions",
     "서울대학교 인권센터 옴부즈퍼슨": "Ombudsperson, Seoul National University Human Rights Center",
     "(주) BOIDA 보이다 대표": "CEO, BOIDA Co., Ltd.",
-    "교육·전시 기업": "education and exhibition company",
+    "교육·전시 기업": "Education and exhibition company",
     "교육콘텐츠 제작 및 기획": "Education content production and planning",
     "한국여성정책연구원": "Korean Women's Development Institute",
     "롯데정보통신": "Lotte Information & Communication",
@@ -672,6 +672,11 @@
   function init() {
     var saved = null;
     try { saved = localStorage.getItem(KEY); } catch (e) { saved = null; }
+    var qp = null;
+    try {
+      var m = (window.location && window.location.search || "").match(/[?&]lang=(en|ko)(?:&|$)/i);
+      if (m) qp = m[1].toLowerCase();
+    } catch (e) {}
     if (!document.documentElement.getAttribute("data-ko-title")) {
       document.documentElement.setAttribute("data-ko-title", document.title);
     }
@@ -685,7 +690,15 @@
       e.preventDefault();
       apply(b.getAttribute("data-lang"));
     });
-    if (saved === "en") apply("en"); else current = "ko";
+    var initial = qp || (saved === "en" ? "en" : "ko");
+    if (initial === "en") apply("en");
+    else {
+      current = "ko";
+      if (qp === "ko") {
+        document.documentElement.setAttribute("data-lang", "ko");
+        try { localStorage.setItem(KEY, "ko"); } catch (e) {}
+      }
+    }
   }
 
   window.SunEduI18N = {

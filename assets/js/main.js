@@ -190,7 +190,7 @@
     if (!cards.length) return;
 
     function isEN() {
-      return document.documentElement.getAttribute("data-lang") === "en";
+      return document.documentElement.getAttribute("data-lang") === "en" || document.documentElement.lang === "en";
     }
     function labelFor(card) {
       var t = isEN() ? card.getAttribute("data-autoplay-title-en") : null;
@@ -201,7 +201,7 @@
     var apiReady = false;
     var players = [];   // { card, player, frame, inView }
 
-    // 무음 자동재생 때 유튜브가 자막을 자동으로 켜는 것을 막는다.
+    // 한국어 모드: 무음 자동재생 때 유튜브가 자막을 자동으로 켜는 것을 막는다.
     // cc_load_policy:0 만으로는 막히지 않아 자막 모듈을 내리고 자막 트랙을 비운다.
     function clearCaptions(p) {
       if (!p) return;
@@ -210,22 +210,62 @@
       try { p.unloadModule("cc"); } catch (e) {}
     }
 
+    // 영어 모드(/en/ 또는 ENG 전환): 영어 자막(또는 영문 자동번역 트랙)을 자동으로 켠다.
+    function enableEnglishCaptions(p) {
+      if (!p) return;
+      try { p.loadModule("captions"); } catch (e) {}
+      try { p.loadModule("cc"); } catch (e) {}
+      try {
+        var tracks = p.getOption ? p.getOption("captions", "tracklist") : null;
+        if (Array.isArray(tracks) && tracks.length) {
+          var enTrack = null;
+          for (var i = 0; i < tracks.length; i++) {
+            if (tracks[i] && tracks[i].languageCode && tracks[i].languageCode.indexOf("en") === 0) {
+              enTrack = tracks[i];
+              break;
+            }
+          }
+          if (enTrack) {
+            p.setOption("captions", "track", enTrack);
+            return;
+          }
+          // 영어 원어 자막 트랙이 없으면 기본 트랙에 영어 번역(translationLanguage)을 요청한다.
+          var base = tracks[0];
+          if (base && base.languageCode) {
+            p.setOption("captions", "track", {
+              languageCode: base.languageCode,
+              translationLanguage: { languageCode: "en" }
+            });
+            return;
+          }
+        }
+        p.setOption("captions", "track", { languageCode: "en" });
+      } catch (e) {}
+    }
+
+    function syncCaptions(p) {
+      if (isEN()) enableEnglishCaptions(p);
+      else clearCaptions(p);
+    }
+
     function originParam() {
       var loc = window.location;
       if (!loc || (loc.protocol !== "http:" && loc.protocol !== "https:")) return null;
       return loc.origin || (loc.protocol + "//" + loc.host);
     }
 
-    // 언어를 바꾸면 iframe 설명(title)만 현재 언어로 맞춘다.
+    // 언어를 바꾸면 iframe 설명(title)과 자막 상태를 현재 언어로 맞춘다.
     function syncLabels() {
       players.forEach(function (p) {
         var t = labelFor(p.card);
-        if (!t) return;
-        var f = p.frame;
-        if (!f && p.player && p.player.getIframe) {
-          try { f = p.player.getIframe(); } catch (e) { f = null; }
+        if (t) {
+          var f = p.frame;
+          if (!f && p.player && p.player.getIframe) {
+            try { f = p.player.getIframe(); } catch (e) { f = null; }
+          }
+          if (f && f.getAttribute("title") !== t) f.setAttribute("title", t);
         }
-        if (f && f.getAttribute("title") !== t) f.setAttribute("title", t);
+        if (p.player) syncCaptions(p.player);
       });
     }
     if (window.MutationObserver) {
@@ -258,7 +298,19 @@
       box.appendChild(host);
       card.parentNode.replaceChild(box, card);
 
-      var vars = { autoplay: 1, mute: 1, playsinline: 1, rel: 0, enablejsapi: 1, cc_load_policy: 0 };
+      var enMode = isEN();
+      var vars = {
+        autoplay: 1,
+        mute: 1,
+        playsinline: 1,
+        rel: 0,
+        enablejsapi: 1,
+        cc_load_policy: enMode ? 1 : 0
+      };
+      if (enMode) {
+        vars.cc_lang_pref = "en";
+        vars.hl = "en";
+      }
       var start = parseInt(card.getAttribute("data-start"), 10);
       if (!isNaN(start) && start > 0) vars.start = start;
       var origin = originParam();
@@ -283,15 +335,15 @@
               f.setAttribute("frameborder", "0");
             }
             try { p.mute(); p.playVideo(); } catch (e) {}
-            clearCaptions(p);
+            syncCaptions(p);
             if (entry.inView) nudge(entry);
           },
           onApiChange: function (ev) {
-            clearCaptions(ev.target);
+            syncCaptions(ev.target);
           },
           onStateChange: function (ev) {
             if (ev.data !== 1) return;   // 1 = YT.PlayerState.PLAYING
-            clearCaptions(ev.target);
+            syncCaptions(ev.target);
           }
         }
       });
@@ -338,10 +390,13 @@
     var modal = document.querySelector(".video-modal");
     if (!modal) return;
     var frame = modal.querySelector("iframe");
-    var base = frame.getAttribute("data-src") || frame.getAttribute("src") || "";
+    function isEN() {
+      return document.documentElement.getAttribute("data-lang") === "en" || document.documentElement.lang === "en";
+    }
     function open(id) {
       if (!id) return;
-      frame.src = "https://www.youtube.com/embed/" + id + "?autoplay=1&rel=0";
+      var cc = isEN() ? "&cc_load_policy=1&cc_lang_pref=en&hl=en" : "";
+      frame.src = "https://www.youtube.com/embed/" + id + "?autoplay=1&rel=0" + cc;
       modal.classList.add("is-open");
       document.body.style.overflow = "hidden";
     }
@@ -856,6 +911,97 @@
       var s = localStorage.getItem(KEYS.size);
       applySize(s === "lg" || s === "xl" ? s : "md", false);
       Object.keys(SWITCHES).forEach(function (k) { applyKey(k, localStorage.getItem(KEYS[k]) === "on", false); });
+    });
+  })();
+
+  /* ---------------- 해외 강연 영문 문의 폼 (메일 작성 + 원클릭 복사) & Speaker Kit 인쇄 ---------------- */
+  (function globalSpeaking() {
+    document.querySelectorAll(".js-print-kit").forEach(function (btn) {
+      btn.addEventListener("click", function () { window.print(); });
+    });
+
+    var forms = [].slice.call(document.querySelectorAll("[data-en-inquiry-form]"));
+    if (!forms.length) return;
+
+    function buildSummary(form) {
+      var fd = new FormData(form);
+      var get = function (k) { return String(fd.get(k) || "").trim(); };
+      var lines = [
+        "Hello Sun Education Research Institute,",
+        "",
+        "We would like to inquire about inviting Director Sunyoung Roh to speak.",
+        "",
+        "- Organization / Event: " + (get("organization") || "(not provided)"),
+        "- Contact Name & Role: " + (get("name") || "(not provided)"),
+        "- Email: " + (get("email") || "(not provided)"),
+        "- Country & Time Zone: " + (get("location") || "(not provided)"),
+        "- Engagement Format: " + (get("format") || "(not provided)"),
+        "- Preferred Topic: " + (get("topic") || "(not provided)"),
+        "- Target Date(s) & Audience Size: " + (get("date") || "(flexible / TBD)"),
+        "- Language & Interpretation Needs: " + (get("interpretation") || "(to be discussed)"),
+        "",
+        "Event Details / Budget / Notes:",
+        get("notes") || "(none)",
+        "",
+        "Sent via sunedu.kr"
+      ];
+      return {
+        org: get("organization"),
+        name: get("name"),
+        email: get("email"),
+        location: get("location"),
+        subject: "[International Speaking Inquiry] " + (get("organization") || "Event Inquiry") + " — Sunyoung Roh",
+        body: lines.join("\n")
+      };
+    }
+
+    forms.forEach(function (form) {
+      var status = form.querySelector("[data-en-form-status]");
+      var copyBtn = form.querySelector("[data-en-copy-btn]");
+
+      function setStatus(msg, isError) {
+        if (!status) return;
+        status.textContent = msg;
+        status.classList.toggle("is-error", !!isError);
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var data = buildSummary(form);
+        if (!data.org || !data.name || !data.email || !data.location) {
+          setStatus("Please fill in Organization/Event, Name, Email, and Country/Time Zone.", true);
+          var firstMissing = form.querySelector(":invalid");
+          if (firstMissing && firstMissing.focus) firstMissing.focus();
+          return;
+        }
+        var href = "mailto:contact@sunedu.kr?subject=" + encodeURIComponent(data.subject) + "&body=" + encodeURIComponent(data.body);
+        setStatus("Opening your email app addressed to contact@sunedu.kr. If it does not open, click 'Copy Inquiry Text' and email contact@sunedu.kr directly.", false);
+        window.location.href = href;
+      });
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          var data = buildSummary(form);
+          var text = "To: contact@sunedu.kr\nSubject: " + data.subject + "\n\n" + data.body;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              setStatus("Copied! Paste directly into your email to contact@sunedu.kr.", false);
+            }, function () {
+              setStatus("Please email your inquiry to contact@sunedu.kr.", false);
+            });
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); setStatus("Copied! Paste directly into your email to contact@sunedu.kr.", false); }
+            catch (err) { setStatus("Please email your inquiry to contact@sunedu.kr.", false); }
+            document.body.removeChild(ta);
+          }
+        });
+      }
     });
   })();
 
