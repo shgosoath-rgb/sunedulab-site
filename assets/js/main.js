@@ -1005,4 +1005,27 @@
     });
   })();
 
+  /* ---------------- 대표 강연 사례 카테고리 필터 (cases.html · en/cases.html) ---------------- */
+  (function caseFilters() {
+    var bar = document.querySelector("[data-case-filters]");
+    var grid = document.querySelector("[data-case-grid]");
+    if (!bar || !grid) return;
+    var btns = [].slice.call(bar.querySelectorAll("[data-case-filter]"));
+    var cards = [].slice.call(grid.querySelectorAll("[data-case-cat]"));
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var key = b.getAttribute("data-case-filter") || "all";
+        btns.forEach(function (x) {
+          var on = x === b;
+          x.classList.toggle("is-active", on);
+          x.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        cards.forEach(function (c) {
+          var show = key === "all" || c.getAttribute("data-case-cat") === key;
+          c.classList.toggle("is-hidden", !show);
+        });
+      });
+    });
+  })();
+
 })();
