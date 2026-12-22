@@ -138,6 +138,7 @@
 ## 공식 페이지
 
 - [홈페이지 (KOR)](https://sunedu.kr)
+- [강연·워크숍 공식 제안서 (품의용 PDF)](https://sunedu.kr/proposal.html)
 - [대표 강연·교육 사례 6선 (KOR)](https://sunedu.kr/cases.html)
 - [Global Speaking & Speaker Kit (ENG)](https://sunedu.kr/en/)
 - [Speaking Case Studies (ENG)](https://sunedu.kr/en/cases.html)
