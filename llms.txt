@@ -121,11 +121,22 @@
 - **Q. 온라인 교육도 가능한가요?**
   A. 네, 가능합니다. Zoom · Teams 등 기관의 화상 도구로 라이브 진행하며, 녹화본 제공도 협의해 드립니다. 여러 지역이 동시에 참여하는 교육에도 잘 맞습니다.
 - **Q. 준비물과 출장 지역은 어떻게 되나요?**
-  A. 교육 장소 · 마이크(무선 권장) · 화이트보드(또는 칠판) · 슬라이드를 띄울 화면이면 충분합니다. 콘텐츠와 교구, 활동 자료는 연구소에서 준비합니다. 출장은 전국 어디든 가능합니다(제주 · 도서지역 포함). 수도권은 출장비가 없고, 지방은 교통비 · 숙박비를 실비로 정산하며 도서지역은 별도 협의합니다.
+  A. 교육 장소 · 마이크(무선 권장) · 화이트보드(또는 칠판) · 슬라이드를 띄울 화면이면 충분합니다. 콘텐츠와 교구, 활동 자료는 연구소에서 준비합니다. 출장은 전국 어디든 가능하며(제주 · 도서지역 포함), 해외 출장 및 글로벌 온라인 강연도 협의합니다. 수도권은 출장비가 없고, 지방은 교통비 · 숙박비를 실비로 정산하며 도서·해외 지역은 별도 협의합니다.
+- **Q. 해외 강연이나 글로벌 온라인 특강도 가능한가요?**
+  A. 네, 가능합니다. 국제 컨퍼런스·해외 대학·글로벌 기업 DEI 행사 등 해외 현장 출장 강연과 시차에 맞춘 글로벌 라이브 온라인(Zoom·Teams) 키노트·워크숍 모두 진행합니다. 시각 중심 영문 슬라이드와 국제수어·멀티모달 전달을 기반으로, 현지 영어·수어 통역사 및 실시간 문자통역(CART)과 매끄럽게 협업합니다.
+
+## International Speaking & Global Keynotes (English)
+
+- **Dedicated Global Page & Speaker Kit:** https://sunedu.kr/en/
+- **Speaker:** Sunyoung Roh — Deaf educator, Seoul National University PhD student in Education, author of *International Sign: Learn It and Go Global* (2024), *Conversations in Silence* (2018), and *Visible Sound, Audible Heart* (2014); 1,000+ stages, 50,000+ participants, 65% re-invitation rate.
+- **Availability:** Worldwide in-person international keynotes/workshops and live global virtual sessions across time zones (based in Seoul, KST / UTC+9).
+- **Flagship Topics:** Inclusive Communication & Workplace DEI · International Sign & Deaf Culture · Leadership & Resilience · Sensory Diversity Workshops.
+- **International Booking Contact:** contact@sunedu.kr · International SMS +82-10-2025-9684
 
 ## 공식 페이지
 
-- [홈페이지](https://sunedu.kr)
+- [홈페이지 (KOR)](https://sunedu.kr)
+- [Global Speaking & Speaker Kit (ENG)](https://sunedu.kr/en/)
 - [노선영 소장 소개](https://sunedu.kr/about.html)
 - [저서 소개](https://sunedu.kr/books.html)
 - [교육서비스](https://sunedu.kr/services.html)
@@ -137,4 +148,4 @@
 - [소식](https://sunedu.kr/news.html)
 - [네이버 블로그](https://blog.naver.com/sunedukr)
 - [카카오톡 채널](https://pf.kakao.com/_KxoSws)
-- 문의: contact@sunedu.kr · 문자 010-2025-9684
+- 문의: contact@sunedu.kr · 문자 +82-10-2025-9684
