@@ -429,6 +429,9 @@
     "영어를 배우는 데 장애가 더 이상 걸림돌이 되지 않는다는 점을 깨달았습니다. 특히 강사님의 경험담은 제가 영어를 도전해볼 용기를 얻는 데 큰 힘이 되었습니다.":
       "I realized that disability is no longer an obstacle to learning English. Hearing about the instructor's own experience gave me the courage to try.",
     "킥오프 특강: 농인 대상 영어교육 프로그램 수강생": "Kickoff lecture: English program for Deaf learners, participant",
+    "3시간 연강이었음에도 불구하고 밝고 차분하게 수업해주셔서 감사드립니다.":
+      "Even though it was a three-hour back-to-back session, thank you for teaching us so brightly and calmly.",
+    "중동중학교 · 2026.12": "Joongdong Middle School · Dec 2026",
     "#초등학교": "#Elementary",
     "#학생후기": "#StudentReview",
     "#감동후기": "#Moved",
