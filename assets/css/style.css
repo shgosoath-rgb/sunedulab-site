@@ -402,6 +402,7 @@ figure { margin: 0; }
   border-bottom: 1px solid #dfe5f2; padding-bottom: 2px; transition: color 0.2s, border-color 0.2s;
 }
 .reviews__more a:hover { color: var(--blue); border-color: var(--blue); }
+.reviews__foot { display: flex; justify-content: center; margin-top: 20px; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   padding: 11px 26px; border-radius: 30px; font-size: calc(14px * var(--a11y-scale, 1)); font-weight: 600;
