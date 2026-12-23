@@ -2830,3 +2830,31 @@ html[data-lang="en"] .float-btn--inquiry { font-size: calc(13px * var(--a11y-sca
 
 
 
+
+/* 히어로 지속 노출 CTA (슬라이드 밖 오버레이) */
+.hero__text .hero__sub {
+  margin-top: 10px;
+  font-size: calc(14px * var(--a11y-scale, 1));
+  color: rgba(255, 255, 255, 0.88);
+}
+.hero__actions--overlay {
+  position: absolute;
+  left: 96px;
+  bottom: 76px;
+  z-index: 4;
+  margin-top: 0;
+  max-width: calc(100% - 192px);
+}
+.hero__actions--overlay .btn-hero { margin-top: 0; }
+@media (max-width: 900px) {
+  .hero__actions--overlay {
+    left: 24px;
+    right: 24px;
+    bottom: 72px;
+    max-width: none;
+  }
+}
+@media (max-width: 480px) {
+  .hero__actions--overlay { gap: 8px; }
+  .hero__actions--overlay .btn-hero { padding: 7px 16px; }
+}
