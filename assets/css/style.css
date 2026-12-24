@@ -2850,6 +2850,10 @@ html[data-lang="en"] .float-btn--inquiry { font-size: calc(13px * var(--a11y-sca
     font-size: calc(15px * var(--a11y-scale, 1));
   }
 }
+/* 좁은 휴대폰(≤400px): 둘째 줄이 한 단어만 남기고 세 줄로 꺾이지 않도록 강제 줄바꿈을 해제하고 자연 줄바꿈 */
+@media (max-width: 400px) {
+  .hero__text .hero__sub .hero__sub-br { display: none; }
+}
 .hero__actions--overlay {
   position: absolute;
   left: 96px;
