@@ -1,0 +1,47 @@
+# 노선영교육연구소 (https://sunedu.kr) robots.txt
+# AI 검색용 요약: https://sunedu.kr/llms.txt
+
+User-agent: *
+Allow: /
+Disallow: /_backup/
+Disallow: /_src/
+Disallow: /preview/
+
+# 주요 AI 검색·생성형 AI 크롤러 명시 허용
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /_backup/
+Disallow: /_src/
+Disallow: /preview/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /_backup/
+Disallow: /_src/
+Disallow: /preview/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /_backup/
+Disallow: /_src/
+Disallow: /preview/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /_backup/
+Disallow: /_src/
+Disallow: /preview/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /_backup/
+Disallow: /_src/
+Disallow: /preview/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /_backup/
+Disallow: /_src/
+Disallow: /preview/
+
+Sitemap: https://sunedu.kr/sitemap.xml
