@@ -57,7 +57,7 @@
       "I have been sharing communication education and disability awareness education through lectures and books, and I am currently a PhD student in Education at Seoul National University.",
 
     /* 대표 소개 */
-    "서울대학교 교육학과 석사 졸업 · 박사과정": "MA in Education, Seoul National University · PhD candidate",
+    "서울대학교 교육학과 석사 졸업 · 박사과정": "MA in Education, Seoul National University (Aug 2026) · PhD candidate",
     "노선영교육연구소 대표 · 보건복지부 인증 우수강사":
       "Director, Sun Education Research Institute · Accredited instructor, Ministry of Health and Welfare",
     "세바시 378회 · 525회 강연 / KBS 「여유만만」 출연":
@@ -95,7 +95,7 @@
     "서울대학교 사범대학 교육학과 석사":
       "MA in Education, College of Education, Seoul National University",
     "서울대학교 사범대학 교육학과 석사 졸업":
-      "MA in Education, College of Education, Seoul National University (2026)",
+      "MA in Education, College of Education, Seoul National University (Aug 2026)",
     "학위논문 : 청각장애 성인의 학습 경험에 관한 질적 연구":
       "Thesis: A qualitative study of the learning experiences of Deaf adults",
     "성균관대학교 영상예술학과 이음 예술창작자 과정":
