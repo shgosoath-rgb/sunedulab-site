@@ -274,8 +274,8 @@
     "기관 · 출판사 · 협의": "Institutions · publishers · by arrangement",
     "전시와 행사는 ‘다름’을 직접 만지고 느끼게 하는 방식으로 기획해 왔습니다. 기관의 공간과 예산에 맞춰 함께 설계합니다.":
       "We have designed exhibitions and events so that difference can be touched and felt — planned with you around your space and budget.",
-    "이론이 아닌 삶으로 증명하는 장애인식개선교육. 대상과 목적에 맞춰 1:1로 설계합니다.":
-      "Disability-awareness education proven by a life, not by theory — designed one to one around your audience and purpose.",
+    "삶으로 증명하고, 연구로 잇는 장애인식개선교육. 대상과 목적에 맞춰 1:1로 설계합니다.":
+      "Disability-awareness education proven by lived experience and connected through research — designed one to one around your audience and purpose.",
     "공공기관 · 조직": "Public Institutions & Organizations",
     "동기부여·리더십 / 소통 교육, 공공기관·학교 대상 장애인식개선 교육. 조직 문화를 바꾸는 첫 시간.":
       "Motivation, leadership and communication, and disability awareness for institutions and schools — the first hour that changes a culture.",
