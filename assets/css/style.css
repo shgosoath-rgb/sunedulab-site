@@ -2833,9 +2833,22 @@ html[data-lang="en"] .float-btn--inquiry { font-size: calc(13px * var(--a11y-sca
 
 /* 히어로 지속 노출 CTA (슬라이드 밖 오버레이) */
 .hero__text .hero__sub {
-  margin-top: 10px;
-  font-size: calc(14px * var(--a11y-scale, 1));
-  color: rgba(255, 255, 255, 0.88);
+  margin-top: 14px;
+  font-size: calc(18px * var(--a11y-scale, 1));
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+}
+@media (max-width: 900px) {
+  .hero__text .hero__sub {
+    margin-top: 12px;
+    font-size: calc(16px * var(--a11y-scale, 1));
+  }
+}
+@media (max-width: 640px) {
+  .hero__text .hero__sub {
+    font-size: calc(15px * var(--a11y-scale, 1));
+  }
 }
 .hero__actions--overlay {
   position: absolute;
