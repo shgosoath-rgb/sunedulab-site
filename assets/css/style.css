@@ -898,7 +898,58 @@ section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px)
 
 /* 소개 */
 .about-grid { display: grid; grid-template-columns: 0.82fr 1.18fr; gap: 52px; align-items: center; margin-top: 36px; }
-.about-photo img { width: 100%; border-radius: 18px; box-shadow: var(--shadow); }
+/* 소개 사진 '빛줄기 너머(Over the Ray)' — 2026-12-25 최종
+   왼쪽 칠판 영역 안에서만 머무는 브랜드 노랑(#FFF873) + 소프트 화이트 빛줄기가
+   #about이 화면에 들어올 때 약 5초 동안 딱 1번만 은은하게 스쳐 지나가고 사라진다. 얼굴 침범 0%. */
+.about-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  isolation: isolate;
+}
+.about-photo img { width: 100%; display: block; border-radius: inherit; }
+.about-photo::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 44%;
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: screen;
+  opacity: 0;
+  background: linear-gradient(108deg,
+    rgba(255, 248, 115, 0) 18%,
+    rgba(255, 248, 115, 0.05) 31%,
+    rgba(255, 248, 115, 0.09) 40%,
+    rgba(255, 253, 214, 0.13) 46%,
+    rgba(255, 248, 115, 0.09) 51%,
+    rgba(255, 255, 255, 0.05) 56%,
+    rgba(255, 248, 115, 0) 70%);
+  background-size: 260% 100%;
+  background-repeat: no-repeat;
+  background-position: 92% 0;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 62%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 62%, transparent 100%);
+}
+.about-photo.rv.is-in::after {
+  animation: about-ray-sweep 5s linear 1 forwards;
+}
+@keyframes about-ray-sweep {
+  0% { background-position: 92% 0; opacity: 0; }
+  16% { opacity: 1; }
+  76% { opacity: 1; }
+  100% { background-position: 30% 0; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-photo::after,
+  .about-photo.rv.is-in::after { animation: none !important; opacity: 0 !important; }
+}
+html[data-a11y-motion="on"] .about-photo::after,
+html[data-a11y-motion="on"] .about-photo.rv.is-in::after { animation: none !important; opacity: 0 !important; }
+html[data-a11y-contrast="on"] .about-photo::after { display: none; }
 .about-body h3 { font-size: calc(23px * var(--a11y-scale, 1)); font-weight: 800; color: var(--ink-soft); letter-spacing: -0.02em; }
 /* 소개 인용구: 단정한 고딕(Pretendard) + '함께'만 나눔손글씨 펜 포인트 */
 .about-body .about-quote {
@@ -1173,7 +1224,7 @@ html[lang="en"] .about-quote::after {
   /* 사진이 위로 올라오는 1열 구간에서는 나비가 날아오를 자리를 비워 둔다 */
   .about-body { padding-top: 44px; }
   .about-gallery { grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 44px; }
-  .about-photo img { max-width: 520px; }
+  .about-photo { max-width: 520px; width: 100%; }
   .badges__grid--inline { grid-template-columns: repeat(3, 1fr); row-gap: 10px; }
   .req-faq { padding: 20px 18px 6px; }
   .req-form__title { font-size: calc(18px * var(--a11y-scale, 1)); }
