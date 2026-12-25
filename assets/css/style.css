@@ -898,74 +898,14 @@ section[id], span[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px)
 
 /* 소개 */
 .about-grid { display: grid; grid-template-columns: 0.82fr 1.18fr; gap: 52px; align-items: center; margin-top: 36px; }
-/* 소개 사진 '빛줄기 너머(Over the Ray)' — 2026-12-25 최종(에디토리얼)
-   #about이 화면에 들어올 때(.rv.is-in) 약 4.8초 동안 딱 1번만:
-   사진은 scale(1.035)→1로 천천히 안착하고, 왼쪽 칠판 영역(left:0, width:46%) 안에서만
-   브랜드 노랑(#FFF873) + 화이트 사선 빛줄기가 스쳐 지나가 사라진다. 얼굴 침범 0%. */
+/* 소개 사진: 자연 DSLR 보정본만 표시 (2026-12-25 빛줄기·줌 모션 제거) */
 .about-photo {
   position: relative;
   overflow: hidden;
   border-radius: 18px;
   box-shadow: var(--shadow);
-  isolation: isolate;
 }
 .about-photo img { width: 100%; display: block; border-radius: inherit; }
-.about-photo.rv img { transform: scale(1.035); }
-.about-photo.rv.is-in img {
-  animation: about-photo-settle 4.8s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
-}
-@keyframes about-photo-settle {
-  from { transform: scale(1.035); }
-  to { transform: scale(1); }
-}
-.about-photo::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 46%;
-  pointer-events: none;
-  z-index: 1;
-  mix-blend-mode: screen;
-  opacity: 0;
-  background: linear-gradient(108deg,
-    rgba(255, 248, 115, 0) 18%,
-    rgba(255, 248, 115, 0.42) 31%,
-    rgba(255, 248, 115, 0.85) 40%,
-    rgba(255, 253, 214, 1) 45%,
-    rgba(255, 255, 255, 0.92) 47%,
-    rgba(255, 248, 115, 0.76) 52%,
-    rgba(255, 248, 115, 0.30) 60%,
-    rgba(255, 248, 115, 0) 72%);
-  background-size: 260% 100%;
-  background-repeat: no-repeat;
-  background-position: 92% 0;
-  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 62%, transparent 100%);
-  mask-image: linear-gradient(to right, #000 0%, #000 62%, transparent 100%);
-}
-.about-photo.rv.is-in::after {
-  animation: about-ray-sweep 4.8s linear 1 forwards;
-}
-@keyframes about-ray-sweep {
-  0% { background-position: 92% 0; opacity: 0; }
-  18% { opacity: 0.40; }
-  72% { opacity: 0.40; }
-  100% { background-position: 30% 0; opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .about-photo.rv img { transform: none !important; }
-  .about-photo.rv.is-in img { animation: none !important; }
-  .about-photo::after,
-  .about-photo.rv.is-in::after { animation: none !important; opacity: 0 !important; }
-}
-html[data-a11y-motion="on"] .about-photo.rv img { transform: none !important; }
-html[data-a11y-motion="on"] .about-photo.rv.is-in img { animation: none !important; }
-html[data-a11y-motion="on"] .about-photo::after,
-html[data-a11y-motion="on"] .about-photo.rv.is-in::after { animation: none !important; opacity: 0 !important; }
-html[data-a11y-contrast="on"] .about-photo::after { display: none; }
-html[data-a11y-contrast="on"] .about-photo.rv img { transform: none !important; }
-html[data-a11y-contrast="on"] .about-photo.rv.is-in img { animation: none !important; }
 .about-body h3 { font-size: calc(23px * var(--a11y-scale, 1)); font-weight: 800; color: var(--ink-soft); letter-spacing: -0.02em; }
 /* 소개 인용구: 단정한 고딕(Pretendard) + '함께'만 나눔손글씨 펜 포인트 */
 .about-body .about-quote {
