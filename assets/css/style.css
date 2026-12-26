@@ -2878,3 +2878,54 @@ html[data-lang="en"] .float-btn--inquiry { font-size: calc(13px * var(--a11y-sca
   .hero__actions--overlay { gap: 8px; }
   .hero__actions--overlay .btn-hero { padding: 7px 16px; }
 }
+
+/* ==========================================================================
+   2026-12-26 — 데스크톱 헤더 메뉴 한 줄 고정 (/en/ 영문 메뉴 줄바꿈 수정)
+   'Case Studies'·'How It Works' 처럼 공백이 있는 영문 메뉴가 좁은 데스크톱
+   폭(901~1214px)에서 두세 줄로 꺾이던 문제를 막는다.
+   - 메뉴 항목은 단어 중간/공백에서 줄바꿈되지 않도록 nowrap 고정
+   - 폭이 줄어드는 구간마다 헤더 패딩·간격·브랜드 로고·버튼 크기를 단계적으로 축소
+   ========================================================================== */
+.gnb > ul > li > a { white-space: nowrap; }
+.lang-switch__link { white-space: nowrap; }
+
+/* 1280px 이하 ~ 901px: 기본보다 약간 좁힌 간격 */
+@media (min-width: 901px) and (max-width: 1280px) {
+  .site-header__inner { padding: 0 24px; gap: 14px; }
+  .gnb > ul { gap: 22px; }
+  .gnb > ul > li > a { font-size: calc(14.5px * var(--a11y-scale, 1)); }
+  .brand img { height: 42px; }
+  .header-actions { gap: 8px; }
+  .header-actions .head-link { font-size: calc(13px * var(--a11y-scale, 1)); padding: 10px 16px 11px; }
+  .a11y-toggle { padding: 6px 9px 7px; font-size: calc(11.5px * var(--a11y-scale, 1)); }
+}
+
+/* 1100px 이하 ~ 901px: 좁은 노트북·태블릿 가로. 접근성 버튼은 아이콘만 남긴다 */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .site-header__inner { padding: 0 18px; gap: 10px; }
+  .brand img { height: 36px; }
+  .gnb > ul { gap: 16px; }
+  .gnb > ul > li > a { font-size: calc(14px * var(--a11y-scale, 1)); }
+  .header-actions { gap: 6px; }
+  .header-actions .head-link { font-size: calc(12.5px * var(--a11y-scale, 1)); padding: 9px 13px 10px; }
+  .a11y-toggle { padding: 6px 8px 7px; }
+  .a11y-toggle__label {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+}
+
+/* 1024px 이하 ~ 901px: 메뉴는 한 줄, 나머지는 가장 촘촘하게 */
+@media (min-width: 901px) and (max-width: 1024px) {
+  .site-header__inner { padding: 0 14px; gap: 8px; }
+  .brand img { height: 34px; }
+  .gnb > ul { gap: 13px; }
+  .gnb > ul > li > a { font-size: calc(13.5px * var(--a11y-scale, 1)); }
+  .header-actions { gap: 5px; }
+  .header-actions .head-link { font-size: calc(12px * var(--a11y-scale, 1)); padding: 8px 11px 9px; }
+  .lang-switch { padding: 2px 4px; }
+  .lang-switch__link { font-size: calc(11px * var(--a11y-scale, 1)); padding: 2px 4px; }
+  .lang-switch button { font-size: calc(10.5px * var(--a11y-scale, 1)); padding: 3px 5px; }
+  .a11y-toggle { padding: 5px 7px; }
+  .a11y-toggle svg { width: 14px; height: 14px; }
+}
