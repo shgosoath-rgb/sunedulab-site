@@ -2986,3 +2986,162 @@ html[data-lang="en"] .float-btn--inquiry { font-size: calc(14px * var(--a11y-sca
   .a11y-toggle { padding: 5px 7px; }
   .a11y-toggle svg { width: 14px; height: 14px; }
 }
+
+/* ==========================================================================
+   2026-12-28 — FLEXIBLE FORMATS 카드 · 실적 카드 대비 · 모바일 하단 플로팅 독 · 접근성 보강
+   ========================================================================== */
+
+/* 1) FLEXIBLE FORMATS — 기관 일정에 맞춘 3가지 진행 구성 */
+.flex-formats {
+  margin-top: 32px;
+  padding: 32px 26px 30px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #e4eaf7;
+  box-shadow: 0 8px 26px -20px rgba(30, 50, 110, 0.2);
+}
+.flex-formats__note {
+  margin: 0 0 20px;
+  text-align: center;
+  font-size: calc(14px * var(--a11y-scale, 1));
+  color: #64708a;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+.flex-formats__head { text-align: center; margin-bottom: 22px; }
+.flex-formats__eyebrow {
+  margin: 0;
+  font-size: calc(13px * var(--a11y-scale, 1));
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #4464cf;
+  text-transform: uppercase;
+}
+.flex-formats__title {
+  margin: 8px 0 0;
+  font-size: clamp(calc(22px * var(--a11y-scale, 1)), calc(2.4vw * var(--a11y-scale, 1)), calc(28px * var(--a11y-scale, 1)));
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: #1f2a44;
+  word-break: keep-all;
+}
+.flex-formats__title strong { color: #3c5cd0; font-weight: 800; }
+.flex-formats__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.flex-format-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px 22px;
+  border-radius: 16px;
+  background: #edf1fa;
+  border: 1px solid #e1e8f7;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.flex-format-card:hover {
+  transform: translateY(-3px);
+  border-color: #c2d2f6;
+  box-shadow: 0 12px 26px -14px rgba(48, 76, 172, 0.26);
+}
+.flex-format-card--popular {
+  background: linear-gradient(180deg, #edf2fd 0%, #e7eefb 100%);
+  border-color: #c4d4f7;
+}
+.flex-format-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.flex-format-card__time {
+  font-size: calc(25px * var(--a11y-scale, 1));
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: #3c5cd0;
+}
+.flex-format-card__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px 5px;
+  border-radius: 999px;
+  background: #ffe94d;
+  color: #1f2a44;
+  font-size: calc(12.5px * var(--a11y-scale, 1));
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(202, 168, 0, 0.22);
+}
+.flex-format-card__name {
+  margin: 10px 0 0;
+  font-size: calc(17px * var(--a11y-scale, 1));
+  font-weight: 700;
+  color: #1f2a44;
+  letter-spacing: -0.01em;
+}
+.flex-format-card__desc {
+  margin: 12px 0 0;
+  font-size: calc(14.5px * var(--a11y-scale, 1));
+  line-height: 1.65;
+  color: #4a5570;
+  word-break: keep-all;
+}
+@media (max-width: 860px) {
+  .flex-formats { padding: 24px 18px 22px; margin-top: 24px; }
+  .flex-formats__grid { grid-template-columns: 1fr; gap: 12px; }
+  .flex-format-card { padding: 20px 18px; }
+  .flex-format-card__time { font-size: calc(22px * var(--a11y-scale, 1)); }
+}
+
+/* 2) 실적 카드 명도 대비 개선 (WCAG AA 이상) */
+.stat {
+  background: linear-gradient(155deg, #5676df 0%, #4464cf 56%, #3755bd 100%);
+}
+.stat__label {
+  background: rgba(16, 31, 78, 0.34);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+/* 3) 푸터 연락처·주소 줄바꿈 방지 */
+.footer-info { word-break: keep-all; }
+.footer-info a, .nowrap { white-space: nowrap; }
+
+/* 4) 모바일 하단 중앙 슬림 플로팅 독 (우측 콘텐츠·푸터 가림 방지) */
+@media (max-width: 640px) {
+  .float-stack {
+    left: 50%; right: auto; bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    flex-direction: row; align-items: center; gap: 6px;
+    padding: 5px 8px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: saturate(160%) blur(10px);
+    border: 1px solid rgba(121, 155, 242, 0.3);
+    box-shadow: 0 8px 24px rgba(24, 42, 92, 0.16);
+  }
+  .float-btn { width: 36px; height: 36px; box-shadow: none; font-size: calc(12px * var(--a11y-scale, 1)); }
+  .float-btn:hover { transform: none; box-shadow: none; }
+  .float-btn--inquiry { width: auto; padding: 0 14px; border-radius: 999px; font-size: calc(13.5px * var(--a11y-scale, 1)); white-space: nowrap; }
+  .float-btn--email svg { width: 20px; height: 20px; }
+  .float-btn--top { width: 36px; height: 36px; font-size: calc(14px * var(--a11y-scale, 1)); }
+  .site-footer { padding-bottom: 92px; }
+}
+
+/* 5) 접근성 움직임 정지 & 고대비 모드 대응 */
+html[data-a11y-motion="on"] :is(.rv, .rv--fade) { opacity: 1 !important; translate: none !important; animation: none !important; }
+html[data-a11y-motion="on"] .rv.sec-title:not(.sec-title--center) { background-size: 100% 4px !important; animation: none !important; }
+html[data-a11y-motion="on"] :is(.rv .about-lead .hl, .about-lead .hl) { background-size: 100% 100% !important; animation: none !important; }
+html[data-a11y-motion="on"] .stat::after { display: none; }
+html[data-a11y-contrast="on"] .flex-formats,
+html[data-a11y-contrast="on"] .flex-format-card { background: #fff !important; border: 2px solid #000 !important; box-shadow: none !important; }
+html[data-a11y-contrast="on"] .flex-format-card__badge { background: #ffeb3b !important; color: #000 !important; border: 1px solid #000; box-shadow: none; }
+html[data-a11y-contrast="on"] :is(.flex-formats__eyebrow, .flex-formats__title strong, .flex-format-card__time) { color: #0033cc !important; }
+@media (max-width: 640px) {
+  html[data-a11y-contrast="on"] .float-stack { background: #fff !important; border: 2px solid #000 !important; box-shadow: none !important; }
+}
+
