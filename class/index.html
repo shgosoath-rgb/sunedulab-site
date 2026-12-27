@@ -364,12 +364,12 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
       <div>
         <a 
           class="sun-btn" 
-          href="http://pf.kakao.com/_KxoSws" 
+          href="https://tally.so/r/LDbNNv" 
           target="_blank" 
           rel="noopener"
         >
           무료 상담 신청
-          <i data-lucide="message-circle"></i>
+          <i data-lucide="arrow-right"></i>
         </a>
       </div>
     </div>
@@ -1237,6 +1237,90 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
   document.querySelectorAll('.fade-step').forEach(el => progObserver.observe(el));
 </script>
 
+<!-- 실제 수업 후기 & 다음 단계 -->
+<style>
+  /* --- [1] 실제 수업 후기 & 다음 단계 --- */
+  .sun-review-wrapper {
+    font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+    background: #ffffff;
+    padding: 90px 20px 100px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .rev-container { max-width: 820px; margin: 0 auto; text-align: center; }
+  .rev-label {
+    display: block;
+    font-size: 0.82rem; font-weight: 700; letter-spacing: 2px;
+    color: #5B9BD5; text-transform: uppercase; margin-bottom: 12px;
+  }
+  .rev-title {
+    font-size: 2rem; font-weight: 800; color: #2c3e50;
+    margin: 0 0 32px; line-height: 1.3;
+  }
+  .rev-card {
+    margin: 0 0 32px;
+    padding: 34px 32px 28px;
+    background: #f8f9fa;
+    border: 1px solid #eeeeee;
+    border-radius: 20px;
+  }
+  .rev-stars {
+    font-size: 1.05rem; letter-spacing: 3px; color: #f1c40f;
+    margin-bottom: 14px;
+  }
+  .rev-stars span {
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 0;
+    color: #666; margin-left: 6px;
+  }
+  .rev-quote {
+    margin: 0 0 16px;
+    font-size: 1.25rem; font-weight: 600; color: #2c3e50;
+    line-height: 1.65; word-break: keep-all;
+  }
+  .rev-by { font-size: 0.9rem; color: #777; font-weight: 500; }
+  .rev-actions {
+    display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;
+  }
+  .rev-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 15px 30px; border-radius: 50px;
+    font-size: 1rem; font-weight: 700; text-decoration: none;
+    border: 1px solid #d5dbe1; color: #2c3e50; background: #ffffff;
+    transition: all 0.25s ease;
+  }
+  .rev-btn:hover { border-color: #5B9BD5; color: #2c3e50; transform: translateY(-2px); }
+  .rev-btn--primary {
+    background: #5B9BD5; border-color: #5B9BD5; color: #ffffff;
+    box-shadow: 0 6px 20px rgba(91, 155, 213, 0.3);
+  }
+  .rev-btn--primary:hover { color: #ffffff; box-shadow: 0 10px 26px rgba(91, 155, 213, 0.45); }
+  @media (max-width: 600px) {
+    .sun-review-wrapper { padding: 64px 16px 72px; }
+    .rev-title { font-size: 1.55rem; }
+    .rev-card { padding: 26px 20px 22px; }
+    .rev-quote { font-size: 1.1rem; }
+    .rev-btn { width: 100%; }
+  }
+</style>
+
+<div class="sun-review-wrapper">
+  <div class="rev-container">
+    <span class="rev-label">Real Review</span>
+    <h2 class="rev-title">실제 수업을 들은 학생의 말</h2>
+
+    <figure class="rev-card">
+      <div class="rev-stars" aria-label="만족도 5점 만점에 5점">★★★★★ <span>5 / 5</span></div>
+      <blockquote class="rev-quote">“3시간 연강이었음에도 불구하고 밝고 차분하게 수업해주셔서 감사드립니다.”</blockquote>
+      <figcaption class="rev-by">중동중학교 학생 · 익명 공개 승인 · 2026. 12.</figcaption>
+    </figure>
+
+    <div class="rev-actions">
+      <a class="rev-btn rev-btn--primary" href="https://sunedu.kr/planner.html">커리큘럼 추천기</a>
+      <a class="rev-btn" href="https://tally.so/r/LDbNNv" target="_blank" rel="noopener">교육 문의·신청</a>
+    </div>
+  </div>
+</div>
+
 <!-- 1. 필수 라이브러리 로드 -->
 <style>
   /* --- [0] 엘리멘터 리셋 --- */
@@ -1475,7 +1559,13 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
         <h4>문의하기</h4>
         <ul class="footer-links">
           <li>
-            <a href="https://blog.naver.com/souldeaf" target="_blank" rel="noopener">
+            <a href="https://tally.so/r/LDbNNv" target="_blank" rel="noopener">
+              <i data-lucide="file-text"></i>
+              교육 신청 · 문의
+            </a>
+          </li>
+          <li>
+            <a href="https://blog.naver.com/sunedukr" target="_blank" rel="noopener">
               <span class="naver-icon-box">
                 <svg class="naver-icon-svg" viewBox="0 0 24 24" fill="none">
                   <rect width="24" height="24" rx="3" fill="#03C75A"/>
@@ -1486,7 +1576,7 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
             </a>
           </li>
           <li>
-            <a href="http://pf.kakao.com/_KxoSws" target="_blank" rel="noopener">
+            <a href="https://pf.kakao.com/_KxoSws" target="_blank" rel="noopener">
               <i data-lucide="message-circle"></i>
               카카오톡 채널
             </a>
@@ -1503,7 +1593,7 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
     
     <!-- 하단 카피라이트 & 연구 문구 -->
     <div class="footer-bottom">
-      <p>&copy; 2026 SunEdu AI Class. All rights reserved.</p>
+      <p>&copy; 2026 노선영교육연구소 · SunEdu AI Class. All rights reserved.</p>
       
       <!-- 연구 기반 문구 강조 -->
       <div class="research-credit">

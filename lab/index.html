@@ -190,26 +190,30 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
     backdrop-filter: blur(5px);
   }
 
-  /* 메인 타이틀 */
-  .lab-title {
-    font-family: 'Rajdhani', sans-serif; /* 테크 느낌 폰트 */
-    font-size: 5rem;
-    font-weight: 500; /* Regular ~ Medium */
-    line-height: 1;
-    margin-bottom: 15px;
-    letter-spacing: -1px;
+  /* 메인 타이틀 (한글 제목이 먼저 보이도록) */
+  .lab-title-kr {
+    font-family: 'Pretendard', sans-serif;
+    font-size: 4.2rem;
+    font-weight: 800;
+    line-height: 1.15;
+    margin: 0 0 10px;
+    letter-spacing: -0.02em;
+    word-break: keep-all;
   }
-  
-  .lab-title span {
+
+  .lab-title-en {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.7rem;
+    font-weight: 500;
+    line-height: 1;
+    margin: 0 0 40px;
+    letter-spacing: 0.5px;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .lab-title-en span {
     color: var(--lab-cyan);
     font-weight: 700;
-  }
-  
-  .lab-subtitle-kr {
-    font-size: 3rem;
-    font-weight: 700;
-    margin-bottom: 50px;
-    letter-spacing: -1px;
   }
 
   /* 설명 텍스트 */
@@ -253,8 +257,8 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
 
   /* 반응형 */
   @media (max-width: 768px) {
-    .lab-title { font-size: 3rem; }
-    .lab-subtitle-kr { font-size: 2rem; }
+    .lab-title-kr { font-size: 2.35rem; }
+    .lab-title-en { font-size: 1.25rem; margin-bottom: 28px; }
     .lab-desc-1 { font-size: 1.1rem; }
     .lab-btn { width: 100%; padding: 15px 0; text-align: center; }
   }
@@ -282,12 +286,8 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
     </div>
 
     <!-- 타이틀 -->
-    <h1 class="lab-title">
-      Decoding <span>Imagination.</span>
-    </h1>
-    <div class="lab-subtitle-kr">
-      상상을 해독하다
-    </div>
+    <h1 class="lab-title-kr">상상을 해독하다</h1>
+    <p class="lab-title-en">Decoding <span>Imagination.</span></p>
 
     <!-- 설명 -->
     <p class="lab-desc-1">
@@ -506,7 +506,7 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
   .visible { opacity: 1 !important; transform: translateY(0) !important; }
 </style>
 
-<div class="sun-meth-wrapper">
+<div class="sun-meth-wrapper" id="pam">
   <!-- 배경 그리드 -->
   <div class="bg-grid-lines"></div>
 
@@ -757,7 +757,7 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
   }
 </style>
 
-<div class="sun-data-wrapper">
+<div class="sun-data-wrapper" id="framework">
   <div class="bg-circuit"></div>
   
   <div class="data-container">
@@ -766,7 +766,7 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
     <div class="data-header">
       <div class="data-title-group">
         <span>RESEARCH SCALE</span>
-        <h2>Research Framework</h2>
+        <h2>Research at a Glance</h2>
       </div>
       <p class="data-desc">
         선에듀 랩은 체계적인 연구 방법론을 기반으로<br>
@@ -893,6 +893,28 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
   .sec-desc { font-size: 1.1rem; color: #64748b; max-width: 600px; }
 
   /* --- [2] Knowledge Base (자료실) --- */
+  .update-list { display: flex; flex-direction: column; gap: 14px; margin-bottom: 48px; }
+  .update-item {
+    display: flex; gap: 24px; align-items: flex-start;
+    background: var(--lab-gray);
+    border-left: 3px solid var(--lab-blue);
+    border-radius: 0 4px 4px 0;
+    padding: 24px 30px;
+  }
+  .update-date {
+    font-family: var(--font-code); font-size: 0.8rem; font-weight: 600;
+    color: var(--lab-blue); white-space: nowrap; padding-top: 3px; letter-spacing: 0.04em;
+  }
+  .update-body { flex: 1; min-width: 0; }
+  .update-title {
+    font-size: 1.12rem; font-weight: 700; color: var(--lab-dark);
+    margin: 0 0 6px; word-break: keep-all;
+  }
+  .update-desc { font-size: 0.93rem; color: #64748b; line-height: 1.6; margin: 0; word-break: keep-all; }
+  @media (max-width: 768px) {
+    .update-item { flex-direction: column; gap: 8px; padding: 20px 22px; }
+  }
+
   .archive-list { display: flex; flex-direction: column; gap: 20px; }
 
   .doc-item {
@@ -1012,13 +1034,32 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
 <div class="sun-lab-content-wrapper">
 
   <!-- [5] Knowledge Base (자료실) -->
-  <section id="report" class="lab-section">
+  <section id="publications" class="lab-section">
     <div class="lab-container">
       <div class="sec-header">
         <span class="sec-label">Knowledge Base</span>
-        <h2 class="sec-title">Publications & Archive</h2>
+        <h2 class="sec-title">Publications &amp; Archive</h2>
         <p class="sec-desc">선에듀 AI 랩의 연구 성과와 가이드북을 공유합니다.</p>
       </div>
+
+      <!-- 최신 연구 소식 -->
+      <div class="update-list" aria-label="최신 연구 소식">
+        <div class="update-item">
+          <span class="update-date">2026. 12.</span>
+          <div class="update-body">
+            <h3 class="update-title">《평생교육학연구》 제32권 제4호 게재 확정</h3>
+            <p class="update-desc">「통합교육을 경험한 청각장애 성인의 수어 학습과 평생학습 참여 경험에 관한 연구」 · 2026년 12월 30일 발간 예정</p>
+          </div>
+        </div>
+        <div class="update-item">
+          <span class="update-date">2026. 12.</span>
+          <div class="update-body">
+            <h3 class="update-title">WFD 2027 세계총회 초록 제출 준비 중</h3>
+            <p class="update-desc">세계농아인연맹(WFD) 제20회 세계총회 · 서울대학교 평생교육전공 박사과정 · 지도교수 강대중</p>
+          </div>
+        </div>
+      </div>
+
       <div class="archive-list">
 
         <!-- 자료 1 -->
@@ -1068,7 +1109,7 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
   </section>
 
   <!-- [6] Research Roadmap (미래 계획) -->
-  <section class="lab-section bg-gray">
+  <section id="roadmap" class="lab-section bg-gray">
     <div class="lab-container">
       <div class="sec-header">
         <span class="sec-label">Future Roadmap</span>
@@ -1113,7 +1154,7 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
   </section>
 
   <!-- [7] Living Lab Banner -->
-  <section class="living-lab-banner">
+  <section id="livinglab" class="living-lab-banner">
     <div class="lab-container">
       <h2 class="living-title">AI 아트 리빙랩 참여기관 모집</h2>
       <p class="living-desc">선에듀의 최신 기술을 가장 먼저 시범 적용해볼 복지관/학교를 찾습니다.</p>
@@ -1348,14 +1389,14 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
         </div>
       </div>
 
-      <!-- 2. 연구 분야 -->
+      <!-- 2. 섹션 바로가기 -->
       <div class="footer-col">
-        <h4>Research Areas</h4>
+        <h4>Explore Lab</h4>
         <ul class="footer-links">
-          <li><a href="#">> Neuro-Prompting</a></li>
-          <li><a href="#">> Digital Therapeutics (DTx)</a></li>
-          <li><a href="#">> NFT Economy System</a></li>
-          <li><a href="#">> Accessibility Interface</a></li>
+          <li><a href="#pam">> P.A.M. Methodology</a></li>
+          <li><a href="#framework">> Research at a Glance</a></li>
+          <li><a href="#publications">> Publications &amp; Archive</a></li>
+          <li><a href="#roadmap">> Research Roadmap</a></li>
         </ul>
       </div>
 
@@ -1367,13 +1408,13 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
             <i data-lucide="mail"></i> contact@sunedu.kr
           </a></li>
           <li><a href="https://blog.naver.com/sunedukr" target="_blank" rel="noopener">
-            <i data-lucide="book-open"></i> Tech Blog (Naver)
+            <i data-lucide="book-open"></i> Naver Blog
           </a></li>
-          <li><a href="/class/" target="_blank" rel="noopener">
-            <i data-lucide="external-link"></i> Education Center
+          <li><a href="/class/">
+            <i data-lucide="external-link"></i> SunEdu Class
           </a></li>
-          <li><a href="/art/" target="_blank" rel="noopener">
-            <i data-lucide="external-link"></i> Digital Gallery
+          <li><a href="/art/">
+            <i data-lucide="external-link"></i> SunEdu Art
           </a></li>
         </ul>
       </div>
@@ -1384,8 +1425,8 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
     <div class="footer-bottom">
       <div class="research-credit"><i data-lucide="check-circle-2"></i>
       문화체육관광부 · 한국장애인문화예술원 연구 기반 프로그램</div>
-      <p class="copyright">© 2026 SunEdu AI Research Lab. All rights reserved.
-      Powered by P.A.M. Methodology</p>
+      <p class="copyright">© 2026 노선영교육연구소 · SunEdu AI Lab. All rights reserved.
+      Based on the P.A.M. Methodology</p>
     </div>
 
   </div>

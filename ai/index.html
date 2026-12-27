@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Roboto+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap">
 <script src="https://unpkg.com/lucide@latest"></script>
 <script>window.lucide=window.lucide||{createIcons:function(){}};</script>
 <style>
@@ -80,248 +80,17 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
   </div>
 </header>
 <main id="main" class="s4-main">
-<!-- 1. 필수 라이브러리 -->
-<style>
-  /* --- [1] 랩 테마 설정 (Deep Dark) --- */
-  :root {
-    --lab-bg: #050505;     /* 배경: 리얼 블랙 */
-    --lab-blue: #3b82f6;   /* 테크 블루 */
-    --lab-cyan: #00d2ff;   /* 사이언스 사이안 (하이라이트) */
-    --lab-text: #ffffff;
-    --font-head: 'Rajdhani', sans-serif;
-    --font-body: 'Pretendard', sans-serif;
-    --font-mono: 'Roboto Mono', monospace;
-  }
-
-  /* 강제 여백 제거 */
-  body .site-content, body .entry-content, .elementor-widget-html { 
-    padding: 0 !important; margin: 0 !important; 
-  }
-  .elementor-section-wrap { margin: 0 !important; }
-
-  /* 헤더 스타일 (투명 & 어두운 배경용) */
-  .site-header, .ast-main-header-bar {
-    background-color: rgba(5, 5, 5, 0.8) !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
-    backdrop-filter: blur(10px);
-  }
-  .ast-builder-menu .main-header-menu .menu-item > .menu-link {
-    color: #ffffff !important; 
-  }
-
-  /* --- [2] 히어로 레이아웃 --- */
-  .lab-hero-wrapper {
-    font-family: var(--font-body);
-    width: 100vw;
-    height: 100vh;
-    min-height: 800px;
-    position: relative;
-    left: 50%; right: 50%;
-    margin-left: -50vw; margin-right: -50vw;
-    margin-top: -30px !important;
-    background-color: var(--lab-bg);
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-  }
-
-  /* --- [3] Spline 3D 배경 (Cyber Mannequin) --- */
-  .spline-layer {
-    position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
-    z-index: 1;
-    /* 중요: 3D 조작(마우스 빛 추적)을 위해 포인터 이벤트 활성화 */
-    pointer-events: auto; 
-  }
-  
-  .spline-iframe {
-    width: 100%; 
-    /* [수정] 높이를 120%로 늘려서 하단 로고를 화면 밖으로 밀어냄 */
-    height: 120%; 
-    border: none; 
-    display: block;
-    position: absolute;
-    top: 0; 
-    left: 0;
-  }
-
-  /* 배경 비네팅 (텍스트 가독성 확보용) */
-  .hero-vignette {
-    position: absolute; top: 0; left: 0; width: 60%; height: 100%;
-    background: linear-gradient(to right, rgba(5,5,5,0.9) 0%, rgba(5,5,5,0) 100%);
-    z-index: 2; pointer-events: none;
-  }
-
-  /* --- [4] 콘텐츠 영역 (왼쪽 배치) --- */
-  .hero-content {
-    position: relative;
-    z-index: 10;
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start; /* 왼쪽 정렬 */
-    pointer-events: none; /* 배경 3D 조작을 위해 영역 자체는 클릭 통과 */
-  }
-
-  /* 클릭 요소는 다시 활성화 */
-  .hero-btn, .lab-badge { pointer-events: auto; }
-
-  /* 뱃지 */
-  .lab-badge {
-    font-family: var(--font-mono);
-    font-size: 0.85rem; color: var(--lab-cyan);
-    border: 1px solid rgba(0, 210, 255, 0.3);
-    background: rgba(0, 210, 255, 0.1);
-    padding: 8px 16px; border-radius: 2px;
-    display: inline-block; margin-bottom: 30px;
-    letter-spacing: 2px;
-    backdrop-filter: blur(5px);
-  }
-
-  /* 타이틀 */
-  .lab-hero-wrapper .hero-title {
-    font-family: var(--font-head);
-    font-size: 5.5rem;
-    font-weight: 700;
-    line-height: 0.95;
-    margin-bottom: 20px;
-    color: var(--lab-text);
-    letter-spacing: -2px;
-    text-transform: uppercase;
-    text-shadow: 0 0 50px rgba(0, 210, 255, 0.2);
-  }
-  
-  .lab-hero-wrapper .hero-title span {
-    color: transparent;
-    -webkit-text-stroke: 1px var(--lab-text); /* 아웃라인 텍스트 효과 */
-    opacity: 0.5;
-  }
-  
-  .lab-subtitle-kr {
-    font-size: 2.2rem;
-    font-weight: 700;
-    margin-bottom: 40px;
-    letter-spacing: -1px;
-    color: #e2e8f0;
-    background: linear-gradient(90deg, #fff, #94a3b8);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  /* 설명글 */
-  .lab-hero-wrapper .hero-desc {
-    font-size: 1.1rem;
-    color: #94a3b8;
-    line-height: 1.7;
-    margin-bottom: 50px;
-    max-width: 550px;
-    font-weight: 400;
-    word-break: keep-all;
-    border-left: 2px solid var(--lab-blue);
-    padding-left: 20px;
-  }
-
-  /* 버튼 */
-  .hero-btn {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 18px 40px;
-    background: var(--lab-text);
-    color: #000;
-    font-weight: 700;
-    text-decoration: none;
-    border-radius: 0; /* 각진 테크 느낌 */
-    transition: all 0.3s ease;
-    font-family: var(--font-body);
-    clip-path: polygon(0 0, 100% 0, 100% 70%, 90% 100%, 0 100%); /* 사이버펑크 모양 */
-  }
-  
-  .hero-btn:hover {
-    background: var(--lab-cyan);
-    color: #000;
-    box-shadow: 0 0 30px rgba(0, 210, 255, 0.6);
-    transform: translateX(5px);
-  }
-
-  /* 스크롤 유도 */
-  .scroll-down {
-    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
-    color: rgba(255,255,255,0.3); animation: float 2s infinite; pointer-events: none;
-  }
-  @keyframes float { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 10px); } }
-
-  /* 반응형 */
-  @media (max-width: 1024px) {
-    .hero-vignette { width: 100%; background: linear-gradient(to bottom, rgba(5,5,5,0.8) 0%, rgba(5,5,5,0.4) 100%); }
-    .hero-content { align-items: center; text-align: center; padding-top: 350px; /* 로봇 아래로 텍스트 내리기 */ }
-    .lab-hero-wrapper .hero-title { font-size: 3.5rem; }
-    .lab-subtitle-kr { font-size: 1.8rem; }
-    .lab-hero-wrapper .hero-desc { border-left: none; padding-left: 0; }
-  }
-</style>
-
-<div class="lab-hero-wrapper">
-  
-  <!-- [Layer 1] Spline 3D (Cyber Mannequin) -->
-  <div class="spline-layer">
-    <!-- 하단 워터마크 잘라냄 (height: 120%) -->
-    <iframe src="https://my.spline.design/cybermannequin-64HUDHs6d9ldSN4TafDWEVIM/" class="spline-iframe" title="장식용 3D 배경 애니메이션"></iframe>
-  </div>
-
-  <!-- [Layer 2] 비네팅 (왼쪽 어둡게) -->
-  <div class="hero-vignette"></div>
-
-  <!-- [Layer 3] 텍스트 콘텐츠 -->
-  <div class="hero-content">
-    
-    <div class="lab-badge">SUNEDU AI LABORATORY</div>
-    
-    <h1 class="hero-title">
-      Future<br><span>Standard.</span>
-    </h1>
-    
-    <div class="lab-subtitle-kr">
-      지능형 보조공학의 표준
-    </div>
-
-    <p class="hero-desc">
-      AI는 인간의 감각을 확장하는 새로운 신경망입니다.<br>
-      선에듀 랩은 시선 추적과 뇌파 제어 기술을 통해<br>
-      장애와 비장애의 경계가 없는 미래를 설계합니다.
-    </p>
-
-    <!-- 연구보고서 다운로드 링크 -->
-    <a href="assets/report-2026-ai-art-summary.pdf" class="hero-btn" download>
-      <i data-lucide="file-down"></i> 연구보고서 확인
-    </a>
-
-  </div>
-  
-  <div class="scroll-down">
-    <i data-lucide="chevrons-down"></i>
-  </div>
-
-</div>
-
-<script>
-  lucide.createIcons();
-</script>
-
 <!-- 1. 필수 라이브러리 로드 -->
 <style>
   /* --- [1] 메인 테마 설정 --- */
   :root {
-    --main-blue: #5B9BD5;
+    --main-blue: #799bf2;
+    --main-blue-deep: #4e63be;
+    --main-blue-pale: #eef2fe;
     --main-dark: #222222;
     --main-gray: #666666;
     --bg-light: #F9FAFB;
     --border-color: #E5E7EB;
-    
-    --point-class: #FFD700;
-    --point-art: #A29BFE;
-    --point-lab: #00D2FF;
   }
 
   /* 래퍼 설정 (전체 너비 사용) */
@@ -356,23 +125,57 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
   .sec-header { text-align: center; margin-bottom: 60px; }
   .sec-label {
     font-size: 0.9rem; font-weight: 700; letter-spacing: 2px;
-    color: var(--main-blue); margin-bottom: 15px; display: block; text-transform: uppercase;
+    color: var(--main-blue-deep); margin-bottom: 15px; display: block; text-transform: uppercase;
   }
   .sec-title { font-size: 2.5rem; font-weight: 800; margin-bottom: 15px; word-break: keep-all; margin-top: 0; }
   .sec-desc { font-size: 1.1rem; color: var(--main-gray); max-width: 600px; margin: 0 auto; word-break: keep-all; }
 
+  /* --- [1-1] 선에듀를 만든 사람 --- */
+  .maker-note {
+    max-width: 760px;
+    margin: 0 auto 96px;
+    padding: 34px 38px;
+    background: #fbfcff;
+    border-left: 3px solid var(--main-blue);
+    border-radius: 0 16px 16px 0;
+    text-align: left;
+  }
+  .maker-label {
+    margin: 0 0 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--main-blue-deep);
+    text-transform: uppercase;
+  }
+  .maker-title {
+    margin: 0 0 14px;
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1.4;
+    color: var(--main-dark);
+    word-break: keep-all;
+  }
+  .maker-text {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #444;
+    word-break: keep-all;
+  }
+
   /* --- [2] Hero Section --- */
   .main-hero {
-    padding: 150px 0 80px;
+    padding: 150px 0 64px;
     text-align: center;
-    background: linear-gradient(180deg, #f0f7ff 0%, #ffffff 100%);
+    background: linear-gradient(180deg, var(--main-blue-pale) 0%, #ffffff 100%);
   }
 
   .hero-badge {
     display: inline-block;
     padding: 8px 20px;
-    background-color: rgba(91, 155, 213, 0.1);
-    color: var(--main-blue);
+    background-color: var(--main-blue-pale);
+    color: var(--main-blue-deep);
     font-size: 0.95rem;
     font-weight: 700;
     border-radius: 30px;
@@ -388,7 +191,7 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
     word-break: keep-all;
     margin-top: 0;
   }
-  .hero-title span { color: var(--main-blue); }
+  .hero-title span { color: var(--main-blue-deep); }
 
   .hero-desc {
     font-size: 1.25rem;
@@ -412,21 +215,19 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
   }
   .gate-card:hover { transform: translateY(-10px); box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
 
-  /* 테두리 포인트 컬러 */
-  .gate-class:hover { border-color: var(--point-class); }
-  .gate-art:hover { border-color: var(--point-art); }
-  .gate-lab:hover { border-color: var(--point-lab); }
+  /* 호버 테두리 */
+  .gate-card:hover { border-color: var(--main-blue); }
 
   .gate-img-box { height: 250px; overflow: hidden; position: relative; }
   .gate-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
   .gate-card:hover .gate-img { transform: scale(1.05); }
 
   .gate-content { padding: 30px; flex-grow: 1; display: flex; flex-direction: column; justify-content: center; }
-  .gate-sub { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; color: var(--main-blue); margin-bottom: 8px; }
+  .gate-sub { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; color: var(--main-blue-deep); margin-bottom: 8px; }
   .gate-title { font-size: 1.5rem; font-weight: 800; color: var(--main-dark); margin-bottom: 10px; margin-top: 0; }
   .gate-desc { font-size: 0.95rem; color: var(--main-gray); line-height: 1.5; margin-bottom: 20px; word-break: keep-all; }
   .gate-link { font-size: 0.95rem; font-weight: 700; color: var(--main-dark); display: flex; align-items: center; gap: 6px; margin-top: auto; }
-  .gate-card:hover .gate-link { color: var(--main-blue); gap: 10px; }
+  .gate-card:hover .gate-link { color: var(--main-blue-deep); gap: 10px; }
 
   /* --- [4] About --- */
   .about-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
@@ -436,11 +237,11 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
     border-radius: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.03);
     transition: 0.3s; border: 1px solid transparent;
   }
-  .about-item:hover { transform: translateY(-5px); border-color: var(--main-blue); box-shadow: 0 15px 40px rgba(91, 155, 213, 0.15); }
+  .about-item:hover { transform: translateY(-5px); border-color: var(--main-blue); box-shadow: 0 15px 40px rgba(121, 155, 242, 0.18); }
 
   .about-icon-box {
     width: 70px; height: 70px; margin: 0 auto 25px;
-    background: #f0f7ff; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: var(--main-blue-pale); border-radius: 50%; display: flex; align-items: center; justify-content: center;
     color: var(--main-blue);
   }
   .about-title { font-size: 1.4rem; font-weight: 700; margin-bottom: 15px; margin-top: 0; }
@@ -448,16 +249,18 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
   .about-check { list-style: none; padding: 0; margin-top: 20px; text-align: left; display: inline-block; }
   .about-check li { margin-bottom: 8px; font-size: 0.9rem; color: #555; display: flex; align-items: flex-start; gap: 8px; }
   .about-check li i { color: var(--main-blue); margin-top: 3px; }
+  .about-check li a { color: var(--main-blue-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 
   /* --- [5] Journey --- */
   .journey-wrapper { position: relative; margin-top: 40px; }
+  .journey-text { min-width: 0; }
   .timeline-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; position: relative; }
   .timeline-line { position: absolute; top: 25px; left: 12%; right: 12%; height: 3px; background: #e5e7eb; z-index: 0; }
   .journey-item { position: relative; z-index: 1; text-align: center; padding: 0 10px; }
   .journey-num {
     width: 50px; height: 50px; background: white; border: 3px solid var(--main-blue);
     border-radius: 50%; display: flex; align-items: center; justify-content: center;
-    font-size: 1.2rem; font-weight: 800; color: var(--main-blue); margin: 0 auto 20px;
+    font-size: 1.2rem; font-weight: 800; color: var(--main-blue-deep); margin: 0 auto 20px;
     box-shadow: 0 0 0 5px white;
   }
   .journey-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; color: var(--main-dark); margin-top: 0; }
@@ -470,17 +273,18 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
     padding: 50px 30px; text-align: center; transition: 0.3s;
     display: flex; flex-direction: column; align-items: center;
   }
-  .cta-card:hover { border-color: var(--main-blue); box-shadow: 0 20px 50px rgba(91, 155, 213, 0.1); transform: translateY(-5px); }
-  .cta-label { font-size: 0.9rem; font-weight: 700; color: var(--main-blue); margin-bottom: 15px; letter-spacing: 1px; }
+  .cta-card:hover { border-color: var(--main-blue); box-shadow: 0 20px 50px rgba(121, 155, 242, 0.14); transform: translateY(-5px); }
+  .cta-label { font-size: 0.9rem; font-weight: 700; color: var(--main-blue-deep); margin-bottom: 15px; letter-spacing: 1px; }
   .cta-title { font-size: 1.6rem; font-weight: 800; margin-bottom: 15px; margin-top: 0; }
   .cta-desc { font-size: 1rem; color: #666; margin-bottom: 30px; line-height: 1.6; word-break: keep-all; }
   .cta-btn {
     padding: 14px 35px; border-radius: 50px; font-weight: 700; font-size: 1rem;
     text-decoration: none; transition: 0.2s; border: 1px solid transparent; display: inline-block;
   }
-  .btn-blue { background: var(--main-blue); color: white; }
+  .btn-blue { background: var(--main-blue-deep); color: white; }
   .btn-dark { background: var(--main-dark); color: white; }
   .btn-outline { background: white; color: var(--main-dark); border-color: #ddd; }
+  .cta-btn:hover { opacity: .9; transform: translateY(-2px); }
 
   /* --- [7] Footer (로고 스타일 수정됨) --- */
   .main-footer {
@@ -529,6 +333,13 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
   }
 
   @media (max-width: 768px) {
+    .main-hero { padding: 96px 0 48px; }
+    .maker-note { margin: 0 auto 64px; padding: 26px 22px; }
+    .maker-title { font-size: 1.3rem; }
+    .maker-text br { display: none; }
+    .sun-section { padding: 72px 0; }
+    .gateway-section { padding-bottom: 72px; }
+    .sec-header { margin-bottom: 44px; }
     .hero-title { font-size: 2.8rem; }
     .gate-card { flex-direction: column; }
     .gate-img-box { width: 100%; height: 200px; }
@@ -545,6 +356,17 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
       <span class="hero-badge">AI Art Education Platform</span>
       <h1 class="hero-title">기술에 온기를 더해<br>누구나 예술가가 되는 세상</h1>
       <p class="hero-desc">선에듀(SunEdu)는 장애 유형별 맞춤형 AI 아트 솔루션을 연구하고 교육합니다.<br>우리의 기술은 장벽을 허물고, 당신의 상상을 현실로 만듭니다.</p>
+    </section>
+
+    <!-- 1-1. Who we are -->
+    <section class="maker-note" aria-label="선에듀를 만든 사람">
+      <p class="maker-label">WHO WE ARE</p>
+      <h2 class="maker-title">왜 청각장애인 연구자가 AI를 직접 다루는가</h2>
+      <p class="maker-text">
+        선천성 청각장애인 노선영 대표는 소리를 글로 읽고, 수어·문자통역으로 배우며 공부해 왔습니다.<br>
+        서울대학교 교육학과 박사과정에서 평생교육을 연구하는 한편, 노선영교육연구소 대표로 강의와 글을 씁니다.<br>
+        AI 도구를 직접 다루어 강의 자료와 연구를 만들고, 5명의 AI 비서 팀과 함께 연구소 일을 꾸려 갑니다.
+      </p>
     </section>
 
     <!-- 2. Gateway -->
@@ -595,6 +417,7 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
             <li><i data-lucide="check"></i> 감이 아닌 데이터로 검증</li>
             <li><i data-lucide="check"></i> 문화체육관광부 공식 과제 수행</li>
             <li><i data-lucide="check"></i> P.A.M. 모델 독자 개발</li>
+            <li><i data-lucide="file-text"></i> <a href="/lab/assets/report-2026-ai-art-summary.pdf" target="_blank" rel="noopener">2026 연구보고서 PDF 보기</a></li>
           </ul>
         </div>
         <div class="about-item">
@@ -630,23 +453,31 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
           <div class="timeline-line"></div>
           <div class="journey-item">
             <div class="journey-num">01</div>
-            <h3 class="journey-title">발견</h3>
-            <p class="journey-desc">CLASS 방문 → 무료 상담 신청<br>→ 맞춤 교육 계획 수립</p>
+            <div class="journey-text">
+              <h3 class="journey-title">발견</h3>
+              <p class="journey-desc">CLASS 방문 → 무료 상담 신청<br>→ 맞춤 교육 계획 수립</p>
+            </div>
           </div>
           <div class="journey-item">
             <div class="journey-num">02</div>
-            <h3 class="journey-title">학습</h3>
-            <p class="journey-desc">4단계 통합 모델 → 기초 → 심화<br>→ 실습 → 포트폴리오</p>
+            <div class="journey-text">
+              <h3 class="journey-title">학습</h3>
+              <p class="journey-desc">4단계 통합 모델 → 기초 → 심화<br>→ 실습 → 포트폴리오</p>
+            </div>
           </div>
           <div class="journey-item">
             <div class="journey-num">03</div>
-            <h3 class="journey-title">창작</h3>
-            <p class="journey-desc">실제 작품 제작 → 프롬프트 엔지니어링<br>→ AI 도구 활용</p>
+            <div class="journey-text">
+              <h3 class="journey-title">창작</h3>
+              <p class="journey-desc">실제 작품 제작 → 프롬프트 엔지니어링<br>→ AI 도구 활용</p>
+            </div>
           </div>
           <div class="journey-item">
             <div class="journey-num">04</div>
-            <h3 class="journey-title">전시 &amp; 판매</h3>
-            <p class="journey-desc">ART 갤러리 등록 → NFT 발행<br>→ 경제적 수익 창출</p>
+            <div class="journey-text">
+              <h3 class="journey-title">전시 &amp; 판매</h3>
+              <p class="journey-desc">ART 갤러리 등록 → NFT 발행<br>→ 경제적 수익 창출</p>
+            </div>
           </div>
         </div>
       </div>
@@ -664,19 +495,19 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
           <span class="cta-label">개인 학습자</span>
           <h3 class="cta-title">AI 아트에 관심 있는<br>개인 및 장애인</h3>
           <p class="cta-desc">나만의 예술 작품을 만들고 싶다면,<br>지금 바로 상담하세요.</p>
-          <a class="cta-btn btn-blue" href="http://pf.kakao.com/_KxoSws" target="_blank" rel="noopener">무료 상담 신청</a>
+          <a class="cta-btn btn-blue" href="https://pf.kakao.com/_KxoSws" target="_blank" rel="noopener">무료 상담 신청</a>
         </div>
         <div class="cta-card">
           <span class="cta-label">기관 담당자</span>
           <h3 class="cta-title">복지관, 학교, 센터<br>담당자 및 교사</h3>
           <p class="cta-desc">우리 기관에 딱 맞는 AI 교육 프로그램을<br>제안받고 싶다면?</p>
-          <a class="cta-btn btn-dark" href="mailto:contact@sunedu.kr">기관 도입 문의</a>
+          <a class="cta-btn btn-dark" href="https://tally.so/r/LDbNNv" target="_blank" rel="noopener">기관 도입 문의</a>
         </div>
         <div class="cta-card">
           <span class="cta-label">협력 파트너</span>
           <h3 class="cta-title">연구 협력 및<br>기술 실증 참여</h3>
           <p class="cta-desc">최신 보조공학 기술을 가장 먼저<br>적용해보고 싶다면?</p>
-          <a class="cta-btn btn-outline" href="/lab/">리빙랩 신청</a>
+          <a class="cta-btn btn-outline" href="/lab/#livinglab">리빙랩 신청</a>
         </div>
       </div>
     </section>
@@ -700,12 +531,12 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
         <a href="/art/">갤러리</a>
         <a href="/lab/">연구소</a>
         <a href="https://blog.naver.com/sunedukr" target="_blank" rel="noopener">블로그</a>
-        <a href="mailto:contact@sunedu.kr">문의하기</a>
+        <a href="https://tally.so/r/LDbNNv" target="_blank" rel="noopener">문의하기</a>
       </div>
       <div class="footer-info">
-        상호명: 선에듀 (SunEdu) | 대표: 선에듀쌤<br>
+        상호명: 노선영교육연구소 (SunEdu) | 대표: 노선영<br>
         이메일: contact@sunedu.kr | 카카오톡 채널: @노선영교육연구소
-        <p style="margin-top: 20px; opacity: 0.6;">© 2026 SunEdu AI. All rights reserved.</p>
+        <p style="margin-top: 20px; opacity: 0.6;">© 2026 노선영교육연구소 · SunEdu AI. All rights reserved.</p>
       </div>
     </div>
   </footer>
@@ -738,9 +569,7 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
 </main>
 <style id="s4-overrides">
 /* 원본 Elementor(아스트라 테마)의 100vw 탈출·음수 마진을 정적 페이지 폭에 맞게 정리 */
-.lab-hero-wrapper, .sun-main-wrapper { width:100% !important; max-width:100% !important; left:auto !important; right:auto !important; margin-left:0 !important; margin-right:0 !important; }
-.lab-hero-wrapper { margin-top:0 !important; height:calc(100vh - var(--s4-nav-h)); min-height:800px; }
-@media (max-width:1024px){ .lab-hero-wrapper { height:auto; min-height:760px; padding-bottom:70px; } }
+.sun-main-wrapper { width:100% !important; max-width:100% !important; left:auto !important; right:auto !important; margin-left:0 !important; margin-right:0 !important; }
 </style>
 
 <script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>

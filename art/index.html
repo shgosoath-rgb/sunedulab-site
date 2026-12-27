@@ -342,7 +342,7 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
 <h1 class="hero-title">붓을 들 수 없어도,<br /><strong>세상은 그릴 수 있습니다</strong></h1>
 <div class="hero-subtitle">선에듀 AI 아트 커리큘럼 쇼케이스 : 가능성의 시각화</div>
 <div class="research-credit"><i data-lucide="check-circle"></i> 문화체육관광부 · 한국장애인문화예술원 연구 기반</div>
-<div><a class="art-btn" href="#gallery"> ENTER EXHIBITION </a></div>
+<div><a class="art-btn" href="#gallery">전시관 입장하기</a></div>
 </div>
 <!-- 화살표 제거됨 --></div>
 <script>
@@ -420,21 +420,31 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
     transform: translateY(0);
   }
 
-  /* 영문 헤드라인 (Cinzel 폰트) */
-  .philo-headline {
+  /* 한국어 헤드라인 (영문 슬로건은 작게) */
+  .philo-headline-en {
     font-family: 'Cinzel', serif;
-    font-size: 4.5rem;
-    line-height: 1.1;
-    margin: 0 0 50px 0 !important;
-    padding: 0 !important;
-    font-weight: 400;
-    color: #fff;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0 0 14px;
+    color: rgba(255, 255, 255, 0.5);
   }
 
   .headline-accent {
     color: var(--philo-accent);
     font-style: italic;
-    display: block;
+  }
+
+  .philo-headline {
+    font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+    font-size: 3rem;
+    line-height: 1.3;
+    margin: 0 0 40px 0 !important;
+    padding: 0 !important;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #fff;
+    word-break: keep-all;
   }
 
   /* 국문 본문 */
@@ -509,7 +519,7 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
 
   /* 반응형 */
   @media (max-width: 1024px) {
-    .philo-headline { font-size: 3.5rem; }
+    .philo-headline { font-size: 2.5rem; }
   }
   
   @media (max-width: 768px) {
@@ -524,8 +534,13 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
       height: 300px; 
       width: 100%; 
     }
+    .philo-headline-en {
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-align: center;
+    }
     .philo-headline { 
-      font-size: 2.8rem; 
+      font-size: 1.9rem; 
       text-align: center; 
     }
     .philo-desc { 
@@ -540,7 +555,8 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
 <div class="sun-philo-wrapper">
 <div class="philo-container"><!-- 텍스트 영역 -->
 <div class="philo-content fade-philo">
-<h2 class="philo-headline">Technology<br />becomes our<br /><span class="headline-accent">Brush.</span></h2>
+<p class="philo-headline-en">Technology becomes our <span class="headline-accent">Brush.</span></p>
+<h2 class="philo-headline">기술이 우리의 붓이 됩니다</h2>
 <div class="philo-desc">
 <p>우리는 손 대신 목소리로 색을 칠하고,<br />눈 대신 마음으로 빛을 봅니다.</p>
 <p>AI는 장애라는 장벽을 넘어,<br /><strong>가장 순수한 상상을 시각화하는<br />우리의 붓입니다.</strong></p>
@@ -607,22 +623,43 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
     margin-bottom: 60px;
   }
 
-  .gallery-title {
+  .gallery-title-en {
     font-family: 'Cinzel', serif;
-    font-size: 3.5rem;
+    font-size: 0.95rem;
     font-weight: 400;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
-    background: linear-gradient(to bottom, #fff, #999);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+    margin: 0 0 12px;
+  }
+
+  .gallery-title {
+    font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    margin: 0 0 16px;
+    background: linear-gradient(to bottom, #fff, #bbb);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    word-break: keep-all;
   }
 
   .gallery-desc {
     color: #888;
     font-size: 1.1rem;
     font-weight: 300;
-    margin-bottom: 50px;
+    margin-bottom: 10px;
+  }
+
+  .gallery-note {
+    color: #7f7f7f;
+    font-size: 0.88rem;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    margin: 0 0 46px;
+    word-break: keep-all;
   }
 
   .gallery-tabs {
@@ -768,7 +805,7 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
     .masonry-grid { column-count: 2; }
   }
   @media (max-width: 768px) {
-    .gallery-title { font-size: 2.5rem; }
+    .gallery-title { font-size: 2.2rem; }
     .masonry-grid { column-count: 1; }
     .art-overlay { opacity: 0; }
     .art-item:active .art-overlay { opacity: 1; }
@@ -780,15 +817,17 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
     
     <!-- 헤더 -->
     <div class="gallery-header">
-      <h2 class="gallery-title">The Limitless Canvas</h2>
+      <p class="gallery-title-en">The Limitless Canvas</p>
+      <h2 class="gallery-title">무한의 캔버스</h2>
       <p class="gallery-desc">작품 위에 마우스를 올려, 작가의 언어(Prompt)를 읽어보세요</p>
+      <p class="gallery-note">콘셉트 전시 미리보기 · 향후 참여 작가 작품으로 순차 업데이트됩니다</p>
 
       <!-- 탭 메뉴 -->
       <div class="gallery-tabs">
-        <button class="tab-btn active" onclick="filterArt('all', this)">All Works</button>
-        <button class="tab-btn" onclick="filterArt('sound', this)">Sound of Color</button>
-        <button class="tab-btn" onclick="filterArt('gravity', this)">Beyond Gravity</button>
-        <button class="tab-btn" onclick="filterArt('mind', this)">Pure Mind</button>
+        <button type="button" class="tab-btn active" aria-pressed="true" onclick="filterArt('all', this)">All Works</button>
+        <button type="button" class="tab-btn" aria-pressed="false" onclick="filterArt('sound', this)">Sound of Color</button>
+        <button type="button" class="tab-btn" aria-pressed="false" onclick="filterArt('gravity', this)">Beyond Gravity</button>
+        <button type="button" class="tab-btn" aria-pressed="false" onclick="filterArt('mind', this)">Pure Mind</button>
       </div>
     </div>
 
@@ -912,7 +951,8 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
     // 버튼 스타일 활성화
     btns.forEach(btn => {
       btn.classList.remove('active');
-      if(clicked === btn) btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'false');
+      if(clicked === btn) { btn.classList.add('active'); btn.setAttribute('aria-pressed', 'true'); }
     });
 
     // 이미지 필터링
@@ -968,17 +1008,28 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
     margin-bottom: 80px;
   }
 
-  .mkt-title {
-    font-family: 'Cinzel', serif; 
-    font-size: 3.5rem;
+  .mkt-title-en {
+    font-family: 'Cinzel', serif;
+    font-size: 0.95rem;
     font-weight: 400;
     letter-spacing: 4px;
-    margin-bottom: 20px;
-    color: var(--mkt-text);
     text-transform: uppercase;
-    background: linear-gradient(to bottom, #ffffff, #aaaaaa);
+    color: rgba(255, 255, 255, 0.45);
+    margin: 0 0 12px;
+  }
+
+  .mkt-title {
+    font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    margin: 0 0 16px;
+    color: var(--mkt-text);
+    background: linear-gradient(to bottom, #ffffff, #bbbbbb);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    word-break: keep-all;
   }
   
   .mkt-subtitle {
@@ -1103,7 +1154,7 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
 
   /* 반응형 */
   @media (max-width: 768px) {
-    .mkt-title { font-size: 2.5rem; }
+    .mkt-title { font-size: 2.2rem; }
     .mkt-grid { grid-template-columns: 1fr; gap: 30px; }
     .mkt-card { padding: 40px 20px; }
   }
@@ -1112,7 +1163,8 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
 <div class="sun-market-wrapper">
 <div class="mkt-container"><!-- 헤더 -->
 <div class="mkt-header fade-up">
-<h2 class="mkt-title">Own The Possibility</h2>
+<p class="mkt-title-en">Own The Possibility</p>
+<h2 class="mkt-title">가능성을 소유하다</h2>
 <p class="mkt-subtitle">단순한 기부가 아닌, 가치에 투자하세요</p>
 </div>
 <!-- 카드 그리드 -->
@@ -1337,8 +1389,8 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
 <div class="footer-col">
 <h4>Contact</h4>
 <ul class="footer-links">
-<li><a href="https://blog.naver.com/souldeaf" target="_blank" rel="noopener"> <i class="footer-icon" data-lucide="book-open"></i> Blog </a></li>
-<li><a href="http://pf.kakao.com/_KxoSws" target="_blank" rel="noopener"> <i class="footer-icon" data-lucide="message-circle"></i> Kakao Talk </a></li>
+<li><a href="https://blog.naver.com/sunedukr" target="_blank" rel="noopener"> <i class="footer-icon" data-lucide="book-open"></i> Blog </a></li>
+<li><a href="https://pf.kakao.com/_KxoSws" target="_blank" rel="noopener"> <i class="footer-icon" data-lucide="message-circle"></i> Kakao Talk </a></li>
 <li><a href="https://l9p8n.channel.io" target="_blank" rel="noopener"> <i class="footer-icon" data-lucide="headphones"></i> Channel Talk </a></li>
 <li><a href="mailto:contact@sunedu.kr"> <i class="footer-icon" data-lucide="mail"></i> contact@sunedu.kr </a></li>
 </ul>
@@ -1347,7 +1399,7 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
 <!-- 하단 정보 -->
 <div class="footer-bottom">
 <div class="research-credit"><i data-lucide="check-circle"></i> 문화체육관광부 · 한국장애인문화예술원 연구 기반</div>
-<div class="copyright">© 2026 SunEdu AI Art Gallery. All rights reserved.</div>
+<div class="copyright">© 2026 노선영교육연구소 · SunEdu AI Art Gallery. All rights reserved.</div>
 <div class="hashtags">#BarrierFreeArt #AIArtGallery #DigitalExhibition #NFTArt</div>
 </div>
 </div>
