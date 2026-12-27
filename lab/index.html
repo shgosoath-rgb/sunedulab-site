@@ -72,10 +72,9 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
   <div class="s4-nav__inner">
     <a class="s4-nav__home" href="/" aria-label="sunedu.kr 홈으로">← sunedu.kr 홈</a>
     <nav class="s4-nav__links" aria-label="선에듀 AI 사이트">
-      <a href="/ai/">AI</a>
-      <a href="/lab/" aria-current="page">Lab</a>
-      <a href="/class/">Class</a>
-      <a href="/art/">Art</a>
+      <a href="/art/">AI 아트</a>
+      <a href="/lab/" aria-current="page">AI 랩</a>
+      <a href="/class/">AI 클래스</a>
     </nav>
   </div>
 </header>
@@ -310,6 +309,67 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
 <script>
   lucide.createIcons();
 </script>
+
+<!-- 1-1. Who we are (구 /ai/ 소개 흡수) -->
+<style>
+  .lab-who {
+    font-family: 'Pretendard', sans-serif;
+    background: #ffffff;
+    color: var(--lab-dark, #1e293b);
+    padding: 72px 0;
+  }
+  .lab-who__note {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 34px 38px;
+    background: var(--lab-gray, #f8fafc);
+    border-left: 3px solid var(--lab-blue, #3b82f6);
+    border-radius: 0 4px 4px 0;
+  }
+  .lab-who__label {
+    margin: 0 0 14px;
+    font-family: var(--font-code, 'Roboto Mono', monospace);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--lab-blue, #3b82f6);
+    text-transform: uppercase;
+  }
+  .lab-who__title {
+    margin: 0 0 14px;
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1.4;
+    color: var(--lab-dark, #1e293b);
+    word-break: keep-all;
+  }
+  .lab-who__text {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #475569;
+    word-break: keep-all;
+  }
+  @media (max-width: 768px) {
+    .lab-who { padding: 48px 0; }
+    .lab-who__note { padding: 26px 22px; }
+    .lab-who__title { font-size: 1.3rem; }
+    .lab-who__text br { display: none; }
+  }
+</style>
+<section class="lab-who" aria-label="선에듀를 만든 사람">
+  <div class="lab-container">
+    <div class="lab-who__note">
+      <p class="lab-who__label">WHO WE ARE</p>
+      <h2 class="lab-who__title">왜 청각장애인 연구자가 AI를 직접 다루는가</h2>
+      <p class="lab-who__text">
+        선천성 청각장애인 노선영 대표는 소리를 글로 읽고, 수어·문자통역으로 배우며 공부해 왔습니다.<br>
+        서울대학교 교육학과 박사과정에서 평생교육을 연구하는 한편, 노선영교육연구소 대표로 강의와 글을 씁니다.<br>
+        AI 도구를 직접 다루어 강의 자료와 연구를 만들고, 5명의 AI 비서 팀과 함께 연구소 일을 꾸려 갑니다.
+      </p>
+    </div>
+  </div>
+</section>
 
 <!-- 1. 필수 라이브러리 로드 -->
 <style>
@@ -1235,7 +1295,7 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
   /* --- [2] 상단 그리드 --- */
   .footer-grid {
     display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
     gap: 60px;
     margin-bottom: 60px;
   }
@@ -1328,6 +1388,11 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
     padding-left: 5px;
   }
 
+  .footer-links.footer-family-links a {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+  }
+
   /* --- [3] 하단 정보 --- */
   .footer-bottom {
     border-top: 1px solid var(--lab-border);
@@ -1400,7 +1465,23 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
         </ul>
       </div>
 
-      <!-- 3. 문의하기 -->
+      <!-- 3. AI 사이트 -->
+      <div class="footer-col">
+        <h4>AI 사이트</h4>
+        <ul class="footer-links footer-family-links">
+          <li><a href="/art/">
+            <i data-lucide="palette"></i> AI 아트
+          </a></li>
+          <li><a href="/lab/">
+            <i data-lucide="flask-conical"></i> AI 랩
+          </a></li>
+          <li><a href="/class/">
+            <i data-lucide="graduation-cap"></i> AI 클래스
+          </a></li>
+        </ul>
+      </div>
+
+      <!-- 4. 문의하기 -->
       <div class="footer-col">
         <h4>Contact Lab</h4>
         <ul class="footer-links">
@@ -1409,12 +1490,6 @@ h1,h2,h3,h4,h5,h6{margin:0 0 .4em}
           </a></li>
           <li><a href="https://blog.naver.com/sunedukr" target="_blank" rel="noopener">
             <i data-lucide="book-open"></i> Naver Blog
-          </a></li>
-          <li><a href="/class/">
-            <i data-lucide="external-link"></i> SunEdu Class
-          </a></li>
-          <li><a href="/art/">
-            <i data-lucide="external-link"></i> SunEdu Art
           </a></li>
         </ul>
       </div>
