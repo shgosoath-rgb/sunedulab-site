@@ -504,8 +504,8 @@
       <li><a href="#talk" data-en="Talks">강연</a></li>
       <li><a href="#programs" data-en="Programs">프로그램</a>
         <ul>
-          <li><a href="#programs" data-open-tab="service" data-tabs-of="programs">진행 방식 · 맞춤 설계</a></li>
-          <li><a href="#programs" data-open-tab="inclusion" data-tabs-of="programs">프로그램 내용</a></li>
+          <li><a href="#programs-guide">진행 안내</a></li>
+          <li><a href="#programs">프로그램 내용</a></li>
           <li><a href="en/" data-en="Global Speaking &amp; Speaker Kit">해외 강연 · Global Speaker Kit</a></li>
           <li><a href="gallery.html">강의 활동 사진</a></li>
         </ul>
@@ -869,164 +869,628 @@
       <h2 class="sec-title" id="programsTitle">교육 프로그램</h2>
       <p class="sec-sub">당사자만이 전할 수 있는 이야기로, 삶과 책 이야기를 담은 스토리텔링 강연을 기관의 목적과 대상에 맞춰 설계합니다.</p>
 
-      <div class="ptabs" data-tabs="programs">
-        <div class="tabs__bar" role="tablist" aria-label="프로그램 분류">
-          <button class="tabs__btn is-active" type="button" role="tab" aria-selected="true" data-tab="inclusion">장애인식개선</button>
-          <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-tab="motivation">동기부여 · 리더십</button>
-          <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-tab="sign">수어 · 북콘서트 · 글쓰기</button>
-          <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-tab="service">진행 방식 · 맞춤 설계</button>
-        </div>
+      <!-- 4탭: 순수 HTML/CSS 라디오 input 4개(name="prog-tab") — JS 0 · 숫자 없음 -->
+      <div class="prog-tabs" role="radiogroup" aria-label="교육 프로그램 대상별 분류">
+        <input class="prog-tab-input" type="radio" name="prog-tab" id="prog-tab-corp" checked>
+        <label class="prog-tab" for="prog-tab-corp">기업·공공</label>
+        <input class="prog-tab-input" type="radio" name="prog-tab" id="prog-tab-school">
+        <label class="prog-tab" for="prog-tab-school">학교·학생</label>
+        <input class="prog-tab-input" type="radio" name="prog-tab" id="prog-tab-family">
+        <label class="prog-tab" for="prog-tab-family">당사자·가족</label>
+        <input class="prog-tab-input" type="radio" name="prog-tab" id="prog-tab-sign">
+        <label class="prog-tab" for="prog-tab-sign">수어·북토크</label>
 
-        <div class="tabs__panel is-active" role="tabpanel" data-panel="inclusion">
-          <div class="card-grid card-grid--3 program-grid">
-            <article class="card program-card">
-              <span class="program-card__tag" data-en="Public Institutions &amp; Companies">공공기관 · 기업</span>
-              <h3 data-en="Disability Awareness Education">장애인식개선교육</h3>
-              <p data-en="From statutory training to manager workshops — sixty minutes delivered by someone who lives it.">법정 의무교육부터 관리자 워크숍까지, 당사자가 직접 전하는 60분의 강연.</p>
-              <ul class="program-card__spec">
-                <li data-en-html="<b>Plan</b> first-hand case 20′ · diagnosing communication barriers inside the organization 25′ · setting on-site practice standards 15′ (60 min)"><b>수업 구성</b> 당사자 사례 20′ · 조직 안 소통 장벽 진단 25′ · 현장 실천 기준 세우기 15′ (60분 기준)</li>
-                <li data-en-html="<b>Outcome</b> Staff see where their own organization gets stuck and leave with standards they can apply the next morning."><b>기대 효과</b> 우리 조직이 실제로 막히는 지점을 짚고, 다음 날부터 적용할 대응 기준을 갖습니다.</li>
-              </ul>
-              <p class="program-card__meta" data-en="Public institutions · companies · hospitals · associations · 60–120 min">공공기관 · 기업 · 병원 · 협회 · 60~120분</p>
-            </article>
-            <article class="card program-card">
-              <span class="program-card__tag" data-en="Schools">학교</span>
-              <h3 data-en="Understanding Disability &amp; Sensory Diversity">학생 장애이해 · 감각다양성</h3>
-              <p data-en="Sign language, captioning, hearing aids, cochlear implants — the diversity of how we listen, at a student's eye level.">수어·문자통역·보청기·인공와우 — ‘듣는 방식’의 다양성을 학생 눈높이에서.</p>
-              <ul class="program-card__spec">
-                <li data-en-html="<b>Plan</b> sensory-diversity talk 15′ · hands-on with sign language, captioning, hearing aids and implants 20′ · pair work on talking with a classmate who hears differently 15′ (40 min; 90 min adds group presentations)"><b>수업 구성</b> 감각다양성 이야기 15′ · 수어·문자통역·보청기 체험 20′ · 짝 활동으로 익히는 또래 소통법 15′ (40분 기준, 90분은 모둠 발표까지)</li>
-                <li data-en-html="<b>Outcome</b> Instead of memorising explanations, students practise how to speak with a friend who hears differently — and find it is not difficult."><b>기대 효과</b> 장애를 설명으로 외우지 않고, 다르게 듣는 친구와 말을 주고받는 방법을 몸으로 익힙니다.</li>
-              </ul>
-              <p class="program-card__meta" data-en="Elementary to university · 40–90 min">초 · 중 · 고 · 대학 · 40~90분</p>
-            </article>
-            <article class="card program-card">
-              <span class="program-card__tag" data-en="Hands-on">체험형</span>
-              <h3 data-en="Sensory Diversity Workshop">감각다양성 워크숍</h3>
-              <p data-en="A workshop where eyes and hands take the place of sound — communication you can use at once in class or at work.">소리 대신 눈과 손으로 대화하는 체험. 교실과 조직에서 바로 쓰는 소통법.</p>
-              <ul class="program-card__spec">
-                <li data-en-html="<b>Plan</b> silent communication missions 30′ · swapping roles 30′ · accessibility check of our own space 30′ (90 min; 120 min adds an action plan)"><b>수업 구성</b> 무음 소통 미션 30′ · 역할 바꿔 보기 30′ · 우리 공간 접근성 점검 30′ (90분 기준, 120분은 실행 계획 작성)</li>
-                <li data-en-html="<b>Outcome</b> Consideration stops being a feeling and becomes a method and a rule the class or team keeps using."><b>기대 효과</b> 배려를 마음으로만 두지 않고, 교실·회의실에서 바로 쓰는 방법과 규칙으로 남깁니다.</li>
-              </ul>
-              <p class="program-card__meta" data-en="All audiences · 90–120 min">전 대상 · 90~120분</p>
-            </article>
+        <!-- ========== 1. 기업·공공 ========== -->
+        <div class="prog-panel prog-panel--corp">
+          <div class="prog-head">
+            <figure class="prog-hero">
+              <span class="prog-hero__frame"><img src="assets/img/programs/prog-corp.jpg" alt="제주항공 항공지원센터의 JEJUair LOUNGE 앞에서 임직원을 대상으로 손짓하며 이야기하는 노선영 대표" width="640" height="400" loading="lazy" decoding="async"></span>
+              <figcaption class="prog-hero__cap">제주항공 항공지원센터 임직원 대상 강연 · 2017</figcaption>
+            </figure>
+            <div class="prog-head__text">
+              <p class="prog-head__kicker">기업 · 공공</p>
+              <p class="prog-head__title">조직의 소통 장벽을 짚고,<br>다음 날부터 쓸 기준을 세웁니다</p>
+              <p class="prog-lead">직장 내 장애인식개선교육부터 관리자 워크숍, 감각다양성 체험, 그리고 새로 연 접근성·소통 자문까지. 조직의 목적과 대상에 맞춰 1:1로 설계합니다.</p>
+            </div>
           </div>
+
+          <ul class="prog-list">
+            <li>
+              <details class="prog-item">
+                <summary class="prog-item__sum">
+                  <h4 class="prog-item__title">접근성 · 소통 자문 <span class="prog-item__new">신규</span></h4>
+                  <span class="prog-item__badges"><span class="prog-badge prog-badge--who">기업·공공기관</span><span class="prog-badge">1회 진단 5~7영업일 · 분기·연간 자문</span></span>
+                  <span class="prog-item__line">들리지 않아도 통하는 안내 — 전화·상담 동선, 영상 자막·실시간 문자통역, 키오스크·앱 문구와 알림, 교육콘텐츠를 청각·감각다양성의 눈으로 점검합니다.</span>
+                  <span class="prog-item__toggle"><span class="prog-item__toggle-open">커리큘럼 보기</span><span class="prog-item__toggle-close">접기</span></span>
+                </summary>
+                <div class="prog-item__body">
+                  <dl class="prog-spec">
+                    <div class="prog-spec__row"><dt>진행 구성</dt><dd>사전 미팅(30분) → 4대 영역 진단 → P0/P1/P2 우선순위 리포트·디브리핑(30분) → 1개월 뒤 재점검. <b>1회 진단</b> 5~10쪽 PDF(5~7영업일) / <b>분기·연간 자문</b> 분기 점검·감수 4건, 자문회의 90분</dd></div>
+                    <div class="prog-spec__row"><dt>점검 영역</dt><dd>① 음성·전화·상담 동선 ② 영상·오디오·자막·실시간 문자통역 ③ 화면 문구·안내문·알림 ④ 교육콘텐츠·워크숍 자료</dd></div>
+                    <div class="prog-spec__row"><dt>기대 효과</dt><dd>담당자가 다음 날 바로 고칠 수 있도록 위치·이유·대안 문구(Before→After)를 담은 리포트를 드립니다.</dd></div>
+                  </dl>
+                  <p class="prog-spec__note">참고용 자문 리포트입니다. 공식 접근성 인증 심사·코드 수정·시각장애 스크린리더 점검은 다루지 않습니다. <a href="#request">자문 문의 →</a></p>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="prog-item">
+                <summary class="prog-item__sum">
+                  <h4 class="prog-item__title">장애인식개선교육</h4>
+                  <span class="prog-item__badges"><span class="prog-badge prog-badge--who">공공기관 · 기업 · 병원 · 협회</span><span class="prog-badge">60~120분</span></span>
+                  <span class="prog-item__line">법정 의무교육부터 관리자 워크숍까지, 당사자가 직접 전하는 60분의 강연.</span>
+                  <span class="prog-item__toggle"><span class="prog-item__toggle-open">커리큘럼 보기</span><span class="prog-item__toggle-close">접기</span></span>
+                </summary>
+                <div class="prog-item__body">
+                  <dl class="prog-spec">
+                    <div class="prog-spec__row"><dt>수업 구성</dt><dd>당사자 사례 20′ · 조직 안 소통 장벽 진단 25′ · 현장 실천 기준 세우기 15′ <span class="prog-spec__base">(60분 기준)</span></dd></div>
+                    <div class="prog-spec__row"><dt>기대 효과</dt><dd>우리 조직이 실제로 막히는 지점을 짚고, 다음 날부터 적용할 대응 기준을 갖습니다.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="prog-item">
+                <summary class="prog-item__sum">
+                  <h4 class="prog-item__title">감각다양성 워크숍</h4>
+                  <span class="prog-item__badges"><span class="prog-badge prog-badge--who">체험형 · 전 대상</span><span class="prog-badge">90~120분</span></span>
+                  <span class="prog-item__line">소리 대신 눈과 손으로 대화하는 체험. 교실과 조직에서 바로 쓰는 소통법.</span>
+                  <span class="prog-item__toggle"><span class="prog-item__toggle-open">커리큘럼 보기</span><span class="prog-item__toggle-close">접기</span></span>
+                </summary>
+                <div class="prog-item__body">
+                  <dl class="prog-spec">
+                    <div class="prog-spec__row"><dt>수업 구성</dt><dd>무음 소통 미션 30′ · 역할 바꿔 보기 30′ · 우리 공간 접근성 점검 30′ <span class="prog-spec__base">(90분 기준, 120분은 실행 계획 작성)</span></dd></div>
+                    <div class="prog-spec__row"><dt>기대 효과</dt><dd>배려를 마음으로만 두지 않고, 교실·회의실에서 바로 쓰는 방법과 규칙으로 남깁니다.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </li>
+          </ul>
         </div>
 
-        <div class="tabs__panel" role="tabpanel" data-panel="motivation">
-          <div class="card-grid card-grid--3 program-grid">
-            <article class="card program-card">
-              <span class="program-card__tag" data-en="Careers &amp; Leadership">진로 · 리더십</span>
-              <h3 data-en="No disability can stop a determined heart">도전하는 열정에 장애는 없다</h3>
-              <p data-en="The message of Sebasi #378: how to move past limits and build a path and a goal on your own strengths.">세바시 378회의 메시지. 한계를 넘어 자기만의 강점으로 진로와 목표를 세우는 동기부여 강연.</p>
-              <ul class="program-card__spec">
-                <li data-en-html="<b>Plan</b> the wall that stopped me 25′ · strengths worksheet 20′ · declaring a first step 15′ (60 min)"><b>수업 구성</b> 나를 막은 벽 이야기 25′ · 강점 재발견 워크시트 20′ · 첫걸음 선언 15′ (60분)</li>
-                <li data-en-html="<b>Outcome</b> ‘Can I do it?’ turns into ‘What do I start with?’ — each person leaves having said their next step out loud."><b>기대 효과</b> ‘할 수 있을까’라는 물음이 ‘무엇부터 할까’로 바뀌어, 각자 다음 한 걸음을 말하고 나갑니다.</li>
-              </ul>
-              <p class="program-card__meta" data-en="Middle school to university · youth organizations · 60 min">중 · 고 · 대학 · 청년 기관 · 60분</p>
-            </article>
-            <article class="card program-card">
-              <span class="program-card__tag" data-en="Resilience">자기회복</span>
-              <h3 data-en="Leadership &amp; Resilience for People with Disabilities">장애인 리더십 · 자기회복</h3>
-              <p data-en="A coaching-style lecture that turns lived experience into the language of strength and designs the next career step.">당사자의 경험을 강점의 언어로 바꾸고, 다음 커리어와 삶의 걸음을 설계하는 코칭형 강의.</p>
-              <ul class="program-card__spec">
-                <li data-en-html="<b>Plan</b> sharing experience 30′ · rewriting it as strengths 30′ · drawing a career roadmap 30′ (90 min; 120 min includes one-to-one coaching)"><b>수업 구성</b> 경험 나누기 30′ · 강점 언어로 다시 쓰기 30′ · 커리어 로드맵 그리기 30′ (90분 기준, 120분은 1:1 코칭 포함)</li>
-                <li data-en-html="<b>Outcome</b> The clue to the next piece of work comes not from what is missing but from what has already been built."><b>기대 효과</b> 결핍이 아니라 쌓아 온 경험에서 다음 일의 실마리를 찾습니다.</li>
-              </ul>
-              <p class="program-card__meta" data-en="People with disabilities · organizations · 60–120 min">장애인 당사자 · 기관 · 60~120분</p>
-            </article>
-            <article class="card program-card">
-              <span class="program-card__tag" data-en="Parents &amp; Families">부모 · 가족</span>
-              <h3 data-en="Parenting a Child with a Disability, Growing Together">장애 자녀와 함께 성장하는 부모 교육</h3>
-              <p data-en="Practical communication and growth strategies that support a child's possibility and independence instead of anxiety.">불안 대신 아이의 가능성과 자립을 돕는 현실적인 소통·성장 전략.</p>
-              <ul class="program-card__spec">
-                <li data-en-html="<b>Plan</b> sorting out the parent's own questions 20′ · practising conversations that support independence 25′ · choosing one small experiment for home 15′ (60 min)"><b>수업 구성</b> 부모의 질문 정리 20′ · 자립을 돕는 대화 연습 25′ · 가정에서 해 볼 작은 실험 정하기 15′ (60분)</li>
-                <li data-en-html="<b>Outcome</b> Parents no longer carry every decision alone; the family leaves with standards it can use together."><b>기대 효과</b> 아이를 위한 결정을 부모가 혼자 떠안지 않도록, 가족이 함께 쓸 기준을 만듭니다.</li>
-              </ul>
-              <p class="program-card__meta" data-en="Parents · families · 60–120 min">부모 · 가족 · 60~120분</p>
-            </article>
+        <!-- ========== 2. 학교·학생 ========== -->
+        <div class="prog-panel prog-panel--school">
+          <div class="prog-head">
+            <figure class="prog-hero">
+              <span class="prog-hero__frame"><img src="assets/img/programs/prog-school.jpg" alt="서울 인헌고등학교 강당에서 학생들을 대상으로 장애이해교육을 진행하는 노선영 대표" width="640" height="400" loading="lazy" decoding="async"></span>
+              <figcaption class="prog-hero__cap">서울 인헌고등학교 장애이해교육 현장 · 2025. 3</figcaption>
+            </figure>
+            <div class="prog-head__text">
+              <p class="prog-head__kicker">학교 · 학생</p>
+              <p class="prog-head__title">학생 눈높이에서<br>‘다르게 듣는 법’을 함께 배웁니다</p>
+              <p class="prog-lead">초·중·고·대학의 장애이해교육과 감각다양성 체험, 그리고 자기만의 강점으로 진로를 세우는 동기부여 강연. 학급과 학교의 목적에 맞춰 고릅니다.</p>
+            </div>
           </div>
+
+          <ul class="prog-list">
+            <li>
+              <details class="prog-item">
+                <summary class="prog-item__sum">
+                  <h4 class="prog-item__title">학생 장애이해 · 감각다양성</h4>
+                  <span class="prog-item__badges"><span class="prog-badge prog-badge--who">초 · 중 · 고 · 대학</span><span class="prog-badge">40~90분</span></span>
+                  <span class="prog-item__line">수어·문자통역·보청기·인공와우 — ‘듣는 방식’의 다양성을 학생 눈높이에서.</span>
+                  <span class="prog-item__toggle"><span class="prog-item__toggle-open">커리큘럼 보기</span><span class="prog-item__toggle-close">접기</span></span>
+                </summary>
+                <div class="prog-item__body">
+                  <dl class="prog-spec">
+                    <div class="prog-spec__row"><dt>수업 구성</dt><dd>감각다양성 이야기 15′ · 수어·문자통역·보청기 체험 20′ · 짝 활동으로 익히는 또래 소통법 15′ <span class="prog-spec__base">(40분 기준, 90분은 모둠 발표까지)</span></dd></div>
+                    <div class="prog-spec__row"><dt>기대 효과</dt><dd>장애를 설명으로 외우지 않고, 다르게 듣는 친구와 말을 주고받는 방법을 몸으로 익힙니다.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="prog-item">
+                <summary class="prog-item__sum">
+                  <h4 class="prog-item__title">도전하는 열정에 장애는 없다 <span class="prog-item__sub">진로 · 동기부여</span></h4>
+                  <span class="prog-item__badges"><span class="prog-badge prog-badge--who">중 · 고 · 대학 · 청년 기관</span><span class="prog-badge">60분</span></span>
+                  <span class="prog-item__line">세바시 378회의 메시지. 한계를 넘어 자기만의 강점으로 진로와 목표를 세우는 동기부여 강연.</span>
+                  <span class="prog-item__toggle"><span class="prog-item__toggle-open">커리큘럼 보기</span><span class="prog-item__toggle-close">접기</span></span>
+                </summary>
+                <div class="prog-item__body">
+                  <dl class="prog-spec">
+                    <div class="prog-spec__row"><dt>수업 구성</dt><dd>나를 막은 벽 이야기 25′ · 강점 재발견 워크시트 20′ · 첫걸음 선언 15′ <span class="prog-spec__base">(60분)</span></dd></div>
+                    <div class="prog-spec__row"><dt>기대 효과</dt><dd>‘할 수 있을까’라는 물음이 ‘무엇부터 할까’로 바뀌어, 각자 다음 한 걸음을 말하고 나갑니다.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </li>
+          </ul>
         </div>
 
-        <div class="tabs__panel" role="tabpanel" data-panel="sign">
-          <div class="card-grid card-grid--3 program-grid">
-            <article class="card program-card">
-              <span class="program-card__tag" data-en="Sign &amp; International Sign">수어 · 국제수어</span>
-              <h3 data-en="Sign Language &amp; International Sign Experience">수어 · 국제수어 체험 특강</h3>
-              <p data-en="Based on “International Sign: Learn It and Go Global” — first steps in Korean Sign Language, expressions to use while travelling or at international exchanges, and an introduction to Deaf culture.">『국제수어를 배우고 세계로 GO』 기반. 한국수어 첫걸음부터 여행·국제 교류에서 바로 쓰는 표현과 농문화 이해.</p>
-              <ul class="program-card__spec">
-                <li data-en-html="<b>Plan</b> first greetings and self-introduction 20′ · expressions for travel and exchange 20′ · Deaf culture stories and questions 20′ (60 min; 40 min covers the key expressions)"><b>수업 구성</b> 첫 인사와 자기소개 20′ · 여행·교류 상황별 표현 20′ · 농문화 이야기와 질문 20′ (60분 기준, 40분은 핵심 표현만)</li>
-                <li data-en-html="<b>Outcome</b> What the hands have done stays. Participants can greet the next Deaf person they meet first."><b>기대 효과</b> 손을 움직인 만큼 남습니다. 다음에 만나는 농인에게 먼저 인사할 수 있게 됩니다.</li>
-              </ul>
-              <p class="program-card__meta" data-en="Elementary to university · institutions · 40–90 min">초 · 중 · 고 · 대학 · 기관 · 40~90분</p>
-            </article>
-            <article class="card program-card">
-              <span class="program-card__tag" data-en="Book Concert">북콘서트</span>
-              <h3 data-en="Meet the Author · Book Concert">작가와의 만남 · 북콘서트</h3>
-              <p data-en="Based on “Conversations in Silence” and “Visible Sound, Audible Heart” — readings and Q&amp;A that answer what teachers, students and citizens have been curious about.">『고요 속의 대화』·『보이는 소리 들리는 마음』 기반. 낭독과 Q&amp;A로 교사·학생·시민의 궁금증을 풀어내는 참여형 강연.</p>
-              <ul class="program-card__spec">
-                <li data-en-html="<b>Plan</b> author's reading 20′ · the story behind the book 20′ · readers' Q&amp;A 30′ (about 70 min; up to 90 min)"><b>수업 구성</b> 저자 낭독 20′ · 책 밖의 이야기 20′ · 독자 질문 Q&amp;A 30′ (70분 내외, 90분까지 가능)</li>
-                <li data-en-html="<b>Outcome</b> Those who read the book and those who did not end up asking questions in the same room — and the classroom's questions get answered."><b>기대 효과</b> 책을 읽은 사람과 읽지 않은 사람이 같은 자리에서 질문하고, 교실의 궁금증이 풀립니다.</li>
-              </ul>
-              <p class="program-card__meta" data-en="Schools · libraries · institutions · 60–90 min">학교 · 도서관 · 기관 · 60~90분</p>
-            </article>
-            <article class="card program-card">
-              <span class="program-card__tag" data-en="Writing &amp; Lectures">글쓰기 · 특강</span>
-              <h3 data-en="Creative Writing · Lectures for Deaf Learners">창작 글쓰기 · 농인 학습자 특강</h3>
-              <p data-en="A writing workshop that turns scenes of life into words, or a lecture on English and learning motivation for Deaf adults — chosen to fit your organization's purpose.">삶의 장면을 글로 남기는 글쓰기 워크숍, 또는 농인 성인 대상 영어·학습 동기부여 특강. 기관 목적에 맞춰 고릅니다.</p>
-              <ul class="program-card__spec">
-                <li data-en-html="<b>Plan</b> writing — choosing a scene 20′ · writing 40′ · reading together 30′ (90 min)<br>lecture — sharing learning experience 20′ · how to start English again 30′ · questions 10′ (60 min)"><b>수업 구성</b> 글쓰기 — 장면 고르기 20′ · 써 보기 40′ · 함께 읽기 30′ (90분)<br>특강 — 학습 경험 나누기 20′ · 영어를 다시 시작하는 법 30′ · 질문 10′ (60분)</li>
-                <li data-en-html="<b>Outcome</b> Participants learn less about writing well than about writing to last, and find a reason not to stop learning."><b>기대 효과</b> 잘 쓰는 법보다 오래 남기는 법을 익히고, 배움을 멈추지 않을 이유를 찾습니다.</li>
-              </ul>
-              <p class="program-card__meta" data-en="Youth · adults · Deaf adult learners · 60–120 min">청소년 · 성인 · 농인 학습자 · 60~120분</p>
-            </article>
+        <!-- ========== 3. 당사자·가족 ========== -->
+        <div class="prog-panel prog-panel--family">
+          <div class="prog-head">
+            <figure class="prog-hero">
+              <span class="prog-hero__frame"><img src="assets/img/programs/prog-family.jpg" alt="예산군 추사홀 대강당에서 많은 청중이 손을 들어 참여하는 장애인식개선 교육 현장에서 양손을 들고 이야기하는 노선영 대표" width="960" height="720" loading="lazy" decoding="async"></span>
+              <figcaption class="prog-hero__cap">예산군 추사홀 대강당 장애인식개선 교육 현장 · 2023. 10</figcaption>
+            </figure>
+            <div class="prog-head__text">
+              <p class="prog-head__kicker">당사자 · 가족</p>
+              <p class="prog-head__title">경험을 강점의 언어로,<br>가족이 함께 쓸 기준으로</p>
+              <p class="prog-lead">장애인 당사자의 리더십·자기회복 강의와 장애 자녀를 둔 부모·가족 교육. 결핍이 아니라 쌓아 온 경험과 함께 쓸 기준에서 출발합니다.</p>
+            </div>
           </div>
+
+          <ul class="prog-list">
+            <li>
+              <details class="prog-item">
+                <summary class="prog-item__sum">
+                  <h4 class="prog-item__title">장애인 리더십 · 자기회복</h4>
+                  <span class="prog-item__badges"><span class="prog-badge prog-badge--who">장애인 당사자 · 기관</span><span class="prog-badge">60~120분</span></span>
+                  <span class="prog-item__line">당사자의 경험을 강점의 언어로 바꾸고, 다음 커리어와 삶의 걸음을 설계하는 코칭형 강의.</span>
+                  <span class="prog-item__toggle"><span class="prog-item__toggle-open">커리큘럼 보기</span><span class="prog-item__toggle-close">접기</span></span>
+                </summary>
+                <div class="prog-item__body">
+                  <dl class="prog-spec">
+                    <div class="prog-spec__row"><dt>수업 구성</dt><dd>경험 나누기 30′ · 강점 언어로 다시 쓰기 30′ · 커리어 로드맵 그리기 30′ <span class="prog-spec__base">(90분 기준, 120분은 1:1 코칭 포함)</span></dd></div>
+                    <div class="prog-spec__row"><dt>기대 효과</dt><dd>결핍이 아니라 쌓아 온 경험에서 다음 일의 실마리를 찾습니다.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="prog-item">
+                <summary class="prog-item__sum">
+                  <h4 class="prog-item__title">장애 자녀와 함께 성장하는 부모 교육</h4>
+                  <span class="prog-item__badges"><span class="prog-badge prog-badge--who">부모 · 가족</span><span class="prog-badge">60~120분</span></span>
+                  <span class="prog-item__line">불안 대신 아이의 가능성과 자립을 돕는 현실적인 소통·성장 전략.</span>
+                  <span class="prog-item__toggle"><span class="prog-item__toggle-open">커리큘럼 보기</span><span class="prog-item__toggle-close">접기</span></span>
+                </summary>
+                <div class="prog-item__body">
+                  <dl class="prog-spec">
+                    <div class="prog-spec__row"><dt>수업 구성</dt><dd>부모의 질문 정리 20′ · 자립을 돕는 대화 연습 25′ · 가정에서 해 볼 작은 실험 정하기 15′ <span class="prog-spec__base">(60분)</span></dd></div>
+                    <div class="prog-spec__row"><dt>기대 효과</dt><dd>아이를 위한 결정을 부모가 혼자 떠안지 않도록, 가족이 함께 쓸 기준을 만듭니다.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </li>
+          </ul>
         </div>
 
-        <div class="tabs__panel" role="tabpanel" data-panel="service">
-          <p class="tabs__lead" data-en="Every program is designed one to one around your audience and purpose. Check here how long a session runs, what the steps are and what you need to prepare.">대상과 목적에 맞춰 1:1로 설계합니다. 무엇을 얼마나, 어떤 순서로 진행하는지 먼저 확인하고 의뢰해 주세요.</p>
+        <!-- ========== 4. 수어·북토크 ========== -->
+        <div class="prog-panel prog-panel--sign">
+          <div class="prog-head">
+            <figure class="prog-hero">
+              <span class="prog-hero__frame"><img src="assets/img/programs/prog-sign.jpg" alt="도서관 스크린 앞에서 ‘마침내, 대한민국 최초로 청각장애 작가가 되다’를 띄워 놓고 손짓으로 이야기하는 노선영 대표" width="640" height="400" loading="lazy" decoding="async"></span>
+              <figcaption class="prog-hero__cap">영롱농문화도서관 작가와의 만남 현장 · 2023. 12</figcaption>
+            </figure>
+            <div class="prog-head__text">
+              <p class="prog-head__kicker">수어 · 북토크</p>
+              <p class="prog-head__title">손으로 말하고,<br>책으로 이어지는 만남</p>
+              <p class="prog-lead">한국수어·국제수어 체험 특강, 작가와의 만남·북콘서트, 창작 글쓰기와 농인 학습자 특강. 손끝과 글로 이어지는 참여형 강연입니다.</p>
+            </div>
+          </div>
 
-          <h4 class="sub-h" data-en="Session length">교육 시간</h4>
-          <ul class="times">
-            <li><strong>40분</strong><span data-en="Essential experience · small groups · light setup">핵심 체험 · 소규모 · 간단 진행</span></li>
-            <li><strong>60분</strong><span data-en="Standard program · most requested">표준 과정 · 가장 많이 선택</span></li>
-            <li><strong>120분</strong><span data-en="In-depth program · lasting change">심화 과정 · 깊이 있는 변화</span></li>
+          <ul class="prog-list">
+            <li>
+              <details class="prog-item">
+                <summary class="prog-item__sum">
+                  <h4 class="prog-item__title">수어 · 국제수어 체험 특강</h4>
+                  <span class="prog-item__badges"><span class="prog-badge prog-badge--who">초 · 중 · 고 · 대학 · 기관</span><span class="prog-badge">40~90분</span></span>
+                  <span class="prog-item__line">『국제수어를 배우고 세계로 GO』 기반. 한국수어 첫걸음부터 여행·국제 교류에서 바로 쓰는 표현과 농문화 이해.</span>
+                  <span class="prog-item__toggle"><span class="prog-item__toggle-open">커리큘럼 보기</span><span class="prog-item__toggle-close">접기</span></span>
+                </summary>
+                <div class="prog-item__body">
+                  <dl class="prog-spec">
+                    <div class="prog-spec__row"><dt>수업 구성</dt><dd>첫 인사와 자기소개 20′ · 여행·교류 상황별 표현 20′ · 농문화 이야기와 질문 20′ <span class="prog-spec__base">(60분 기준, 40분은 핵심 표현만)</span></dd></div>
+                    <div class="prog-spec__row"><dt>기대 효과</dt><dd>손을 움직인 만큼 남습니다. 다음에 만나는 농인에게 먼저 인사할 수 있게 됩니다.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="prog-item">
+                <summary class="prog-item__sum">
+                  <h4 class="prog-item__title">작가와의 만남 · 북콘서트</h4>
+                  <span class="prog-item__badges"><span class="prog-badge prog-badge--who">학교 · 도서관 · 기관</span><span class="prog-badge">60~90분</span></span>
+                  <span class="prog-item__line">『고요 속의 대화』·『보이는 소리 들리는 마음』 기반. 낭독과 Q&amp;A로 교사·학생·시민의 궁금증을 풀어내는 참여형 강연.</span>
+                  <span class="prog-item__toggle"><span class="prog-item__toggle-open">커리큘럼 보기</span><span class="prog-item__toggle-close">접기</span></span>
+                </summary>
+                <div class="prog-item__body">
+                  <dl class="prog-spec">
+                    <div class="prog-spec__row"><dt>수업 구성</dt><dd>저자 낭독 20′ · 책 밖의 이야기 20′ · 독자 질문 Q&amp;A 30′ <span class="prog-spec__base">(70분 내외, 90분까지 가능)</span></dd></div>
+                    <div class="prog-spec__row"><dt>기대 효과</dt><dd>책을 읽은 사람과 읽지 않은 사람이 같은 자리에서 질문하고, 교실의 궁금증이 풀립니다.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="prog-item">
+                <summary class="prog-item__sum">
+                  <h4 class="prog-item__title">창작 글쓰기 · 농인 학습자 특강</h4>
+                  <span class="prog-item__badges"><span class="prog-badge prog-badge--who">청소년 · 성인 · 농인 학습자</span><span class="prog-badge">60~120분</span></span>
+                  <span class="prog-item__line">삶의 장면을 글로 남기는 글쓰기 워크숍, 또는 농인 성인 대상 영어·학습 동기부여 특강. 기관 목적에 맞춰 고릅니다.</span>
+                  <span class="prog-item__toggle"><span class="prog-item__toggle-open">커리큘럼 보기</span><span class="prog-item__toggle-close">접기</span></span>
+                </summary>
+                <div class="prog-item__body">
+                  <dl class="prog-spec">
+                    <div class="prog-spec__row"><dt>수업 구성</dt><dd><b>글쓰기</b> 장면 고르기 20′ · 써 보기 40′ · 함께 읽기 30′ (90분)<br><b>특강</b> 학습 경험 나누기 20′ · 영어를 다시 시작하는 법 30′ · 질문 10′ (60분)</dd></div>
+                    <div class="prog-spec__row"><dt>기대 효과</dt><dd>잘 쓰는 법보다 오래 남기는 법을 익히고, 배움을 멈추지 않을 이유를 찾습니다.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </li>
           </ul>
-
-          <h4 class="sub-h" data-en="How it runs · STEP 1–8">진행 절차 · STEP 1–8</h4>
-          <ul class="proc">
-            <li><span>STEP 1</span><b data-en="Simple inquiry">간편 신청</b>온라인 폼 / 이메일 / 카카오톡</li>
-            <li><span>STEP 2</span><b data-en="Tailored consultation">맞춤 상담</b>교육 목표와 대상 파악</li>
-            <li><span>STEP 3</span><b data-en="Scheduling">일정 협의</b>날짜·시간·장소 확정</li>
-            <li><span>STEP 4</span><b data-en="Agreement">계약 체결</b>명확한 조건으로 안심</li>
-            <li><span>STEP 5</span><b data-en="Preparation">사전 준비</b>자료·교구 모두 준비</li>
-            <li><span>STEP 6</span><b data-en="The session">교육 진행</b>40 / 60 / 120분</li>
-            <li><span>STEP 7</span><b data-en="Feedback survey">만족도 조사</b>효과 측정과 피드백</li>
-            <li><span>STEP 8</span><b data-en="Follow-up">사후 지원</b>궁금증 해소와 지속 관리</li>
-          </ul>
-
-          <h4 class="sub-h" data-en="What to prepare">준비물</h4>
-          <div class="notice" data-en="A room, a microphone and a whiteboard (or blackboard) are all we need from you. Content, props, activity materials and certificate templates come with us.">교육 장소, 마이크, 화이트보드(또는 칠판)만 준비해 주세요. 콘텐츠와 교구·활동 자료·수료증 템플릿은 저희가 전부 준비합니다.</div>
-
-          <h4 class="sub-h" data-en="Exhibitions &amp; forums we have planned">전시 · 포럼 기획 이력</h4>
-          <ul class="timeline">
-            <li><div class="when">2025</div><div class="what">대덕구청 《마음의 대화》</div><div class="desc" data-en="Exhibition">전시</div></li>
-            <li><div class="when">2021.11 ~ 12</div><div class="what">국립한글박물관 《7부 편안케 하고자 할 따름이니라》</div><div class="desc">용산</div></li>
-            <li><div class="when">2021.12</div><div class="what">의정부시 《장애인 평생학습 공유회》</div><div class="desc">의정부 예술의 전당</div></li>
-            <li><div class="when">2020.10</div><div class="what">온라인 VR 체험교육 전시 《같은사람, 다른감각》</div><div class="desc">종로</div></li>
-            <li><div class="when">2020.09</div><div class="what">《헬로미디어아트전》 프로젝션맵핑 디지털미디어아트</div><div class="desc">혜화</div></li>
-            <li><div class="when">2019.06</div><div class="what">ICT융복합 미디어아트 체험교육 전시</div><div class="desc">대학로</div></li>
-          </ul>
-          <div class="notice" style="margin-top:18px" data-en-html="Talks for events and forums — Book Forum Talks, the 2025 Seoul Youth Issue Research Forum, Sebasi #378 &amp; #525. For planning or advisory work, please <a href='#request'>request a program</a>.">행사·포럼 강연 — 북포럼 톡스, 2025 서울청년이슈리서치 포럼, 세바시 378·525회. 기획·자문 문의는 <a href="#request">교육의뢰</a>로 주세요.</div>
         </div>
       </div>
+
+      <!-- 진행 안내 — 기존 ‘진행 방식 · 맞춤 설계’ 탭을 한 카드로 정돈.
+           섹션 길이를 줄이려 <details> 접힘(기본 닫힘) — 펼치면 교육 시간·준비물·STEP 1–8 -->
+      <details class="prog-guide" id="programs-guide">
+        <summary class="prog-guide__sum">
+          <h3 class="prog-guide__title">진행 안내</h3>
+          <span class="prog-guide__lead">교육 시간 · 준비물 · 진행 절차(STEP 1–8) — 대상과 목적에 맞춰 1:1로 설계합니다.</span>
+          <span class="prog-guide__toggle"><span class="prog-guide__toggle-open">자세히 보기</span><span class="prog-guide__toggle-close">접기</span></span>
+        </summary>
+        <div class="prog-guide__body">
+          <p class="prog-guide__desc">무엇을 얼마나, 어떤 순서로 진행하는지 먼저 확인하고 의뢰해 주세요.</p>
+
+        <div class="prog-guide__card">
+          <div class="prog-grow">
+            <h4 class="prog-guide__sub">교육 시간</h4>
+            <ul class="prog-times">
+              <li><strong>40분</strong><span>핵심 체험 · 소규모 · 간단 진행</span></li>
+              <li><strong>60분</strong><span>표준 과정 · 가장 많이 선택</span></li>
+              <li><strong>120분</strong><span>심화 과정 · 깊이 있는 변화</span></li>
+            </ul>
+          </div>
+          <div class="prog-grow">
+            <h4 class="prog-guide__sub">준비물</h4>
+            <p class="prog-ready">교육 장소, 마이크, 화이트보드(또는 칠판)만 준비해 주세요. 콘텐츠와 교구·활동 자료·수료증 템플릿은 저희가 전부 준비합니다.</p>
+          </div>
+          <div class="prog-grow">
+            <h4 class="prog-guide__sub">진행 절차 <span>STEP 1–8</span></h4>
+            <ol class="prog-steps">
+              <li><span>STEP 1</span><b>간편 신청</b><em>온라인 폼 / 이메일 / 카카오톡</em></li>
+              <li><span>STEP 2</span><b>맞춤 상담</b><em>교육 목표와 대상 파악</em></li>
+              <li><span>STEP 3</span><b>일정 협의</b><em>날짜·시간·장소 확정</em></li>
+              <li><span>STEP 4</span><b>계약 체결</b><em>명확한 조건으로 안심</em></li>
+              <li><span>STEP 5</span><b>사전 준비</b><em>자료·교구 모두 준비</em></li>
+              <li><span>STEP 6</span><b>교육 진행</b><em>40 / 60 / 120분</em></li>
+              <li><span>STEP 7</span><b>만족도 조사</b><em>효과 측정과 피드백</em></li>
+              <li><span>STEP 8</span><b>사후 지원</b><em>궁금증 해소와 지속 관리</em></li>
+            </ol>
+          </div>
+        </div>
+        </div>
+      </details>
+
+      <details class="prog-more">
+          <summary class="prog-more__sum"><span class="prog-more__open">전시 · 포럼 기획 이력 보기</span><span class="prog-more__close">전시 · 포럼 기획 이력 접기</span></summary>
+          <div class="prog-more__body">
+            <ul class="prog-timeline">
+              <li><span class="when">2025</span><span class="what">대덕구청 《마음의 대화》</span><span class="desc">전시</span></li>
+              <li><span class="when">2021.11 ~ 12</span><span class="what">국립한글박물관 《7부 편안케 하고자 할 따름이니라》</span><span class="desc">용산</span></li>
+              <li><span class="when">2021.12</span><span class="what">의정부시 《장애인 평생학습 공유회》</span><span class="desc">의정부 예술의 전당</span></li>
+              <li><span class="when">2020.10</span><span class="what">온라인 VR 체험교육 전시 《같은사람, 다른감각》</span><span class="desc">종로</span></li>
+              <li><span class="when">2020.09</span><span class="what">《헬로미디어아트전》 프로젝션맵핑 디지털미디어아트</span><span class="desc">혜화</span></li>
+              <li><span class="when">2019.06</span><span class="what">ICT융복합 미디어아트 체험교육 전시</span><span class="desc">대학로</span></li>
+            </ul>
+            <p class="prog-note">행사·포럼 강연 — 북포럼 톡스, 2025 서울청년이슈리서치 포럼, 세바시 378·525회. 기획·자문 문의는 <a href="#request">교육의뢰</a>로 주세요.</p>
+          </div>
+        </details>
+
       <div class="programs-cta-row">
-        <a class="btn btn--blue" href="proposal.html" data-en="Official Proposal (PDF) →">품의용 강연 제안서 (PDF) →</a>
-        <a class="btn btn--outline" href="cases.html" data-en="Speaking Case Studies →">대표 강연 사례 보기 →</a>
-        <a class="btn btn--outline" href="planner.html" data-en="Curriculum &amp; Timetable Planner →">커리큘럼·시간표 추천기 →</a>
-        <a class="btn btn--outline" href="en/" data-en="Global Speaking &amp; Speaker Kit (/en/) →">해외 강연 · Global Speaker Kit →</a>
+        <a class="btn btn--blue" href="proposal.html">품의용 강연 제안서 (PDF) →</a>
+        <a class="btn btn--outline" href="cases.html">대표 강연 사례 보기 →</a>
+        <a class="btn btn--outline" href="planner.html">커리큘럼·시간표 추천기 →</a>
+        <a class="btn btn--outline" href="en/">해외 강연 · Global Speaker Kit →</a>
       </div>
     </div>
   </section>
+
+  <style id="programs-tabs-style">
+    /* 교육 프로그램 — 대상별 4탭(기업·공공 / 학교·학생 / 당사자·가족 / 수어·북토크),
+       순수 HTML/CSS 라디오 input 4개(name="prog-tab") · JS 0 · 숫자 없음.
+       각 탭: 16:10 현장 사진 1장 + 캡션 1줄 + 프로그램 행(제목·배지·1줄 요약 → details 펼침).
+       아래: 교육 시간 · 준비물 · STEP 1–8 · 전시·포럼 이력(접힘).
+       style.css는 건드리지 않고 #programs 안에만 적용 (2026-12-27 시안) */
+    #programs .prog-tabs { margin-top: 22px; }
+    #programs .prog-tab-input {
+      position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    #programs .prog-tab {
+      display: inline-flex; align-items: baseline; gap: 4px;
+      margin-right: 30px; padding: 10px 2px 12px;
+      font-size: calc(15px * var(--a11y-scale, 1)); font-weight: 600; line-height: 1.3;
+      letter-spacing: -0.01em; color: #7b8398; cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+    #programs .prog-tab:hover { color: #4e63be; }
+    #programs .prog-tab-input:checked + .prog-tab { color: #4e63be; font-weight: 700; border-bottom-color: #4e63be; }
+    #programs .prog-tab-input:focus-visible + .prog-tab { outline: 2px solid #4e63be; outline-offset: 2px; border-radius: 4px; }
+    #programs .prog-panel { display: none; }
+    #programs #prog-tab-corp:checked ~ .prog-panel--corp,
+    #programs #prog-tab-school:checked ~ .prog-panel--school,
+    #programs #prog-tab-family:checked ~ .prog-panel--family,
+    #programs #prog-tab-sign:checked ~ .prog-panel--sign { display: block; }
+
+    /* 탭 상단 — 16:10 현장 사진 + 한 줄 캡션 + 탭 소개 */
+    #programs .prog-head {
+      display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+      gap: 36px; align-items: center; margin-top: 24px;
+    }
+    #programs .prog-hero { margin: 0; min-width: 0; }
+    #programs .prog-hero__frame {
+      display: block; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden;
+      background: #e8eefd; border: 1px solid #e3e8f3;
+      box-shadow: 0 12px 30px rgba(31, 47, 98, 0.10);
+    }
+    #programs .prog-hero__frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    #programs .prog-hero__cap {
+      display: flex; align-items: center; gap: 8px; margin-top: 11px;
+      font-size: calc(13px * var(--a11y-scale, 1)); line-height: 1.5; letter-spacing: -0.01em;
+      color: #7c869c; word-break: keep-all;
+    }
+    #programs .prog-hero__cap::before {
+      content: ""; flex: 0 0 auto; width: 14px; height: 2px; border-radius: 2px; background: #799bf2;
+    }
+    #programs .prog-head__text { min-width: 0; }
+    #programs .prog-head__kicker {
+      display: inline-flex; align-items: center; margin: 0; padding: 5px 12px;
+      border-radius: 999px; background: #e8eefd; color: #4e63be;
+      font-size: calc(12.5px * var(--a11y-scale, 1)); font-weight: 800; line-height: 1.3; letter-spacing: 0.04em;
+    }
+    #programs .prog-head__title {
+      margin: 14px 0 0; font-size: calc(25px * var(--a11y-scale, 1)); font-weight: 800;
+      line-height: 1.42; letter-spacing: -0.025em; color: #111827; word-break: keep-all;
+    }
+    #programs .prog-lead {
+      margin: 12px 0 0; font-size: calc(15.5px * var(--a11y-scale, 1)); line-height: 1.72;
+      letter-spacing: -0.01em; color: #5d6a8c; word-break: keep-all;
+    }
+
+    /* 프로그램 행 — 흰 카드 + 얇은 #e8ecf4 구분선, 기본은 제목·배지·1줄 요약만 */
+    #programs .prog-list { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 12px; }
+    #programs .prog-list > li { min-width: 0; }
+    #programs .prog-item {
+      background: #fff; border: 1px solid #e8ecf4; border-radius: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    #programs .prog-item:hover { border-color: #cbd7f2; }
+    #programs .prog-item[open] { border-color: #c7d5fa; box-shadow: 0 10px 26px rgba(78, 99, 190, 0.09); }
+    #programs .prog-item__sum {
+      list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "title toggle" "badges toggle" "line toggle";
+      align-items: center; column-gap: 18px; padding: 20px 22px; cursor: pointer; border-radius: 14px;
+    }
+    #programs .prog-item__sum::-webkit-details-marker { display: none; }
+    #programs .prog-item__sum:focus-visible { outline: 2px solid #4e63be; outline-offset: -2px; }
+    #programs .prog-item__title {
+      grid-area: title; min-width: 0; margin: 0; font-size: calc(18px * var(--a11y-scale, 1)); font-weight: 800;
+      line-height: 1.4; letter-spacing: -0.02em; color: #111827; word-break: keep-all;
+    }
+    #programs .prog-item__sub {
+      display: inline-block; margin-left: 4px; vertical-align: 1px;
+      font-size: calc(13px * var(--a11y-scale, 1)); font-weight: 600; letter-spacing: -0.01em; color: #7b8398;
+    }
+    #programs .prog-item__new {
+      display: inline-block; vertical-align: 2px; margin-left: 2px; padding: 1px 7px 2px; border-radius: 6px;
+      background: #ffe535; color: #3d3200;
+      font-size: calc(11.5px * var(--a11y-scale, 1)); font-weight: 800; line-height: 1.4; letter-spacing: 0.02em;
+    }
+    #programs .prog-item__badges { grid-area: badges; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; min-width: 0; }
+    #programs .prog-badge {
+      display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
+      background: #f4f6fb; border: 1px solid #e8ecf4;
+      font-size: calc(12.5px * var(--a11y-scale, 1)); font-weight: 600; line-height: 1.35;
+      letter-spacing: -0.01em; color: #5d6a8c; white-space: nowrap;
+    }
+    #programs .prog-badge--who { background: #eef3ff; border-color: #dbe5fb; color: #4e63be; }
+    #programs .prog-item__line {
+      grid-area: line; display: block; margin-top: 10px; font-size: calc(15px * var(--a11y-scale, 1));
+      line-height: 1.62; letter-spacing: -0.01em; color: #4b5563; word-break: keep-all;
+    }
+    #programs .prog-item__toggle {
+      grid-area: toggle; align-self: center; justify-self: end;
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px;
+      border: 1px solid #dbe2f2; border-radius: 999px; background: #fff; color: #4e63be;
+      font-size: calc(13px * var(--a11y-scale, 1)); font-weight: 700; line-height: 1.2;
+      letter-spacing: -0.01em; white-space: nowrap;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+    #programs .prog-item__toggle::after {
+      content: ""; display: inline-block; width: 6px; height: 6px; margin-top: -3px;
+      border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor;
+      transform: rotate(45deg); transition: transform 0.18s ease;
+    }
+    #programs .prog-item__sum:hover .prog-item__toggle { background: #f4f8ff; border-color: #b8c6ee; }
+    #programs .prog-item__toggle-close { display: none; }
+    #programs .prog-item[open] .prog-item__toggle-open { display: none; }
+    #programs .prog-item[open] .prog-item__toggle-close { display: inline; }
+    #programs .prog-item[open] .prog-item__toggle::after { transform: rotate(-135deg); margin-top: 3px; }
+    #programs .prog-item__body { padding: 18px 22px 22px; border-top: 1px solid #eef1f7; }
+    #programs .prog-spec { margin: 0; display: grid; gap: 10px; }
+    #programs .prog-spec__row { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 4px 14px; align-items: start; }
+    #programs .prog-spec dt {
+      padding-top: 1px; font-size: calc(12.5px * var(--a11y-scale, 1)); font-weight: 800;
+      line-height: 1.75; letter-spacing: -0.01em; color: #4e63be;
+    }
+    #programs .prog-spec dd {
+      margin: 0; font-size: calc(14.5px * var(--a11y-scale, 1)); line-height: 1.72;
+      letter-spacing: -0.01em; color: #364152; word-break: keep-all;
+    }
+    #programs .prog-spec dd b { font-weight: 700; color: #1f2a44; }
+    #programs .prog-spec__base { color: #8a93a8; }
+    #programs .prog-spec__note {
+      margin: 12px 0 0; padding-top: 12px; border-top: 1px dashed #e3e8f3;
+      font-size: calc(13px * var(--a11y-scale, 1)); line-height: 1.65; color: #7b8398; word-break: keep-all;
+    }
+    #programs .prog-spec__note a,
+    #programs .prog-note a { color: #4e63be; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+    /* 진행 안내 — 기존 ‘진행 방식 · 맞춤 설계’ 탭을 한 카드로 정돈.
+       섹션 길이를 줄이려 <details> 접힘(기본 닫힘) — summary 한 줄만 보이고, 펼치면 교육 시간·준비물·STEP 1–8 */
+    #programs .prog-guide { margin-top: 40px; padding-top: 34px; border-top: 1px solid #e3e8f3; }
+    #programs .prog-guide__sum {
+      list-style: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas: "title lead toggle"; align-items: center; gap: 4px 14px;
+      padding: 16px 20px; cursor: pointer;
+      background: #fff; border: 1px solid #e8ecf4; border-radius: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    #programs .prog-guide__sum::-webkit-details-marker { display: none; }
+    #programs .prog-guide__sum:hover { border-color: #cbd7f2; }
+    #programs .prog-guide__sum:focus-visible { outline: 2px solid #4e63be; outline-offset: -2px; }
+    #programs .prog-guide[open] > .prog-guide__sum { border-color: #c7d5fa; box-shadow: 0 10px 26px rgba(78, 99, 190, 0.09); }
+    #programs .prog-guide__title { grid-area: title; margin: 0; font-size: calc(20px * var(--a11y-scale, 1)); font-weight: 800; letter-spacing: -0.02em; color: #111827; white-space: nowrap; }
+    #programs .prog-guide__lead { grid-area: lead; margin: 0; font-size: calc(14px * var(--a11y-scale, 1)); line-height: 1.55; color: #6b7280; word-break: keep-all; }
+    #programs .prog-guide__toggle {
+      grid-area: toggle; justify-self: end;
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px;
+      border: 1px solid #dbe2f2; border-radius: 999px; background: #fff; color: #4e63be;
+      font-size: calc(13px * var(--a11y-scale, 1)); font-weight: 700; line-height: 1.2;
+      letter-spacing: -0.01em; white-space: nowrap;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+    #programs .prog-guide__toggle::after {
+      content: ""; display: inline-block; width: 6px; height: 6px; margin-top: -3px;
+      border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor;
+      transform: rotate(45deg); transition: transform 0.18s ease;
+    }
+    #programs .prog-guide__sum:hover .prog-guide__toggle { background: #f4f8ff; border-color: #b8c6ee; }
+    #programs .prog-guide__toggle-close { display: none; }
+    #programs .prog-guide[open] .prog-guide__toggle-open { display: none; }
+    #programs .prog-guide[open] .prog-guide__toggle-close { display: inline; }
+    #programs .prog-guide[open] .prog-guide__toggle::after { transform: rotate(-135deg); margin-top: 3px; }
+    #programs .prog-guide__body { margin-top: 12px; }
+    #programs .prog-guide__desc { margin: 0 0 10px; font-size: calc(14px * var(--a11y-scale, 1)); line-height: 1.6; color: #6b7280; word-break: keep-all; }
+    #programs .prog-guide__card { background: #fff; border: 1px solid #e8ecf4; border-radius: 14px; }
+    #programs .prog-grow { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 4px 16px; align-items: start; padding: 16px 20px; }
+    #programs .prog-grow + .prog-grow { border-top: 1px solid #eef1f7; }
+    #programs .prog-guide__sub { margin: 0; font-size: calc(13.5px * var(--a11y-scale, 1)); font-weight: 800; letter-spacing: -0.01em; color: #4e63be; }
+    #programs .prog-grow > .prog-guide__sub { padding-top: 7px; }
+    #programs .prog-guide__sub span { display: inline-block; margin-left: 5px; font-size: calc(11.5px * var(--a11y-scale, 1)); font-weight: 800; letter-spacing: 0.06em; color: #799bf2; white-space: nowrap; }
+    #programs .prog-times { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
+    #programs .prog-times li {
+      display: inline-flex; align-items: baseline; gap: 8px; min-width: 0;
+      padding: 8px 14px; border-radius: 999px; background: #f7f9fd; border: 1px solid #eef2f9;
+    }
+    #programs .prog-times strong { font-size: calc(15px * var(--a11y-scale, 1)); font-weight: 800; letter-spacing: -0.01em; color: #243055; }
+    #programs .prog-times span { font-size: calc(12.5px * var(--a11y-scale, 1)); line-height: 1.45; color: #6b7280; word-break: keep-all; }
+    #programs .prog-ready { margin: 0; font-size: calc(14px * var(--a11y-scale, 1)); line-height: 1.7; color: #4b5563; word-break: keep-all; }
+    #programs .prog-steps { list-style: none; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; }
+    #programs .prog-steps li { min-width: 0; padding: 9px 10px 10px; background: #f7f9fd; border: 1px solid #eef2f9; border-radius: 10px; }
+    #programs .prog-steps span { display: block; font-size: calc(10.5px * var(--a11y-scale, 1)); font-weight: 800; letter-spacing: 0.07em; color: #799bf2; }
+    #programs .prog-steps b { display: block; margin-top: 2px; font-size: calc(13.5px * var(--a11y-scale, 1)); font-weight: 800; letter-spacing: -0.01em; color: #1f2a44; word-break: keep-all; }
+    #programs .prog-steps em { display: block; margin-top: 2px; font-style: normal; font-size: calc(11.5px * var(--a11y-scale, 1)); line-height: 1.42; color: #7b8398; word-break: keep-all; }
+    #programs .prog-more { margin-top: 14px; background: #fff; border: 1px solid #e8ecf4; border-radius: 14px; }
+    #programs .prog-more__sum {
+      list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 14px 18px; cursor: pointer; border-radius: 14px;
+      font-size: calc(14px * var(--a11y-scale, 1)); font-weight: 700; letter-spacing: -0.01em; color: #3d4a70;
+    }
+    #programs .prog-more__sum::-webkit-details-marker { display: none; }
+    #programs .prog-more__sum:focus-visible { outline: 2px solid #4e63be; outline-offset: -2px; }
+    #programs .prog-more__sum::after {
+      content: ""; flex: 0 0 auto; width: 6px; height: 6px; margin-right: 4px;
+      border-right: 1.6px solid #4e63be; border-bottom: 1.6px solid #4e63be;
+      transform: rotate(45deg); transition: transform 0.18s ease;
+    }
+    #programs .prog-more__close { display: none; }
+    #programs .prog-more[open] .prog-more__open { display: none; }
+    #programs .prog-more[open] .prog-more__close { display: inline; }
+    #programs .prog-more[open] .prog-more__sum::after { transform: rotate(-135deg); }
+    #programs .prog-more__body { padding: 6px 18px 18px; border-top: 1px solid #eef1f7; }
+    #programs .prog-timeline { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+    #programs .prog-timeline li {
+      display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; gap: 3px 12px; align-items: baseline;
+      padding-bottom: 8px; border-bottom: 1px solid #f0f3f9;
+    }
+    #programs .prog-timeline li:last-child { padding-bottom: 0; border-bottom: 0; }
+    #programs .prog-timeline .when { font-size: calc(13px * var(--a11y-scale, 1)); font-weight: 800; color: #799bf2; }
+    #programs .prog-timeline .what { font-size: calc(14px * var(--a11y-scale, 1)); font-weight: 600; color: #243055; word-break: keep-all; }
+    #programs .prog-timeline .desc { font-size: calc(13px * var(--a11y-scale, 1)); color: #8a93a8; }
+    #programs .prog-note { margin: 14px 0 0; font-size: calc(13.5px * var(--a11y-scale, 1)); line-height: 1.65; color: #5d6a8c; word-break: keep-all; }
+    #programs .programs-cta-row { margin-top: 34px; }
+
+    @media (max-width: 1080px) {
+      #programs .prog-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      #programs .prog-head { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+      #programs .prog-hero { max-width: 560px; }
+    }
+    @media (max-width: 760px) {
+      #programs .prog-grow { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 14px 16px; }
+      #programs .prog-grow > .prog-guide__sub { padding-top: 0; }
+    }
+    @media (max-width: 640px) {
+      #programs .prog-tabs { margin-top: 14px; }
+      #programs .prog-tab { margin-right: 14px; padding: 9px 1px 11px; font-size: calc(14.5px * var(--a11y-scale, 1)); }
+      #programs .prog-head { margin-top: 18px; gap: 18px; }
+      #programs .prog-head__title { margin-top: 12px; font-size: calc(21px * var(--a11y-scale, 1)); }
+      #programs .prog-lead { font-size: calc(14.5px * var(--a11y-scale, 1)); }
+      #programs .prog-list { margin-top: 18px; gap: 10px; }
+      #programs .prog-item__sum { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "badges" "line" "toggle"; padding: 16px 16px; }
+      #programs .prog-item__title { font-size: calc(16.5px * var(--a11y-scale, 1)); }
+      #programs .prog-item__line { font-size: calc(14px * var(--a11y-scale, 1)); }
+      #programs .prog-item__toggle { justify-self: start; margin-top: 12px; }
+      #programs .prog-item__body { padding: 14px 16px 18px; }
+      #programs .prog-spec__row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+      #programs .prog-spec dd { font-size: calc(13.8px * var(--a11y-scale, 1)); }
+      #programs .prog-guide { margin-top: 30px; padding-top: 26px; }
+      #programs .prog-guide__sum { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title toggle" "lead lead"; padding: 14px 16px; gap: 6px 10px; }
+      #programs .prog-guide__title { font-size: calc(18px * var(--a11y-scale, 1)); }
+      #programs .prog-guide__lead { font-size: calc(13px * var(--a11y-scale, 1)); line-height: 1.5; }
+      #programs .prog-times { gap: 6px; }
+      #programs .prog-times li { flex: 1 1 100%; border-radius: 10px; padding: 8px 12px; }
+      #programs .prog-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+      #programs .prog-steps li { padding: 8px 10px 9px; }
+      #programs .prog-timeline li { grid-template-columns: 84px minmax(0, 1fr); }
+      #programs .prog-timeline .desc { grid-column: 2; }
+      #programs .prog-more__sum { padding: 13px 14px; }
+      #programs .prog-more__body { padding: 4px 14px 16px; }
+      #programs .programs-cta-row { margin-top: 26px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #programs .prog-tab, #programs .prog-item, #programs .prog-item__toggle,
+      #programs .prog-item__toggle::after, #programs .prog-more__sum::after,
+      #programs .prog-guide__sum, #programs .prog-guide__toggle, #programs .prog-guide__toggle::after { transition: none; }
+    }
+    html[data-a11y-motion="on"] #programs .prog-tab,
+    html[data-a11y-motion="on"] #programs .prog-item,
+    html[data-a11y-motion="on"] #programs .prog-item__toggle,
+    html[data-a11y-motion="on"] #programs .prog-item__toggle::after,
+    html[data-a11y-motion="on"] #programs .prog-more__sum::after,
+    html[data-a11y-motion="on"] #programs .prog-guide__sum,
+    html[data-a11y-motion="on"] #programs .prog-guide__toggle,
+    html[data-a11y-motion="on"] #programs .prog-guide__toggle::after { transition: none; }
+    html[data-a11y-contrast="on"] #programs .prog-tab,
+    html[data-a11y-contrast="on"] #programs .prog-head__kicker,
+    html[data-a11y-contrast="on"] #programs .prog-item__title,
+    html[data-a11y-contrast="on"] #programs .prog-item__line,
+    html[data-a11y-contrast="on"] #programs .prog-badge,
+    html[data-a11y-contrast="on"] #programs .prog-item__toggle,
+    html[data-a11y-contrast="on"] #programs .prog-spec dt,
+    html[data-a11y-contrast="on"] #programs .prog-spec dd,
+    html[data-a11y-contrast="on"] #programs .prog-guide__title,
+    html[data-a11y-contrast="on"] #programs .prog-guide__lead,
+    html[data-a11y-contrast="on"] #programs .prog-guide__toggle,
+    html[data-a11y-contrast="on"] #programs .prog-guide__desc,
+    html[data-a11y-contrast="on"] #programs .prog-guide__sub,
+    html[data-a11y-contrast="on"] #programs .prog-ready,
+    html[data-a11y-contrast="on"] #programs .prog-steps b,
+    html[data-a11y-contrast="on"] #programs .prog-steps em,
+    html[data-a11y-contrast="on"] #programs .prog-times strong,
+    html[data-a11y-contrast="on"] #programs .prog-times span,
+    html[data-a11y-contrast="on"] #programs .prog-more__sum,
+    html[data-a11y-contrast="on"] #programs .prog-timeline .what,
+    html[data-a11y-contrast="on"] #programs .prog-note { color: #000 !important; }
+    html[data-a11y-contrast="on"] #programs .prog-tab-input:checked + .prog-tab { border-bottom-color: #000; }
+    html[data-a11y-contrast="on"] #programs .prog-item,
+    html[data-a11y-contrast="on"] #programs .prog-guide__sum,
+    html[data-a11y-contrast="on"] #programs .prog-guide__card,
+    html[data-a11y-contrast="on"] #programs .prog-steps li,
+    html[data-a11y-contrast="on"] #programs .prog-times li,
+    html[data-a11y-contrast="on"] #programs .prog-more { border-color: #000; }
+    html[data-a11y-contrast="on"] #programs .prog-item__toggle { border-color: #000; }
+    html[data-a11y-contrast="on"] #programs .prog-badge { background: #fff; border-color: #000; }
+
+  </style>
 
 <!-- ===== ⑤ 숫자 (교육 실적) ===== -->
   <section class="stats" aria-label="교육 실적">
