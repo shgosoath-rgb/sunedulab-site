@@ -866,7 +866,7 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
           </div>
         </div>
         <div class="about-body">
-          <h3 class="about-quote">“Beyond differences, building a world where we learn together.”</h3>
+          <h3 class="about-quote">“Beyond differences, building a world where we learn together.”<img class="about-quote__en-bfly" src="../assets/img/about-butterfly.png" alt="" aria-hidden="true" width="762" height="1000" loading="eager" decoding="async"></h3>
           <p class="about-lead">Because I cannot hear, I have learned to observe <span class="hl hl--yellow">more deeply</span> — and I turn that lived experience, with Seoul National University education research, into <span class="hl hl--blue">communication access</span> and inclusive education you can use the very next day.</p>
           <ul class="prose about-career">
             <li><strong>MA in Education (Aug 2026)</strong> · <strong>PhD Student in Education, Seoul National University (Sep 2026–Present)</strong></li>
@@ -1223,7 +1223,7 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
     <div class="wrap">
       <p class="eyebrow">PROGRAM</p>
       <h2 class="sec-title" id="programsTitle">Programs</h2>
-      <p class="sec-sub">Keynotes, workshops, and communication access advisory, built around your audience.</p>
+      <p class="sec-sub"><span class="hl hl--yellow">Keynotes, workshops, and communication access advisory</span>, <span class="hl hl--blue">built around your audience</span>.</p>
 
       <!-- 4 tabs: pure HTML/CSS radio inputs (name="prog-tab") × 4 — JS 0 · no numbers -->
       <div class="prog-tabs" role="radiogroup" aria-label="Programs by audience">
@@ -1231,10 +1231,11 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
         <label class="prog-tab" for="prog-tab-corp">Corporate &amp; Public</label>
         <input class="prog-tab-input" type="radio" name="prog-tab" id="prog-tab-school">
         <label class="prog-tab" for="prog-tab-school">Schools</label>
+        <br class="v14-tab-br" aria-hidden="true">
         <input class="prog-tab-input" type="radio" name="prog-tab" id="prog-tab-family">
         <label class="prog-tab" for="prog-tab-family">Deaf &amp; Families</label>
         <input class="prog-tab-input" type="radio" name="prog-tab" id="prog-tab-sign">
-        <label class="prog-tab" for="prog-tab-sign">Sign &amp; Book Talks</label>
+        <label class="prog-tab" for="prog-tab-sign">Sign · Storytelling · Book Talk</label>
 
         <!-- ========== 1. Corporate & Public ========== -->
         <div class="prog-panel prog-panel--corp">
@@ -1404,7 +1405,7 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
           </ul>
         </div>
 
-        <!-- ========== 4. Sign & Book Talks ========== -->
+        <!-- ========== 4. Sign · Storytelling · Book Talk ========== -->
         <div class="prog-panel prog-panel--sign">
           <div class="prog-head">
             <figure class="prog-hero">
@@ -1412,7 +1413,7 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
               <figcaption class="prog-hero__cap">Seoul Metropolitan Library Lecture · Dec 2025</figcaption>
             </figure>
             <div class="prog-head__text">
-              <p class="prog-head__kicker">Sign · Book Talks</p>
+              <p class="prog-head__kicker">Sign · Storytelling · Book Talk</p>
               <p class="prog-head__title">Speaking with our hands,<br>meeting again through books</p>
               <p class="prog-lead">Sign language workshops, author meetings and book concerts, and writing classes for Deaf learners — participatory talks that carry on through fingertips and written words.</p>
             </div>
@@ -1897,7 +1898,7 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
           <div class="stat__num">800+</div>
         </div>
       </div>
-      <p class="stats__note">Based on cumulative talks and institution satisfaction surveys (2015–2026) · International exchange and study visits across 10+ countries in Asia, Europe, North America, and Oceania.</p>
+      <p class="stats__note">Based on <span class="hl hl--yellow">cumulative talks and institution satisfaction surveys</span> (2015–2026) · International exchange and study visits across 10+ countries in Asia, Europe, North America, and Oceania.</p>
     </div>
   </section>
   <!-- ===== Reviews ===== -->
@@ -3354,6 +3355,61 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
       main > section#contact {
         padding-top: 24px !important;
         padding-bottom: 24px !important;
+      }
+    }
+  </style>
+  <!-- 2026-12-27 v14: 영문 — v12 슬림 리듬(데스크톱 36~48px)은 그대로,
+       모바일 내부 간격(#about 미니 책↔인용구 46→24, 나비를 문장 끝 인라인으로) 정돈
+       + #programs 리드문·.stats 기준문구에 #about 과 같은 형광펜(hl--yellow / hl--blue) 모션 -->
+  <style id="v14-spacing-2026-12-27">
+    /* ===== EN 1열 레이아웃(≤1180px): #about 미니 책↔인용구 80(46)→24, 나비는 문장 끝 인라인 ===== */
+    @media (max-width: 1180px) {
+      #about .about-grid { gap: 24px; }
+      #about .about-body { padding-top: 0; }
+    }
+    /* 4번째 탭 라벨(Sign · Storytelling · Book Talk)이 길어 좁은 화면에서 3+1로 깨지지 않도록 2+2 줄바꿈 (≤680px) */
+    .v14-tab-br { display: none; }
+    @media (max-width: 680px) {
+      .v14-tab-br { display: inline; }
+    }
+    @media (max-width: 640px) {
+      @media (max-width: 380px) {
+        #programs .prog-tab { margin-right: 10px; font-size: calc(13px * var(--a11y-scale, 1)); }
+      }
+    }
+    /* ===== (C) 형광펜 — #about .about-lead .hl 과 동일한 노랑/파랑 스타일 + 스윕 모션 ===== */
+    #programs .sec-sub .hl,
+    .stats__note .hl {
+      background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0 34%, var(--hl) 34% 100%);
+      background-repeat: no-repeat;
+      background-position: left center;
+      background-size: 100% 100%;
+      padding: 0 0.06em;
+      border-radius: 0.08em;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+      transition: none;
+    }
+    #programs .sec-sub .hl--yellow, .stats__note .hl--yellow { --hl: rgba(255, 241, 118, 0.62); }
+    #programs .sec-sub .hl--blue, .stats__note .hl--blue { --hl: rgba(121, 155, 242, 0.50); }
+    #programs .sec-sub.rv .hl { background-size: 0% 100%; }
+    #programs .sec-sub.rv.is-in .hl { animation: hl-sweep 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both; }
+    #programs .sec-sub.rv.is-in .hl--blue { animation-delay: 0.82s; }
+    @supports (animation-timeline: view()) {
+      .stats__note .hl { animation: hl-sweep 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; animation-timeline: view(); animation-range: entry 30% cover 30%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sec-sub .hl, .stats__note .hl { background-size: 100% 100% !important; animation: none !important; }
+    }
+    /* ===== (D) EN 전환(html[lang=en]) #about 나비 — 모바일에서는 ::after 대신 문장 끝 인라인 나비만 ===== */
+    .about-quote__en-bfly { display: none; }
+    @media (max-width: 1180px) {
+      html[lang="en"] .about-quote::after { content: none; }
+      html[lang="en"] .about-quote__en-bfly {
+        display: inline-block; width: 1.05em; height: auto; margin-left: 0.16em;
+        vertical-align: -0.14em; transform: rotate(-6deg);
+        filter: drop-shadow(0 2px 5px rgba(94, 131, 230, 0.13));
+        pointer-events: none; user-select: none;
       }
     }
   </style>
