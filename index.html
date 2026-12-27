@@ -606,6 +606,16 @@
     </div>
   </section>
 
+  <style id="talk-tight-style">
+    /* 대표 강의 — 제목 바로 아래에 세바시 영상 2편을 공백 없이 바짝 (style.css는 건드리지 않고 #talk 안에만 적용) */
+    #talk .sec-title { margin-bottom: 4px; padding-bottom: 10px; }
+    #talk .talk-videos { margin-top: 14px; }
+    @media (max-width: 640px) {
+      #talk .sec-title { margin-bottom: 2px; padding-bottom: 8px; }
+      #talk .talk-videos { margin-top: 12px; }
+    }
+  </style>
+
   <style id="aud-card-photo-style">
     /* 대상별 맞춤 교육 — 사진(위) + 글(아래) 한 박스 카드 (style.css는 건드리지 않고 이 섹션에만 적용) */
     #audience .sec-title { margin-bottom: 26px; }
@@ -1642,6 +1652,26 @@
 <!-- ===== 푸터 ===== -->
 <footer class="site-footer">
   <div class="wrap">
+    <style id="footer-family-style">
+      /* 푸터 맨 위 AI 바로가기 — 밝은(흰) 푸터 배경에 고대비 먹색·진한 파랑 (style.css는 건드리지 않고 .footer-family 안에만 적용) */
+      .site-footer .footer-family { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px 14px; margin: 0 0 20px; padding-bottom: 16px; border-bottom: 1px solid rgba(17, 24, 39, 0.16); font-size: calc(14px * var(--a11y-scale, 1)); line-height: 1.5; color: #111827; }
+      .site-footer .footer-family__label { color: #111827; font-weight: 700; letter-spacing: 0.01em; }
+      .site-footer .footer-family__sep { color: #4b5563; font-weight: 400; }
+      .site-footer .footer-family a { color: #1d3fa8; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(29, 63, 168, 0.38); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+      .site-footer .footer-family a:hover, .site-footer .footer-family a:focus-visible { color: #142c7a; text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+      @media (max-width: 640px) {
+        .site-footer .footer-family { gap: 6px 10px; font-size: calc(13.5px * var(--a11y-scale, 1)); }
+      }
+    </style>
+    <div class="footer-family">
+      <span class="footer-family__label" data-en="Made by SunEduLab">노선영교육연구소 제작</span>
+      <span class="footer-family__sep" aria-hidden="true">|</span>
+      <a href="/art/" data-en="AI Art">AI 아트</a>
+      <span class="footer-family__sep" aria-hidden="true">|</span>
+      <a href="/lab/" data-en="AI Lab">AI 랩</a>
+      <span class="footer-family__sep" aria-hidden="true">|</span>
+      <a href="/class/" data-en="AI Class">AI 클래스</a>
+    </div>
     <div class="footer-info">
       <div>노선영교육연구소</div>
       <div class="biz">대표자 : 노선영 | 소재지 : 서울 마포구 서교동 월드컵북로 45</div>
@@ -1653,12 +1683,6 @@
       <a href="en/" data-en="Global Speaking (/en/)">해외 강연 (ENG)</a>
       <a href="policy.html">이용약관</a>
       <a href="privacy.html"><strong>개인정보처리방침</strong></a>
-    </div>
-    <div class="footer-family">
-      <span class="footer-family__label" data-en="Made by SunEduLab">노선영교육연구소 제작</span>
-      <a href="/art/" data-en="AI Art">AI 아트</a>
-      <a href="/lab/" data-en="AI Lab">AI 랩</a>
-      <a href="/class/" data-en="AI Class">AI 클래스</a>
     </div>
     <p class="footer-copy">Copyright ⓒ 2026 노선영교육연구소 All rights reserved.</p>
   </div>
