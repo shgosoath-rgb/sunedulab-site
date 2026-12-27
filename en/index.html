@@ -1087,55 +1087,56 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
        (1) About: 사진 바로 아래 미니 책 표지 3권 가로 3열 (기존 #books 섹션 대체, 링크 100% 보존)
        (2) #aud-story: 접이식 카드 2개 데스크톱 가로 1줄 2열, 펼치면 전체 폭 */
 
-    /* --- (1) About: photo + 3 mini book covers (2026-12-27 v12 3차: 라벨 없음 · 표지 + 제목만 · 링크 보존) --- */
-    #about .about-left { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    /* --- (1) About: photo + 3 mini book covers (심플 타일: 이중 테두리·그림자 제거 · 링크 보존) --- */
+    #about .about-left { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
     #about .about-books { min-width: 0; }
     #about .about-books__grid {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
       margin: 0; padding: 0; list-style: none;
     }
     #about .mini-book {
       display: flex; flex-direction: column; align-items: center; min-width: 0; margin: 0;
-      padding: 8px 8px 10px; border: 1px solid #e8eef9; border-radius: 12px; background: #fff;
-      box-shadow: 0 2px 10px rgba(33, 33, 33, 0.04); text-align: center;
-      transition: transform 0.2s, box-shadow 0.2s;
+      padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none;
+      text-align: center; transition: transform 0.2s ease;
     }
     @media (hover: hover) {
-      #about .mini-book:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(33, 33, 33, 0.08); }
+      #about .mini-book:hover { transform: translateY(-2px); }
+      #about .mini-book:hover .mini-book__cover { box-shadow: 0 10px 22px rgba(30, 45, 90, 0.14); }
     }
     #about .mini-book__cover {
-      display: flex; align-items: center; justify-content: center; width: 100%; height: 104px;
-      border-radius: 8px; background: #f7f9fd; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; width: 100%; height: 112px;
+      border-radius: 12px; background: #f5f6fa; overflow: hidden;
+      box-shadow: 0 6px 16px rgba(30, 45, 90, 0.10);
+      transition: box-shadow 0.2s ease;
     }
     #about .mini-book__cover img {
-      display: block; max-width: 100%; max-height: 104px; width: auto; height: auto;
-      object-fit: contain; border-radius: 4px; box-shadow: 0 5px 12px rgba(30, 45, 90, 0.14);
+      display: block; width: 100%; height: 100%;
+      object-fit: contain; border-radius: 0; box-shadow: none;
     }
     #about .mini-book__name {
-      display: block; margin: 8px 0 0; font-size: calc(11.5px * var(--a11y-scale, 1)); font-weight: 700; line-height: 1.35;
-      letter-spacing: -0.01em; color: #243055; text-wrap: balance; text-decoration: none;
+      display: block; margin: 7px 0 0; font-size: calc(11.5px * var(--a11y-scale, 1)); font-weight: 600; line-height: 1.38;
+      letter-spacing: -0.015em; color: #364152; text-wrap: balance; text-decoration: none;
     }
     #about .mini-book__name:hover { text-decoration: underline; text-underline-offset: 3px; color: #2f56c9; }
     #about .mini-book__name:focus-visible,
-    #about .mini-book__cover:focus-visible { outline: 2px solid #4e63be; outline-offset: 2px; border-radius: 6px; }
+    #about .mini-book__cover:focus-visible { outline: 2px solid #4e63be; outline-offset: 2px; border-radius: 8px; }
     @media (max-width: 1180px) {
       #about .about-books { max-width: 520px; }
     }
     @media (max-width: 640px) {
-      #about .about-left { gap: 10px; }
-      #about .about-books__grid { gap: 8px; }
-      #about .mini-book { padding: 6px 6px 8px; border-radius: 10px; }
-      #about .mini-book__cover { height: 92px; }
-      #about .mini-book__cover img { max-height: 92px; }
-      #about .mini-book__name { font-size: calc(10.5px * var(--a11y-scale, 1)); }
+      #about .about-left { gap: 12px; }
+      #about .about-books__grid { gap: 10px; }
+      #about .mini-book__cover { height: 102px; border-radius: 10px; }
+      #about .mini-book__name { margin-top: 6px; font-size: calc(11px * var(--a11y-scale, 1)); }
     }
     @media (prefers-reduced-motion: reduce) {
-      #about .mini-book { transition: none; }
+      #about .mini-book, #about .mini-book__cover { transition: none; }
       #about .mini-book:hover { transform: none; }
     }
-    html[data-a11y-motion="on"] #about .mini-book { transition: none; }
+    html[data-a11y-motion="on"] #about .mini-book,
+    html[data-a11y-motion="on"] #about .mini-book__cover { transition: none; }
     html[data-a11y-motion="on"] #about .mini-book:hover { transform: none; }
-    html[data-a11y-contrast="on"] #about .mini-book { background: #fff !important; border-color: #000; }
+    html[data-a11y-contrast="on"] #about .mini-book__cover { background: #fff !important; border: 1px solid #000; }
     html[data-a11y-contrast="on"] #about .mini-book__name { color: #000 !important; }
 
     /* --- (2) 브랜드 스토리 · 주요 경력: #about 오른쪽 열(소개·자격 칩 아래) 세로 1열 2개 (2026-12-27 v12 3차) --- */
