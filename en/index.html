@@ -551,6 +551,16 @@
     </div>
   </section>
 
+  <style id="talk-tight-style">
+    /* Signature Talks — keep the two Sebasi videos tight under the title (scoped to #talk; style.css untouched) */
+    #talk .sec-title { margin-bottom: 4px; padding-bottom: 10px; }
+    #talk .talk-videos { margin-top: 14px; }
+    @media (max-width: 640px) {
+      #talk .sec-title { margin-bottom: 2px; padding-bottom: 8px; }
+      #talk .talk-videos { margin-top: 12px; }
+    }
+  </style>
+
   <style id="aud-card-photo-style">
     /* Audience cards — photo (top) + text (bottom) in one boxed card (scoped to #audience; style.css untouched) */
     #audience .sec-title { margin-bottom: 26px; }
@@ -1624,6 +1634,26 @@
 <!-- ===== Footer ===== -->
 <footer class="site-footer">
   <div class="wrap">
+    <style id="footer-family-style">
+      /* Footer top row — AI shortcuts: high-contrast ink and deep blue on the light footer background (scoped to .footer-family; style.css untouched) */
+      .site-footer .footer-family { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px 14px; margin: 0 0 20px; padding-bottom: 16px; border-bottom: 1px solid rgba(17, 24, 39, 0.16); font-size: calc(14px * var(--a11y-scale, 1)); line-height: 1.5; color: #111827; }
+      .site-footer .footer-family__label { color: #111827; font-weight: 700; letter-spacing: 0.01em; }
+      .site-footer .footer-family__sep { color: #4b5563; font-weight: 400; }
+      .site-footer .footer-family a { color: #1d3fa8; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(29, 63, 168, 0.38); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+      .site-footer .footer-family a:hover, .site-footer .footer-family a:focus-visible { color: #142c7a; text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+      @media (max-width: 640px) {
+        .site-footer .footer-family { gap: 6px 10px; font-size: calc(13.5px * var(--a11y-scale, 1)); }
+      }
+    </style>
+    <div class="footer-family">
+      <span class="footer-family__label">Made by SunEduLab</span>
+      <span class="footer-family__sep" aria-hidden="true">|</span>
+      <a href="../art/">AI Art</a>
+      <span class="footer-family__sep" aria-hidden="true">|</span>
+      <a href="../lab/">AI Lab</a>
+      <span class="footer-family__sep" aria-hidden="true">|</span>
+      <a href="../class/">AI Class</a>
+    </div>
     <div class="footer-info">
       <div>Sun Education Research Institute (노선영교육연구소)</div>
       <div class="biz">Director: Sunyoung Roh | 45 World Cup buk-ro, Seogyo-dong, Mapo-gu, Seoul, South Korea</div>
@@ -1634,12 +1664,6 @@
       <a href="../?lang=ko" hreflang="ko" lang="ko">한국어 홈페이지</a>
       <a href="../policy.html">Terms of Use</a>
       <a href="../privacy.html"><strong>Privacy Policy</strong></a>
-    </div>
-    <div class="footer-family">
-      <span class="footer-family__label">Made by SunEduLab</span>
-      <a href="../art/">AI Art</a>
-      <a href="../lab/">AI Lab</a>
-      <a href="../class/">AI Class</a>
     </div>
     <p class="footer-copy">© 2026 Sun Education Research Institute. All rights reserved.</p>
   </div>
