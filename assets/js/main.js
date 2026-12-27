@@ -184,8 +184,8 @@
     show(0); play();
   })();
 
-  /* ---------------- 대표강의 영상 · YouTube IFrame Player API 자동재생 ---------------- */
-  (function autoplayVideo() {
+  /* ---------------- 대표강의 영상 · 썸네일 클릭 시 인라인 재생 (검은 박스 방지 & 초기 로딩 최적화) ---------------- */
+  (function inlineVideoFacade() {
     var cards = [].slice.call(document.querySelectorAll('.js-play-video[data-autoplay="true"]'));
     if (!cards.length) return;
 
@@ -197,191 +197,53 @@
       return t || card.getAttribute("data-autoplay-title") || "대표 강의 영상";
     }
 
-    // 로드 즉시 API 스크립트를 불러오고, 준비되면 카드를 플레이어로 교체한다.
-    var apiReady = false;
-    var players = [];   // { card, player, frame, inView }
+    var mounted = [];
 
-    // 한국어 모드: 무음 자동재생 때 유튜브가 자막을 자동으로 켜는 것을 막는다.
-    // cc_load_policy:0 만으로는 막히지 않아 자막 모듈을 내리고 자막 트랙을 비운다.
-    function clearCaptions(p) {
-      if (!p) return;
-      try { p.setOption("captions", "track", {}); } catch (e) {}
-      try { p.unloadModule("captions"); } catch (e) {}
-      try { p.unloadModule("cc"); } catch (e) {}
-    }
-
-    // 영어 모드(/en/ 또는 ENG 전환): 영어 자막(또는 영문 자동번역 트랙)을 자동으로 켠다.
-    function enableEnglishCaptions(p) {
-      if (!p) return;
-      try { p.loadModule("captions"); } catch (e) {}
-      try { p.loadModule("cc"); } catch (e) {}
-      try {
-        var tracks = p.getOption ? p.getOption("captions", "tracklist") : null;
-        if (Array.isArray(tracks) && tracks.length) {
-          var enTrack = null;
-          for (var i = 0; i < tracks.length; i++) {
-            if (tracks[i] && tracks[i].languageCode && tracks[i].languageCode.indexOf("en") === 0) {
-              enTrack = tracks[i];
-              break;
-            }
-          }
-          if (enTrack) {
-            p.setOption("captions", "track", enTrack);
-            return;
-          }
-          // 영어 원어 자막 트랙이 없으면 기본 트랙에 영어 번역(translationLanguage)을 요청한다.
-          var base = tracks[0];
-          if (base && base.languageCode) {
-            p.setOption("captions", "track", {
-              languageCode: base.languageCode,
-              translationLanguage: { languageCode: "en" }
-            });
-            return;
-          }
-        }
-        p.setOption("captions", "track", { languageCode: "en" });
-      } catch (e) {}
-    }
-
-    function syncCaptions(p) {
-      if (isEN()) enableEnglishCaptions(p);
-      else clearCaptions(p);
-    }
-
-    function originParam() {
-      var loc = window.location;
-      if (!loc || (loc.protocol !== "http:" && loc.protocol !== "https:")) return null;
-      return loc.origin || (loc.protocol + "//" + loc.host);
-    }
-
-    // 언어를 바꾸면 iframe 설명(title)과 자막 상태를 현재 언어로 맞춘다.
-    function syncLabels() {
-      players.forEach(function (p) {
-        var t = labelFor(p.card);
-        if (t) {
-          var f = p.frame;
-          if (!f && p.player && p.player.getIframe) {
-            try { f = p.player.getIframe(); } catch (e) { f = null; }
-          }
-          if (f && f.getAttribute("title") !== t) f.setAttribute("title", t);
-        }
-        if (p.player) syncCaptions(p.player);
-      });
-    }
-    if (window.MutationObserver) {
-      new MutationObserver(syncLabels).observe(document.documentElement, {
-        attributes: true, attributeFilter: ["data-lang"]
-      });
-    }
-
-    // 화면에 들어왔을 때 재생 중이 아니면 한 번 더 무음 재생을 건다.
-    function nudge(p) {
-      if (!apiReady || !p.player || !p.player.playVideo) return;
-      try {
-        var playing = (window.YT && window.YT.PlayerState) ? window.YT.PlayerState.PLAYING : 1;
-        var state = p.player.getPlayerState ? p.player.getPlayerState() : -1;
-        if (state === playing) return;
-        p.player.mute();
-        p.player.playVideo();
-      } catch (e) {}
-    }
-
-    function mount(card) {
+    function mountInline(card) {
       var id = card.getAttribute("data-video");
-      if (!id || card.getAttribute("data-autoplay-done") === "true") return;
-      card.setAttribute("data-autoplay-done", "true");
+      if (!id || card.getAttribute("data-inline-mounted") === "true") return;
+      card.setAttribute("data-inline-mounted", "true");
+
+      var enMode = isEN();
+      var params = ["autoplay=1", "rel=0", "playsinline=1"];
+      var start = parseInt(card.getAttribute("data-start"), 10);
+      if (!isNaN(start) && start > 0) params.push("start=" + start);
+      if (enMode) {
+        params.push("cc_load_policy=1", "cc_lang_pref=en", "hl=en");
+      } else {
+        params.push("cc_load_policy=0");
+      }
 
       var box = document.createElement("div");
       box.className = "video-card video-card--autoplay";
-      var host = document.createElement("div");
-      host.id = "yt-autoplay-" + String(id).replace(/[^A-Za-z0-9_-]/g, "");
-      box.appendChild(host);
+      var iframe = document.createElement("iframe");
+      iframe.src = "https://www.youtube.com/embed/" + encodeURIComponent(id) + "?" + params.join("&");
+      iframe.setAttribute("title", labelFor(card));
+      iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture");
+      iframe.setAttribute("allowfullscreen", "");
+      iframe.setAttribute("frameborder", "0");
+      box.appendChild(iframe);
       card.parentNode.replaceChild(box, card);
+      mounted.push({ card: card, frame: iframe });
+    }
 
-      var enMode = isEN();
-      var vars = {
-        autoplay: 1,
-        mute: 1,
-        playsinline: 1,
-        rel: 0,
-        enablejsapi: 1,
-        cc_load_policy: enMode ? 1 : 0
-      };
-      if (enMode) {
-        vars.cc_lang_pref = "en";
-        vars.hl = "en";
-      }
-      var start = parseInt(card.getAttribute("data-start"), 10);
-      if (!isNaN(start) && start > 0) vars.start = start;
-      var origin = originParam();
-      if (origin) vars.origin = origin;
-
-      var entry = { card: card, player: null, frame: null, inView: false };
-      players.push(entry);
-
-      entry.player = new YT.Player(host.id, {
-        videoId: id,
-        playerVars: vars,
-        events: {
-          onReady: function (ev) {
-            var p = ev.target;
-            var f = null;
-            try { f = p.getIframe ? p.getIframe() : null; } catch (e) { f = null; }
-            entry.frame = f;
-            if (f) {
-              f.setAttribute("title", labelFor(card));
-              f.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture");
-              f.setAttribute("allowfullscreen", "");
-              f.setAttribute("frameborder", "0");
-            }
-            try { p.mute(); p.playVideo(); } catch (e) {}
-            syncCaptions(p);
-            if (entry.inView) nudge(entry);
-          },
-          onApiChange: function (ev) {
-            syncCaptions(ev.target);
-          },
-          onStateChange: function (ev) {
-            if (ev.data !== 1) return;   // 1 = YT.PlayerState.PLAYING
-            syncCaptions(ev.target);
-          }
-        }
+    cards.forEach(function (card) {
+      card.setAttribute("data-inline-facade", "true");
+      card.addEventListener("click", function (e) {
+        e.preventDefault();
+        mountInline(card);
       });
+    });
 
-      if ("IntersectionObserver" in window) {
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (en) {
-            entry.inView = en.isIntersecting;
-            if (en.isIntersecting) nudge(entry);
-          });
-        }, { threshold: 0.15 });
-        io.observe(box);
-      } else {
-        entry.inView = true;
-      }
-    }
-
-    function onApiReady() {
-      if (apiReady) return;
-      apiReady = true;
-      cards.forEach(mount);
-    }
-
-    // 기존 window.onYouTubeIframeAPIReady가 있으면 체이닝한다.
-    window.onYouTubeIframeAPIReady = (function (prev) {
-      return function () {
-        if (typeof prev === "function") { try { prev(); } catch (e) {} }
-        onApiReady();
-      };
-    })(window.onYouTubeIframeAPIReady);
-
-    if (window.YT && window.YT.Player) {
-      onApiReady();
-    } else if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
-      var tag = document.createElement("script");
-      tag.src = "https://www.youtube.com/iframe_api";
-      tag.async = true;
-      (document.head || document.documentElement).appendChild(tag);
+    if (window.MutationObserver) {
+      new MutationObserver(function () {
+        mounted.forEach(function (m) {
+          var t = labelFor(m.card);
+          if (t && m.frame && m.frame.getAttribute("title") !== t) {
+            m.frame.setAttribute("title", t);
+          }
+        });
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang"] });
     }
   })();
 
@@ -406,7 +268,7 @@
       document.body.style.overflow = "";
     }
     document.querySelectorAll(".js-play-video").forEach(function (b) {
-      if (b.getAttribute("data-autoplay-done") === "true") return;   // API로 교체된 카드는 iframe이 직접 재생
+      if (b.getAttribute("data-inline-facade") === "true" || b.getAttribute("data-autoplay") === "true") return;
       b.addEventListener("click", function (e) { e.preventDefault(); open(b.dataset.video); });
     });
     modal.addEventListener("click", function (e) { if (e.target === modal || e.target.classList.contains("js-close-video")) close(); });
@@ -634,11 +496,11 @@
   /* ---------------- 스크롤 등장 · 숫자 카운트업 ---------------- */
   (function motion() {
     var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
-    if (mq && mq.matches) return;                 // 움직임을 줄이는 설정: 그대로 보여 준다
+    if ((mq && mq.matches) || document.documentElement.hasAttribute("data-a11y-motion")) return;
     if (!("IntersectionObserver" in window)) return;
     if (!window.requestAnimationFrame) return;
 
-    /* 1) 은은한 스크롤 등장 ------------------------------------------------ */
+    /* 1) 은은한 스크롤 등장 (한 번 나타나면 다시 숨기지 않음 · 빈 여백 방지) --------- */
     var RV_SELECTORS = [
       ".eyebrow", ".sec-title", ".sec-sub", ".sec-head",
       ".about-photo", ".about-body", ".about-gallery__item", ".acc",
@@ -660,33 +522,41 @@
       }
     });
 
+    function revealEl(el) {
+      if (!el || el.classList.contains("is-in")) return;
+      el.classList.add("is-in");
+      inIO.unobserve(el);
+    }
+
     var inIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting && en.intersectionRatio >= 0.08) en.target.classList.add("is-in");
+        if (en.isIntersecting) revealEl(en.target);
       });
-    }, { threshold: [0.08, 0.3, 0.6], rootMargin: "0px 0px -5% 0px" });
+    }, { threshold: 0.01, rootMargin: "0px 0px 90px 0px" });
 
-    // 완전히 화면 밖으로 나가면 되돌린다 → 다시 스크롤해 들어올 때 또 은은하게 등장
-    var outIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) en.target.classList.remove("is-in");
-      });
-    }, { threshold: 0 });
+    function inOrAboveViewport(el) {
+      var r = el.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      return r.height > 0 && r.top < vh + 90;
+    }
 
     function register(list) {
       [].slice.call(list).forEach(function (el) {
         if (!el || targets.indexOf(el) !== -1) return;
         el.classList.add("rv");
-        // 같은 줄에 나란한 카드끼리 0.07초씩 순서대로 나타난다
+        // 같은 줄에 나란한 카드끼리 짧게 순서대로 나타난다
         var p = el.parentNode, n = p && p.firstElementChild, idx = 0;
         while (n && n !== el) {
           if (n.classList && n.classList.contains("rv")) idx++;
           n = n.nextElementSibling;
         }
-        if (idx > 0) el.style.setProperty("--rv-d", Math.min(idx * 0.08, 0.48).toFixed(2) + "s");
+        if (idx > 0) el.style.setProperty("--rv-d", Math.min(idx * 0.05, 0.25).toFixed(2) + "s");
         targets.push(el);
-        inIO.observe(el);
-        outIO.observe(el);
+        if (inOrAboveViewport(el)) {
+          el.classList.add("is-in");
+        } else {
+          inIO.observe(el);
+        }
       });
     }
     register(initial);
@@ -701,14 +571,9 @@
     }
 
     // display:none 패널이 열릴 때처럼 IntersectionObserver가 놓치는 경우를 위한 수동 확인
-    function inViewport(el) {
-      var r = el.getBoundingClientRect();
-      var vh = window.innerHeight || document.documentElement.clientHeight;
-      return r.height > 0 && r.bottom > 0 && r.top < vh;
-    }
     window.__rvRefresh = function () {
       targets.forEach(function (el) {
-        if (!el.classList.contains("is-in") && inViewport(el)) el.classList.add("is-in");
+        if (!el.classList.contains("is-in") && inOrAboveViewport(el)) revealEl(el);
       });
     };
 
@@ -716,11 +581,12 @@
     var clientBox = document.querySelector(".clients__viewport");
     if (clientBox) {
       clientBox.classList.add("rv", "rv--fade");
-      inIO.observe(clientBox);
-      outIO.observe(clientBox);
+      targets.push(clientBox);
+      if (inOrAboveViewport(clientBox)) clientBox.classList.add("is-in");
+      else inIO.observe(clientBox);
     }
 
-    /* 2) 숫자 카운트업 (실적 섹션이 화면에 들어올 때마다) ------------------- */
+    /* 2) 숫자 카운트업 (최초 1회, 빠르게 도달 후 최종 수치 유지) ------------------- */
     var numEls = document.querySelectorAll(".stat__num");
     if (!numEls.length) return;
 
@@ -742,19 +608,18 @@
     }
     if (!items.length) return;
 
-    var DUR = 1250, GAP = 90, raf = null, running = false;
+    var DUR = 620, GAP = 40, counted = false;
 
     function paint(it, v) {
       it.el.textContent = (it.comma ? v.toLocaleString("en-US") : String(v)) + it.suffix;
     }
-    function stopCount() {
-      if (raf) cancelAnimationFrame(raf);
-      raf = null;
-      running = false;
-    }
     function startCount() {
-      if (running) return;
-      running = true;
+      if (counted) return;
+      counted = true;
+      if (document.documentElement.hasAttribute("data-a11y-motion")) {
+        items.forEach(function (it) { paint(it, it.target); });
+        return;
+      }
       var t0 = null;
       function frame(ts) {
         if (t0 === null) t0 = ts;
@@ -762,29 +627,25 @@
         for (var i = 0; i < items.length; i++) {
           var it = items[i];
           var p = (t - i * GAP) / DUR;
-          if (p <= 0) { paint(it, 0); pending = true; continue; }
+          if (p <= 0) { paint(it, Math.round(it.target * 0.25)); pending = true; continue; }
           if (p >= 1) { paint(it, it.target); continue; }
-          paint(it, Math.round(it.target * (1 - Math.pow(1 - p, 3))));   // ease-out
+          var eased = 0.25 + 0.75 * (1 - Math.pow(1 - p, 3));
+          paint(it, Math.round(it.target * eased));
           pending = true;
         }
-        if (pending) { raf = requestAnimationFrame(frame); } else { raf = null; running = false; }
+        if (pending) requestAnimationFrame(frame);
       }
-      raf = requestAnimationFrame(frame);
-    }
-    function resetCount() {
-      stopCount();
-      items.forEach(function (it) { paint(it, 0); });
+      requestAnimationFrame(frame);
     }
 
     var cIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) {
-          if (en.intersectionRatio >= 0.12) startCount();
-        } else {
-          resetCount();   // 섹션이 완전히 벗어났을 때만 0으로 되돌린다
+          startCount();
+          cIO.unobserve(statsSection);
         }
       });
-    }, { threshold: [0, 0.12, 0.4] });
+    }, { threshold: 0.05, rootMargin: "0px 0px 60px 0px" });
     cIO.observe(statsSection);
   })();
 
