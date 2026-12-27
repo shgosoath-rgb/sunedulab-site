@@ -776,8 +776,8 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
       <li><a href="#talk">Talks</a></li>
       <li><a href="#programs">Programs</a>
         <ul>
-          <li><a href="#programs" data-open-tab="inclusion" data-tabs-of="programs">Program contents</a></li>
-          <li><a href="#programs" data-open-tab="service" data-tabs-of="programs">How it runs · tailored design</a></li>
+          <li><a href="#programs">Program contents</a></li>
+          <li><a href="#programs-guide">How it runs · tailored design</a></li>
           <li><a href="cases.html">Speaking case studies</a></li>
         </ul>
       </li>
@@ -1130,206 +1130,656 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
       <h2 class="sec-title" id="programsTitle">Programs</h2>
       <p class="sec-sub">Drawing on stories only lived experience can tell, we design keynotes, workshops, and communication access advisory tailored to each organization's purpose and audience.</p>
 
-      <div class="ptabs" data-tabs="programs">
-        <div class="tabs__bar" role="tablist" aria-label="Program categories">
-          <button class="tabs__btn is-active" type="button" role="tab" aria-selected="true" data-tab="inclusion">Inclusive Communication &amp; Access</button>
-          <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-tab="motivation">Motivation &amp; Leadership</button>
-          <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-tab="sign">International Sign · Book Concerts · Writing</button>
-          <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-tab="service">How It Runs · Tailored Design</button>
-        </div>
+      <!-- 4 tabs: pure HTML/CSS radio inputs (name="prog-tab") × 4 — JS 0 · no numbers -->
+      <div class="prog-tabs" role="radiogroup" aria-label="Programs by audience">
+        <input class="prog-tab-input" type="radio" name="prog-tab" id="prog-tab-corp" checked>
+        <label class="prog-tab" for="prog-tab-corp">Corporate &amp; Public</label>
+        <input class="prog-tab-input" type="radio" name="prog-tab" id="prog-tab-school">
+        <label class="prog-tab" for="prog-tab-school">Schools</label>
+        <input class="prog-tab-input" type="radio" name="prog-tab" id="prog-tab-family">
+        <label class="prog-tab" for="prog-tab-family">Deaf &amp; Families</label>
+        <input class="prog-tab-input" type="radio" name="prog-tab" id="prog-tab-sign">
+        <label class="prog-tab" for="prog-tab-sign">Sign &amp; Book Talks</label>
 
-        <div class="tabs__panel is-active" role="tabpanel" data-panel="inclusion">
-          <div class="card-grid card-grid--3 program-grid">
-            <article class="card program-card">
-              <span class="program-card__tag">Communication Access · Audit &amp; Advisory</span>
-              <h3>Communication Access Audit &amp; Advisory</h3>
-              <p>Do your meetings, training programs, and AI tools still assume everyone can hear? A Deaf communication access advisor audits <strong>four areas</strong> — voice and phone; video and captions (CART); on-screen copy; and workshop materials — and returns a prioritized report your team can act on the next morning.</p>
-              <ul class="program-card__spec">
-                <li><b>Audit</b> 4 areas · P0/P1/P2 report · Before→After examples · 5–10 page PDF · 30-min debrief · 1-month re-check</li>
-                <li><b>Outcome</b> Your team gets clear priorities: where communication breaks down and what to fix first.</li>
-                <li><b>Note</b> A reference advisory report, not an official accessibility certification audit.</li>
-              </ul>
-              <p class="program-card__meta">Global teams · museums · universities · HR &amp; L&amp;D · AI product teams · quote by scope</p>
-            </article>
-
-            <article class="card program-card">
-              <span class="program-card__tag">Public Institutions &amp; Companies</span>
-              <h3>Disability Awareness Education</h3>
-              <p>Why disability lives in the environment, not the body — from statutory training to manager workshops, delivered by someone who has lived it.</p>
-              <ul class="program-card__spec">
-                <li><b>Plan</b> first-hand case 20 min · diagnosing communication barriers inside the organization 25 min · setting on-site practice standards 15 min (60 min)</li>
-                <li><b>Outcome</b> Staff see where their own organization gets stuck and leave with standards they can apply the next morning.</li>
-              </ul>
-              <p class="program-card__meta">Public institutions · companies · hospitals · associations · 60–120 min</p>
-            </article>
-
-            <article class="card program-card">
-              <span class="program-card__tag">Schools</span>
-              <h3>Understanding Disability &amp; Sensory Diversity</h3>
-              <p>Sign language, captioning, hearing aids, cochlear implants — the diversity of how we listen, at a student's eye level.</p>
-              <ul class="program-card__spec">
-                <li><b>Plan</b> sensory-diversity talk 15 min · hands-on with sign language, captioning, hearing aids and implants 20 min · pair work on talking with a classmate who hears differently 15 min (40 min; 90 min adds group presentations)</li>
-                <li><b>Outcome</b> Instead of memorizing explanations, students practice talking with a friend who hears differently — and find it is not difficult.</li>
-              </ul>
-              <p class="program-card__meta">Elementary to university · 40–90 min</p>
-            </article>
-
-            <article class="card program-card">
-              <span class="program-card__tag">Hands-on Workshop</span>
-              <h3>Sensory Diversity Workshop</h3>
-              <p>A workshop where eyes and hands take the place of sound — communication you can use right away in class or at work.</p>
-              <ul class="program-card__spec">
-                <li><b>Plan</b> silent communication missions 30 min · swapping roles 30 min · accessibility check of our own space 30 min (90 min; 120 min adds an action plan)</li>
-                <li><b>Outcome</b> Consideration stops being a feeling and becomes a method and a rule the class or team keeps using.</li>
-              </ul>
-              <p class="program-card__meta">All audiences · 90–120 min</p>
-            </article>
-          </div>
-        </div>
-
-        <div class="tabs__panel" role="tabpanel" data-panel="motivation">
-          <div class="card-grid card-grid--3 program-grid">
-            <article class="card program-card">
-              <span class="program-card__tag">Careers &amp; Leadership</span>
-              <h3>Passion That Defies Limits: No Disability Can Stop a Determined Heart</h3>
-              <p>Inspired by her Sebasi talks #378 and #525 — how to move past limits and build a path and a goal from your own strengths.</p>
-              <ul class="program-card__spec">
-                <li><b>Plan</b> the wall that stopped me 25 min · strengths worksheet 20 min · naming a first step 15 min (60 min)</li>
-                <li><b>Outcome</b> ‘Can I do it?’ turns into ‘What do I start with?’ — each person leaves having said their next step out loud.</li>
-              </ul>
-              <p class="program-card__meta">Middle school to university · youth organizations · 60 min</p>
-            </article>
-
-            <article class="card program-card">
-              <span class="program-card__tag">Resilience</span>
-              <h3>Leadership &amp; Resilience for People with Disabilities</h3>
-              <p>A coaching-style lecture that turns lived experience into the language of strength and helps participants design their next career step.</p>
-              <ul class="program-card__spec">
-                <li><b>Plan</b> sharing experience 30 min · rewriting it as strengths 30 min · drawing a career roadmap 30 min (90 min; 120 min includes one-to-one coaching)</li>
-                <li><b>Outcome</b> The clue to what comes next lies not in what is missing but in what has already been built.</li>
-              </ul>
-              <p class="program-card__meta">People with disabilities · organizations · 60–120 min</p>
-            </article>
-
-            <article class="card program-card">
-              <span class="program-card__tag">Parents &amp; Families</span>
-              <h3>Parenting a Child with a Disability, Growing Together</h3>
-              <p>Practical communication and growth strategies that focus on a child's possibilities and independence rather than anxiety.</p>
-              <ul class="program-card__spec">
-                <li><b>Plan</b> sorting out the parent's own questions 20 min · practicing conversations that support independence 25 min · choosing one small experiment for home 15 min (60 min)</li>
-                <li><b>Outcome</b> Parents no longer carry every decision alone; the family leaves with shared guidelines it can use together.</li>
-              </ul>
-              <p class="program-card__meta">Parents · families · 60–120 min</p>
-            </article>
-          </div>
-        </div>
-
-        <div class="tabs__panel" role="tabpanel" data-panel="sign">
-          <div class="card-grid card-grid--3 program-grid">
-            <article class="card program-card">
-              <span class="program-card__tag">International Sign &amp; Deaf Culture</span>
-              <h3>International Sign &amp; Deaf Culture: Communicating Across Borders</h3>
-              <p>Based on “International Sign: Learn It and Go Global” — first steps in Korean Sign Language, expressions to use while traveling or at international exchanges, and an introduction to global Deaf culture.</p>
-              <ul class="program-card__spec">
-                <li><b>Plan</b> first greetings and self-introduction 20 min · expressions for travel and exchange 20 min · Deaf culture stories and questions 20 min (60 min; 40 min covers the key expressions)</li>
-                <li><b>Outcome</b> What the hands learn stays. Participants can be the first to greet the next Deaf person they meet.</li>
-              </ul>
-              <p class="program-card__meta">Elementary to university · institutions · festivals &amp; exchange programs · 40–120 min</p>
-            </article>
-
-            <article class="card program-card">
-              <span class="program-card__tag">Book Concert</span>
-              <h3>Meet the Author · Book Concert</h3>
-              <p>Based on “Conversations in Silence” and “Visible Sound, Audible Heart” — readings and Q&amp;A on what teachers, students, and citizens have always wanted to ask.</p>
-              <ul class="program-card__spec">
-                <li><b>Plan</b> author's reading 20 min · the story behind the book 20 min · readers' Q&amp;A 30 min (about 70 min; up to 90 min)</li>
-                <li><b>Outcome</b> Readers and non-readers alike end up asking questions in the same room — and the questions the classroom has been holding get answered.</li>
-              </ul>
-              <p class="program-card__meta">Schools · libraries · institutions · 60–90 min</p>
-            </article>
-
-            <article class="card program-card">
-              <span class="program-card__tag">Writing &amp; Lectures</span>
-              <h3>Creative Writing · Lectures for Deaf Learners</h3>
-              <p>A writing workshop that turns scenes of life into words, or a lecture on English and the motivation to learn for Deaf adults — chosen to fit your organization's purpose.</p>
-              <ul class="program-card__spec">
-                <li><b>Plan</b> writing — choosing a scene 20 min · writing 40 min · reading together 30 min (90 min)<br>lecture — sharing learning experience 20 min · how to start learning English again 30 min · questions 10 min (60 min)</li>
-                <li><b>Outcome</b> Participants learn not just to write well but to keep writing — and find a reason not to stop learning.</li>
-              </ul>
-              <p class="program-card__meta">Youth · adults · Deaf adult learners · 60–120 min</p>
-            </article>
-          </div>
-        </div>
-
-        <div class="tabs__panel" role="tabpanel" data-panel="service">
-          <p class="tabs__lead">Every program is designed one-to-one around your audience and purpose. See how long a session runs, what the steps are, and what you need to prepare.</p>
-
-          <h4 class="sub-h">How International Engagements Work</h4>
-          <div class="global-how">
-            <article class="global-how__card">
-              <span class="global-how__no">01</span>
-              <h3>Worldwide In-Person &amp; Live Virtual</h3>
-              <p>Available for in-person engagements across Asia, Europe, North America, and Oceania, and for live virtual keynotes and workshops via Zoom, Microsoft Teams, or your conference platform — across time zones (based in Seoul, KST / UTC+9).</p>
-            </article>
-            <article class="global-how__card">
-              <span class="global-how__no">02</span>
-              <h3>Multimodal Stage Delivery</h3>
-              <p>Every talk combines clear, measured spoken delivery, expressive sign language and International Sign, and intuitive visual-first English slides — making the stage engaging for hearing, Deaf, and multilingual audiences alike.</p>
-            </article>
-            <article class="global-how__card">
-              <span class="global-how__no">03</span>
-              <h3>Seamless Interpretation &amp; Q&amp;A</h3>
-              <p>We coordinate smoothly with your event's English voice interpreters, local sign language interpreters, and real-time captioners (CART). During Q&amp;A, live speech-to-text captioning and written or chat questions ensure effortless two-way dialogue.</p>
-            </article>
-            <article class="global-how__card">
-              <span class="global-how__no">04</span>
-              <h3>Simple 4-Step Booking Process</h3>
-              <p>Share your event goals and date below → We reply by email within 1–2 business days with tailored topic options and a fee quote → Pre-event alignment call (text/video/captioning) → Custom English slides and live delivery.</p>
-            </article>
+        <!-- ========== 1. Corporate & Public ========== -->
+        <div class="prog-panel prog-panel--corp">
+          <div class="prog-head">
+            <figure class="prog-hero">
+              <span class="prog-hero__frame"><img src="../assets/img/programs/prog-corp.jpg" alt="Director Sunyoung Roh speaking with gestures to employees in front of the JEJUair LOUNGE at Jeju Air's Aviation Support Center" width="640" height="400" loading="lazy" decoding="async"></span>
+              <figcaption class="prog-hero__cap">Jeju Air Aviation Support Center, staff training · 2017</figcaption>
+            </figure>
+            <div class="prog-head__text">
+              <p class="prog-head__kicker">Corporate · Public</p>
+              <p class="prog-head__title">We pinpoint where communication breaks down,<br>and set standards your team can use the next morning</p>
+              <p class="prog-lead">From statutory disability awareness training and manager workshops to sensory diversity experiences and our new communication access advisory — designed one-to-one around your organization's purpose and audience.</p>
+            </div>
           </div>
 
-          <h4 class="sub-h">Session length</h4>
-          <ul class="times">
-            <li><strong>40 min</strong><span>Essential experience · small groups · light setup</span></li>
-            <li><strong>60 min</strong><span>Standard program · most requested</span></li>
-            <li><strong>120 min</strong><span>In-depth program · lasting change</span></li>
+          <ul class="prog-list">
+            <li>
+              <details class="prog-item">
+                <summary class="prog-item__sum">
+                  <h4 class="prog-item__title">Communication Access Audit &amp; Advisory <span class="prog-item__new">New</span></h4>
+                  <span class="prog-item__badges"><span class="prog-badge prog-badge--who">Companies · public agencies</span><span class="prog-badge">Audit in 5–7 business days · quarterly or annual advisory</span></span>
+                  <span class="prog-item__line">Guidance that gets through even when you can't hear it — phone and inquiry flows, video captions and live captioning, kiosk and app copy and notifications, and training content, reviewed through the lens of hearing and sensory diversity.</span>
+                  <span class="prog-item__toggle"><span class="prog-item__toggle-open">View curriculum</span><span class="prog-item__toggle-close">Close</span></span>
+                </summary>
+                <div class="prog-item__body">
+                  <dl class="prog-spec">
+                    <div class="prog-spec__row"><dt>Format</dt><dd>Pre-meeting (30 min) → audit of four areas → P0/P1/P2 priority report and debrief (30 min) → re-check after one month. <b>One-time audit</b>: 5–10-page PDF (5–7 business days) / <b>quarterly or annual advisory</b>: four quarterly reviews, 90-minute advisory meeting</dd></div>
+                    <div class="prog-spec__row"><dt>Areas reviewed</dt><dd>① Voice, phone and inquiry flows ② Video, audio, captions and live captioning (CART) ③ On-screen copy, notices and notifications ④ Training content and workshop materials</dd></div>
+                    <div class="prog-spec__row"><dt>Outcome</dt><dd>A report that gives your team the location, the reason, and suggested wording (Before→After) so fixes can start the next morning.</dd></div>
+                  </dl>
+                  <p class="prog-spec__note">A reference advisory report. It does not cover official accessibility certification audits, code fixes, or screen-reader testing for blind users. <a href="#request">Ask about advisory →</a></p>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="prog-item">
+                <summary class="prog-item__sum">
+                  <h4 class="prog-item__title">Disability Awareness Education</h4>
+                  <span class="prog-item__badges"><span class="prog-badge prog-badge--who">Public agencies · companies · hospitals · associations</span><span class="prog-badge">60–120 min</span></span>
+                  <span class="prog-item__line">From statutory training to manager workshops — 60 minutes delivered firsthand by someone who has lived it.</span>
+                  <span class="prog-item__toggle"><span class="prog-item__toggle-open">View curriculum</span><span class="prog-item__toggle-close">Close</span></span>
+                </summary>
+                <div class="prog-item__body">
+                  <dl class="prog-spec">
+                    <div class="prog-spec__row"><dt>Plan</dt><dd>Firsthand case 20′ · diagnosing communication barriers in your organization 25′ · setting on-site standards 15′ <span class="prog-spec__base">(60 min)</span></dd></div>
+                    <div class="prog-spec__row"><dt>Outcome</dt><dd>Your organization sees exactly where it gets stuck and leaves with standards it can apply the next morning.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="prog-item">
+                <summary class="prog-item__sum">
+                  <h4 class="prog-item__title">Sensory Diversity Workshop</h4>
+                  <span class="prog-item__badges"><span class="prog-badge prog-badge--who">Hands-on · all audiences</span><span class="prog-badge">90–120 min</span></span>
+                  <span class="prog-item__line">An experience that talks with eyes and hands instead of sound — communication skills you can put to use right away in classrooms and teams.</span>
+                  <span class="prog-item__toggle"><span class="prog-item__toggle-open">View curriculum</span><span class="prog-item__toggle-close">Close</span></span>
+                </summary>
+                <div class="prog-item__body">
+                  <dl class="prog-spec">
+                    <div class="prog-spec__row"><dt>Plan</dt><dd>Silent communication missions 30′ · swapping roles 30′ · accessibility check of our own space 30′ <span class="prog-spec__base">(90 min; 120 min adds an action plan)</span></dd></div>
+                    <div class="prog-spec__row"><dt>Outcome</dt><dd>Consideration stops being a feeling and stays as methods and rules your classroom or meeting room keeps using.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </li>
           </ul>
+        </div>
 
-          <h4 class="sub-h">How it runs · STEP 1–8</h4>
-          <ul class="proc">
-            <li><span>STEP 1</span><b>Simple inquiry</b>Online form / email / KakaoTalk</li>
-            <li><span>STEP 2</span><b>Tailored consultation</b>Understanding your goals and audience</li>
-            <li><span>STEP 3</span><b>Scheduling</b>Confirming date, time and place</li>
-            <li><span>STEP 4</span><b>Agreement</b>Clear terms, no surprises</li>
-            <li><span>STEP 5</span><b>Preparation</b>All materials and props provided</li>
-            <li><span>STEP 6</span><b>The session</b>40 / 60 / 120 min</li>
-            <li><span>STEP 7</span><b>Feedback survey</b>Measuring impact, gathering feedback</li>
-            <li><span>STEP 8</span><b>Follow-up</b>Questions answered, support continued</li>
+        <!-- ========== 2. Schools ========== -->
+        <div class="prog-panel prog-panel--school">
+          <div class="prog-head">
+            <figure class="prog-hero">
+              <span class="prog-hero__frame"><img src="../assets/img/programs/prog-school.jpg" alt="Director Sunyoung Roh leading disability awareness education for students in the auditorium of Inheon High School, Seoul" width="640" height="400" loading="lazy" decoding="async"></span>
+              <figcaption class="prog-hero__cap">Disability awareness education at Inheon High School, Seoul · Mar 2025</figcaption>
+            </figure>
+            <div class="prog-head__text">
+              <p class="prog-head__kicker">Schools</p>
+              <p class="prog-head__title">At a student's eye level,<br>we learn together what it means to listen differently</p>
+              <p class="prog-lead">Disability awareness education and sensory diversity experiences for elementary through university students, plus motivational talks that help students build a path from their own strengths — chosen to fit your class or school.</p>
+            </div>
+          </div>
+
+          <ul class="prog-list">
+            <li>
+              <details class="prog-item">
+                <summary class="prog-item__sum">
+                  <h4 class="prog-item__title">Disability Awareness &amp; Sensory Diversity for Students</h4>
+                  <span class="prog-item__badges"><span class="prog-badge prog-badge--who">Elementary · middle · high school · university</span><span class="prog-badge">40–90 min</span></span>
+                  <span class="prog-item__line">Sign language, captioning, hearing aids, cochlear implants — the diversity of how we listen, at a student's eye level.</span>
+                  <span class="prog-item__toggle"><span class="prog-item__toggle-open">View curriculum</span><span class="prog-item__toggle-close">Close</span></span>
+                </summary>
+                <div class="prog-item__body">
+                  <dl class="prog-spec">
+                    <div class="prog-spec__row"><dt>Plan</dt><dd>Sensory diversity talk 15′ · hands-on with sign language, captioning and hearing aids 20′ · pair activities on talking with peers 15′ <span class="prog-spec__base">(40 min; 90 min adds group presentations)</span></dd></div>
+                    <div class="prog-spec__row"><dt>Outcome</dt><dd>Instead of memorizing explanations, students practice with their bodies how to talk with a classmate who hears differently.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="prog-item">
+                <summary class="prog-item__sum">
+                  <h4 class="prog-item__title">A Determined Heart Knows No Disability <span class="prog-item__sub">Careers · Motivation</span></h4>
+                  <span class="prog-item__badges"><span class="prog-badge prog-badge--who">Middle · high school · university · youth organizations</span><span class="prog-badge">60 min</span></span>
+                  <span class="prog-item__line">The message of Sebasi #378 — a motivational talk on moving past limits and building your direction and goals from your own strengths.</span>
+                  <span class="prog-item__toggle"><span class="prog-item__toggle-open">View curriculum</span><span class="prog-item__toggle-close">Close</span></span>
+                </summary>
+                <div class="prog-item__body">
+                  <dl class="prog-spec">
+                    <div class="prog-spec__row"><dt>Plan</dt><dd>The wall that stopped me 25′ · strengths rediscovery worksheet 20′ · declaring a first step 15′ <span class="prog-spec__base">(60 min)</span></dd></div>
+                    <div class="prog-spec__row"><dt>Outcome</dt><dd>“Can I do it?” turns into “What do I start with?” — each person leaves having said their next step out loud.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </li>
           </ul>
+        </div>
 
-          <h4 class="sub-h">What to prepare</h4>
-          <div class="notice">A room, a microphone and a whiteboard (or blackboard) are all we need from you. Content, props, activity materials and certificate templates come with us.</div>
+        <!-- ========== 3. Deaf & Families ========== -->
+        <div class="prog-panel prog-panel--family">
+          <div class="prog-head">
+            <figure class="prog-hero">
+              <span class="prog-hero__frame"><img src="../assets/img/programs/prog-family.jpg" alt="Director Sunyoung Roh speaking with both hands raised, in front of an audience raising their hands at a disability awareness education session in the Chusa Hall auditorium, Yesan County" width="960" height="720" loading="lazy" decoding="async"></span>
+              <figcaption class="prog-hero__cap">Disability awareness education, Chusa Hall auditorium, Yesan County · Oct 2023</figcaption>
+            </figure>
+            <div class="prog-head__text">
+              <p class="prog-head__kicker">Deaf · Families</p>
+              <p class="prog-head__title">Lived experience in the language of strength,<br>and standards families can use together</p>
+              <p class="prog-lead">Leadership and self-recovery lectures for Deaf and disabled people, and education for parents and families of children with disabilities. We start not from what is missing, but from the experience you have built and the standards you can share.</p>
+            </div>
+          </div>
 
-          <h4 class="sub-h">Exhibitions &amp; forums we have planned</h4>
-          <ul class="timeline">
-            <li><div class="when">2025</div><div class="what">Daedeok-gu Office, 《Conversations of the Heart》</div><div class="desc">Exhibition</div></li>
-            <li><div class="when">Nov – Dec 2021</div><div class="what">National Hangeul Museum, 《Only That It Be Made Comfortable, Part 7》</div><div class="desc">Yongsan</div></li>
-            <li><div class="when">Dec 2021</div><div class="what">Uijeongbu City, 《Lifelong Learning for People with Disabilities》</div><div class="desc">Uijeongbu Arts Center</div></li>
-            <li><div class="when">Oct 2020</div><div class="what">Online VR exhibition 《Same People, Different Senses》</div><div class="desc">Jongno</div></li>
-            <li><div class="when">Sep 2020</div><div class="what">《Hello Media Art》, projection-mapping digital media art</div><div class="desc">Daehangno</div></li>
-            <li><div class="when">Jun 2019</div><div class="what">ICT convergence media-art experiential exhibition</div><div class="desc">Daehangno</div></li>
+          <ul class="prog-list">
+            <li>
+              <details class="prog-item">
+                <summary class="prog-item__sum">
+                  <h4 class="prog-item__title">Leadership &amp; Self-Recovery for People with Disabilities</h4>
+                  <span class="prog-item__badges"><span class="prog-badge prog-badge--who">People with disabilities · organizations</span><span class="prog-badge">60–120 min</span></span>
+                  <span class="prog-item__line">A coaching-style lecture that reframes lived experience as a language of strength and helps participants design their next step in career and life.</span>
+                  <span class="prog-item__toggle"><span class="prog-item__toggle-open">View curriculum</span><span class="prog-item__toggle-close">Close</span></span>
+                </summary>
+                <div class="prog-item__body">
+                  <dl class="prog-spec">
+                    <div class="prog-spec__row"><dt>Plan</dt><dd>Sharing experience 30′ · rewriting it in the language of strengths 30′ · drawing a career roadmap 30′ <span class="prog-spec__base">(90 min; 120 min includes 1:1 coaching)</span></dd></div>
+                    <div class="prog-spec__row"><dt>Outcome</dt><dd>The clue to what comes next lies not in what is missing, but in the experience you have already built.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="prog-item">
+                <summary class="prog-item__sum">
+                  <h4 class="prog-item__title">Parenting a Child with a Disability, Growing Together</h4>
+                  <span class="prog-item__badges"><span class="prog-badge prog-badge--who">Parents · families</span><span class="prog-badge">60–120 min</span></span>
+                  <span class="prog-item__line">Practical communication and growth strategies that focus on a child's possibilities and independence instead of anxiety.</span>
+                  <span class="prog-item__toggle"><span class="prog-item__toggle-open">View curriculum</span><span class="prog-item__toggle-close">Close</span></span>
+                </summary>
+                <div class="prog-item__body">
+                  <dl class="prog-spec">
+                    <div class="prog-spec__row"><dt>Plan</dt><dd>Sorting out parents' questions 20′ · practicing conversations that support independence 25′ · choosing one small experiment to try at home 15′ <span class="prog-spec__base">(60 min)</span></dd></div>
+                    <div class="prog-spec__row"><dt>Outcome</dt><dd>Parents no longer carry every decision for their child alone — the family builds shared standards it can use together.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </li>
           </ul>
-          <div class="notice" style="margin-top:12px">Talks for events and forums — Book Forum Talks, the 2025 Seoul Youth Issue Research Forum, Sebasi #378 &amp; #525. For planning or advisory work, please <a href="#request">request a program</a>.</div>
+        </div>
+
+        <!-- ========== 4. Sign & Book Talks ========== -->
+        <div class="prog-panel prog-panel--sign">
+          <div class="prog-head">
+            <figure class="prog-hero">
+              <span class="prog-hero__frame"><img src="../assets/img/programs/prog-sign.jpg" alt="Director Sunyoung Roh speaking in sign in front of a library screen reading “At last, the first Deaf author in Korea”" width="640" height="400" loading="lazy" decoding="async"></span>
+              <figcaption class="prog-hero__cap">Meet the Author, Yeongnong Culture Library · Dec 2023</figcaption>
+            </figure>
+            <div class="prog-head__text">
+              <p class="prog-head__kicker">Sign · Book Talks</p>
+              <p class="prog-head__title">Speaking with our hands,<br>meeting again through books</p>
+              <p class="prog-lead">Korean Sign Language and International Sign workshops, author meetings and book concerts, creative writing and lectures for Deaf learners — participatory talks that carry on through fingertips and written words.</p>
+            </div>
+          </div>
+
+          <ul class="prog-list">
+            <li>
+              <details class="prog-item">
+                <summary class="prog-item__sum">
+                  <h4 class="prog-item__title">Korean Sign Language &amp; International Sign Workshop</h4>
+                  <span class="prog-item__badges"><span class="prog-badge prog-badge--who">Elementary · middle · high school · university · institutions</span><span class="prog-badge">40–90 min</span></span>
+                  <span class="prog-item__line">Based on “International Sign: Learn It and Go Global” — first steps in Korean Sign Language, expressions to use right away when traveling or at international exchanges, and an introduction to Deaf culture.</span>
+                  <span class="prog-item__toggle"><span class="prog-item__toggle-open">View curriculum</span><span class="prog-item__toggle-close">Close</span></span>
+                </summary>
+                <div class="prog-item__body">
+                  <dl class="prog-spec">
+                    <div class="prog-spec__row"><dt>Plan</dt><dd>First greetings and self-introduction 20′ · expressions for travel and exchange situations 20′ · Deaf culture stories and questions 20′ <span class="prog-spec__base">(60 min; 40 min covers the key expressions only)</span></dd></div>
+                    <div class="prog-spec__row"><dt>Outcome</dt><dd>What your hands learn stays. You can be the first to greet the next Deaf person you meet.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="prog-item">
+                <summary class="prog-item__sum">
+                  <h4 class="prog-item__title">Meet the Author · Book Concert</h4>
+                  <span class="prog-item__badges"><span class="prog-badge prog-badge--who">Schools · libraries · institutions</span><span class="prog-badge">60–90 min</span></span>
+                  <span class="prog-item__line">Based on “Conversations in Silence” and “Visible Sound, Audible Heart” — a participatory talk with readings and Q&amp;A that answers what teachers, students, and citizens have been wondering.</span>
+                  <span class="prog-item__toggle"><span class="prog-item__toggle-open">View curriculum</span><span class="prog-item__toggle-close">Close</span></span>
+                </summary>
+                <div class="prog-item__body">
+                  <dl class="prog-spec">
+                    <div class="prog-spec__row"><dt>Plan</dt><dd>Author's reading 20′ · the story behind the book 20′ · readers' Q&amp;A 30′ <span class="prog-spec__base">(about 70 min, up to 90 min)</span></dd></div>
+                    <div class="prog-spec__row"><dt>Outcome</dt><dd>Readers and non-readers ask questions in the same room, and the questions a classroom has been holding get answered.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="prog-item">
+                <summary class="prog-item__sum">
+                  <h4 class="prog-item__title">Creative Writing · Lectures for Deaf Learners</h4>
+                  <span class="prog-item__badges"><span class="prog-badge prog-badge--who">Youth · adults · Deaf learners</span><span class="prog-badge">60–120 min</span></span>
+                  <span class="prog-item__line">A writing workshop that turns scenes from life into words, or a lecture on English and learning motivation for Deaf adults — chosen to fit your organization's purpose.</span>
+                  <span class="prog-item__toggle"><span class="prog-item__toggle-open">View curriculum</span><span class="prog-item__toggle-close">Close</span></span>
+                </summary>
+                <div class="prog-item__body">
+                  <dl class="prog-spec">
+                    <div class="prog-spec__row"><dt>Plan</dt><dd><b>Writing</b> choosing a scene 20′ · writing 40′ · reading together 30′ (90 min)<br><b>Lecture</b> sharing learning experience 20′ · how to start learning English again 30′ · questions 10′ (60 min)</dd></div>
+                    <div class="prog-spec__row"><dt>Outcome</dt><dd>Participants learn not how to write well but how to make words last — and find a reason never to stop learning.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </li>
+          </ul>
         </div>
       </div>
+
+      <!-- How It Works — the former "How It Runs · Tailored Design" tab gathered into one collapsed card.
+           Collapsed by default to keep the section short — expands to session length, what to prepare, and STEP 1–8 -->
+      <details class="prog-guide" id="programs-guide">
+        <summary class="prog-guide__sum">
+          <h3 class="prog-guide__title">How It Works</h3>
+          <span class="prog-guide__lead">Session length · what to prepare · the 8-step process — designed one-to-one around your audience and purpose.</span>
+          <span class="prog-guide__toggle"><span class="prog-guide__toggle-open">See details</span><span class="prog-guide__toggle-close">Close</span></span>
+        </summary>
+        <div class="prog-guide__body">
+          <p class="prog-guide__desc">Check what we cover, how long it takes, and in what order before you send a request.</p>
+
+        <div class="prog-guide__card">
+          <div class="prog-grow">
+            <h4 class="prog-guide__sub">Session length</h4>
+            <ul class="prog-times">
+              <li><strong>40 min</strong><span>Core hands-on · small groups · simple setup</span></li>
+              <li><strong>60 min</strong><span>Standard session · most requested</span></li>
+              <li><strong>120 min</strong><span>In-depth session · lasting change</span></li>
+            </ul>
+          </div>
+          <div class="prog-grow">
+            <h4 class="prog-guide__sub">What to prepare</h4>
+            <p class="prog-ready">Please prepare only a room, a microphone, and a whiteboard (or chalkboard). We bring all the content, props, activity materials, and certificate templates.</p>
+          </div>
+          <div class="prog-grow">
+            <h4 class="prog-guide__sub">Process <span>STEP 1–8</span></h4>
+            <ol class="prog-steps">
+              <li><span>STEP 1</span><b>Simple request</b><em>Online form / email / KakaoTalk</em></li>
+              <li><span>STEP 2</span><b>Tailored consultation</b><em>Understanding goals and audience</em></li>
+              <li><span>STEP 3</span><b>Scheduling</b><em>Confirming date, time and place</em></li>
+              <li><span>STEP 4</span><b>Agreement</b><em>Clear terms, no surprises</em></li>
+              <li><span>STEP 5</span><b>Preparation</b><em>All materials and props provided</em></li>
+              <li><span>STEP 6</span><b>The session</b><em>40 / 60 / 120 min</em></li>
+              <li><span>STEP 7</span><b>Feedback survey</b><em>Measuring impact, gathering feedback</em></li>
+              <li><span>STEP 8</span><b>Follow-up</b><em>Questions answered, support continued</em></li>
+            </ol>
+          </div>
+        </div>
+
+        <h4 class="prog-guide__sub prog-guide__sub--block">How International Engagements Work</h4>
+        <div class="global-how">
+          <article class="global-how__card">
+            <span class="global-how__no">01</span>
+            <h3>Worldwide In-Person &amp; Live Virtual</h3>
+            <p>Available for in-person engagements across Asia, Europe, North America, and Oceania, and for live virtual keynotes and workshops via Zoom, Microsoft Teams, or your conference platform — across time zones (based in Seoul, KST / UTC+9).</p>
+          </article>
+          <article class="global-how__card">
+            <span class="global-how__no">02</span>
+            <h3>Multimodal Stage Delivery</h3>
+            <p>Every talk combines clear, measured spoken delivery, expressive sign language and International Sign, and intuitive visual-first English slides — making the stage engaging for hearing, Deaf, and multilingual audiences alike.</p>
+          </article>
+          <article class="global-how__card">
+            <span class="global-how__no">03</span>
+            <h3>Seamless Interpretation &amp; Q&amp;A</h3>
+            <p>We coordinate smoothly with your event's English voice interpreters, local sign language interpreters, and real-time captioners (CART). During Q&amp;A, live speech-to-text captioning and written or chat questions ensure effortless two-way dialogue.</p>
+          </article>
+          <article class="global-how__card">
+            <span class="global-how__no">04</span>
+            <h3>Simple 4-Step Booking Process</h3>
+            <p>Share your event goals and date below → We reply by email within 1–2 business days with tailored topic options and a fee quote → Pre-event alignment call (text/video/captioning) → Custom English slides and live delivery.</p>
+          </article>
+        </div>
+        </div>
+      </details>
+
+      <details class="prog-more">
+          <summary class="prog-more__sum"><span class="prog-more__open">View exhibition &amp; forum planning history</span><span class="prog-more__close">Collapse exhibition &amp; forum planning history</span></summary>
+          <div class="prog-more__body">
+            <ul class="prog-timeline">
+              <li><span class="when">2025</span><span class="what">Daedeok-gu Office, 《Conversations of the Heart》</span><span class="desc">Exhibition</span></li>
+              <li><span class="when">Nov – Dec 2021</span><span class="what">National Hangeul Museum, 《Only That It Be Made Comfortable, Part 7》</span><span class="desc">Yongsan</span></li>
+              <li><span class="when">Dec 2021</span><span class="what">Uijeongbu City, 《Lifelong Learning for People with Disabilities》</span><span class="desc">Uijeongbu Arts Center</span></li>
+              <li><span class="when">Oct 2020</span><span class="what">Online VR experiential exhibition 《Same People, Different Senses》</span><span class="desc">Jongno</span></li>
+              <li><span class="when">Sep 2020</span><span class="what">《Hello Media Art》, projection-mapping digital media art</span><span class="desc">Daehangno</span></li>
+              <li><span class="when">Jun 2019</span><span class="what">ICT convergence media art experiential exhibition</span><span class="desc">Daehangno</span></li>
+            </ul>
+            <p class="prog-note">Talks for events and forums — Book Forum Talks, the 2025 Seoul Youth Issue Research Forum, Sebasi #378 &amp; #525. For planning or advisory inquiries, please use <a href="#request">Request a Program</a>.</p>
+          </div>
+        </details>
+
       <div class="programs-cta-row">
         <a class="btn btn--blue" href="#request">Invite for a Keynote →</a>
         <a class="btn btn--outline" href="cases.html">Speaking Case Studies →</a>
         <button class="btn btn--outline js-print-kit" type="button">Save Speaker Kit (PDF)</button>
-        <a class="btn btn--outline" href="#programs" data-open-tab="service" data-tabs-of="programs">How a session runs →</a>
+        <a class="btn btn--outline" href="#programs-guide">How a session runs →</a>
       </div>
     </div>
   </section>
+
+  <style id="programs-tabs-style">
+    /* 교육 프로그램 — 대상별 4탭(기업·공공 / 학교·학생 / 당사자·가족 / 수어·북토크),
+       순수 HTML/CSS 라디오 input 4개(name="prog-tab") · JS 0 · 숫자 없음.
+       각 탭: 16:10 현장 사진 1장 + 캡션 1줄 + 프로그램 행(제목·배지·1줄 요약 → details 펼침).
+       아래: 교육 시간 · 준비물 · STEP 1–8 · 전시·포럼 이력(접힘).
+       style.css는 건드리지 않고 #programs 안에만 적용 (2026-12-27 시안) */
+    #programs .prog-tabs { margin-top: 22px; }
+    #programs .prog-tab-input {
+      position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    #programs .prog-tab {
+      display: inline-flex; align-items: baseline; gap: 4px;
+      margin-right: 30px; padding: 10px 2px 12px;
+      font-size: calc(15px * var(--a11y-scale, 1)); font-weight: 600; line-height: 1.3;
+      letter-spacing: -0.01em; color: #7b8398; cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+    #programs .prog-tab:hover { color: #4e63be; }
+    #programs .prog-tab-input:checked + .prog-tab { color: #4e63be; font-weight: 700; border-bottom-color: #4e63be; }
+    #programs .prog-tab-input:focus-visible + .prog-tab { outline: 2px solid #4e63be; outline-offset: 2px; border-radius: 4px; }
+    #programs .prog-panel { display: none; }
+    #programs #prog-tab-corp:checked ~ .prog-panel--corp,
+    #programs #prog-tab-school:checked ~ .prog-panel--school,
+    #programs #prog-tab-family:checked ~ .prog-panel--family,
+    #programs #prog-tab-sign:checked ~ .prog-panel--sign { display: block; }
+
+    /* 탭 상단 — 16:10 현장 사진 + 한 줄 캡션 + 탭 소개 */
+    #programs .prog-head {
+      display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+      gap: 36px; align-items: center; margin-top: 24px;
+    }
+    #programs .prog-hero { margin: 0; min-width: 0; }
+    #programs .prog-hero__frame {
+      display: block; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden;
+      background: #e8eefd; border: 1px solid #e3e8f3;
+      box-shadow: 0 12px 30px rgba(31, 47, 98, 0.10);
+    }
+    #programs .prog-hero__frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    #programs .prog-hero__cap {
+      display: flex; align-items: center; gap: 8px; margin-top: 11px;
+      font-size: calc(13px * var(--a11y-scale, 1)); line-height: 1.5; letter-spacing: -0.01em;
+      color: #7c869c; word-break: keep-all;
+    }
+    #programs .prog-hero__cap::before {
+      content: ""; flex: 0 0 auto; width: 14px; height: 2px; border-radius: 2px; background: #799bf2;
+    }
+    #programs .prog-head__text { min-width: 0; }
+    #programs .prog-head__kicker {
+      display: inline-flex; align-items: center; margin: 0; padding: 5px 12px;
+      border-radius: 999px; background: #e8eefd; color: #4e63be;
+      font-size: calc(12.5px * var(--a11y-scale, 1)); font-weight: 800; line-height: 1.3; letter-spacing: 0.04em;
+    }
+    #programs .prog-head__title {
+      margin: 14px 0 0; font-size: calc(25px * var(--a11y-scale, 1)); font-weight: 800;
+      line-height: 1.42; letter-spacing: -0.025em; color: #111827; word-break: keep-all;
+    }
+    #programs .prog-lead {
+      margin: 12px 0 0; font-size: calc(15.5px * var(--a11y-scale, 1)); line-height: 1.72;
+      letter-spacing: -0.01em; color: #5d6a8c; word-break: keep-all;
+    }
+
+    /* 프로그램 행 — 흰 카드 + 얇은 #e8ecf4 구분선, 기본은 제목·배지·1줄 요약만 */
+    #programs .prog-list { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 12px; }
+    #programs .prog-list > li { min-width: 0; }
+    #programs .prog-item {
+      background: #fff; border: 1px solid #e8ecf4; border-radius: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    #programs .prog-item:hover { border-color: #cbd7f2; }
+    #programs .prog-item[open] { border-color: #c7d5fa; box-shadow: 0 10px 26px rgba(78, 99, 190, 0.09); }
+    #programs .prog-item__sum {
+      list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "title toggle" "badges toggle" "line toggle";
+      align-items: center; column-gap: 18px; padding: 20px 22px; cursor: pointer; border-radius: 14px;
+    }
+    #programs .prog-item__sum::-webkit-details-marker { display: none; }
+    #programs .prog-item__sum:focus-visible { outline: 2px solid #4e63be; outline-offset: -2px; }
+    #programs .prog-item__title {
+      grid-area: title; min-width: 0; margin: 0; font-size: calc(18px * var(--a11y-scale, 1)); font-weight: 800;
+      line-height: 1.4; letter-spacing: -0.02em; color: #111827; word-break: keep-all;
+    }
+    #programs .prog-item__sub {
+      display: inline-block; margin-left: 4px; vertical-align: 1px;
+      font-size: calc(13px * var(--a11y-scale, 1)); font-weight: 600; letter-spacing: -0.01em; color: #7b8398;
+    }
+    #programs .prog-item__new {
+      display: inline-block; vertical-align: 2px; margin-left: 2px; padding: 1px 7px 2px; border-radius: 6px;
+      background: #ffe535; color: #3d3200;
+      font-size: calc(11.5px * var(--a11y-scale, 1)); font-weight: 800; line-height: 1.4; letter-spacing: 0.02em;
+    }
+    #programs .prog-item__badges { grid-area: badges; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; min-width: 0; }
+    #programs .prog-badge {
+      display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
+      background: #f4f6fb; border: 1px solid #e8ecf4;
+      font-size: calc(12.5px * var(--a11y-scale, 1)); font-weight: 600; line-height: 1.35;
+      letter-spacing: -0.01em; color: #5d6a8c; white-space: nowrap;
+    }
+    #programs .prog-badge--who { background: #eef3ff; border-color: #dbe5fb; color: #4e63be; }
+    #programs .prog-item__line {
+      grid-area: line; display: block; margin-top: 10px; font-size: calc(15px * var(--a11y-scale, 1));
+      line-height: 1.62; letter-spacing: -0.01em; color: #4b5563; word-break: keep-all;
+    }
+    #programs .prog-item__toggle {
+      grid-area: toggle; align-self: center; justify-self: end;
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px;
+      border: 1px solid #dbe2f2; border-radius: 999px; background: #fff; color: #4e63be;
+      font-size: calc(13px * var(--a11y-scale, 1)); font-weight: 700; line-height: 1.2;
+      letter-spacing: -0.01em; white-space: nowrap;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+    #programs .prog-item__toggle::after {
+      content: ""; display: inline-block; width: 6px; height: 6px; margin-top: -3px;
+      border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor;
+      transform: rotate(45deg); transition: transform 0.18s ease;
+    }
+    #programs .prog-item__sum:hover .prog-item__toggle { background: #f4f8ff; border-color: #b8c6ee; }
+    #programs .prog-item__toggle-close { display: none; }
+    #programs .prog-item[open] .prog-item__toggle-open { display: none; }
+    #programs .prog-item[open] .prog-item__toggle-close { display: inline; }
+    #programs .prog-item[open] .prog-item__toggle::after { transform: rotate(-135deg); margin-top: 3px; }
+    #programs .prog-item__body { padding: 18px 22px 22px; border-top: 1px solid #eef1f7; }
+    #programs .prog-spec { margin: 0; display: grid; gap: 10px; }
+    #programs .prog-spec__row { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 4px 14px; align-items: start; }
+    #programs .prog-spec dt {
+      padding-top: 1px; font-size: calc(12.5px * var(--a11y-scale, 1)); font-weight: 800;
+      line-height: 1.75; letter-spacing: -0.01em; color: #4e63be;
+    }
+    #programs .prog-spec dd {
+      margin: 0; font-size: calc(14.5px * var(--a11y-scale, 1)); line-height: 1.72;
+      letter-spacing: -0.01em; color: #364152; word-break: keep-all;
+    }
+    #programs .prog-spec dd b { font-weight: 700; color: #1f2a44; }
+    #programs .prog-spec__base { color: #8a93a8; }
+    #programs .prog-spec__note {
+      margin: 12px 0 0; padding-top: 12px; border-top: 1px dashed #e3e8f3;
+      font-size: calc(13px * var(--a11y-scale, 1)); line-height: 1.65; color: #7b8398; word-break: keep-all;
+    }
+    #programs .prog-spec__note a,
+    #programs .prog-note a { color: #4e63be; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+    /* 진행 안내 — 기존 ‘진행 방식 · 맞춤 설계’ 탭을 한 카드로 정돈.
+       섹션 길이를 줄이려 <details> 접힘(기본 닫힘) — summary 한 줄만 보이고, 펼치면 교육 시간·준비물·STEP 1–8 */
+    #programs .prog-guide { margin-top: 40px; padding-top: 34px; border-top: 1px solid #e3e8f3; }
+    #programs .prog-guide__sum {
+      list-style: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas: "title lead toggle"; align-items: center; gap: 4px 14px;
+      padding: 16px 20px; cursor: pointer;
+      background: #fff; border: 1px solid #e8ecf4; border-radius: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    #programs .prog-guide__sum::-webkit-details-marker { display: none; }
+    #programs .prog-guide__sum:hover { border-color: #cbd7f2; }
+    #programs .prog-guide__sum:focus-visible { outline: 2px solid #4e63be; outline-offset: -2px; }
+    #programs .prog-guide[open] > .prog-guide__sum { border-color: #c7d5fa; box-shadow: 0 10px 26px rgba(78, 99, 190, 0.09); }
+    #programs .prog-guide__title { grid-area: title; margin: 0; font-size: calc(20px * var(--a11y-scale, 1)); font-weight: 800; letter-spacing: -0.02em; color: #111827; white-space: nowrap; }
+    #programs .prog-guide__lead { grid-area: lead; margin: 0; font-size: calc(14px * var(--a11y-scale, 1)); line-height: 1.55; color: #6b7280; word-break: keep-all; }
+    #programs .prog-guide__toggle {
+      grid-area: toggle; justify-self: end;
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px;
+      border: 1px solid #dbe2f2; border-radius: 999px; background: #fff; color: #4e63be;
+      font-size: calc(13px * var(--a11y-scale, 1)); font-weight: 700; line-height: 1.2;
+      letter-spacing: -0.01em; white-space: nowrap;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+    #programs .prog-guide__toggle::after {
+      content: ""; display: inline-block; width: 6px; height: 6px; margin-top: -3px;
+      border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor;
+      transform: rotate(45deg); transition: transform 0.18s ease;
+    }
+    #programs .prog-guide__sum:hover .prog-guide__toggle { background: #f4f8ff; border-color: #b8c6ee; }
+    #programs .prog-guide__toggle-close { display: none; }
+    #programs .prog-guide[open] .prog-guide__toggle-open { display: none; }
+    #programs .prog-guide[open] .prog-guide__toggle-close { display: inline; }
+    #programs .prog-guide[open] .prog-guide__toggle::after { transform: rotate(-135deg); margin-top: 3px; }
+    #programs .prog-guide__body { margin-top: 12px; }
+    #programs .prog-guide__desc { margin: 0 0 10px; font-size: calc(14px * var(--a11y-scale, 1)); line-height: 1.6; color: #6b7280; word-break: keep-all; }
+    #programs .prog-guide__card { background: #fff; border: 1px solid #e8ecf4; border-radius: 14px; }
+    #programs .prog-grow { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 4px 16px; align-items: start; padding: 16px 20px; }
+    #programs .prog-grow + .prog-grow { border-top: 1px solid #eef1f7; }
+    #programs .prog-guide__sub { margin: 0; font-size: calc(13.5px * var(--a11y-scale, 1)); font-weight: 800; letter-spacing: -0.01em; color: #4e63be; }
+    #programs .prog-grow > .prog-guide__sub { padding-top: 7px; }
+    #programs .prog-guide__sub span { display: inline-block; margin-left: 5px; font-size: calc(11.5px * var(--a11y-scale, 1)); font-weight: 800; letter-spacing: 0.06em; color: #799bf2; white-space: nowrap; }
+    #programs .prog-times { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
+    #programs .prog-times li {
+      display: inline-flex; align-items: baseline; gap: 8px; min-width: 0;
+      padding: 8px 14px; border-radius: 999px; background: #f7f9fd; border: 1px solid #eef2f9;
+    }
+    #programs .prog-times strong { font-size: calc(15px * var(--a11y-scale, 1)); font-weight: 800; letter-spacing: -0.01em; color: #243055; }
+    #programs .prog-times span { font-size: calc(12.5px * var(--a11y-scale, 1)); line-height: 1.45; color: #6b7280; word-break: keep-all; }
+    #programs .prog-ready { margin: 0; font-size: calc(14px * var(--a11y-scale, 1)); line-height: 1.7; color: #4b5563; word-break: keep-all; }
+    #programs .prog-steps { list-style: none; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; }
+    #programs .prog-steps li { min-width: 0; padding: 9px 10px 10px; background: #f7f9fd; border: 1px solid #eef2f9; border-radius: 10px; }
+    #programs .prog-steps span { display: block; font-size: calc(10.5px * var(--a11y-scale, 1)); font-weight: 800; letter-spacing: 0.07em; color: #799bf2; }
+    #programs .prog-steps b { display: block; margin-top: 2px; font-size: calc(13.5px * var(--a11y-scale, 1)); font-weight: 800; letter-spacing: -0.01em; color: #1f2a44; word-break: keep-all; }
+    #programs .prog-steps em { display: block; margin-top: 2px; font-style: normal; font-size: calc(11.5px * var(--a11y-scale, 1)); line-height: 1.42; color: #7b8398; word-break: keep-all; }
+    #programs .prog-more { margin-top: 14px; background: #fff; border: 1px solid #e8ecf4; border-radius: 14px; }
+    #programs .prog-more__sum {
+      list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 14px 18px; cursor: pointer; border-radius: 14px;
+      font-size: calc(14px * var(--a11y-scale, 1)); font-weight: 700; letter-spacing: -0.01em; color: #3d4a70;
+    }
+    #programs .prog-more__sum::-webkit-details-marker { display: none; }
+    #programs .prog-more__sum:focus-visible { outline: 2px solid #4e63be; outline-offset: -2px; }
+    #programs .prog-more__sum::after {
+      content: ""; flex: 0 0 auto; width: 6px; height: 6px; margin-right: 4px;
+      border-right: 1.6px solid #4e63be; border-bottom: 1.6px solid #4e63be;
+      transform: rotate(45deg); transition: transform 0.18s ease;
+    }
+    #programs .prog-more__close { display: none; }
+    #programs .prog-more[open] .prog-more__open { display: none; }
+    #programs .prog-more[open] .prog-more__close { display: inline; }
+    #programs .prog-more[open] .prog-more__sum::after { transform: rotate(-135deg); }
+    #programs .prog-more__body { padding: 6px 18px 18px; border-top: 1px solid #eef1f7; }
+    #programs .prog-timeline { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+    #programs .prog-timeline li {
+      display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; gap: 3px 12px; align-items: baseline;
+      padding-bottom: 8px; border-bottom: 1px solid #f0f3f9;
+    }
+    #programs .prog-timeline li:last-child { padding-bottom: 0; border-bottom: 0; }
+    #programs .prog-timeline .when { font-size: calc(13px * var(--a11y-scale, 1)); font-weight: 800; color: #799bf2; }
+    #programs .prog-timeline .what { font-size: calc(14px * var(--a11y-scale, 1)); font-weight: 600; color: #243055; word-break: keep-all; }
+    #programs .prog-timeline .desc { font-size: calc(13px * var(--a11y-scale, 1)); color: #8a93a8; }
+    #programs .prog-note { margin: 14px 0 0; font-size: calc(13.5px * var(--a11y-scale, 1)); line-height: 1.65; color: #5d6a8c; word-break: keep-all; }
+    #programs .programs-cta-row { margin-top: 34px; }
+
+    @media (max-width: 1080px) {
+      #programs .prog-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      #programs .prog-head { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+      #programs .prog-hero { max-width: 560px; }
+    }
+    @media (max-width: 760px) {
+      #programs .prog-grow { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 14px 16px; }
+      #programs .prog-grow > .prog-guide__sub { padding-top: 0; }
+    }
+    @media (max-width: 640px) {
+      #programs .prog-tabs { margin-top: 14px; }
+      #programs .prog-tab { margin-right: 14px; padding: 9px 1px 11px; font-size: calc(14.5px * var(--a11y-scale, 1)); }
+      #programs .prog-head { margin-top: 18px; gap: 18px; }
+      #programs .prog-head__title { margin-top: 12px; font-size: calc(21px * var(--a11y-scale, 1)); }
+      #programs .prog-lead { font-size: calc(14.5px * var(--a11y-scale, 1)); }
+      #programs .prog-list { margin-top: 18px; gap: 10px; }
+      #programs .prog-item__sum { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "badges" "line" "toggle"; padding: 16px 16px; }
+      #programs .prog-item__title { font-size: calc(16.5px * var(--a11y-scale, 1)); }
+      #programs .prog-item__line { font-size: calc(14px * var(--a11y-scale, 1)); }
+      #programs .prog-item__toggle { justify-self: start; margin-top: 12px; }
+      #programs .prog-item__body { padding: 14px 16px 18px; }
+      #programs .prog-spec__row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+      #programs .prog-spec dd { font-size: calc(13.8px * var(--a11y-scale, 1)); }
+      #programs .prog-guide { margin-top: 30px; padding-top: 26px; }
+      #programs .prog-guide__sum { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title toggle" "lead lead"; padding: 14px 16px; gap: 6px 10px; }
+      #programs .prog-guide__title { font-size: calc(18px * var(--a11y-scale, 1)); }
+      #programs .prog-guide__lead { font-size: calc(13px * var(--a11y-scale, 1)); line-height: 1.5; }
+      #programs .prog-times { gap: 6px; }
+      #programs .prog-times li { flex: 1 1 100%; border-radius: 10px; padding: 8px 12px; }
+      #programs .prog-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+      #programs .prog-steps li { padding: 8px 10px 9px; }
+      #programs .prog-timeline li { grid-template-columns: 84px minmax(0, 1fr); }
+      #programs .prog-timeline .desc { grid-column: 2; }
+      #programs .prog-more__sum { padding: 13px 14px; }
+      #programs .prog-more__body { padding: 4px 14px 16px; }
+      #programs .programs-cta-row { margin-top: 26px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #programs .prog-tab, #programs .prog-item, #programs .prog-item__toggle,
+      #programs .prog-item__toggle::after, #programs .prog-more__sum::after,
+      #programs .prog-guide__sum, #programs .prog-guide__toggle, #programs .prog-guide__toggle::after { transition: none; }
+    }
+    html[data-a11y-motion="on"] #programs .prog-tab,
+    html[data-a11y-motion="on"] #programs .prog-item,
+    html[data-a11y-motion="on"] #programs .prog-item__toggle,
+    html[data-a11y-motion="on"] #programs .prog-item__toggle::after,
+    html[data-a11y-motion="on"] #programs .prog-more__sum::after,
+    html[data-a11y-motion="on"] #programs .prog-guide__sum,
+    html[data-a11y-motion="on"] #programs .prog-guide__toggle,
+    html[data-a11y-motion="on"] #programs .prog-guide__toggle::after { transition: none; }
+    html[data-a11y-contrast="on"] #programs .prog-tab,
+    html[data-a11y-contrast="on"] #programs .prog-head__kicker,
+    html[data-a11y-contrast="on"] #programs .prog-item__title,
+    html[data-a11y-contrast="on"] #programs .prog-item__line,
+    html[data-a11y-contrast="on"] #programs .prog-badge,
+    html[data-a11y-contrast="on"] #programs .prog-item__toggle,
+    html[data-a11y-contrast="on"] #programs .prog-spec dt,
+    html[data-a11y-contrast="on"] #programs .prog-spec dd,
+    html[data-a11y-contrast="on"] #programs .prog-guide__title,
+    html[data-a11y-contrast="on"] #programs .prog-guide__lead,
+    html[data-a11y-contrast="on"] #programs .prog-guide__toggle,
+    html[data-a11y-contrast="on"] #programs .prog-guide__desc,
+    html[data-a11y-contrast="on"] #programs .prog-guide__sub,
+    html[data-a11y-contrast="on"] #programs .prog-ready,
+    html[data-a11y-contrast="on"] #programs .prog-steps b,
+    html[data-a11y-contrast="on"] #programs .prog-steps em,
+    html[data-a11y-contrast="on"] #programs .prog-times strong,
+    html[data-a11y-contrast="on"] #programs .prog-times span,
+    html[data-a11y-contrast="on"] #programs .prog-more__sum,
+    html[data-a11y-contrast="on"] #programs .prog-timeline .what,
+    html[data-a11y-contrast="on"] #programs .prog-note { color: #000 !important; }
+    html[data-a11y-contrast="on"] #programs .prog-tab-input:checked + .prog-tab { border-bottom-color: #000; }
+    html[data-a11y-contrast="on"] #programs .prog-item,
+    html[data-a11y-contrast="on"] #programs .prog-guide__sum,
+    html[data-a11y-contrast="on"] #programs .prog-guide__card,
+    html[data-a11y-contrast="on"] #programs .prog-steps li,
+    html[data-a11y-contrast="on"] #programs .prog-times li,
+    html[data-a11y-contrast="on"] #programs .prog-more { border-color: #000; }
+    html[data-a11y-contrast="on"] #programs .prog-item__toggle { border-color: #000; }
+    html[data-a11y-contrast="on"] #programs .prog-badge { background: #fff; border-color: #000; }
+
+    #programs .prog-guide__sub--block { margin: 24px 0 0; }
+    /* EN 배지 문구가 길어 모바일·태블릿에서 한 줄 고정(nowrap)을 풀어 줄바꿈 허용 */
+    @media (max-width: 900px) { #programs .prog-badge { white-space: normal; } }
+
+  </style>
 
   <!-- ===== Stats ===== -->
   <section class="stats" aria-label="Speaker track record">
@@ -2624,6 +3074,8 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
     #contact .req-faq .qa__q {
       font-size: calc(16px * var(--a11y-scale, 1)); font-weight: 600; line-height: 1.45;
     }
+    /* 2026-12-27: FAQ 답변 본문 글자 크기 — 질문(16px/600)과 어울리는 시원한 크기 (KO·EN 공통) */
+    #contact .req-faq .qa__a-in { font-size: calc(15.5px * var(--a11y-scale, 1)); line-height: 1.65; }
     @media (max-width: 959px) {
       #contact .req-faq .qa__q { padding: 16px 0; }
     }
