@@ -1046,9 +1046,10 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
   </style>
 
   <style id="aud-card-photo-style">
-    /* Audience cards — photo (top) + text (bottom) in one boxed card (scoped to #audience; style.css untouched) */
+    /* Audience cards — 2×2 cards (photo on top on mobile / photo left · text right at 900px+, scoped to #audience; style.css untouched) */
     #audience .sec-title { margin-bottom: 26px; }
-    #audience .aud-card { padding: 0; overflow: hidden; height: 100%; }
+    #audience .audience__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+    #audience .aud-card { padding: 0; overflow: hidden; height: 100%; min-width: 0; }
     #audience .aud-card__photo { margin: 0; aspect-ratio: 16 / 10; overflow: hidden; background: #eef2fa; }
     #audience .aud-card__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
     #audience .aud-card__photo--forum img { object-position: 50% 46%; }
@@ -1057,13 +1058,24 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
     #audience .aud-card__photo--caption img { object-position: 50% 50%; }
     #audience .aud-card__body { display: flex; flex-direction: column; flex: 1; padding: 20px 22px 22px; }
     #audience .aud-card__top { margin-bottom: 14px; }
+    #audience .aud-card__title, #audience .aud-card__q { word-break: keep-all; }
     #aud-story .story { margin-top: 0; }   /* where the gallery used to be — 40px between the cards and the accordion */
     @media (hover: hover) { #audience .aud-card:hover .aud-card__photo img { transform: scale(1.04); } }
     @media (max-width: 640px) {
       #audience .sec-title { margin-bottom: 18px; }
-      #audience .audience__grid { grid-template-columns: 1fr; gap: 14px; }
-      #audience .aud-card__body { padding: 16px 18px 18px; }
-      #audience .aud-card__top { margin-bottom: 12px; }
+      #audience .audience__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
+      #audience .aud-card__body { padding: 11px 11px 12px; }
+      #audience .aud-card__top { margin-bottom: 8px; }
+      #audience .aud-card__ico { width: 26px; height: 26px; border-radius: 8px; }
+      #audience .aud-card__ico svg { width: 15px; height: 15px; }
+      #audience .aud-card__title { font-size: calc(15px * var(--a11y-scale, 1)); line-height: 1.35; letter-spacing: -0.02em; }
+      #audience .aud-card__q { margin-top: 6px; font-size: calc(14px * var(--a11y-scale, 1)); line-height: 1.5; }
+    }
+    @media (min-width: 900px) {
+      #audience .aud-card { flex-direction: row; align-items: stretch; min-height: 212px; }
+      #audience .aud-card__photo { flex: 0 0 41%; width: 41%; aspect-ratio: auto; height: auto; min-height: 212px; }
+      #audience .aud-card__body { flex: 1; min-width: 0; justify-content: flex-start; padding: 20px 24px 22px; }
+      #audience .aud-card__top { margin-bottom: 10px; }
     }
     @media (prefers-reduced-motion: reduce) { #audience .aud-card__photo img { transition: none; } #audience .aud-card:hover .aud-card__photo img { transform: none; } }
     html[data-a11y-motion="on"] #audience .aud-card__photo img { transition: none; }
