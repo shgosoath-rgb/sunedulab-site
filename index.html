@@ -1325,7 +1325,7 @@
     </div>
   </section>
 
-  <!-- ===== ⑨ 언론보도 및 칼럼 (2026-12-27: 3탭 — 뉴스 6 · 매거진 5 + 지면 아카이브 8 · 칼럼 8 · 120×75 썸네일 · 제목 밑줄 + (매체명) · 탭별 기본 4건 + 더보기/접기 — 순수 HTML/CSS) ===== -->
+  <!-- ===== ⑨ 언론보도 및 칼럼 (2026-12-27: 3탭 — 뉴스 7 · 매거진 = 지면 수록·방송 아카이브 8컷 전용 · 칼럼 12 · 120×75 썸네일 · 제목 밑줄 + (매체명) · 기본 4건 + 더보기/접기 — 순수 HTML/CSS) ===== -->
   <section class="section" id="press" aria-labelledby="pressTitle">
     <div class="wrap">
       <p class="eyebrow">MEDIA</p>
@@ -1342,6 +1342,13 @@
 
         <div class="press-panel press-panel--news">
           <ul class="press-list">
+            <li>
+              <a class="press-row" href="https://d-tv.co.kr/story/view?idx=103" target="_blank" rel="noopener">
+                <span class="press-row__thumb"><img src="assets/img/press/dtv.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                <span class="press-row__title"><span class="press-row__text">If you love, Diversity : 노선영 작가</span> <span class="press-row__outlet">(덴티스테 D-TV)</span></span>
+                <span class="sr-only"> (새 창에서 열림)</span>
+              </a>
+            </li>
             <li>
               <a class="press-row" href="https://mbn.co.kr/news/entertainment/1764358" target="_blank" rel="noopener">
                 <span class="press-row__thumb"><img src="assets/img/press/mbn.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
@@ -1363,6 +1370,10 @@
                 <span class="sr-only"> (새 창에서 열림)</span>
               </a>
             </li>
+          </ul>
+          <details class="press-tab-more">
+            <summary><span class="press-tab-more__more">+ 더보기</span><span class="press-tab-more__less">접기</span></summary>
+            <ul class="press-list press-list--more">
             <li>
               <a class="press-row" href="https://www.nocutnews.co.kr/news/1148984" target="_blank" rel="noopener">
                 <span class="press-row__thumb"><img src="assets/img/press/nocut.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
@@ -1370,10 +1381,6 @@
                 <span class="sr-only"> (새 창에서 열림)</span>
               </a>
             </li>
-          </ul>
-          <details class="press-tab-more">
-            <summary><span class="press-tab-more__more">+ 더보기</span><span class="press-tab-more__less">접기</span></summary>
-            <ul class="press-list press-list--more">
             <li>
               <a class="press-row" href="https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202010080244" target="_blank" rel="noopener">
                 <span class="press-row__thumb"><img src="assets/img/press/wowtv.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
@@ -1392,18 +1399,65 @@
           </details>
         </div>
         <div class="press-panel press-panel--magazine">
+          <div class="press-archive">
+            <h3 class="press-archive__title">지면 수록 · 방송 아카이브</h3>
+            <div class="press-archive__grid">
+              <div class="press-print">
+                <span class="press-print__frame"><img src="assets/img/press/print-kbs.jpg" alt="KBS 「여유만만」 — 방송 출연" width="480" height="300" loading="lazy" decoding="async"></span>
+                <span class="press-print__title">KBS 「여유만만」</span>
+                <span class="press-print__label">방송 출연</span>
+              </div>
+              <div class="press-print">
+                <span class="press-print__frame"><img src="assets/img/press/print-sotong.jpg" alt="내면의 소리로 꿈과 희망을 쓰다 — 지면 수록 · 잡지 「소통」" width="480" height="300" loading="lazy" decoding="async"></span>
+                <span class="press-print__title">내면의 소리로 꿈과 희망을 쓰다</span>
+                <span class="press-print__label">지면 수록 · 잡지 「소통」</span>
+              </div>
+              <div class="press-print">
+                <span class="press-print__frame"><img src="assets/img/press/print-gogosing.jpg" alt="생생한 경험을 발판으로 거침없이 고고씽~ — 지면 수록" width="480" height="300" loading="lazy" decoding="async"></span>
+                <span class="press-print__title">생생한 경험을 발판으로 거침없이 고고씽~</span>
+                <span class="press-print__label">지면 수록</span>
+              </div>
+              <div class="press-print">
+                <span class="press-print__frame"><img src="assets/img/press/print-interview-edu.jpg" alt="체험과 공감의 장애인식개선교육 — 인터뷰" width="480" height="300" loading="lazy" decoding="async"></span>
+                <span class="press-print__title">체험과 공감의 장애인식개선교육</span>
+                <span class="press-print__label">인터뷰</span>
+              </div>
+              <div class="press-print">
+                <span class="press-print__frame"><img src="assets/img/press/print-chyes24.jpg" alt="채널예스 (ch.yes24.com) — 인터뷰" width="480" height="300" loading="lazy" decoding="async"></span>
+                <span class="press-print__title">채널예스 (ch.yes24.com)</span>
+                <span class="press-print__label">인터뷰</span>
+              </div>
+              <div class="press-print">
+                <span class="press-print__frame"><img src="assets/img/press/print-influence.jpg" alt="노력하며 세상에 선한 영향력을 전하는 사람이 되고 싶다 — 지면 수록" width="480" height="300" loading="lazy" decoding="async"></span>
+                <span class="press-print__title">노력하며 세상에 선한 영향력을 전하는 사람이 되고 싶다</span>
+                <span class="press-print__label">지면 수록</span>
+              </div>
+              <div class="press-print">
+                <span class="press-print__frame"><img src="assets/img/press/print-kead-deaf.jpg" alt="농인! 삶의 현장 인터뷰 — 인터뷰" width="480" height="300" loading="lazy" decoding="async"></span>
+                <span class="press-print__title">농인! 삶의 현장 인터뷰</span>
+                <span class="press-print__label">인터뷰</span>
+              </div>
+              <div class="press-print">
+                <span class="press-print__frame"><img src="assets/img/press/print-niceday.jpg" alt="오늘이 Nice day이군요 — 지면 수록" width="480" height="300" loading="lazy" decoding="async"></span>
+                <span class="press-print__title">오늘이 Nice day이군요</span>
+                <span class="press-print__label">지면 수록</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="press-panel press-panel--column">
           <ul class="press-list">
             <li>
-              <a class="press-row" href="https://www.kead-webzine.or.kr/2024/march/sub/think.php" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="assets/img/press/kead.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">‘장애인 근로자’라는 단어를 없애 버린 선진국들, 한국도 못할 이유 없다</span> <span class="press-row__outlet">(장애인과 일터)</span></span>
+              <a class="press-row" href="https://www.snunews.com/news/articleView.html?idxno=34625" target="_blank" rel="noopener">
+                <span class="press-row__thumb"><img src="assets/img/press/snunews.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                <span class="press-row__title"><span class="press-row__text">다르게 말하는 언어, 함께 배워야 할 대학</span> <span class="press-row__outlet">(대학신문)</span></span>
                 <span class="sr-only"> (새 창에서 열림)</span>
               </a>
             </li>
             <li>
-              <a class="press-row" href="https://d-tv.co.kr/story/view?idx=103" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="assets/img/press/dtv.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">If you love, Diversity : 노선영 작가</span> <span class="press-row__outlet">(덴티스테 D-TV)</span></span>
+              <a class="press-row" href="https://www.kead-webzine.or.kr/2024/march/sub/think.php" target="_blank" rel="noopener">
+                <span class="press-row__thumb"><img src="assets/img/press/kead.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                <span class="press-row__title"><span class="press-row__text">‘장애인 근로자’라는 단어를 없애 버린 선진국들, 한국도 못할 이유 없다</span> <span class="press-row__outlet">(장애인과 일터)</span></span>
                 <span class="sr-only"> (새 창에서 열림)</span>
               </a>
             </li>
@@ -1432,18 +1486,6 @@
                 <span class="sr-only"> (새 창에서 열림)</span>
               </a>
             </li>
-            </ul>
-          </details>
-        </div>
-        <div class="press-panel press-panel--column">
-          <ul class="press-list">
-            <li>
-              <a class="press-row" href="https://www.snunews.com/news/articleView.html?idxno=34625" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="assets/img/press/snunews.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">다르게 말하는 언어, 함께 배워야 할 대학</span> <span class="press-row__outlet">(대학신문)</span></span>
-                <span class="sr-only"> (새 창에서 열림)</span>
-              </a>
-            </li>
             <li>
               <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=96711" target="_blank" rel="noopener">
                 <span class="press-row__thumb"><img src="assets/img/press/able-96711.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
@@ -1465,10 +1507,6 @@
                 <span class="sr-only"> (새 창에서 열림)</span>
               </a>
             </li>
-          </ul>
-          <details class="press-tab-more">
-            <summary><span class="press-tab-more__more">+ 더보기</span><span class="press-tab-more__less">접기</span></summary>
-            <ul class="press-list press-list--more">
             <li>
               <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=95496" target="_blank" rel="noopener">
                 <span class="press-row__thumb"><img src="assets/img/press/able-95496.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
@@ -1501,51 +1539,13 @@
           </details>
         </div>
       </div>
-
-      <div class="press-archive">
-        <h3 class="press-archive__title">지면 수록 · 방송 아카이브</h3>
-        <div class="press-archive__grid">
-          <div class="press-print">
-            <span class="press-print__frame"><img src="assets/img/press/print-kbs.jpg" alt="KBS 「여유만만」 방송 출연" width="480" height="300" loading="lazy" decoding="async"></span>
-            <span class="press-print__label">방송 출연</span>
-          </div>
-          <div class="press-print">
-            <span class="press-print__frame"><img src="assets/img/press/print-sotong.jpg" alt="잡지 「疎通」 지면 — 내면의 소리로 꿈과 희망을 쓰다" width="480" height="300" loading="lazy" decoding="async"></span>
-            <span class="press-print__label">지면 수록</span>
-          </div>
-          <div class="press-print">
-            <span class="press-print__frame"><img src="assets/img/press/print-gogosing.jpg" alt="지면 — 생생한 경험을 발판으로 거침없이 고고씽~" width="480" height="300" loading="lazy" decoding="async"></span>
-            <span class="press-print__label">지면 수록</span>
-          </div>
-          <div class="press-print">
-            <span class="press-print__frame"><img src="assets/img/press/print-interview-edu.jpg" alt="인터뷰 — 체험과 공감의 장애인식개선교육" width="480" height="300" loading="lazy" decoding="async"></span>
-            <span class="press-print__label">인터뷰</span>
-          </div>
-          <div class="press-print">
-            <span class="press-print__frame"><img src="assets/img/press/print-chyes24.jpg" alt="채널예스(ch.yes24.com) 인터뷰" width="480" height="300" loading="lazy" decoding="async"></span>
-            <span class="press-print__label">인터뷰</span>
-          </div>
-          <div class="press-print">
-            <span class="press-print__frame"><img src="assets/img/press/print-influence.jpg" alt="지면 — 노력하며 세상에 선한 영향력을 전하는 사람이 되고 싶다" width="480" height="300" loading="lazy" decoding="async"></span>
-            <span class="press-print__label">지면 수록</span>
-          </div>
-          <div class="press-print">
-            <span class="press-print__frame"><img src="assets/img/press/print-kead-deaf.jpg" alt="지면 인터뷰 — 농인! 삶의 현장 인터뷰" width="480" height="300" loading="lazy" decoding="async"></span>
-            <span class="press-print__label">인터뷰</span>
-          </div>
-          <div class="press-print">
-            <span class="press-print__frame"><img src="assets/img/press/print-niceday.jpg" alt="지면 — 오늘이 Nice day이군요" width="480" height="300" loading="lazy" decoding="async"></span>
-            <span class="press-print__label">지면 수록</span>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
   <style id="press-list-style">
     /* 언론보도 및 칼럼 — 뉴스·매거진·칼럼 3탭(순수 HTML/CSS 라디오, JS 0).
        각 행: 120×75 썸네일 + 제목(밑줄) + (매체명) 가로형 · 기본 4건 + <details> 더보기/접기
-       매거진 탭 아래: 지면 수록 · 방송 아카이브(정밀 크롭 8컷, 링크 없음)
+       매거진 탭: 지면 수록 · 방송 아카이브 8컷 전용 갤러리(링크 없음, 제목 1줄 + 구분 라벨 1줄)
        style.css는 건드리지 않고 #press 안에만 적용 */
     /* 2026-12-27: 상단 여백 축소 — 섹션 위 과한 공백 제거, 제목·탭 간격 정돈 */
     #press { padding-top: 36px; }
@@ -1610,22 +1610,30 @@
     #press .press-tab-more[open] > summary .press-tab-more__less { display: inline; }
     #press .press-list--more { margin-top: 0; border-top: 0; }
     #press .press-list--more > li:first-child { border-top: 1px solid #e3e8f3; }
-    /* 지면 수록 · 방송 아카이브 — 링크 없는 카드 그리드 (PC 4열 · 모바일 2열) */
-    #press .press-archive { max-width: 1080px; margin: 34px auto 0; padding-top: 26px; border-top: 1px solid #e3e8f3; }
+    /* 지면 수록 · 방송 아카이브 — 매거진 탭 전용 갤러리 (PC 4열 · 모바일 2열, 링크 없음) */
+    #press .press-archive { max-width: 1080px; margin: 18px auto 0; }
     #press .press-archive__title {
-      margin: 0 0 16px; font-size: calc(15px * var(--a11y-scale, 1)); font-weight: 700;
-      letter-spacing: -0.01em; color: #4e63be;
+      margin: 0 0 14px; padding-top: 14px; border-top: 1px solid #e3e8f3;
+      font-size: calc(13px * var(--a11y-scale, 1)); font-weight: 600;
+      letter-spacing: 0.01em; color: #7b8398;
     }
-    #press .press-archive__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-    #press .press-print { min-width: 0; }
+    #press .press-archive__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 16px; }
+    #press .press-print { min-width: 0; display: flex; flex-direction: column; }
     #press .press-print__frame {
       display: block; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden;
       background: #f4f6fb; border: 1px solid #e3e8f3;
     }
     #press .press-print__frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    #press .press-print__title {
+      display: block; margin-top: 9px; min-height: 2.9em;
+      font-size: calc(14px * var(--a11y-scale, 1)); font-weight: 700; line-height: 1.45;
+      letter-spacing: -0.01em; color: #111827;
+      word-break: keep-all; overflow-wrap: anywhere;
+    }
     #press .press-print__label {
-      display: inline-block; margin-top: 8px; font-size: calc(12px * var(--a11y-scale, 1));
-      font-weight: 700; letter-spacing: 0.02em; color: #4e63be;
+      display: block; margin-top: auto; padding-top: 4px;
+      font-size: calc(12px * var(--a11y-scale, 1)); font-weight: 600; line-height: 1.4;
+      letter-spacing: 0.01em; color: #4e63be;
     }
     @media (max-width: 640px) {
       #press .press-tabs { margin-top: 8px; }
@@ -1633,9 +1641,11 @@
       #press .press-row { grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 12px 2px; }
       #press .press-row__thumb { width: 92px; height: 58px; }
       #press .press-row__title { font-size: calc(15px * var(--a11y-scale, 1)); line-height: 1.45; }
-      #press .press-archive { margin-top: 26px; padding-top: 20px; }
-      #press .press-archive__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      #press .press-print__label { font-size: calc(11.5px * var(--a11y-scale, 1)); }
+      #press .press-archive { margin-top: 16px; }
+      #press .press-archive__title { margin-bottom: 12px; padding-top: 12px; font-size: calc(12.5px * var(--a11y-scale, 1)); }
+      #press .press-archive__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+      #press .press-print__title { margin-top: 7px; font-size: calc(13px * var(--a11y-scale, 1)); line-height: 1.42; }
+      #press .press-print__label { padding-top: 3px; font-size: calc(11px * var(--a11y-scale, 1)); }
     }
     @media (prefers-reduced-motion: reduce) {
       #press .press-tab, #press .press-row, #press .press-row__text, #press .press-tab-more > summary { transition: none; }
@@ -1649,6 +1659,7 @@
     html[data-a11y-contrast="on"] #press .press-row__outlet,
     html[data-a11y-contrast="on"] #press .press-tab-more > summary,
     html[data-a11y-contrast="on"] #press .press-archive__title,
+    html[data-a11y-contrast="on"] #press .press-print__title,
     html[data-a11y-contrast="on"] #press .press-print__label { color: #000 !important; }
     html[data-a11y-contrast="on"] #press .press-tab-input:checked + .press-tab { border-bottom-color: #000; }
     html[data-a11y-contrast="on"] #press .press-row__text { text-decoration-color: #000; }
