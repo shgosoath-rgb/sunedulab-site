@@ -1547,8 +1547,10 @@
        각 행: 120×75 썸네일 + 제목(밑줄) + (매체명) 가로형 · 기본 4건 + <details> 더보기/접기
        매거진 탭: 지면 수록 · 방송 아카이브 8컷 전용 갤러리(링크 없음, 제목 1줄 + 구분 라벨 1줄)
        style.css는 건드리지 않고 #press 안에만 적용 */
-    /* 2026-12-27: 상단 여백 축소 — 섹션 위 과한 공백 제거, 제목·탭 간격 정돈 */
-    #press { padding-top: 36px; }
+    /* 2026-12-27: 상단 여백 축소 — 섹션 위 과한 공백 제거, 제목·탭 간격 정돈
+       배경 교차 리듬: #press(#f7f9fd) → #blog(#fff) → #contact(#f7f9fd 유지) */
+    #press { padding-top: 36px; background: #f7f9fd; }
+    #blog.blog-latest { background: #ffffff; }
     #press .sec-title { margin-bottom: 0; }
     #press .press-tabs { margin-top: 8px; }
     #press .press-tab-input {
