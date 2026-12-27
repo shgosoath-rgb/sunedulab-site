@@ -3194,7 +3194,7 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
     }
   </style>
 
-  <!-- ===== Newsletter (Brevo) — slim one-line subscribe bar (2026-12-27; 2026-12-28 link to Brevo hosted form, new tab) ===== -->
+  <!-- ===== Newsletter (Brevo) — slim one-line subscribe bar (2026-12-27; 2026-12-28 inline email form, same-page done message, no new tab) ===== -->
   <section class="section newsletter newsletter--slim" id="newsletter" aria-labelledby="newsletterTitle">
     <div class="wrap">
       <div class="newsletter__bar">
@@ -3203,7 +3203,18 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
           <h2 class="newsletter__title" id="newsletterTitle">Stories Seen <em class="nl-hl">More Deeply</em> in Silence</h2>
           <span class="newsletter__bar-desc">Monthly · essays, lecture notes, book news</span>
         </div>
-        <a class="btn subscribe__submit newsletter__bar-cta" href="https://aa2a2aee.sibforms.com/serve/MUIFAIcDVNJ53n23LX6kjtfOqv_Z1fruDlB0bqL_eOpUlwboISuDO5DHndNYaAxOj0_3AFbI3H9PztVerGlI1qVre2g_JnQoeyqhsQiUh8rNdUrYDYSZGvZpdoTjX1TMf0HqmdUa63Br3S-6W65PJXRLhuYghqTir8k9RvAZ1G13q9HHznMgKCoq1bsj5DP16aho_aQW2QJjgrMg2g==" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"></rect><path d="M3.4 6.6 12 13l8.6-6.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Subscribe</span></a>
+        <form class="subscribe newsletter__bar-form" id="newsletterForm" action="https://script.google.com/macros/s/AKfycbz5XINv_ArdBkwW3HIL8p7CwMXDge0WFn4KAc36NgpMRleygmATarAcEnnYDZqjdtQn9g/exec" method="post" accept-charset="utf-8">
+          <div class="subscribe__row">
+            <div class="subscribe__field">
+              <label class="sr-only" for="subEmail">Email address</label>
+              <input id="subEmail" name="email" type="email" required autocomplete="email" placeholder="Enter your email address">
+            </div>
+            <button class="btn subscribe__submit" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"></rect><path d="M3.4 6.6 12 13l8.6-6.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Subscribe</span></button>
+          </div>
+          <p class="subscribe__msg" id="subError" role="alert" hidden>Something went wrong. Please try again — or subscribe through the Brevo form link below.</p>
+          <p class="subscribe__fallback" id="subFallback" hidden><a href="https://aa2a2aee.sibforms.com/serve/MUIFAIcDVNJ53n23LX6kjtfOqv_Z1fruDlB0bqL_eOpUlwboISuDO5DHndNYaAxOj0_3AFbI3H9PztVerGlI1qVre2g_JnQoeyqhsQiUh8rNdUrYDYSZGvZpdoTjX1TMf0HqmdUa63Br3S-6W65PJXRLhuYghqTir8k9RvAZ1G13q9HHznMgKCoq1bsj5DP16aho_aQW2QJjgrMg2g==" target="_blank" rel="noopener">Subscribe via the Brevo form (opens in a new tab)</a></p>
+          <p class="subscribe__done" id="subDone" role="status" aria-live="polite" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><path d="M7.6 12.4l3 3 5.8-6.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>You're subscribed! See you on the 1st of each month.</span></p>
+        </form>
       </div>
     </div>
   </section>
@@ -3232,7 +3243,7 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
     /* EN slim mockup (2026-12-27) — 로컬 시안 전용. 공용 style.css · 국문 index.html 무변경.
        1) #press  : 최신 뉴스 4건만 노출(PC 2열) + 전체 68건 아카이브 <details>(뉴스·매거진·칼럼 3탭)
        2) #blog   : Korean Blog 1줄 바 + 최신글 4카드 <details>
-       3) #newsletter : 얇은 1줄 구독 바 (Brevo 호스팅 구독 폼 새 탭 링크) */
+       3) #newsletter : 얇은 1줄 구독 바 (Brevo /exec 인라인 구독 폼 · 같은 페이지 완료 안내) */
 
     /* --- 1) #press featured + archive --- */
     #press .press-list--featured {
@@ -3316,7 +3327,17 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
     body.en-global-page .newsletter--slim .newsletter__bar-form { flex: 1 1 320px; max-width: 460px; }
     body.en-global-page .newsletter--slim .subscribe__field input[type="email"] { min-height: 40px; padding: 8px 16px; font-size: calc(13.5px * var(--a11y-scale, 1)); }
     body.en-global-page .newsletter--slim .subscribe__submit { min-height: 40px; padding: 8px 18px; font-size: calc(13px * var(--a11y-scale, 1)); box-shadow: 0 6px 14px rgba(121, 155, 242, 0.26); }
-    body.en-global-page .newsletter--slim .newsletter__bar-cta:hover { color: #fff; }
+    body.en-global-page .newsletter--slim .subscribe__msg { margin-top: 6px; font-size: calc(12.5px * var(--a11y-scale, 1)); line-height: 1.45; color: #c2410c; }
+    body.en-global-page .newsletter--slim .subscribe__fallback { margin-top: 2px; font-size: calc(12px * var(--a11y-scale, 1)); line-height: 1.45; color: #5f6678; }
+    body.en-global-page .newsletter--slim .subscribe__fallback a { color: var(--blue-deep); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+    body.en-global-page .newsletter--slim .subscribe__done { display: flex; align-items: center; gap: 8px; min-height: 40px; margin: 0; font-size: calc(14px * var(--a11y-scale, 1)); font-weight: 800; color: #1b2543; }
+    body.en-global-page .newsletter--slim .subscribe__done svg { width: 20px; height: 20px; flex: 0 0 auto; color: #1f9d61; }
+    body.en-global-page .newsletter--slim [hidden] { display: none !important; }
+    body.en-global-page .newsletter--slim .subscribe__submit:disabled { opacity: 0.65; cursor: default; box-shadow: none; }
+    html[data-a11y-contrast="on"] body.en-global-page .newsletter--slim .subscribe__msg,
+    html[data-a11y-contrast="on"] body.en-global-page .newsletter--slim .subscribe__done { color: #000 !important; }
+    html[data-a11y-contrast="on"] body.en-global-page .newsletter--slim .subscribe__done svg { color: #000; }
+    html[data-a11y-contrast="on"] body.en-global-page .newsletter--slim .subscribe__fallback a { color: #0033cc !important; }
     @media (max-width: 640px) {
       body.en-global-page .newsletter--slim { padding: 0 0 18px; }
       body.en-global-page .newsletter--slim .newsletter__bar { padding: 12px 14px; gap: 10px; border-radius: 12px; }
@@ -3464,5 +3485,68 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
 </div>
 
 <script src="../assets/js/main.js?v=20261222y2"></script>
+<script>
+/* 2026-12-28 #newsletter: 같은 페이지 인라인 구독 — 새 탭 없이 Brevo 연동 Apps Script(/exec)로
+   fetch(mode: no-cors) POST하고, 같은 자리에 완료 문구를 표시한다. (실패 시 오류 안내 + Brevo 폼 링크) */
+(function () {
+  var form = document.getElementById('newsletterForm');
+  if (!form) return;
+  var row = form.querySelector('.subscribe__row');
+  var input = form.querySelector('#subEmail');
+  var btn = form.querySelector('.subscribe__submit');
+  var label = btn ? btn.querySelector('span') : null;
+  var err = document.getElementById('subError');
+  var fallback = document.getElementById('subFallback');
+  var done = document.getElementById('subDone');
+  var endpoint = form.getAttribute('action');
+  var busy = false;
+
+  function isEN() {
+    return (document.documentElement.getAttribute('lang') || '').toLowerCase().indexOf('en') === 0;
+  }
+
+  function stopBusy(prev) {
+    busy = false;
+    if (btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); }
+    if (label) label.textContent = prev;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    var email = (input.value || '').trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (err) err.hidden = false;
+      if (fallback) fallback.hidden = false;
+      input.focus();
+      return;
+    }
+    busy = true;
+    var prev = label ? label.textContent : '';
+    if (label) label.textContent = isEN() ? 'Subscribing…' : '구독 중…';
+    btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
+    if (err) err.hidden = true;
+    if (fallback) fallback.hidden = true;
+
+    var body = new URLSearchParams();
+    body.append('email', email);
+
+    fetch(endpoint, { method: 'POST', mode: 'no-cors', body: body })
+      .then(function () {
+        stopBusy(prev);
+        if (row) row.hidden = true;
+        if (done) done.hidden = false;
+        form.classList.add('is-subscribed');
+      })
+      .catch(function () {
+        stopBusy(prev);
+        if (err) err.hidden = false;
+        if (fallback) fallback.hidden = false;
+      });
+  });
+})();
+</script>
 </body>
 </html>
