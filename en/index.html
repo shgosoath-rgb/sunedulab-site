@@ -58,11 +58,19 @@
 /* /en/ only — .panel__btns styles anchors; make the Speaker Kit button match them */
 .panel__btns button.a1 { flex: 1; min-height: 54px; padding: 0 16px; border: 0; font-family: inherit; font-size: calc(15px * var(--a11y-scale, 1)); }
 .panel__btns button.a1.a1--soft { border: 1px solid #cddaf8; }
-/* /en/ only — very narrow phones (≤382px): keep the header and the press captions inside the viewport */
-@media (max-width: 382px) {
+/* /en/ only — narrow phones: keep the header and the press captions inside the viewport */
+@media (max-width: 450px) {
   html[lang="en"] .header-actions .head-link { display: none; } /* Book a Talk stays in the mobile menu and the floating Book button */
   html[lang="en"] .press-caps li { display: block; }
   html[lang="en"] .press-caps strong { display: inline; margin-right: 6px; }
+}
+@media (max-width: 480px) {
+  html[lang="en"][data-a11y-size="lg"] .header-actions .head-link,
+  html[lang="en"][data-a11y-size="xl"] .header-actions .head-link { display: none; }
+  html[lang="en"][data-a11y-size="lg"] .press-caps li,
+  html[lang="en"][data-a11y-size="xl"] .press-caps li { display: block; }
+  html[lang="en"][data-a11y-size="lg"] .press-caps strong,
+  html[lang="en"][data-a11y-size="xl"] .press-caps strong { display: inline; margin-right: 6px; }
 }
 </style>
 <script type="application/ld+json">
