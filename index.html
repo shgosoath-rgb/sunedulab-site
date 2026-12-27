@@ -401,10 +401,12 @@
     </a>
     <nav class="gnb" aria-label="주 메뉴" data-en-aria="Main navigation">
       <ul>
-        <li><a href="#about">소개</a></li>
-        <li><a href="#programs">프로그램</a></li>
-        <li><a href="#reviews">후기</a></li>
-        <li><a href="news.html">소식</a></li>
+        <li><a href="#about" data-en="About">소개</a></li>
+        <li><a href="#talk" data-en="Talks">강연</a></li>
+        <li><a href="#programs" data-en="Programs">프로그램</a></li>
+        <li><a href="#reviews" data-en="Reviews">후기</a></li>
+        <li><a href="#books" data-en="Books">도서</a></li>
+        <li><a href="#press" data-en="Press">언론보도</a></li>
       </ul>
     </nav>
     <div class="header-actions">
@@ -455,6 +457,31 @@
   </div>
 </header>
 
+  <style id="nav-size-polish">
+    /* 2026-12-27: 상단 가운데 메뉴 6개 — 로고 대비 작고 가벼워 보이던 글자를 16px / 600 으로 키우고
+       항목 간격을 26px 로 정돈 (데스크톱 901px~ 전용 · 모바일 햄버거 메뉴는 기존 규칙 유지).
+       style.css 는 건드리지 않고 이 스타일 블록만으로 덮어쓴다. */
+    @media (min-width: 901px) {
+      .site-header .gnb > ul { gap: 26px; }
+      .site-header .gnb > ul > li > a {
+        font-size: calc(16px * var(--a11y-scale, 1));
+        font-weight: 600;
+        color: #2b3240;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+      }
+      .site-header .gnb > ul > li > a:hover,
+      .site-header .gnb > ul > li.is-active > a,
+      .site-header .gnb > ul > li > a.is-active { color: var(--blue); }
+    }
+    @media (min-width: 901px) and (max-width: 1180px) {
+      .site-header .gnb > ul { gap: 18px; }
+    }
+    @media (min-width: 901px) and (max-width: 1024px) {
+      .site-header .gnb > ul { gap: 13px; }
+    }
+  </style>
+
 <!-- ===== 모바일 메뉴 ===== -->
 <div class="menu-overlay"></div>
 <aside class="mobile-menu" id="mobileMenu" aria-label="모바일 메뉴" data-en-aria="Mobile navigation">
@@ -467,15 +494,15 @@
   </div>
   <nav>
     <ul>
-      <li><a href="#about">소개</a>
+      <li><a href="#about" data-en="About">소개</a>
         <ul>
           <li><a href="director.html">노선영 대표</a></li>
-          <li><a href="#books">저서출간</a></li>
           <li><a href="research.html">연구소 소개</a></li>
           <li><a href="story.html">스토리</a></li>
         </ul>
       </li>
-      <li><a href="#programs">프로그램</a>
+      <li><a href="#talk" data-en="Talks">강연</a></li>
+      <li><a href="#programs" data-en="Programs">프로그램</a>
         <ul>
           <li><a href="#programs" data-open-tab="service" data-tabs-of="programs">진행 방식 · 맞춤 설계</a></li>
           <li><a href="#programs" data-open-tab="inclusion" data-tabs-of="programs">프로그램 내용</a></li>
@@ -483,21 +510,12 @@
           <li><a href="gallery.html">강의 활동 사진</a></li>
         </ul>
       </li>
-      <li><a href="#reviews">후기</a>
+      <li><a href="#reviews" data-en="Reviews">후기</a></li>
+      <li><a href="#books" data-en="Books">도서</a></li>
+      <li><a href="#press" data-en="Press">언론보도</a>
         <ul>
-          <li><a href="press.html">언론보도 및 후기</a></li>
-        </ul>
-      </li>
-      <li><a href="news.html">소식</a>
-        <ul>
-          <li><a href="news.html">소식 전체</a></li>
           <li><a href="ask.html">작가에게 물어보기</a></li>
           <li><a href="faq.html">자주 묻는 질문</a></li>
-        </ul>
-      </li>
-      <li><a href="#request">교육의뢰</a>
-        <ul>
-          <li><a href="request.html">교육의뢰 신청서</a></li>
         </ul>
       </li>
       <li class="mobile-menu__util"><button type="button" class="js-open-search">검색</button></li>
@@ -1344,6 +1362,13 @@
         <div class="press-panel press-panel--news">
           <ul class="press-list">
             <li>
+              <a class="press-row" href="https://www.nocutnews.co.kr/news/1148984" target="_blank" rel="noopener">
+                <span class="press-row__thumb"><img src="assets/img/press/nocut.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                <span class="press-row__title"><span class="press-row__text">세바시, 국내 최초로 청각장애인을 위한 ‘말 없는’ 강연회 선보여</span> <span class="press-row__outlet">(노컷뉴스)</span></span>
+                <span class="sr-only"> (새 창에서 열림)</span>
+              </a>
+            </li>
+            <li>
               <a class="press-row" href="https://d-tv.co.kr/story/view?idx=103" target="_blank" rel="noopener">
                 <span class="press-row__thumb"><img src="assets/img/press/dtv.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
                 <span class="press-row__title"><span class="press-row__text">If you love, Diversity : 노선영 작가</span> <span class="press-row__outlet">(덴티스테 D-TV)</span></span>
@@ -1358,16 +1383,9 @@
               </a>
             </li>
             <li>
-              <a class="press-row" href="https://www.mk.co.kr/news/special-edition/5310879" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="assets/img/press/mk.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">농아인의 특별한 지식포럼</span> <span class="press-row__outlet">(매일경제)</span></span>
-                <span class="sr-only"> (새 창에서 열림)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.joongang.co.kr/article/23505494" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="assets/img/press/joongang.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">청각장애인 체험전 ‘고요 속의 대화’</span> <span class="press-row__outlet">(중앙일보)</span></span>
+              <a class="press-row" href="https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202010080244" target="_blank" rel="noopener">
+                <span class="press-row__thumb"><img src="assets/img/press/wowtv.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                <span class="press-row__title"><span class="press-row__text">따뜻한동행, 청각장애 체험 전시 개최... ‘같은 사람, 다른 감각’</span> <span class="press-row__outlet">(한국경제TV)</span></span>
                 <span class="sr-only"> (새 창에서 열림)</span>
               </a>
             </li>
@@ -1376,16 +1394,16 @@
             <summary><span class="press-tab-more__more">+ 더보기</span><span class="press-tab-more__less">접기</span></summary>
             <ul class="press-list press-list--more">
             <li>
-              <a class="press-row" href="https://www.nocutnews.co.kr/news/1148984" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="assets/img/press/nocut.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">세바시, 국내 최초로 청각장애인을 위한 ‘말 없는’ 강연회 선보여</span> <span class="press-row__outlet">(노컷뉴스)</span></span>
+              <a class="press-row" href="https://www.joongang.co.kr/article/23505494" target="_blank" rel="noopener">
+                <span class="press-row__thumb"><img src="assets/img/press/joongang.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                <span class="press-row__title"><span class="press-row__text">청각장애인 체험전 ‘고요 속의 대화’</span> <span class="press-row__outlet">(중앙일보)</span></span>
                 <span class="sr-only"> (새 창에서 열림)</span>
               </a>
             </li>
             <li>
-              <a class="press-row" href="https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202010080244" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="assets/img/press/wowtv.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">따뜻한동행, 청각장애 체험 전시 개최... ‘같은 사람, 다른 감각’</span> <span class="press-row__outlet">(한국경제TV)</span></span>
+              <a class="press-row" href="https://www.mk.co.kr/news/special-edition/5310879" target="_blank" rel="noopener">
+                <span class="press-row__thumb"><img src="assets/img/press/mk.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                <span class="press-row__title"><span class="press-row__text">농아인의 특별한 지식포럼</span> <span class="press-row__outlet">(매일경제)</span></span>
                 <span class="sr-only"> (새 창에서 열림)</span>
               </a>
             </li>
@@ -1396,55 +1414,121 @@
                 <span class="sr-only"> (새 창에서 열림)</span>
               </a>
             </li>
+            <li>
+              <a class="press-row" href="http://m.cailbo.com/77787" target="_blank" rel="noopener">
+                <span class="press-row__thumb"><img src="assets/img/press/cheonan.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                <span class="press-row__title"><span class="press-row__text">청각장애인 작가 노선영씨, 천안시장애인가족지원센터 부모님들 대상으로 교육</span> <span class="press-row__outlet">(천안일보)</span></span>
+                <span class="sr-only"> (새 창에서 열림)</span>
+              </a>
+            </li>
+            <li>
+              <a class="press-row" href="https://sports.khan.co.kr/article/201707141512013" target="_blank" rel="noopener">
+                <span class="press-row__thumb"><img src="assets/img/press/khan.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                <span class="press-row__title"><span class="press-row__text">노선영씨의 청각장애 극복기</span> <span class="press-row__outlet">(스포츠경향)</span></span>
+                <span class="sr-only"> (새 창에서 열림)</span>
+              </a>
+            </li>
+            <li>
+              <a class="press-row" href="https://www.kmib.co.kr/article/20211213500759" target="_blank" rel="noopener">
+                <span class="press-row__thumb"><img src="assets/img/press/kmib-2021.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                <span class="press-row__title"><span class="press-row__text">장애인개발원 장애공감주간 행사 성료</span> <span class="press-row__outlet">(국민일보)</span></span>
+                <span class="sr-only"> (새 창에서 열림)</span>
+              </a>
+            </li>
+            <li>
+              <a class="press-row" href="https://www.kmib.co.kr/article/20191230500051" target="_blank" rel="noopener">
+                <span class="press-row__thumb"><img src="assets/img/press/kmib-2019.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                <span class="press-row__title"><span class="press-row__text">[달라도 괜찮아] “전 듣지 못하는 왕따였습니다”</span> <span class="press-row__outlet">(국민일보)</span></span>
+                <span class="sr-only"> (새 창에서 열림)</span>
+              </a>
+            </li>
+            <li>
+              <a class="press-row" href="https://classian.co.kr/View.aspx?No=1649874" target="_blank" rel="noopener">
+                <span class="press-row__thumb"><img src="assets/img/press/classian.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                <span class="press-row__title"><span class="press-row__text">한국장애예술인협회, ‘E美지’ 12호 발간… “장애인예술, 더 이상 감동스러울 수는 없다”</span> <span class="press-row__outlet">(클래시안)</span></span>
+                <span class="sr-only"> (새 창에서 열림)</span>
+              </a>
+            </li>
+            <li>
+              <a class="press-row" href="https://www.eknews.net/column_extra12/449022" target="_blank" rel="noopener">
+                <span class="press-row__thumb"><img src="assets/img/press/eknews.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                <span class="press-row__title"><span class="press-row__text">보이는 소리 들리는 마음</span> <span class="press-row__outlet">(유로저널)</span></span>
+                <span class="sr-only"> (새 창에서 열림)</span>
+              </a>
+            </li>
+            <li>
+              <a class="press-row" href="https://www.newsro.kr/articles/63503" target="_blank" rel="noopener">
+                <span class="press-row__thumb"><img src="assets/img/press/newsro.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                <span class="press-row__title"><span class="press-row__text">장애인 희망 토크 예술제로 하나되는 우리</span> <span class="press-row__outlet">(뉴스로)</span></span>
+                <span class="sr-only"> (새 창에서 열림)</span>
+              </a>
+            </li>
+            <li>
+              <a class="press-row" href="https://www.donga.com/news/article/all/20140424/63018131/5" target="_blank" rel="noopener">
+                <span class="press-row__thumb"><img src="assets/img/press/donga.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                <span class="press-row__title"><span class="press-row__text">‘여유만만’ 노선영, “청각장애, 사는 게 의미없어 뛰어내리려다…”</span> <span class="press-row__outlet">(동아일보)</span></span>
+                <span class="sr-only"> (새 창에서 열림)</span>
+              </a>
+            </li>
             </ul>
           </details>
         </div>
         <div class="press-panel press-panel--magazine">
-          <div class="press-archive">
-            <h3 class="press-archive__title">지면 수록 · 방송 아카이브</h3>
-            <div class="press-archive__grid">
-              <div class="press-print">
-                <span class="press-print__frame"><img src="assets/img/press/print-kbs.jpg" alt="KBS 「여유만만」 — 방송 출연" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-print__title">KBS 「여유만만」</span>
-                <span class="press-print__label">방송 출연</span>
+          <ul class="press-list">
+            <li>
+              <div class="press-row press-row--plain">
+                <span class="press-row__thumb"><img src="assets/img/press/print-influence.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                <span class="press-row__title"><span class="press-row__text">노력하며 세상에 선한 영향력을 전하는 사람이 되고 싶다</span> <span class="press-row__outlet">(지면 수록)</span></span>
               </div>
-              <div class="press-print">
-                <span class="press-print__frame"><img src="assets/img/press/print-sotong.jpg" alt="내면의 소리로 꿈과 희망을 쓰다 — 지면 수록 · 잡지 「소통」" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-print__title">내면의 소리로 꿈과 희망을 쓰다</span>
-                <span class="press-print__label">지면 수록 · 잡지 「소통」</span>
+            </li>
+            <li>
+              <div class="press-row press-row--plain">
+                <span class="press-row__thumb"><img src="assets/img/press/print-kbs.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                <span class="press-row__title"><span class="press-row__text">KBS 「여유만만」</span> <span class="press-row__outlet">(방송 출연)</span></span>
               </div>
-              <div class="press-print">
-                <span class="press-print__frame"><img src="assets/img/press/print-gogosing.jpg" alt="생생한 경험을 발판으로 거침없이 고고씽~ — 지면 수록" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-print__title">생생한 경험을 발판으로 거침없이 고고씽~</span>
-                <span class="press-print__label">지면 수록</span>
+            </li>
+            <li>
+              <div class="press-row press-row--plain">
+                <span class="press-row__thumb"><img src="assets/img/press/print-sotong.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                <span class="press-row__title"><span class="press-row__text">내면의 소리로 꿈과 희망을 쓰다</span> <span class="press-row__outlet">(지면 수록 · 잡지 「소통」)</span></span>
               </div>
-              <div class="press-print">
-                <span class="press-print__frame"><img src="assets/img/press/print-interview-edu.jpg" alt="체험과 공감의 장애인식개선교육 — 인터뷰" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-print__title">체험과 공감의 장애인식개선교육</span>
-                <span class="press-print__label">인터뷰</span>
+            </li>
+            <li>
+              <div class="press-row press-row--plain">
+                <span class="press-row__thumb"><img src="assets/img/press/print-gogosing.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                <span class="press-row__title"><span class="press-row__text">생생한 경험을 발판으로 거침없이 고고씽~</span> <span class="press-row__outlet">(지면 수록)</span></span>
               </div>
-              <div class="press-print">
-                <span class="press-print__frame"><img src="assets/img/press/print-chyes24.jpg" alt="채널예스 (ch.yes24.com) — 인터뷰" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-print__title">채널예스 (ch.yes24.com)</span>
-                <span class="press-print__label">인터뷰</span>
+            </li>
+          </ul>
+          <details class="press-tab-more">
+            <summary><span class="press-tab-more__more">+ 더보기</span><span class="press-tab-more__less">접기</span></summary>
+            <ul class="press-list press-list--more">
+            <li>
+              <div class="press-row press-row--plain">
+                <span class="press-row__thumb"><img src="assets/img/press/print-interview-edu.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                <span class="press-row__title"><span class="press-row__text">체험과 공감의 장애인식개선교육</span> <span class="press-row__outlet">(인터뷰)</span></span>
               </div>
-              <div class="press-print">
-                <span class="press-print__frame"><img src="assets/img/press/print-influence.jpg" alt="노력하며 세상에 선한 영향력을 전하는 사람이 되고 싶다 — 지면 수록" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-print__title">노력하며 세상에 선한 영향력을 전하는 사람이 되고 싶다</span>
-                <span class="press-print__label">지면 수록</span>
+            </li>
+            <li>
+              <div class="press-row press-row--plain">
+                <span class="press-row__thumb"><img src="assets/img/press/print-chyes24.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                <span class="press-row__title"><span class="press-row__text">채널예스 (ch.yes24.com)</span> <span class="press-row__outlet">(인터뷰)</span></span>
               </div>
-              <div class="press-print">
-                <span class="press-print__frame"><img src="assets/img/press/print-kead-deaf.jpg" alt="농인! 삶의 현장 인터뷰 — 인터뷰" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-print__title">농인! 삶의 현장 인터뷰</span>
-                <span class="press-print__label">인터뷰</span>
+            </li>
+            <li>
+              <div class="press-row press-row--plain">
+                <span class="press-row__thumb"><img src="assets/img/press/print-kead-deaf.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                <span class="press-row__title"><span class="press-row__text">농인! 삶의 현장 인터뷰</span> <span class="press-row__outlet">(인터뷰)</span></span>
               </div>
-              <div class="press-print">
-                <span class="press-print__frame"><img src="assets/img/press/print-niceday.jpg" alt="오늘이 Nice day이군요 — 지면 수록" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-print__title">오늘이 Nice day이군요</span>
-                <span class="press-print__label">지면 수록</span>
+            </li>
+            <li>
+              <div class="press-row press-row--plain">
+                <span class="press-row__thumb"><img src="assets/img/press/print-niceday.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                <span class="press-row__title"><span class="press-row__text">오늘이 Nice day이군요</span> <span class="press-row__outlet">(지면 수록)</span></span>
               </div>
-            </div>
-          </div>
+            </li>
+            </ul>
+          </details>
         </div>
         <div class="press-panel press-panel--column">
           <ul class="press-list">
@@ -1613,6 +1697,14 @@
     #press .press-tab-more[open] > summary .press-tab-more__less { display: inline; }
     #press .press-list--more { margin-top: 0; border-top: 0; }
     #press .press-list--more > li:first-child { border-top: 1px solid #e3e8f3; }
+    /* 2026-12-27: 매거진 탭 — 뉴스·칼럼과 같은 가로 리스트. 링크 없는 지면 수록 항목은 div 로 깔끔한 일반 글씨(밑줄·호버 강조 없음) */
+    #press .press-row--plain { cursor: default; }
+    #press .press-row--plain .press-row__text { text-decoration: none; }
+    #press .press-row--plain:hover { background: transparent; }
+    #press .press-row--plain:hover .press-row__text,
+    #press .press-row--plain:focus-visible .press-row__text {
+      color: #111827; text-decoration: none;
+    }
     /* 지면 수록 · 방송 아카이브 — 매거진 탭 전용 갤러리 (PC 4열 · 모바일 2열, 링크 없음) */
     #press .press-archive { max-width: 1080px; margin: 18px auto 0; }
     #press .press-archive__title {
@@ -1741,7 +1833,6 @@
         <div class="req-faq" id="faq" aria-labelledby="faqTitle">
             <p class="eyebrow">FAQ</p>
             <h3 class="req-faq__title" id="faqTitle" data-en="Frequently Asked Questions">자주 묻는 질문</h3>
-            <p class="req-faq__sub" data-en="The nine questions we are asked most before an inquiry. Tap one to open it.">의뢰 전에 가장 많이 물어보시는 아홉 가지입니다. 궁금한 항목을 눌러 펼쳐 보세요.</p>
       <div class="qa-list" data-qa>
         <div class="qa">
           <button class="qa__q" type="button" aria-expanded="false" aria-controls="faq-a1">
@@ -1870,6 +1961,8 @@
 
       <!-- 신청서 · 오른쪽 컬럼 (PC 2열: 왼쪽 FAQ · 오른쪽 신청서) -->
       <div class="request-form-col" id="request">
+        <div class="req-form-card">
+        <p class="eyebrow" data-en="REQUEST">REQUEST</p>
         <h3 class="req-form__title" data-en="Speaking &amp; Education Inquiry Form">교육 의뢰 신청서</h3>
         <div class="tally-wrap req-lang-ko">
             <iframe data-tally-src="https://tally.so/embed/LDbNNv?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1"
@@ -1944,6 +2037,7 @@
             <p class="en-form-status" data-en-form-status role="status" aria-live="polite"></p>
           </form>
         </div>
+        </div>
       </div>
       </div>
     </div>
@@ -1956,14 +2050,63 @@
     #contact .req-faq,
     #contact .tally-wrap,
     #contact .en-inquiry-form { background: #fff; }
-    /* 2026-12-27: PC(960px~) 2열 — 왼쪽 FAQ · 오른쪽 신청서(Tally / EN form). 960px 미만은 1열 유지 */
+    /* 2026-12-27: PC(960px~) 2열 — 왼쪽 FAQ · 오른쪽 신청서(Tally / EN form). 960px 미만은 1열 유지
+       2026-12-27: 좌우 카드 높이·여백 균형 — 오른쪽 신청서 카드 높이에 맞춰 왼쪽 FAQ 카드를 늘리고
+       (align-items: stretch + flex) 9개 질문을 위~아래 시원하게 펼친다 */
     @media (min-width: 960px) {
       #contact .request-grid {
         display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-        gap: 28px; align-items: start; max-width: 1160px; margin: 0 auto;
+        gap: 28px; align-items: stretch; max-width: 1160px; margin: 0 auto;
       }
-      #contact .request-grid > .req-faq { max-width: none; margin: 0; }
-      #contact .request-grid > .request-form-col { max-width: none; margin: 0; padding-top: 0; }
+      #contact .request-grid > .req-faq {
+        max-width: none; margin: 0; display: flex; flex-direction: column;
+      }
+      #contact .request-grid > .req-faq .qa-list {
+        flex: 1; display: flex; flex-direction: column; justify-content: space-between;
+      }
+      #contact .request-grid > .req-faq .qa__q { padding: 22px 0; }
+      #contact .request-grid > .request-form-col { max-width: none; margin: 0; padding-top: 0; align-self: start; }
+    }
+    @media (max-width: 959px) {
+      #contact .req-faq .qa__q { padding: 16px 0; }
+    }
+    /* 2026-12-27: 뉴스레터 위 공백 축소 — #contact 하단 ↔ #newsletter 상단 */
+    #contact { padding-bottom: 32px; }
+    #newsletter { padding-top: 32px; }
+    @media (max-width: 900px) {
+      #contact { padding-bottom: 24px; }
+      #newsletter { padding-top: 24px; }
+    }
+    /* 2026-12-27: 좌우 카드 통일감 — '교육 의뢰 신청서' 제목을 흰 카드 안쪽 맨 위로 옮기고
+       왼쪽 '자주 묻는 질문' 카드와 같은 패딩·eyebrow(REQUEST)·글자 크기·색·제목 y선으로 맞춘다 */
+    #contact .req-form-card {
+      padding: 22px 22px 8px; background: #fff; border: 1px solid #e6ecf9; border-radius: 18px;
+      box-shadow: 0 10px 30px -24px rgba(30, 50, 110, 0.45);
+    }
+    #contact .req-form-card .eyebrow { font-size: calc(12px * var(--a11y-scale, 1)); letter-spacing: 0.16em; }
+    #contact .req-form-card .req-form__title {
+      margin: 6px 0 0; font-size: calc(20px * var(--a11y-scale, 1)); font-weight: 800;
+      color: #243055; letter-spacing: -0.02em;
+    }
+    #contact .req-form-card .tally-wrap {
+      margin-top: 14px; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent;
+    }
+    #contact .req-form-card .req-lang-en .en-kit-banner { margin-top: 14px; }
+    html[data-lang="en"] #contact .req-form-card .en-inquiry-form {
+      border: 0; border-radius: 0; padding: 0; box-shadow: none; background: transparent;
+    }
+    @media (max-width: 1180px) {
+      #contact .req-form-card { padding: 20px 18px 6px; }
+    }
+    /* #faq 로 남아 있던 56px 패딩을 카드 패딩(22px)으로 되돌려 좌우 카드 안쪽 제목 y선을 맞춘다 */
+    @media (min-width: 960px) {
+      #contact .request-grid > .req-faq#faq { padding-top: 22px; }
+    }
+    @media (min-width: 960px) and (max-width: 1180px) {
+      #contact .request-grid > .req-faq#faq { padding-top: 20px; }
+    }
+    @media (max-width: 959px) {
+      #contact .request-grid > .req-faq#faq { padding-top: 20px; }
     }
   </style>
 
@@ -2091,7 +2234,7 @@ window.SITE_SEARCH_INDEX = [
   { u: "index.html#programs", t: "진행 방식 · 맞춤 설계", d: "교육서비스", k: "장애인식개선교육 진행 방식 맞춤 설계 교육 시간 40분 60분 120분 진행 절차 준비물 전시 포럼 기획 이력" },
   { u: "index.html#programs", t: "프로그램 내용", d: "교육서비스", k: "프로그램 커리큘럼 수업 구성 기대 효과 장애인식개선 감각다양성 수어 국제수어 북콘서트 창작 글쓰기 농인 영어교육 진로 리더십 특강" },
   { u: "gallery.html", t: "강의 활동 사진", d: "교육서비스", k: "사진 갤러리 강연 현장" },
-  { u: "news.html", t: "소식", d: "소식", k: "최신 글 카카오톡 채널 업데이트 게시판" },
+  { u: "index.html#press", t: "언론보도", d: "언론보도", k: "소식 최신 글 언론보도 칼럼 뉴스 인터뷰 방송 보도" },
   { u: "ask.html", t: "작가에게 물어보기", d: "소식", k: "문의 질문 인터뷰 원고 협업 제안" },
   { u: "faq.html", t: "자주 묻는 질문", d: "소식", k: "FAQ 교육비 예약 지역 출장 온라인 해외 강연 준비사항 일정 변경 환불 설득 자료 견적" },
   { u: "press.html", t: "언론보도 및 후기", d: "소식", k: "후기 인터뷰 언론 보도 KBS 에스24 아시아경제 여성신문 감동 만족도" },
