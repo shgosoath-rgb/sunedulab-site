@@ -3194,7 +3194,7 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
     }
   </style>
 
-  <!-- ===== Newsletter (Brevo) — slim one-line subscribe bar (2026-12-27; same Apps Script /exec form) ===== -->
+  <!-- ===== Newsletter (Brevo) — slim one-line subscribe bar (2026-12-27; 2026-12-28 link to Brevo hosted form, new tab) ===== -->
   <section class="section newsletter newsletter--slim" id="newsletter" aria-labelledby="newsletterTitle">
     <div class="wrap">
       <div class="newsletter__bar">
@@ -3203,15 +3203,7 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
           <h2 class="newsletter__title" id="newsletterTitle">Stories Seen <em class="nl-hl">More Deeply</em> in Silence</h2>
           <span class="newsletter__bar-desc">Monthly · essays, lecture notes, book news</span>
         </div>
-        <form class="subscribe newsletter__bar-form" action="https://script.google.com/macros/s/AKfycbz5XINv_ArdBkwW3HIL8p7CwMXDge0WFn4KAc36NgpMRleygmATarAcEnnYDZqjdtQn9g/exec" method="post" target="_blank" accept-charset="utf-8">
-          <div class="subscribe__row">
-            <div class="subscribe__field">
-              <label class="sr-only" for="subEmail">Email address</label>
-              <input id="subEmail" name="email" type="email" required autocomplete="email" placeholder="Enter your email address">
-            </div>
-            <button class="btn subscribe__submit" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"></rect><path d="M3.4 6.6 12 13l8.6-6.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Subscribe</span></button>
-          </div>
-        </form>
+        <a class="btn subscribe__submit newsletter__bar-cta" href="https://aa2a2aee.sibforms.com/serve/MUIFAIcDVNJ53n23LX6kjtfOqv_Z1fruDlB0bqL_eOpUlwboISuDO5DHndNYaAxOj0_3AFbI3H9PztVerGlI1qVre2g_JnQoeyqhsQiUh8rNdUrYDYSZGvZpdoTjX1TMf0HqmdUa63Br3S-6W65PJXRLhuYghqTir8k9RvAZ1G13q9HHznMgKCoq1bsj5DP16aho_aQW2QJjgrMg2g==" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"></rect><path d="M3.4 6.6 12 13l8.6-6.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Subscribe</span></a>
       </div>
     </div>
   </section>
@@ -3240,7 +3232,7 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
     /* EN slim mockup (2026-12-27) — 로컬 시안 전용. 공용 style.css · 국문 index.html 무변경.
        1) #press  : 최신 뉴스 4건만 노출(PC 2열) + 전체 68건 아카이브 <details>(뉴스·매거진·칼럼 3탭)
        2) #blog   : Korean Blog 1줄 바 + 최신글 4카드 <details>
-       3) #newsletter : 얇은 1줄 구독 바 (Brevo /exec 폼 그대로) */
+       3) #newsletter : 얇은 1줄 구독 바 (Brevo 호스팅 구독 폼 새 탭 링크) */
 
     /* --- 1) #press featured + archive --- */
     #press .press-list--featured {
@@ -3324,6 +3316,7 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
     body.en-global-page .newsletter--slim .newsletter__bar-form { flex: 1 1 320px; max-width: 460px; }
     body.en-global-page .newsletter--slim .subscribe__field input[type="email"] { min-height: 40px; padding: 8px 16px; font-size: calc(13.5px * var(--a11y-scale, 1)); }
     body.en-global-page .newsletter--slim .subscribe__submit { min-height: 40px; padding: 8px 18px; font-size: calc(13px * var(--a11y-scale, 1)); box-shadow: 0 6px 14px rgba(121, 155, 242, 0.26); }
+    body.en-global-page .newsletter--slim .newsletter__bar-cta:hover { color: #fff; }
     @media (max-width: 640px) {
       body.en-global-page .newsletter--slim { padding: 0 0 18px; }
       body.en-global-page .newsletter--slim .newsletter__bar { padding: 12px 14px; gap: 10px; border-radius: 12px; }
