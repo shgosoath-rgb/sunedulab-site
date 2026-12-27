@@ -3055,7 +3055,8 @@ html[data-lang="en"] .float-btn--inquiry { font-size: calc(14px * var(--a11y-sca
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 4px 8px;
 }
 .flex-format-card__time {
   font-size: calc(25px * var(--a11y-scale, 1));
@@ -3092,10 +3093,17 @@ html[data-lang="en"] .float-btn--inquiry { font-size: calc(14px * var(--a11y-sca
   word-break: keep-all;
 }
 @media (max-width: 860px) {
-  .flex-formats { padding: 24px 18px 22px; margin-top: 24px; }
-  .flex-formats__grid { grid-template-columns: 1fr; gap: 12px; }
-  .flex-format-card { padding: 20px 18px; }
-  .flex-format-card__time { font-size: calc(22px * var(--a11y-scale, 1)); }
+  .flex-formats { padding: 20px 14px 18px; margin-top: 22px; border-radius: 18px; }
+  .flex-formats__note { margin-bottom: 14px; font-size: calc(12.5px * var(--a11y-scale, 1)); }
+  .flex-formats__head { margin-bottom: 16px; }
+  .flex-formats__title { font-size: clamp(calc(19px * var(--a11y-scale, 1)), 5.1vw, calc(24px * var(--a11y-scale, 1))); }
+  .flex-formats__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .flex-format-card { padding: 16px 14px 15px; border-radius: 14px; }
+  .flex-format-card:nth-child(3) { grid-column: 1 / -1; }
+  .flex-format-card__time { font-size: calc(18px * var(--a11y-scale, 1)); }
+  .flex-format-card__badge { padding: 3px 8px 4px; font-size: calc(11px * var(--a11y-scale, 1)); }
+  .flex-format-card__name { margin-top: 6px; font-size: calc(14.5px * var(--a11y-scale, 1)); }
+  .flex-format-card__desc { margin-top: 8px; font-size: calc(12.5px * var(--a11y-scale, 1)); line-height: 1.5; }
 }
 
 /* 2) 실적 카드 명도 대비 개선 (WCAG AA 이상) */
@@ -3112,27 +3120,7 @@ html[data-lang="en"] .float-btn--inquiry { font-size: calc(14px * var(--a11y-sca
 .footer-info { word-break: keep-all; }
 .footer-info a, .nowrap { white-space: nowrap; }
 
-/* 4) 모바일 하단 중앙 슬림 플로팅 독 (우측 콘텐츠·푸터 가림 방지) */
-@media (max-width: 640px) {
-  .float-stack {
-    left: 50%; right: auto; bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-    transform: translateX(-50%);
-    flex-direction: row; align-items: center; gap: 6px;
-    padding: 5px 8px; border-radius: 999px;
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: saturate(160%) blur(10px);
-    border: 1px solid rgba(121, 155, 242, 0.3);
-    box-shadow: 0 8px 24px rgba(24, 42, 92, 0.16);
-  }
-  .float-btn { width: 36px; height: 36px; box-shadow: none; font-size: calc(12px * var(--a11y-scale, 1)); }
-  .float-btn:hover { transform: none; box-shadow: none; }
-  .float-btn--inquiry { width: auto; padding: 0 14px; border-radius: 999px; font-size: calc(13.5px * var(--a11y-scale, 1)); white-space: nowrap; }
-  .float-btn--email svg { width: 20px; height: 20px; }
-  .float-btn--top { width: 36px; height: 36px; font-size: calc(14px * var(--a11y-scale, 1)); }
-  .site-footer { padding-bottom: 92px; }
-}
-
-/* 5) 접근성 움직임 정지 & 고대비 모드 대응 */
+/* 4) 접근성 움직임 정지 & 고대비 모드 대응 */
 html[data-a11y-motion="on"] :is(.rv, .rv--fade) { opacity: 1 !important; translate: none !important; animation: none !important; }
 html[data-a11y-motion="on"] .rv.sec-title:not(.sec-title--center) { background-size: 100% 4px !important; animation: none !important; }
 html[data-a11y-motion="on"] :is(.rv .about-lead .hl, .about-lead .hl) { background-size: 100% 100% !important; animation: none !important; }
@@ -3141,7 +3129,4 @@ html[data-a11y-contrast="on"] .flex-formats,
 html[data-a11y-contrast="on"] .flex-format-card { background: #fff !important; border: 2px solid #000 !important; box-shadow: none !important; }
 html[data-a11y-contrast="on"] .flex-format-card__badge { background: #ffeb3b !important; color: #000 !important; border: 1px solid #000; box-shadow: none; }
 html[data-a11y-contrast="on"] :is(.flex-formats__eyebrow, .flex-formats__title strong, .flex-format-card__time) { color: #0033cc !important; }
-@media (max-width: 640px) {
-  html[data-a11y-contrast="on"] .float-stack { background: #fff !important; border: 2px solid #000 !important; box-shadow: none !important; }
-}
 
