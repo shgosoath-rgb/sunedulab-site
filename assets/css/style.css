@@ -872,6 +872,7 @@ textarea.form-control { min-height: 130px; resize: vertical; }
   .mobile-menu__head img { height: 24px; width: auto; max-width: 150px; }
   :root { --header-h: 58px; }
   .section { padding: 64px 0; }
+  .talk-block { padding-bottom: 64px; }
   .hero__inner { padding: 0 24px; }
   .media-row { grid-template-columns: 1fr; }
   .book-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
