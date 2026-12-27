@@ -554,7 +554,7 @@
   </section>
 
   <!-- ===== ② 소개 ===== -->
-  <section class="section" id="about" aria-labelledby="aboutTitle">
+  <section class="section" id="about" aria-labelledby="aboutTitle" style="padding-bottom:32px">
     <div class="wrap">
       <p class="eyebrow">ABOUT</p>
       <h2 class="sec-title" id="aboutTitle">노선영 대표</h2>
@@ -583,7 +583,7 @@
   </section>
 
   <!-- ===== ⑧ 대표강의 ===== -->
-  <section class="section talk-block" id="talk" aria-labelledby="talkTitle">
+  <section class="section talk-block" id="talk" aria-labelledby="talkTitle" style="padding-top:32px">
     <div class="wrap">
       <p class="eyebrow">TALK</p>
       <h2 class="sec-title" id="talkTitle">대표 강의</h2>
@@ -606,10 +606,64 @@
     </div>
   </section>
 
-  <!-- ===== ②-2 현장 사진 · 주요 경력 ===== -->
-  <section class="section" aria-label="현장 사진과 주요 경력">
+<!-- ===== ③ 누구를 위한 교육인가 (대상별 카드) ===== -->
+  <section class="audience" id="audience" aria-labelledby="audienceTitle" style="padding-top:40px;padding-bottom:32px">
     <div class="wrap">
-      <div class="about-gallery">
+      <p class="eyebrow">AUDIENCE</p>
+      <h2 class="sec-title" id="audienceTitle">대상별 맞춤 교육</h2>
+      <p class="sec-sub">대상마다 다른 고민, 그 고민에서 교육이 시작됩니다.</p>
+      <div class="audience__grid">
+        <article class="aud-card">
+          <div class="aud-card__top">
+            <span class="aud-card__no">01</span>
+            <span class="aud-card__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5.5a1.5 1.5 0 0 1 1.5-1.5h8A1.5 1.5 0 0 1 15 5.5V21"/><path d="M15 10h3.5A1.5 1.5 0 0 1 20 11.5V21"/><path d="M2.5 21h19"/><path d="M7 8h2M11 8h2M7 12h2M11 12h2M7 16h2M11 16h2"/></svg>
+            </span>
+          </div>
+          <h3 class="aud-card__title">공공기관 · 기업 조직</h3>
+          <p class="aud-card__q">“바꾸고 싶은 조직문화, 어디서부터 시작해야 할까요?”</p>
+        </article>
+
+        <article class="aud-card">
+          <div class="aud-card__top">
+            <span class="aud-card__no">02</span>
+            <span class="aud-card__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5-9 4.5-9-4.5Z"/><path d="M6.5 9.8V15c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3V9.8"/><path d="M21 7.5V13"/></svg>
+            </span>
+          </div>
+          <h3 class="aud-card__title">초 · 중 · 고 학생</h3>
+          <p class="aud-card__q">“장애 친구한테 어떻게 다가가야 할지 모르겠어요.”</p>
+        </article>
+
+        <article class="aud-card">
+          <div class="aud-card__top">
+            <span class="aud-card__no">03</span>
+            <span class="aud-card__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7.5" r="3.2"/><path d="M3.5 20c0-3.3 2.5-5.8 5.5-5.8s5.5 2.5 5.5 5.8"/><path d="M16.5 7.5h5M19 5v5"/></svg>
+            </span>
+          </div>
+          <h3 class="aud-card__title">장애인 당사자</h3>
+          <p class="aud-card__q">“내 이야기를 이해하는 코치, 어디서 찾을 수 있을까요?”</p>
+        </article>
+
+        <article class="aud-card">
+          <div class="aud-card__top">
+            <span class="aud-card__no">04</span>
+            <span class="aud-card__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-9.1A4 4 0 0 1 12 7.7a4 4 0 0 1 7 3.2C19 15.7 12 20 12 20Z"/></svg>
+            </span>
+          </div>
+          <h3 class="aud-card__title">장애 자녀 부모</h3>
+          <p class="aud-card__q">“내 아이, 세상과 함께 걸을 수 있을까요?”</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ②-2 현장 사진 · 주요 경력 ===== -->
+  <section class="section" aria-label="현장 사진과 주요 경력" style="padding-top:32px;padding-bottom:32px">
+    <div class="wrap">
+      <div class="about-gallery" style="margin-top:0">
         <figure class="about-gallery__item about-gallery__item--hand">
           <img src="assets/img/stage-sebasi-hand.webp" alt="세바시 무대에서 손으로 수어를 표현하며 이야기하는 노선영 대표" width="373" height="280" loading="lazy" decoding="async">
         </figure>
@@ -746,60 +800,6 @@
             </div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-<!-- ===== ③ 누구를 위한 교육인가 (대상별 카드) ===== -->
-  <section class="audience" id="audience" aria-labelledby="audienceTitle">
-    <div class="wrap">
-      <p class="eyebrow">AUDIENCE</p>
-      <h2 class="sec-title" id="audienceTitle">대상별 맞춤 교육</h2>
-      <p class="sec-sub">대상마다 다른 고민, 그 고민에서 교육이 시작됩니다.</p>
-      <div class="audience__grid">
-        <article class="aud-card">
-          <div class="aud-card__top">
-            <span class="aud-card__no">01</span>
-            <span class="aud-card__ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5.5a1.5 1.5 0 0 1 1.5-1.5h8A1.5 1.5 0 0 1 15 5.5V21"/><path d="M15 10h3.5A1.5 1.5 0 0 1 20 11.5V21"/><path d="M2.5 21h19"/><path d="M7 8h2M11 8h2M7 12h2M11 12h2M7 16h2M11 16h2"/></svg>
-            </span>
-          </div>
-          <h3 class="aud-card__title">공공기관 · 기업 조직</h3>
-          <p class="aud-card__q">“바꾸고 싶은 조직문화, 어디서부터 시작해야 할까요?”</p>
-        </article>
-
-        <article class="aud-card">
-          <div class="aud-card__top">
-            <span class="aud-card__no">02</span>
-            <span class="aud-card__ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5-9 4.5-9-4.5Z"/><path d="M6.5 9.8V15c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3V9.8"/><path d="M21 7.5V13"/></svg>
-            </span>
-          </div>
-          <h3 class="aud-card__title">초 · 중 · 고 학생</h3>
-          <p class="aud-card__q">“장애 친구한테 어떻게 다가가야 할지 모르겠어요.”</p>
-        </article>
-
-        <article class="aud-card">
-          <div class="aud-card__top">
-            <span class="aud-card__no">03</span>
-            <span class="aud-card__ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7.5" r="3.2"/><path d="M3.5 20c0-3.3 2.5-5.8 5.5-5.8s5.5 2.5 5.5 5.8"/><path d="M16.5 7.5h5M19 5v5"/></svg>
-            </span>
-          </div>
-          <h3 class="aud-card__title">장애인 당사자</h3>
-          <p class="aud-card__q">“내 이야기를 이해하는 코치, 어디서 찾을 수 있을까요?”</p>
-        </article>
-
-        <article class="aud-card">
-          <div class="aud-card__top">
-            <span class="aud-card__no">04</span>
-            <span class="aud-card__ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-9.1A4 4 0 0 1 12 7.7a4 4 0 0 1 7 3.2C19 15.7 12 20 12 20Z"/></svg>
-            </span>
-          </div>
-          <h3 class="aud-card__title">장애 자녀 부모</h3>
-          <p class="aud-card__q">“내 아이, 세상과 함께 걸을 수 있을까요?”</p>
-        </article>
       </div>
     </div>
   </section>
