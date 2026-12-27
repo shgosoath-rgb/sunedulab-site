@@ -3019,6 +3019,30 @@
     html[data-a11y-contrast="on"] .newsletter--slim .newsletter__bar-eyebrow { color: #000 !important; }
   </style>
 
+  <!-- 2026-12-27 v13: 모바일(<=900px) 전용 — (1) #newsletter·CS CENTER 좌우 폭을 #contact 카드와 동일하게
+       (2) 섹션 상·하 공백 균일 24+24=48px. 데스크톱(>=901px)은 손대지 않는다. -->
+  <style id="v13-mobile-2026-12-27">
+    @media (max-width: 900px) {
+      /* (1) style.css 모바일 규칙(.newsletter .wrap / .cs-section .wrap padding-right 64·52px)이
+             오른쪽만 밀어 만들던 빈 여백을 되돌려 #contact 카드와 같은 좌우 24px로 맞춘다 */
+      body .newsletter .wrap,
+      body .cs-section .wrap { padding-right: 24px; }
+      /* (2) 모바일 섹션 상·하 여백 통일 — 기존 64+64=128px → 24+24=48px */
+      main > section#about,
+      main > section#talk,
+      main > section#audience,
+      main > section#programs,
+      main > section.stats,
+      main > section#reviews,
+      main > section#press,
+      main > section#blog,
+      main > section.clients,
+      main > section#contact {
+        padding-top: 24px !important;
+        padding-bottom: 24px !important;
+      }
+    }
+  </style>
 </main>
 
 <!-- ===== 푸터 ===== -->
