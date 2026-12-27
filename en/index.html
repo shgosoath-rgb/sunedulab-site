@@ -727,13 +727,13 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
 </header>
 
   <style id="nav-size-polish">
-    /* 2026-12-27: 상단 가운데 메뉴 6개 — 로고 대비 작고 가벼워 보이던 글자를 16px / 600 으로 키우고
+    /* 2026-12-27: 상단 가운데 메뉴 6개 — 로고 대비 작고 가벼워 보이던 글자를 17.5px / 600 으로 키우고
        항목 간격을 26px 로 정돈 (데스크톱 901px~ 전용 · 모바일 햄버거 메뉴는 기존 규칙 유지).
        style.css 는 건드리지 않고 이 스타일 블록만으로 덮어쓴다. */
     @media (min-width: 901px) {
       .site-header .gnb > ul { gap: 26px; }
       .site-header .gnb > ul > li > a {
-        font-size: calc(16px * var(--a11y-scale, 1));
+        font-size: calc(17.5px * var(--a11y-scale, 1));
         font-weight: 600;
         color: #2b3240;
         letter-spacing: -0.01em;
@@ -2361,8 +2361,12 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
       #contact .request-grid > .req-faq .qa-list {
         flex: 1; display: flex; flex-direction: column; justify-content: space-between;
       }
-      #contact .request-grid > .req-faq .qa__q { padding: 22px 0; }
+      #contact .request-grid > .req-faq .qa__q { padding: 18px 0; }
       #contact .request-grid > .request-form-col { max-width: none; margin: 0; padding-top: 0; align-self: start; }
+    }
+    /* 2026-12-27: 자주 묻는 질문 글자를 옆 신청서(Tally) 질문 라벨과 같은 크기·굵기로 — 16px / 600 / 1.45 (KO·EN 동일) */
+    #contact .req-faq .qa__q {
+      font-size: calc(16px * var(--a11y-scale, 1)); font-weight: 600; line-height: 1.45;
     }
     @media (max-width: 959px) {
       #contact .req-faq .qa__q { padding: 16px 0; }
