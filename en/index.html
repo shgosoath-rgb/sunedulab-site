@@ -584,7 +584,7 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
           "name": "How do communication and Q&A work during a lecture with a Deaf instructor?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sunyoung Roh lectures through multimodal communication that connects the senses — clear, measured speech with sign language and gesture, alongside intuitive slides built on image and text — so everyone can follow the same content, however they listen. In Q&A, when someone in the audience asks by microphone, she reads the question right away through a live speech-to-text captioning app, then writes on the board or replies clearly in spoken words. Written notes or real-time captioning (stenography) can be added when the room needs it."
+            "text": "Sunyoung Roh lectures through multimodal communication that connects the senses — clear, measured speech with sign language and gesture, alongside intuitive slides built on image and text — so everyone can follow the same content, however they listen. AI tools carry the words in real time: real-time AI speech-to-text captioning, AI-powered live translation and summarization with the matching slides shown at the same time, and a live digital Q&A board that participants open on their phones with a QR code; when the room needs it we also coordinate sign language interpretation. In Q&A, when someone in the audience asks by microphone, she reads the question right away through the live AI captioning app, then writes on the board or replies clearly in spoken words. Written notes or real-time captioning (stenography) can be added alongside when the room needs it."
           }
         },
         {
@@ -616,7 +616,7 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
           "name": "How are fees set?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Fees depend on group size, length, and location; once we receive your request, we send a free quotation. There is no travel fee in the Seoul metropolitan area; elsewhere transport and accommodation are billed at cost. Tell us the format, length, and travel needs, and we will reply with a tailored proposal and quotation."
+            "text": "Fees depend on group size, length, and location; once we receive your request, we send a free quotation. There is no travel fee in the Seoul metropolitan area; for regional events outside it, only transportation costs are billed at cost. Tell us the format, length, and travel needs, and we will reply with a tailored proposal and quotation."
           }
         },
         {
@@ -632,7 +632,7 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
           "name": "What should we prepare, and where do you travel?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A room, a microphone (wireless preferred), a whiteboard or blackboard, and a screen for slides are all we need. Content, props, and activity materials come with us. We travel anywhere in Korea (including Jeju and the islands) and internationally for conferences and universities. There is no travel fee in the Seoul metropolitan area; domestic and international travel and accommodation are arranged transparently. For stage or online sessions we also ask for a wireless or lapel microphone that keeps hands free for sign language, and good stage lighting. If interpretation or live captioning is planned, we share our script outline and English slides ahead of time."
+            "text": "A room, a microphone (wireless preferred), a whiteboard or blackboard, and a screen for slides are all we need. Content, props, and activity materials come with us. We travel anywhere in Korea (including Jeju and the islands) and internationally for conferences and universities. There is no travel fee in the Seoul metropolitan area; for regional events outside it, only transportation costs are billed at cost, and international travel is arranged transparently. For stage or online sessions we also ask for a wireless or lapel microphone that keeps hands free for sign language, and good stage lighting. If interpretation or live captioning is planned, we share our script outline and English slides ahead of time."
           }
         },
         {
@@ -836,30 +836,182 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
       <p class="eyebrow">ABOUT</p>
       <h2 class="sec-title" id="aboutTitle">Sunyoung Roh, Director</h2>
       <div class="about-grid">
-        <figure class="about-photo">
-          <img src="../assets/img/c35eab15be8b1.png?v=20261225a" alt="Sunyoung Roh lecturing on stage">
-        </figure>
+        <div class="about-left">
+          <figure class="about-photo">
+            <img src="../assets/img/c35eab15be8b1.png?v=20261225a" alt="Sunyoung Roh lecturing on stage">
+          </figure>
+
+          <!-- Mini books — 3 covers right under the photo (moved from the old #books section, 2026-12-27; links 100% kept) -->
+          <div class="about-books" id="books" aria-label="Books">
+            <ul class="about-books__grid">
+              <li class="mini-book">
+                <a class="mini-book__cover" href="https://search.shopping.naver.com/book/catalog/49980835622" target="_blank" rel="noopener" title="A guide for anyone setting out in International Sign — expressions for travel and international exchange, and the cultures of Deaf communities around the world.">
+                  <img src="../assets/img/book-isu-mockup.jpg" alt="Book cover: International Sign: Learn It and Go Global" loading="lazy">
+                </a>
+                <a class="mini-book__name" href="https://search.shopping.naver.com/book/catalog/49980835622" target="_blank" rel="noopener">“International Sign: Learn It and Go Global”</a>
+              </li>
+              <li class="mini-book">
+                <a class="mini-book__cover" href="mailto:contact@sunedu.kr" title="An essay written during writing classes in Ireland, the land of writers — joyful, everyday moments of heart-to-heart communication beyond differences.">
+                  <img src="../assets/img/book-silence-mockup.jpg" alt="Book cover: Conversations in Silence" loading="lazy">
+                </a>
+                <a class="mini-book__name" href="https://search.shopping.naver.com/book/catalog/32466646658" target="_blank" rel="noopener">“Conversations in Silence”</a>
+              </li>
+              <li class="mini-book">
+                <a class="mini-book__cover" href="mailto:contact@sunedu.kr" title="Her first book, included in the Korean language textbook — a life read with the eyes and heard with the heart.">
+                  <img src="../assets/img/book-visible-mockup.jpg" alt="Book cover: Visible Sound, Audible Heart" loading="lazy">
+                </a>
+                <a class="mini-book__name" href="https://www.aladin.co.kr/shop/UsedShop/wuseditemall.aspx?ItemId=39277542&amp;start=newproduct" target="_blank" rel="noopener">“Visible Sound, Audible Heart”</a>
+              </li>
+            </ul>
+          </div>
+        </div>
         <div class="about-body">
           <h3 class="about-quote">“Beyond differences, building a world where we learn together.”</h3>
-          <p class="about-lead">Because I cannot hear, I have learned to observe more deeply. Drawing on lived experience as a Deaf educator and on Seoul National University education research, I turn inclusion into practice — through <span class="hl hl--blue">communication access</span> and inclusive education you can put to use the very next day.</p>
+          <p class="about-lead">Because I cannot hear, I have learned to observe more deeply — and I turn that lived experience, with Seoul National University education research, into <span class="hl hl--blue">communication access</span> and inclusive education you can use the very next day.</p>
           <ul class="prose about-career">
-            <li><strong>MA in Education, Seoul National University (Aug 2026)</strong> · <strong>PhD Student in Education, Seoul National University (Sep 2026–Present)</strong></li>
-            <li><strong>KCI-indexed journal article</strong> · VR and media-art exhibitions and tailored education content</li>
-            <li>Director, Sun Education Research Institute · Accredited instructor, Ministry of Health and Welfare</li>
-            <li>Sebasi Talks #378 &amp; #525 · KBS “Yeo Yu Man Man”</li>
-            <li>Author of “International Sign: Learn It and Go Global” (2024) and two earlier books</li>
+            <li><strong>MA in Education (Aug 2026)</strong> · <strong>PhD Student in Education, Seoul National University (Sep 2026–Present)</strong></li>
+            <li><strong>Director, Sun Education Research Institute</strong> · <strong>KCI-indexed journal article</strong> · VR &amp; media-art exhibitions and education content</li>
+            <li>Author of “International Sign: Learn It and Go Global” (2024) and two earlier books · Sebasi Talks #378 &amp; #525 · KBS “Yeo Yu Man Man”</li>
           </ul>
           <ul class="cert-row" aria-label="Professional accreditation">
             <li>Certified disability-awareness instructor, Ministry of Health and Welfare</li>
             <li>Certified workplace disability-awareness instructor, Korea Employment Agency for Persons with Disabilities</li>
           </ul>
+
+          <!-- 2026-12-27 v12: 브랜드 스토리 · 주요 경력 — 별도 #aud-story 섹션에서 #about 오른쪽 열(소개·자격 칩 아래)로 이동 · 세로 1열 2개 -->
+          <div class="aud-story-stack" id="aud-story" aria-label="Brand Story and career credentials">
+            <span id="credentials" aria-hidden="true"></span>
+            <!-- Brand story — Why a butterfly? (collapsed by default) -->
+            <div class="story" data-story>
+              <button class="story__head" type="button" data-story-head aria-expanded="false" aria-controls="aboutStory">
+                <span class="story__title">🦋 Why a Butterfly? · Brand Story</span>
+                <span class="story__chev" aria-hidden="true"></span>
+              </button>
+              <div class="story__panel" id="aboutStory">
+                <div class="story__inner">
+                  <p class="story__lead">“Education is a bridge that connects differences.”</p>
+                  <p>We all begin small and fragile, like caterpillars — yet by earnestly dreaming of wings, we grow step by step through learning. A butterfly cannot hear, yet it senses the world through its antennae; I, too, see the world through my eyes and spread my own wings.</p>
+                  <p>Until the day we all become butterflies and take flight, may we continue to grow together and create new paths.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Full career accordion -->
+            <div class="acc" data-acc>
+              <button class="acc__head" type="button" data-acc-head aria-expanded="false" aria-controls="aboutFull">
+                <span>📋 Career &amp; Credentials</span>
+                <span class="acc__chev" aria-hidden="true"></span>
+              </button>
+              <div class="acc__panel" id="aboutFull">
+                <div class="tabs" data-tabs="about">
+                  <div class="tabs__bar" role="tablist" aria-label="Sunyoung Roh — career and credentials">
+                    <button class="tabs__btn is-active" type="button" role="tab" aria-selected="true" data-tab="career">Career</button>
+                    <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-tab="edu">Education</button>
+                    <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-tab="research">Research &amp; Exhibitions</button>
+                    <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-tab="award">Credentials &amp; Awards</button>
+                    <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-tab="abroad">Study Visits Abroad</button>
+                  </div>
+
+                  <div class="tabs__panel is-active" role="tabpanel" data-panel="career">
+                    <ul class="timeline">
+                      <li><div class="when">May 2019 – Present</div><div class="what">Director, Sun Education Research Institute</div><div class="desc">Education content development and exhibitions</div></li>
+                      <li><div class="when">Apr 2024 – Present</div><div class="what">Ombudsperson, Seoul National University Human Rights Center</div></li>
+                      <li><div class="when">Jun 2025 – Sep 2025</div><div class="what">Youth researcher, “2025 Seoul Youth Issue Research” · Seoul Metropolitan Youth Center</div><div class="desc">Field research on where the lives of young Seoulites meet public policy</div></li>
+                      <li><div class="when">Apr 2025 – Jul 2025</div><div class="what">Naver Blog FeedMaker 2nd Cohort · Knowledge &amp; Culture</div><div class="desc">Official Naver creator in the Knowledge &amp; Culture category</div></li>
+                      <li><div class="when">Apr 2024 – Mar 2025</div><div class="what">AUD Social Cooperative Fellowship (2nd Cohort)</div><div class="desc">Educational content &amp; program development for Deaf and hard-of-hearing English learners</div></li>
+                      <li><div class="when">Apr 2018 – Oct 2022</div><div class="what">CEO, BOIDA Co., Ltd.</div><div class="desc">Education and exhibition company</div></li>
+                      <li><div class="when">Mar 2019 – May 2020</div><div class="what">UNESCO Irish Writers Centre</div><div class="desc">Education content production and planning</div></li>
+                    </ul>
+                  </div>
+
+                  <div class="tabs__panel" role="tabpanel" data-panel="edu">
+                    <ul class="timeline">
+                      <li><div class="when">Sep 2026 – Present</div><div class="what">PhD Student in Education, College of Education, Seoul National University</div></li>
+                      <li><div class="when">Mar 2024 – Aug 2026</div><div class="what">MA in Education, College of Education, Seoul National University</div></li>
+                      <li><div class="when">B.A.</div><div class="what">B.A. in Education (Graduated with Honors)</div></li>
+                      <li><div class="when">Oct 2023 – Dec 2023</div><div class="what">Arts Creator Program “Ieum”, Dept. of Film, Television and Multimedia, Sungkyunkwan University</div></li>
+                      <li><div class="when">Sep 2013 – Dec 2013</div><div class="what">Creative Writing Program, Dongguk University</div></li>
+                    </ul>
+                  </div>
+
+                  <div class="tabs__panel" role="tabpanel" data-panel="research">
+                    <p class="paper">Educational effects and potential of immersive exhibition spaces built on sign-language art and ICT convergence<em>Humanities and Social Sciences 21, 14(1), 147–162 (KCI) · 2023</em></p>
+                    <h4 class="sub-h">Research Projects</h4>
+                    <ul class="timeline">
+                      <li><div class="when">Jun 2025 – Sep 2025</div><div class="what">Youth researcher, “2025 Seoul Youth Issue Research” · Seoul Metropolitan Youth Center</div><div class="desc">Field research on where the lives of young Seoulites meet public policy</div></li>
+                      <li><div class="when">Jan 2025 – Jan 2026</div><div class="what">Disability arts research grant, 2025 Disability Arts Activation Support Program</div><div class="desc">Research on developing AI-art-based creative and educational support programs for artists with disabilities · Ministry of Culture, Sports and Tourism · Korea Disability Arts &amp; Culture Center</div></li>
+                    </ul>
+                    <h4 class="sub-h">Exhibition Planning</h4>
+                    <ul class="timeline">
+                      <li><div class="when">2025</div><div class="what">Daedeok-gu Office, 《Conversations of the Heart》</div></li>
+                      <li><div class="when">Nov – Dec 2021</div><div class="what">National Hangeul Museum, 《Only That It Be Made Comfortable, Part 7》</div><div class="desc">Yongsan</div></li>
+                      <li><div class="when">Dec 2021</div><div class="what">Uijeongbu City, 《Lifelong Learning for People with Disabilities》</div><div class="desc">Uijeongbu Arts Center</div></li>
+                      <li><div class="when">Oct 2020</div><div class="what">Online VR exhibition 《Same People, Different Senses》</div><div class="desc">Jongno</div></li>
+                      <li><div class="when">Sep 2020</div><div class="what">《Hello Media Art》, projection-mapping digital media art</div><div class="desc">Daehangno</div></li>
+                      <li><div class="when">Jun 2019</div><div class="what">ICT convergence media-art experiential exhibition</div><div class="desc">Daehangno</div></li>
+                    </ul>
+                    <h4 class="sub-h">Education Content Production &amp; Planning</h4>
+                    <ul class="timeline">
+                      <li><div class="when">2022</div><div class="what">Humanities and arts research, Korea Disability Arts &amp; Culture Center (MCST)</div></li>
+                      <li><div class="when">Mar – Nov 2021</div><div class="what">Performance development workshop, Creative Performing Arts Support Program</div></li>
+                      <li><div class="when">Nov 2020 – Jul 2022</div><div class="what">Literacy program planning, Seodaemun Deaf Welfare Center</div></li>
+                      <li><div class="when">Feb 2020 – Mar 2021</div><div class="what">AR/VR disability-experience education service, City of Seoul</div></li>
+                      <li><div class="when">Sep 2019 – Feb 2021</div><div class="what">Non-contact arts support program for artists with disabilities (MCST)</div></li>
+                      <li><div class="when">Sep – Nov 2019</div><div class="what">Book concert, Seoul Library Deaf Learning Support Center</div></li>
+                      <li><div class="when">Apr 2019 – Dec 2021</div><div class="what">Mobile learning app development, Korea Publishing Industry Promotion Agency</div></li>
+                      <li><div class="when">Mar – Dec 2019</div><div class="what">Disability-awareness education content, Work Together Foundation</div></li>
+                      <li><div class="when">Oct – Nov 2018</div><div class="what">English-learning video content, Hi-Learn · EBS</div></li>
+                      <li><div class="when">Mar – Dec 2018</div><div class="what">Arts education program, Korea Disability Arts &amp; Culture Center</div></li>
+                      <li><div class="when">Jan 2018 – Aug 2019</div><div class="what">Technology innovation program, Ministry of SMEs and Startups</div></li>
+                    </ul>
+                  </div>
+
+                  <div class="tabs__panel" role="tabpanel" data-panel="award">
+                    <h4 class="sub-h">Certifications</h4>
+                    <ul class="timeline">
+                      <li><div class="when">Jul 2023 – Present</div><div class="what">Workplace disability-awareness instructor, Korea Employment Agency for Persons with Disabilities</div></li>
+                      <li><div class="when">Jan 2024 – Present</div><div class="what">Disability-awareness instructor, Ministry of Health and Welfare</div></li>
+                      <li><div class="when">Mar 2024</div><div class="what">SMAT Service</div></li>
+                      <li><div class="when">Feb 2024</div><div class="what">CS Leaders Management</div></li>
+                    </ul>
+                    <h4 class="sub-h">Awards</h4>
+                    <ul class="timeline">
+                      <li><div class="when">2019</div><div class="what">Main Prize, PyeongChang Olympics World Culture Open</div></li>
+                      <li><div class="when">2019</div><div class="what">Finalist, K-Startup Challenge</div></li>
+                      <li><div class="when">2018</div><div class="what">Grand Prize, ICT Startup Camp, SNU QoLT Center</div></li>
+                      <li><div class="when">2014</div><div class="what">Grand Prize, International Sign Interpreter Training Program</div></li>
+                    </ul>
+                  </div>
+
+                  <div class="tabs__panel" role="tabpanel" data-panel="abroad">
+                    <ul class="overseas">
+                      <li><strong>🇺🇸 United States</strong>Academic Training, University of Michigan, Ann Arbor (2024)</li>
+                      <li><strong>🇯🇵 Japan</strong>Institute for Japanese Studies, Seoul National University, Tokyo (2025)</li>
+                      <li><strong>🇵🇭 Philippines</strong>Deaf Culture Center, Puerto Princesa (2019–2020)</li>
+                      <li><strong>🇩🇪 Germany</strong>Dialogue Social Enterprise Training, Hamburg (2019)</li>
+                      <li><strong>🇻🇳 Vietnam</strong>Reaching Out Vietnam Research, Hoi An (2018)</li>
+                      <li><strong>🇬🇧 United Kingdom</strong>All Aspects of Deafness as a Social and Cultural Phenomenon, University of Central Lancashire (2015) · Sync British Council Leadership Training Program</li>
+                      <li><strong>🇧🇪 Belgium</strong>European Union of the Deaf (EUD) (2015)</li>
+                      <li><strong>🇹🇷 Türkiye</strong>XVII World Congress of the World Federation of the Deaf, Istanbul (2015)</li>
+                      <li><strong>🇮🇪 Ireland</strong>UNESCO Irish Writers Centre · National Learning Network Roslyn Park College, Dublin (2013–2014)</li>
+                      <li><strong>🇬🇷 Greece</strong>Athens Authentic Marathon Project (2011)</li>
+                      <li><strong>🇦🇺 Australia</strong>Shinhan Global Youth with Disabilities (2009)</li>
+                      <li><strong>🇻🇳🇰🇭 Vietnam &amp; Cambodia</strong>Chungbuk National University Cultural Study Abroad Program (2009)</li>
+                      <li><strong>🇰🇵 North Korea</strong>National University Students' Cross-Country Unification March, Kaesong (2006)</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
         </div>
       </div>
 
     </div>
   </section>
 
-  <!-- ===== Signature Talks (Sebasi) — top of page, same layout as the Korean / 대표 강의 ===== -->
+    <!-- ===== Signature Talks (Sebasi) — top of page, same layout as the Korean / 대표 강의 ===== -->
   <section class="section talk-block" id="talk" aria-labelledby="talkTitle">
     <div class="wrap">
       <p class="eyebrow">TALK</p>
@@ -918,135 +1070,78 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
     html[data-a11y-motion="on"] #audience .aud-card:hover .aud-card__photo img { transform: none; }
   </style>
 
-  <!-- ===== Brand Story & Career Credentials ===== -->
-  <section class="section" id="aud-story" aria-label="Brand Story and career credentials">
-    <span id="credentials" aria-hidden="true"></span>
-    <div class="wrap">
-      <!-- Brand story — Why a butterfly? (collapsed by default) -->
-      <div class="story" data-story>
-        <button class="story__head" type="button" data-story-head aria-expanded="false" aria-controls="aboutStory">
-          <span class="story__title">🦋 Why a Butterfly? · Brand Story</span>
-          <span class="story__chev" aria-hidden="true"></span>
-        </button>
-        <div class="story__panel" id="aboutStory">
-          <div class="story__inner">
-            <p class="story__lead">“Education is a bridge that connects differences.”</p>
-            <p>We all begin small and fragile, like caterpillars — yet by earnestly dreaming of wings, we grow step by step through learning.</p>
-            <p>A butterfly cannot hear, yet it senses the world through its antennae. I, too, see the world through my eyes — spreading my own wings and flying freely in my own way.</p>
-            <p>Until the day we all become butterflies and take flight, may we continue to grow together and create new paths.</p>
-          </div>
-        </div>
-      </div>
+  <style id="about-books-aud-story-20261227">
+    /* 2026-12-27 — 페이지 안에서만 덮어쓴다(공용 style.css · 국문 index.html 무변경)
+       (1) About: 사진 바로 아래 미니 책 표지 3권 가로 3열 (기존 #books 섹션 대체, 링크 100% 보존)
+       (2) #aud-story: 접이식 카드 2개 데스크톱 가로 1줄 2열, 펼치면 전체 폭 */
 
-      <!-- Full career accordion -->
-      <div class="acc" data-acc>
-        <button class="acc__head" type="button" data-acc-head aria-expanded="false" aria-controls="aboutFull">
-          <span>📋 Career &amp; Credentials</span>
-          <span class="acc__chev" aria-hidden="true"></span>
-        </button>
-        <div class="acc__panel" id="aboutFull">
-          <div class="tabs" data-tabs="about">
-            <div class="tabs__bar" role="tablist" aria-label="Sunyoung Roh — career and credentials">
-              <button class="tabs__btn is-active" type="button" role="tab" aria-selected="true" data-tab="career">Career</button>
-              <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-tab="edu">Education</button>
-              <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-tab="research">Research &amp; Exhibitions</button>
-              <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-tab="award">Credentials &amp; Awards</button>
-              <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-tab="abroad">Study Visits Abroad</button>
-            </div>
+    /* --- (1) About: photo + 3 mini book covers (2026-12-27 v12 3차: 라벨 없음 · 표지 + 제목만 · 링크 보존) --- */
+    #about .about-left { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    #about .about-books { min-width: 0; }
+    #about .about-books__grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+      margin: 0; padding: 0; list-style: none;
+    }
+    #about .mini-book {
+      display: flex; flex-direction: column; align-items: center; min-width: 0; margin: 0;
+      padding: 8px 8px 10px; border: 1px solid #e8eef9; border-radius: 12px; background: #fff;
+      box-shadow: 0 2px 10px rgba(33, 33, 33, 0.04); text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    @media (hover: hover) {
+      #about .mini-book:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(33, 33, 33, 0.08); }
+    }
+    #about .mini-book__cover {
+      display: flex; align-items: center; justify-content: center; width: 100%; height: 104px;
+      border-radius: 8px; background: #f7f9fd; overflow: hidden;
+    }
+    #about .mini-book__cover img {
+      display: block; max-width: 100%; max-height: 104px; width: auto; height: auto;
+      object-fit: contain; border-radius: 4px; box-shadow: 0 5px 12px rgba(30, 45, 90, 0.14);
+    }
+    #about .mini-book__name {
+      display: block; margin: 8px 0 0; font-size: calc(11.5px * var(--a11y-scale, 1)); font-weight: 700; line-height: 1.35;
+      letter-spacing: -0.01em; color: #243055; text-wrap: balance; text-decoration: none;
+    }
+    #about .mini-book__name:hover { text-decoration: underline; text-underline-offset: 3px; color: #2f56c9; }
+    #about .mini-book__name:focus-visible,
+    #about .mini-book__cover:focus-visible { outline: 2px solid #4e63be; outline-offset: 2px; border-radius: 6px; }
+    @media (max-width: 1180px) {
+      #about .about-books { max-width: 520px; }
+    }
+    @media (max-width: 640px) {
+      #about .about-left { gap: 10px; }
+      #about .about-books__grid { gap: 8px; }
+      #about .mini-book { padding: 6px 6px 8px; border-radius: 10px; }
+      #about .mini-book__cover { height: 92px; }
+      #about .mini-book__cover img { max-height: 92px; }
+      #about .mini-book__name { font-size: calc(10.5px * var(--a11y-scale, 1)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #about .mini-book { transition: none; }
+      #about .mini-book:hover { transform: none; }
+    }
+    html[data-a11y-motion="on"] #about .mini-book { transition: none; }
+    html[data-a11y-motion="on"] #about .mini-book:hover { transform: none; }
+    html[data-a11y-contrast="on"] #about .mini-book { background: #fff !important; border-color: #000; }
+    html[data-a11y-contrast="on"] #about .mini-book__name { color: #000 !important; }
 
-            <div class="tabs__panel is-active" role="tabpanel" data-panel="career">
-              <ul class="timeline">
-                <li><div class="when">May 2019 – Present</div><div class="what">Director, Sun Education Research Institute</div><div class="desc">Education content development and exhibitions</div></li>
-                <li><div class="when">Apr 2024 – Present</div><div class="what">Ombudsperson, Seoul National University Human Rights Center</div></li>
-                <li><div class="when">Jun 2025 – Sep 2025</div><div class="what">Youth researcher, “2025 Seoul Youth Issue Research” · Seoul Metropolitan Youth Center</div><div class="desc">Field research on where the lives of young Seoulites meet public policy</div></li>
-                <li><div class="when">Apr 2025 – Jul 2025</div><div class="what">Naver Blog FeedMaker 2nd Cohort · Knowledge &amp; Culture</div><div class="desc">Official Naver creator in the Knowledge &amp; Culture category</div></li>
-                <li><div class="when">Apr 2024 – Mar 2025</div><div class="what">AUD Social Cooperative Fellowship (2nd Cohort)</div><div class="desc">Educational content &amp; program development for Deaf and hard-of-hearing English learners</div></li>
-                <li><div class="when">Apr 2018 – Oct 2022</div><div class="what">CEO, BOIDA Co., Ltd.</div><div class="desc">Education and exhibition company</div></li>
-                <li><div class="when">Mar 2019 – May 2020</div><div class="what">UNESCO Irish Writers Centre</div><div class="desc">Education content production and planning</div></li>
-              </ul>
-            </div>
-
-            <div class="tabs__panel" role="tabpanel" data-panel="edu">
-              <ul class="timeline">
-                <li><div class="when">Sep 2026 – Present</div><div class="what">PhD Student in Education, College of Education, Seoul National University</div></li>
-                <li><div class="when">Mar 2024 – Aug 2026</div><div class="what">MA in Education, College of Education, Seoul National University</div></li>
-                <li><div class="when">B.A.</div><div class="what">B.A. in Education (Graduated with Honors)</div></li>
-                <li><div class="when">Oct 2023 – Dec 2023</div><div class="what">Arts Creator Program “Ieum”, Dept. of Film, Television and Multimedia, Sungkyunkwan University</div></li>
-                <li><div class="when">Sep 2013 – Dec 2013</div><div class="what">Creative Writing Program, Dongguk University</div></li>
-              </ul>
-            </div>
-
-            <div class="tabs__panel" role="tabpanel" data-panel="research">
-              <p class="paper">Educational effects and potential of immersive exhibition spaces built on sign-language art and ICT convergence<em>Humanities and Social Sciences 21, 14(1), 147–162 (KCI) · 2023</em></p>
-              <h4 class="sub-h">Research Projects</h4>
-              <ul class="timeline">
-                <li><div class="when">Jun 2025 – Sep 2025</div><div class="what">Youth researcher, “2025 Seoul Youth Issue Research” · Seoul Metropolitan Youth Center</div><div class="desc">Field research on where the lives of young Seoulites meet public policy</div></li>
-                <li><div class="when">Jan 2025 – Jan 2026</div><div class="what">Disability arts research grant, 2025 Disability Arts Activation Support Program</div><div class="desc">Research on developing AI-art-based creative and educational support programs for artists with disabilities · Ministry of Culture, Sports and Tourism · Korea Disability Arts &amp; Culture Center</div></li>
-              </ul>
-              <h4 class="sub-h">Exhibition Planning</h4>
-              <ul class="timeline">
-                <li><div class="when">2025</div><div class="what">Daedeok-gu Office, 《Conversations of the Heart》</div></li>
-                <li><div class="when">Nov – Dec 2021</div><div class="what">National Hangeul Museum, 《Only That It Be Made Comfortable, Part 7》</div><div class="desc">Yongsan</div></li>
-                <li><div class="when">Dec 2021</div><div class="what">Uijeongbu City, 《Lifelong Learning for People with Disabilities》</div><div class="desc">Uijeongbu Arts Center</div></li>
-                <li><div class="when">Oct 2020</div><div class="what">Online VR exhibition 《Same People, Different Senses》</div><div class="desc">Jongno</div></li>
-                <li><div class="when">Sep 2020</div><div class="what">《Hello Media Art》, projection-mapping digital media art</div><div class="desc">Daehangno</div></li>
-                <li><div class="when">Jun 2019</div><div class="what">ICT convergence media-art experiential exhibition</div><div class="desc">Daehangno</div></li>
-              </ul>
-              <h4 class="sub-h">Education Content Production &amp; Planning</h4>
-              <ul class="timeline">
-                <li><div class="when">2022</div><div class="what">Humanities and arts research, Korea Disability Arts &amp; Culture Center (MCST)</div></li>
-                <li><div class="when">Mar – Nov 2021</div><div class="what">Performance development workshop, Creative Performing Arts Support Program</div></li>
-                <li><div class="when">Nov 2020 – Jul 2022</div><div class="what">Literacy program planning, Seodaemun Deaf Welfare Center</div></li>
-                <li><div class="when">Feb 2020 – Mar 2021</div><div class="what">AR/VR disability-experience education service, City of Seoul</div></li>
-                <li><div class="when">Sep 2019 – Feb 2021</div><div class="what">Non-contact arts support program for artists with disabilities (MCST)</div></li>
-                <li><div class="when">Sep – Nov 2019</div><div class="what">Book concert, Seoul Library Deaf Learning Support Center</div></li>
-                <li><div class="when">Apr 2019 – Dec 2021</div><div class="what">Mobile learning app development, Korea Publishing Industry Promotion Agency</div></li>
-                <li><div class="when">Mar – Dec 2019</div><div class="what">Disability-awareness education content, Work Together Foundation</div></li>
-                <li><div class="when">Oct – Nov 2018</div><div class="what">English-learning video content, Hi-Learn · EBS</div></li>
-                <li><div class="when">Mar – Dec 2018</div><div class="what">Arts education program, Korea Disability Arts &amp; Culture Center</div></li>
-                <li><div class="when">Jan 2018 – Aug 2019</div><div class="what">Technology innovation program, Ministry of SMEs and Startups</div></li>
-              </ul>
-            </div>
-
-            <div class="tabs__panel" role="tabpanel" data-panel="award">
-              <h4 class="sub-h">Certifications</h4>
-              <ul class="timeline">
-                <li><div class="when">Jul 2023 – Present</div><div class="what">Workplace disability-awareness instructor, Korea Employment Agency for Persons with Disabilities</div></li>
-                <li><div class="when">Jan 2024 – Present</div><div class="what">Disability-awareness instructor, Ministry of Health and Welfare</div></li>
-                <li><div class="when">Mar 2024</div><div class="what">SMAT Service</div></li>
-                <li><div class="when">Feb 2024</div><div class="what">CS Leaders Management</div></li>
-              </ul>
-              <h4 class="sub-h">Awards</h4>
-              <ul class="timeline">
-                <li><div class="when">2019</div><div class="what">Main Prize, PyeongChang Olympics World Culture Open</div></li>
-                <li><div class="when">2019</div><div class="what">Finalist, K-Startup Challenge</div></li>
-                <li><div class="when">2018</div><div class="what">Grand Prize, ICT Startup Camp, SNU QoLT Center</div></li>
-                <li><div class="when">2014</div><div class="what">Grand Prize, International Sign Interpreter Training Program</div></li>
-              </ul>
-            </div>
-
-            <div class="tabs__panel" role="tabpanel" data-panel="abroad">
-              <ul class="overseas">
-                <li><strong>🇺🇸 United States</strong>Academic Training, University of Michigan, Ann Arbor (2024)</li>
-                <li><strong>🇯🇵 Japan</strong>Institute for Japanese Studies, Seoul National University, Tokyo (2025)</li>
-                <li><strong>🇵🇭 Philippines</strong>Deaf Culture Center, Puerto Princesa (2019–2020)</li>
-                <li><strong>🇩🇪 Germany</strong>Dialogue Social Enterprise Training, Hamburg (2019)</li>
-                <li><strong>🇻🇳 Vietnam</strong>Reaching Out Vietnam Research, Hoi An (2018)</li>
-                <li><strong>🇬🇧 United Kingdom</strong>All Aspects of Deafness as a Social and Cultural Phenomenon, University of Central Lancashire (2015) · Sync British Council Leadership Training Program</li>
-                <li><strong>🇧🇪 Belgium</strong>European Union of the Deaf (EUD) (2015)</li>
-                <li><strong>🇹🇷 Türkiye</strong>XVII World Congress of the World Federation of the Deaf, Istanbul (2015)</li>
-                <li><strong>🇮🇪 Ireland</strong>UNESCO Irish Writers Centre · National Learning Network Roslyn Park College, Dublin (2013–2014)</li>
-                <li><strong>🇬🇷 Greece</strong>Athens Authentic Marathon Project (2011)</li>
-                <li><strong>🇦🇺 Australia</strong>Shinhan Global Youth with Disabilities (2009)</li>
-                <li><strong>🇻🇳🇰🇭 Vietnam &amp; Cambodia</strong>Chungbuk National University Cultural Study Abroad Program (2009)</li>
-                <li><strong>🇰🇵 North Korea</strong>National University Students' Cross-Country Unification March, Kaesong (2006)</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    /* --- (2) 브랜드 스토리 · 주요 경력: #about 오른쪽 열(소개·자격 칩 아래) 세로 1열 2개 (2026-12-27 v12 3차) --- */
+    #about .about-body { min-width: 0; }
+    #aud-story.aud-story-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; min-width: 0; }
+    #aud-story.aud-story-stack > .story,
+    #aud-story.aud-story-stack > .acc { margin-top: 0; }
+    #aud-story.aud-story-stack > .story .story__head,
+    #aud-story.aud-story-stack > .acc .acc__head { padding: 14px 18px; font-size: calc(15px * var(--a11y-scale, 1)); }
+    #aud-story.aud-story-stack > .story .story__title { min-width: 0; }
+    #aud-story.aud-story-stack > .acc .acc__panel { padding: 2px 18px 22px; }
+    #aud-story.aud-story-stack > .story .story__inner { padding: 4px 18px 22px; }
+    @media (max-width: 640px) {
+      #aud-story.aud-story-stack { margin-top: 14px; gap: 8px; }
+      #aud-story.aud-story-stack > .story .story__head,
+      #aud-story.aud-story-stack > .acc .acc__head { padding: 13px 14px; font-size: calc(14.5px * var(--a11y-scale, 1)); }
+    }
+  </style>
 
   <!-- ===== Audience ===== -->
   <section class="audience" id="audience" aria-labelledby="audienceTitle">
@@ -1128,7 +1223,7 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
     <div class="wrap">
       <p class="eyebrow">PROGRAM</p>
       <h2 class="sec-title" id="programsTitle">Programs</h2>
-      <p class="sec-sub">Drawing on stories only lived experience can tell, we design keynotes, workshops, and communication access advisory tailored to each organization's purpose and audience.</p>
+      <p class="sec-sub">Keynotes, workshops, and communication access advisory, built around your audience.</p>
 
       <!-- 4 tabs: pure HTML/CSS radio inputs (name="prog-tab") × 4 — JS 0 · no numbers -->
       <div class="prog-tabs" role="radiogroup" aria-label="Programs by audience">
@@ -1151,7 +1246,7 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
             <div class="prog-head__text">
               <p class="prog-head__kicker">Corporate · Public</p>
               <p class="prog-head__title">We pinpoint where communication breaks down,<br>and set standards your team can use the next morning</p>
-              <p class="prog-lead">From statutory disability awareness training and manager workshops to sensory diversity experiences and our new communication access advisory — designed one-to-one around your organization's purpose and audience.</p>
+              <p class="prog-lead">From statutory disability awareness training and manager workshops to sensory diversity experiences and communication access advisory — built one-to-one around your organization.</p>
             </div>
           </div>
 
@@ -1219,7 +1314,7 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
             <div class="prog-head__text">
               <p class="prog-head__kicker">Schools</p>
               <p class="prog-head__title">At a student's eye level,<br>we learn together what it means to listen differently</p>
-              <p class="prog-lead">Disability awareness education and sensory diversity experiences for elementary through university students, plus motivational talks that help students build a path from their own strengths — chosen to fit your class or school.</p>
+              <p class="prog-lead">Disability awareness and sensory diversity for elementary through university students, plus motivational talks that help students build a path from their own strengths.</p>
             </div>
           </div>
 
@@ -1269,7 +1364,7 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
             <div class="prog-head__text">
               <p class="prog-head__kicker">Deaf · Families</p>
               <p class="prog-head__title">Lived experience in the language of strength,<br>and standards families can use together</p>
-              <p class="prog-lead">Leadership and self-recovery lectures for Deaf and disabled people, and education for parents and families of children with disabilities. We start not from what is missing, but from the experience you have built and the standards you can share.</p>
+              <p class="prog-lead">Lectures for Deaf and disabled people, and education for parents and families of children with disabilities — starting from the experience you have built, not from what is missing.</p>
             </div>
           </div>
 
@@ -1319,7 +1414,7 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
             <div class="prog-head__text">
               <p class="prog-head__kicker">Sign · Book Talks</p>
               <p class="prog-head__title">Speaking with our hands,<br>meeting again through books</p>
-              <p class="prog-lead">Korean Sign Language and International Sign workshops, author meetings and book concerts, creative writing and lectures for Deaf learners — participatory talks that carry on through fingertips and written words.</p>
+              <p class="prog-lead">Sign language workshops, author meetings and book concerts, and writing classes for Deaf learners — participatory talks that carry on through fingertips and written words.</p>
             </div>
           </div>
 
@@ -2046,577 +2141,548 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
     </div>
   </section>
 
-  <!-- ===== Books ===== -->
-  <section class="section" id="books" aria-labelledby="booksTitle">
-    <span id="media" aria-hidden="true"></span>
-    <div class="wrap">
-      <p class="eyebrow">BOOKS</p>
-      <h2 class="sec-title" id="booksTitle">Books</h2>
-      <p class="sec-sub">Books shaped by butterflies — for teachers, for parents, and for everyone who wants to understand difference.</p>
-
-      <div class="book-grid3">
-        <article class="bcard">
-          <a class="bcard__cover" href="https://search.shopping.naver.com/book/catalog/49980835622" target="_blank" rel="noopener">
-            <img class="bcard__img--mock" src="../assets/img/book-isu-mockup.jpg" alt="Book cover: International Sign: Learn It and Go Global" loading="lazy">
-          </a>
-          <div class="bcard__body">
-            <p class="bcard__tag">NEW · 2024</p>
-            <h3>“International Sign: Learn It and Go Global”</h3>
-            <p class="bcard__meta">Sunyoung Roh &amp; Heekyung Cho | Gyowoosa</p>
-            <p class="bcard__desc">A guide for anyone setting out in International Sign — expressions for travel and international exchange, and the cultures of Deaf communities around the world.</p>
-            <a class="bcard__link" href="https://search.shopping.naver.com/book/catalog/49980835622" target="_blank" rel="noopener">Buy the book →</a>
-          </div>
-        </article>
-
-        <article class="bcard">
-          <a class="bcard__cover" href="mailto:contact@sunedu.kr">
-            <img class="bcard__img--mock" src="../assets/img/book-silence-mockup.jpg" alt="Book cover: Conversations in Silence" loading="lazy">
-          </a>
-          <div class="bcard__body">
-            <p class="bcard__tag">Sejong Book Selection · 2018</p>
-            <h3>“Conversations in Silence”</h3>
-            <p class="bcard__meta">Sunyoung Roh | Joheunttang</p>
-            <p class="bcard__desc">An essay written during writing classes in Ireland, the land of writers — joyful, everyday moments of heart-to-heart communication beyond differences.</p>
-            <a class="bcard__link" href="https://search.shopping.naver.com/book/catalog/32466646658" target="_blank" rel="noopener">Buy the book →</a>
-          </div>
-        </article>
-
-        <article class="bcard">
-          <a class="bcard__cover" href="mailto:contact@sunedu.kr">
-            <img class="bcard__img--mock" src="../assets/img/book-visible-mockup.jpg" alt="Book cover: Visible Sound, Audible Heart" loading="lazy">
-          </a>
-          <div class="bcard__body">
-            <p class="bcard__tag">Featured in the Korean textbook · 2014</p>
-            <h3>“Visible Sound, Audible Heart”</h3>
-            <p class="bcard__meta">Sunyoung Roh | Gagyopublishing</p>
-            <p class="bcard__desc">Her first book, included in the Korean language textbook — a life read with the eyes and heard with the heart.</p>
-            <a class="bcard__link" href="https://www.aladin.co.kr/shop/UsedShop/wuseditemall.aspx?ItemId=39277542&amp;start=newproduct" target="_blank" rel="noopener">Buy the book →</a>
-          </div>
-        </article>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ===== Press & Columns (2026-12-27: 3 tabs — News 7 · Magazines = Print & Broadcast Archive 8 only · Columns 12 · 120×75 thumbnails · underlined title + (outlet) · 4 items per tab + Show more/Show less — pure HTML/CSS) ===== -->
+  <!-- ===== Media — News | Magazines | Columns (2026-12-27 slim mockup: latest 4 news visible, full 68-item archive in <details> with News / Magazines / Columns tabs — pure HTML/CSS, no JS) ===== -->
   <section class="section" id="press" aria-labelledby="pressTitle">
     <div class="wrap">
       <p class="eyebrow">MEDIA</p>
-      <h2 class="sec-title" id="pressTitle">Press &amp; Columns</h2>
+      <h2 class="sec-title" id="pressTitle">News | Magazines | Columns</h2>
 
-      <!-- 3 tabs: pure HTML/CSS radio inputs (name="press-tab") — no JS -->
-      <div class="press-tabs" role="radiogroup" aria-label="Press categories">
-        <input class="press-tab-input" type="radio" name="press-tab" id="press-tab-news" checked>
-        <label class="press-tab" for="press-tab-news">News</label>
-        <input class="press-tab-input" type="radio" name="press-tab" id="press-tab-magazine">
-        <label class="press-tab" for="press-tab-magazine">Magazines</label>
-        <input class="press-tab-input" type="radio" name="press-tab" id="press-tab-column">
-        <label class="press-tab" for="press-tab-column">Columns</label>
+      <!-- Latest coverage — 4 items always visible -->
+      <ul class="press-list press-list--featured">
+        <li>
+                      <a class="press-row" href="https://www.nocutnews.co.kr/news/1148984" target="_blank" rel="noopener">
+                        <span class="press-row__thumb"><img src="../assets/img/press/nocut.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                        <span class="press-row__title"><span class="press-row__text">Sebasi hosts Korea’s first ‘wordless’ talk for Deaf audiences</span> <span class="press-row__outlet">(No Cut News)</span></span>
+                        <span class="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    </li>
+        <li>
+                      <a class="press-row" href="https://blog.naver.com/sunedukr/222987053004" target="_blank" rel="noopener">
+                        <span class="press-row__thumb"><img src="../assets/img/press/gogosing-people-2023.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                        <span class="press-row__title"><span class="press-row__text">Goyoisim People: People who narrow the distance in disability awareness — Writer Sunyoung Roh</span> <span class="press-row__outlet">(Goyoisim, Catholic Univ. of Korea ‘I AM A’ social magazine, 2023)</span></span>
+                        <span class="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    </li>
+        <li>
+                      <a class="press-row" href="https://blog.naver.com/sunedukr/220029018010" target="_blank" rel="noopener">
+                        <span class="press-row__thumb"><img src="../assets/img/press/yes24-masters-study.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                        <span class="press-row__title"><span class="press-row__text">YES24 ‘Myeongsa’s Study’ — “I try never to lose my feel for books”</span> <span class="press-row__outlet">(YES24 Channel Yes)</span></span>
+                        <span class="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    </li>
+        <li>
+                      <a class="press-row" href="https://d-tv.co.kr/story/view?idx=103" target="_blank" rel="noopener">
+                        <span class="press-row__thumb"><img src="../assets/img/press/dtv.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                        <span class="press-row__title"><span class="press-row__text">If You Love, Diversity: Writer Sunyoung Roh</span> <span class="press-row__outlet">(Dentiste D-TV)</span></span>
+                        <span class="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    </li>
+      </ul>
 
-        <div class="press-panel press-panel--news">
-          <ul class="press-list">
-            <li>
-              <a class="press-row" href="https://www.nocutnews.co.kr/news/1148984" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/nocut.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Sebasi hosts Korea’s first ‘wordless’ talk for Deaf audiences</span> <span class="press-row__outlet">(No Cut News)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://d-tv.co.kr/story/view?idx=103" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/dtv.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">If You Love, Diversity: Writer Sunyoung Roh</span> <span class="press-row__outlet">(Dentiste D-TV)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://mbn.co.kr/news/entertainment/1764358" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/mbn.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Deaf writer Sunyoung Roh: ‘There is no disability in the passion to challenge’ (Yeo Yu Man Man)</span> <span class="press-row__outlet">(MBN)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202010080244" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/wowtv.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Warm Companionship hosts Deaf experience exhibition: ‘Same People, Different Senses’</span> <span class="press-row__outlet">(Korea Economic TV)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-          </ul>
-          <details class="press-tab-more">
-            <summary><span class="press-tab-more__more">+ Show more</span><span class="press-tab-more__less">Show less</span></summary>
-            <ul class="press-list press-list--more">
-            <li>
-              <a class="press-row" href="https://www.joongang.co.kr/article/23505494" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/joongang.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">A Deaf experience exhibition: ‘Conversations in Silence’</span> <span class="press-row__outlet">(JoongAng Ilbo)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.mk.co.kr/news/special-edition/5310879" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/mk.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">A Deaf attendee’s special knowledge forum</span> <span class="press-row__outlet">(Maeil Business Newspaper)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.viva100.com/article/201707024062069" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/bridge.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Listening with the heart: ‘Inconvenienced, but not unhappy’</span> <span class="press-row__outlet">(Bridge Economy)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="http://m.cailbo.com/77787" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/cheonan.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Deaf writer Sunyoung Roh teaches parents at Cheonan’s Family Support Center for People with Disabilities</span> <span class="press-row__outlet">(Cheonan Ilbo)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://sports.khan.co.kr/article/201707141512013" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/khan.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">How Sunyoung Roh overcame her hearing loss</span> <span class="press-row__outlet">(Sports Kyunghyang)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.kmib.co.kr/article/20211213500759" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/kmib-2021.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Korea Disabled People’s Development Institute wraps up Disability Empathy Week</span> <span class="press-row__outlet">(Kookmin Ilbo)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.kmib.co.kr/article/20191230500051" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/kmib-2019.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">‘It’s OK to Be Different’: “I was an outcast because I couldn’t hear”</span> <span class="press-row__outlet">(Kookmin Ilbo)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://classian.co.kr/View.aspx?No=1649874" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/classian.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Korea Disability Arts Association publishes ‘E美지’ issue 12: “Disability arts can no longer be merely moving”</span> <span class="press-row__outlet">(Classian)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.eknews.net/column_extra12/449022" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/eknews.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Visible Sound, Audible Heart</span> <span class="press-row__outlet">(Euro Journal)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.newsro.kr/articles/63503" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/newsro.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Becoming one through the Disability Hope Talk Arts Festival</span> <span class="press-row__outlet">(Newsro)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.donga.com/news/article/all/20140424/63018131/5" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/donga.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">‘Yeo Yu Man Man’ Sunyoung Roh: “With my hearing loss, life felt meaningless—I almost jumped…”</span> <span class="press-row__outlet">(The Dong-A Ilbo)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.wolyo.co.kr/news/articleView.html?idxno=320503" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/wolyo-a-interview.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">[New Book] Interviews with A</span> <span class="press-row__outlet">(Wolyo Shinmun)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.startupn.kr/news/articleView.html?idxno=52376" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/startupn-seoul-youth-research.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Young people plan and research: ‘Seoul Youth Issue Research’ orientation held</span> <span class="press-row__outlet">(StartupN)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://blog.naver.com/sunedukr/223876313659" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/snu-humanrights-interview.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">[SNU Interview] ‘A Life Unafraid of Challenge’: Meet Deaf graduate student Sunyoung Roh</span> <span class="press-row__outlet">(SNU Human Rights Center)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="http://www.chungnamilbo.co.kr/news/articleView.html?idxno=737499" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/chungnamilbo-yesan-training.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Yesan County runs disability-awareness training for its staff</span> <span class="press-row__outlet">(Chungnam Ilbo)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="http://www.mhns.co.kr/news/articleView.html?idxno=529341" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/mhns-library-program.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">[Seodaemun] Lee Jin-ah Memorial Library chosen for a disability reading-culture program</span> <span class="press-row__outlet">(Munhwa News)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://blog.naver.com/sunedukr/222474877280" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/pinkpenguin-interview.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Pink Penguin Project, Week 9: Interview with Writer Sunyoung Roh</span> <span class="press-row__outlet">(Personal Branding Group MU)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.ieum.or.kr/user/movie/view.do?idx=569" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/ieum-podcast-a.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">[Everything About A, Season 2] Ep. 1: ‘Conversations in Silence’ — Writer Sunyoung Roh</span> <span class="press-row__outlet">(Ieum Online, podcast ‘Everything About A’)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="http://www.popcornnews.net/news/articleView.html?idxno=29065" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/popcornnews-writing-hobby.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">[Hobby Studies] How to speak your heart out to yourself</span> <span class="press-row__outlet">(Popcorn News)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://youtu.be/wy78EqtlGhA" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/seodaemun-sign-interview-2.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">[Seodaemun Deaf Community Welfare Center] YouTube sign-language interview with Writer Sunyoung Roh — Part 2</span> <span class="press-row__outlet">(Seodaemun Deaf Community Welfare Center)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.youtube.com/watch?v=GwGxnMYKLys" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/seodaemun-sign-interview-1.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">[Seodaemun Deaf Community Welfare Center] YouTube sign-language interview with Writer Sunyoung Roh — Part 1</span> <span class="press-row__outlet">(Seodaemun Deaf Community Welfare Center)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://blog.naver.com/sunedukr/222049153427" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/ebs-education-field-youth.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">EBS ‘Inside the Classroom’: Deaf and hearing youths’ book concert, ‘Accidentally Youth’</span> <span class="press-row__outlet">(EBS)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=83656" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/ablenews-2019-life-question.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">The questions Writer Sunyoung Roh’s life poses to society</span> <span class="press-row__outlet">(AbleNews)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.mbn.co.kr/news/culture/3704999" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/mbn-growth-harmony-concert.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Talk concert held to help people with and without disabilities grow together</span> <span class="press-row__outlet">(MBN)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="http://www.lecturernews.com/news/articleView.html?idxno=8749" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/lecturernews-hope-talk.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Disability Hope Talk Arts Festival: Writer Sunyoung Roh’s humanities lecture, ‘Visible Sound, Audible Heart’</span> <span class="press-row__outlet">(Korea Lecturer News)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.ptsisa.com/news/articleView.html?idxno=21594" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/ptsisa-pyeongtaek-festival.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Beautiful ‘communication’ through sign language (5th Pyeongtaek Deaf Culture Festival)</span> <span class="press-row__outlet">(Pyeongtaek Sisa Newspaper)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.newstown.co.kr/news/articleView.html?idxno=307528" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/newstown-pyeongtaek-bookconcert.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">‘Challenge your limits!’ A special book concert with the people of Pyeongtaek — Sunyoung Roh</span> <span class="press-row__outlet">(Newstown)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://mbn.co.kr/news/society/3282769" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/mbn-warm-companion-concert.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Warm Companionship talk concert</span> <span class="press-row__outlet">(MBN)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.donga.com/news/article/all/20170714/85354946/2" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/donga-warm-companion-concert.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Warm Companionship holds a successful ‘talk concert’ with young writers with disabilities</span> <span class="press-row__outlet">(The Dong-A Ilbo)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=70618" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/ablenews-2017-lecture.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Deaf writer Sunyoung Roh: ‘How I have communicated with the world’</span> <span class="press-row__outlet">(AbleNews)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://blog.naver.com/sunedukr/220019823555" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/kbs-radio-warm-society.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">KBS Radio: ‘Beyond the disability of thought, toward a warmer society’</span> <span class="press-row__outlet">(KBS Radio)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="http://www.inmulnews.com/sub_read.html?uid=4418&amp;section=sc1&amp;section2" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/inmulnews-537.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">[Click, This Person] (537) Sunyoung Roh, who listens to and communicates with the inner voice</span> <span class="press-row__outlet">(Inmul News)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="http://www.youtube.com/watch?v=UDsx4fkcWEw" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/bookforum-talks-19.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">[Book Forum Talks] Ep. 19: ‘The intensity of the inner voice’ — Sunyoung Roh</span> <span class="press-row__outlet">(Book Forum Talks, YouTube)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.mk.co.kr/news/special-edition/5311934" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/mk-forum-2012-3.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Debate on the ‘equation of success and happiness’ — World Knowledge Forum, Sunyoung Roh ③</span> <span class="press-row__outlet">(Maeil Business Newspaper)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.mk.co.kr/news/journalist/5311819" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/mk-forum-2012-2.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">[Reporter 24 Hours] A beautiful World Knowledge Forum — World Knowledge Forum, Sunyoung Roh ②</span> <span class="press-row__outlet">(Maeil Business Newspaper)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=35195" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/ablenews-athens-marathon.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Lee Dong-woo and nine others complete the Athens International Marathon</span> <span class="press-row__outlet">(AbleNews)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://blog.naver.com/sunedukr/90180436585" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/hankookilbo-athens-marathon.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">“A marathon miracle under the Greek sky…” Go!</span> <span class="press-row__outlet">(Hankook Ilbo)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=22791" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/ablenews-australia-trip.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">“I hope assistive technology for Deaf people keeps advancing”: Sunyoung Roh on her Australia study trip</span> <span class="press-row__outlet">(AbleNews)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=22574" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/ablenews-park-youngjoo.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">The secret behind Deaf public servant Park Young-joo’s success in Australia</span> <span class="press-row__outlet">(AbleNews)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
+      <details class="press-archive-all">
+        <summary><span class="press-archive-all__open">View full media archive (68)</span><span class="press-archive-all__close">Close full media archive</span></summary>
+
+        <!-- 3 tabs: pure HTML/CSS radio inputs (name="press-tab") — no JS -->
+        <div class="press-tabs" role="radiogroup" aria-label="Media archive categories">
+          <input class="press-tab-input" type="radio" name="press-tab" id="press-tab-news" checked>
+          <label class="press-tab" for="press-tab-news">News</label>
+          <input class="press-tab-input" type="radio" name="press-tab" id="press-tab-magazine">
+          <label class="press-tab" for="press-tab-magazine">Magazines</label>
+          <input class="press-tab-input" type="radio" name="press-tab" id="press-tab-column">
+          <label class="press-tab" for="press-tab-column">Columns</label>
+
+          <div class="press-panel press-panel--news">
+            <ul class="press-list press-list--archive">
+              <li>
+                            <a class="press-row" href="https://www.nocutnews.co.kr/news/1148984" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/nocut.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Sebasi hosts Korea’s first ‘wordless’ talk for Deaf audiences</span> <span class="press-row__outlet">(No Cut News)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://d-tv.co.kr/story/view?idx=103" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/dtv.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">If You Love, Diversity: Writer Sunyoung Roh</span> <span class="press-row__outlet">(Dentiste D-TV)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://mbn.co.kr/news/entertainment/1764358" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/mbn.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Deaf writer Sunyoung Roh: ‘There is no disability in the passion to challenge’ (Yeo Yu Man Man)</span> <span class="press-row__outlet">(MBN)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202010080244" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/wowtv.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Warm Companionship hosts Deaf experience exhibition: ‘Same People, Different Senses’</span> <span class="press-row__outlet">(Korea Economic TV)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.joongang.co.kr/article/23505494" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/joongang.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">A Deaf experience exhibition: ‘Conversations in Silence’</span> <span class="press-row__outlet">(JoongAng Ilbo)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.mk.co.kr/news/special-edition/5310879" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/mk.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">A Deaf attendee’s special knowledge forum</span> <span class="press-row__outlet">(Maeil Business Newspaper)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.viva100.com/article/201707024062069" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/bridge.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Listening with the heart: ‘Inconvenienced, but not unhappy’</span> <span class="press-row__outlet">(Bridge Economy)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="http://m.cailbo.com/77787" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/cheonan.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Deaf writer Sunyoung Roh teaches parents at Cheonan’s Family Support Center for People with Disabilities</span> <span class="press-row__outlet">(Cheonan Ilbo)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://sports.khan.co.kr/article/201707141512013" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/khan.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">How Sunyoung Roh overcame her hearing loss</span> <span class="press-row__outlet">(Sports Kyunghyang)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.kmib.co.kr/article/20211213500759" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/kmib-2021.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Korea Disabled People’s Development Institute wraps up Disability Empathy Week</span> <span class="press-row__outlet">(Kookmin Ilbo)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.kmib.co.kr/article/20191230500051" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/kmib-2019.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">‘It’s OK to Be Different’: “I was an outcast because I couldn’t hear”</span> <span class="press-row__outlet">(Kookmin Ilbo)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://classian.co.kr/View.aspx?No=1649874" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/classian.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Korea Disability Arts Association publishes ‘E美지’ issue 12: “Disability arts can no longer be merely moving”</span> <span class="press-row__outlet">(Classian)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.eknews.net/column_extra12/449022" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/eknews.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Visible Sound, Audible Heart</span> <span class="press-row__outlet">(Euro Journal)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.newsro.kr/articles/63503" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/newsro.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Becoming one through the Disability Hope Talk Arts Festival</span> <span class="press-row__outlet">(Newsro)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.donga.com/news/article/all/20140424/63018131/5" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/donga.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">‘Yeo Yu Man Man’ Sunyoung Roh: “With my hearing loss, life felt meaningless—I almost jumped…”</span> <span class="press-row__outlet">(The Dong-A Ilbo)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.wolyo.co.kr/news/articleView.html?idxno=320503" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/wolyo-a-interview.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">[New Book] Interviews with A</span> <span class="press-row__outlet">(Wolyo Shinmun)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.startupn.kr/news/articleView.html?idxno=52376" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/startupn-seoul-youth-research.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Young people plan and research: ‘Seoul Youth Issue Research’ orientation held</span> <span class="press-row__outlet">(StartupN)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://blog.naver.com/sunedukr/223876313659" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/snu-humanrights-interview.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">[SNU Interview] ‘A Life Unafraid of Challenge’: Meet Deaf graduate student Sunyoung Roh</span> <span class="press-row__outlet">(SNU Human Rights Center)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="http://www.chungnamilbo.co.kr/news/articleView.html?idxno=737499" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/chungnamilbo-yesan-training.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Yesan County runs disability-awareness training for its staff</span> <span class="press-row__outlet">(Chungnam Ilbo)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="http://www.mhns.co.kr/news/articleView.html?idxno=529341" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/mhns-library-program.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">[Seodaemun] Lee Jin-ah Memorial Library chosen for a disability reading-culture program</span> <span class="press-row__outlet">(Munhwa News)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://blog.naver.com/sunedukr/222474877280" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/pinkpenguin-interview.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Pink Penguin Project, Week 9: Interview with Writer Sunyoung Roh</span> <span class="press-row__outlet">(Personal Branding Group MU)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.ieum.or.kr/user/movie/view.do?idx=569" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/ieum-podcast-a.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">[Everything About A, Season 2] Ep. 1: ‘Conversations in Silence’ — Writer Sunyoung Roh</span> <span class="press-row__outlet">(Ieum Online, podcast ‘Everything About A’)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="http://www.popcornnews.net/news/articleView.html?idxno=29065" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/popcornnews-writing-hobby.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">[Hobby Studies] How to speak your heart out to yourself</span> <span class="press-row__outlet">(Popcorn News)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://youtu.be/wy78EqtlGhA" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/seodaemun-sign-interview-2.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">[Seodaemun Deaf Community Welfare Center] YouTube sign-language interview with Writer Sunyoung Roh — Part 2</span> <span class="press-row__outlet">(Seodaemun Deaf Community Welfare Center)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.youtube.com/watch?v=GwGxnMYKLys" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/seodaemun-sign-interview-1.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">[Seodaemun Deaf Community Welfare Center] YouTube sign-language interview with Writer Sunyoung Roh — Part 1</span> <span class="press-row__outlet">(Seodaemun Deaf Community Welfare Center)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://blog.naver.com/sunedukr/222049153427" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/ebs-education-field-youth.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">EBS ‘Inside the Classroom’: Deaf and hearing youths’ book concert, ‘Accidentally Youth’</span> <span class="press-row__outlet">(EBS)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=83656" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/ablenews-2019-life-question.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">The questions Writer Sunyoung Roh’s life poses to society</span> <span class="press-row__outlet">(AbleNews)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.mbn.co.kr/news/culture/3704999" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/mbn-growth-harmony-concert.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Talk concert held to help people with and without disabilities grow together</span> <span class="press-row__outlet">(MBN)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="http://www.lecturernews.com/news/articleView.html?idxno=8749" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/lecturernews-hope-talk.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Disability Hope Talk Arts Festival: Writer Sunyoung Roh’s humanities lecture, ‘Visible Sound, Audible Heart’</span> <span class="press-row__outlet">(Korea Lecturer News)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.ptsisa.com/news/articleView.html?idxno=21594" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/ptsisa-pyeongtaek-festival.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Beautiful ‘communication’ through sign language (5th Pyeongtaek Deaf Culture Festival)</span> <span class="press-row__outlet">(Pyeongtaek Sisa Newspaper)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.newstown.co.kr/news/articleView.html?idxno=307528" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/newstown-pyeongtaek-bookconcert.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">‘Challenge your limits!’ A special book concert with the people of Pyeongtaek — Sunyoung Roh</span> <span class="press-row__outlet">(Newstown)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://mbn.co.kr/news/society/3282769" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/mbn-warm-companion-concert.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Warm Companionship talk concert</span> <span class="press-row__outlet">(MBN)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.donga.com/news/article/all/20170714/85354946/2" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/donga-warm-companion-concert.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Warm Companionship holds a successful ‘talk concert’ with young writers with disabilities</span> <span class="press-row__outlet">(The Dong-A Ilbo)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=70618" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/ablenews-2017-lecture.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Deaf writer Sunyoung Roh: ‘How I have communicated with the world’</span> <span class="press-row__outlet">(AbleNews)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://blog.naver.com/sunedukr/220019823555" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/kbs-radio-warm-society.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">KBS Radio: ‘Beyond the disability of thought, toward a warmer society’</span> <span class="press-row__outlet">(KBS Radio)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="http://www.inmulnews.com/sub_read.html?uid=4418&amp;section=sc1&amp;section2" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/inmulnews-537.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">[Click, This Person] (537) Sunyoung Roh, who listens to and communicates with the inner voice</span> <span class="press-row__outlet">(Inmul News)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="http://www.youtube.com/watch?v=UDsx4fkcWEw" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/bookforum-talks-19.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">[Book Forum Talks] Ep. 19: ‘The intensity of the inner voice’ — Sunyoung Roh</span> <span class="press-row__outlet">(Book Forum Talks, YouTube)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.mk.co.kr/news/special-edition/5311934" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/mk-forum-2012-3.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Debate on the ‘equation of success and happiness’ — World Knowledge Forum, Sunyoung Roh ③</span> <span class="press-row__outlet">(Maeil Business Newspaper)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.mk.co.kr/news/journalist/5311819" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/mk-forum-2012-2.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">[Reporter 24 Hours] A beautiful World Knowledge Forum — World Knowledge Forum, Sunyoung Roh ②</span> <span class="press-row__outlet">(Maeil Business Newspaper)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=35195" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/ablenews-athens-marathon.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Lee Dong-woo and nine others complete the Athens International Marathon</span> <span class="press-row__outlet">(AbleNews)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://blog.naver.com/sunedukr/90180436585" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/hankookilbo-athens-marathon.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">“A marathon miracle under the Greek sky…” Go!</span> <span class="press-row__outlet">(Hankook Ilbo)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=22791" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/ablenews-australia-trip.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">“I hope assistive technology for Deaf people keeps advancing”: Sunyoung Roh on her Australia study trip</span> <span class="press-row__outlet">(AbleNews)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=22574" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/ablenews-park-youngjoo.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">The secret behind Deaf public servant Park Young-joo’s success in Australia</span> <span class="press-row__outlet">(AbleNews)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
             </ul>
-          </details>
-        </div>
-        <div class="press-panel press-panel--magazine">
-          <ul class="press-list">
-            <li>
-              <a class="press-row" href="https://blog.naver.com/sunedukr/222038907610" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/print-influence.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">A person who wants to pass on good influence through effort</span> <span class="press-row__outlet">(Hamkke Georeum, Together Walking, July 2014)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://blog.naver.com/sunedukr/90194604854" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/print-kbs.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">KBS ‘Yeo Yu Man Man’</span> <span class="press-row__outlet">(KBS2 ‘Yeo Yu Man Man’, broadcast 24 Apr 2014)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://blog.naver.com/sunedukr/222601009250" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/print-sotong.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Writing dreams and hope with the inner voice</span> <span class="press-row__outlet">(KEAD ‘Work &amp; People’, Jangaein-gwa Ilteo, December 2021)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://blog.naver.com/sunedukr/90176800234" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/print-gogosing.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Real experience as a stepping stone: ‘Going Gogosing’</span> <span class="press-row__outlet">(KEAD ‘Work &amp; People’, Jangaein-gwa Ilteo, July 2013)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-          </ul>
-          <details class="press-tab-more">
-            <summary><span class="press-tab-more__more">+ Show more</span><span class="press-tab-more__less">Show less</span></summary>
-            <ul class="press-list press-list--more">
-            <li>
-              <a class="press-row" href="https://blog.naver.com/sunedukr/222325104582" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/print-interview-edu.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Disability awareness education through experience and empathy</span> <span class="press-row__outlet">(Warm Companionship interview, 10th anniversary report)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://ch.yes24.com/Article/Details/25175" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/print-chyes24.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Sunyoung Roh: “There is no disability in the passion to challenge”</span> <span class="press-row__outlet">(YES24 Channel Yes)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://blog.naver.com/sunedukr/222114442822" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/print-kead-deaf.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Deaf! Interviews from the field</span> <span class="press-row__outlet">(Seodaemun Deaf Community Welfare Center newsletter ‘Gaonnuri’)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://blog.naver.com/sunedukr/222649399705" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/print-niceday.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Today is a Nice Day</span> <span class="press-row__outlet">(Yeongam Sign Language Interpretation Center newsletter ‘Boiso’ No. 5)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://blog.naver.com/sunedukr/222987053004" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/gogosing-people-2023.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Goyoisim People: People who narrow the distance in disability awareness — Writer Sunyoung Roh</span> <span class="press-row__outlet">(Goyoisim, Catholic Univ. of Korea ‘I AM A’ social magazine, 2023)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://blog.naver.com/sunedukr/222431070407" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/textbook-career-vocation.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Writer Sunyoung Roh featured in the middle-school textbook ‘Career and Vocation’</span> <span class="press-row__outlet">(Wonkyojaesa middle-school textbook ‘Career and Vocation’)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://blog.naver.com/sunedukr/222170465306" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/gogosing-magazine-2020.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Magazine ‘Goyoisim PEOPLE’: People who narrow the distance in awareness — Writer Sunyoung Roh</span> <span class="press-row__outlet">(Goyoisim PEOPLE, 2020 Dec. Vol. 1)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://blog.naver.com/sunedukr/222038906783" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/biblelife-catholic-magazine.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Following the language of the heart — Deaf writer Sunyoung Roh</span> <span class="press-row__outlet">(Catholic Living Bible, July 2019)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://blog.naver.com/sunedukr/220029018010" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/yes24-masters-study.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">YES24 ‘Myeongsa’s Study’ — “I try never to lose my feel for books”</span> <span class="press-row__outlet">(YES24 Channel Yes)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
+          </div>
+
+          <div class="press-panel press-panel--magazine">
+            <ul class="press-list press-list--archive">
+              <li>
+                            <a class="press-row" href="https://blog.naver.com/sunedukr/222038907610" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/print-influence.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">A person who wants to pass on good influence through effort</span> <span class="press-row__outlet">(Hamkke Georeum, Together Walking, July 2014)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://blog.naver.com/sunedukr/90194604854" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/print-kbs.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">KBS ‘Yeo Yu Man Man’</span> <span class="press-row__outlet">(KBS2 ‘Yeo Yu Man Man’, broadcast 24 Apr 2014)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://blog.naver.com/sunedukr/222601009250" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/print-sotong.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Writing dreams and hope with the inner voice</span> <span class="press-row__outlet">(KEAD ‘Work &amp; People’, Jangaein-gwa Ilteo, December 2021)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://blog.naver.com/sunedukr/90176800234" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/print-gogosing.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Real experience as a stepping stone: ‘Going Gogosing’</span> <span class="press-row__outlet">(KEAD ‘Work &amp; People’, Jangaein-gwa Ilteo, July 2013)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://blog.naver.com/sunedukr/222325104582" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/print-interview-edu.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Disability awareness education through experience and empathy</span> <span class="press-row__outlet">(Warm Companionship interview, 10th anniversary report)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://ch.yes24.com/Article/Details/25175" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/print-chyes24.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Sunyoung Roh: “There is no disability in the passion to challenge”</span> <span class="press-row__outlet">(YES24 Channel Yes)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://blog.naver.com/sunedukr/222114442822" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/print-kead-deaf.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Deaf! Interviews from the field</span> <span class="press-row__outlet">(Seodaemun Deaf Community Welfare Center newsletter ‘Gaonnuri’)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://blog.naver.com/sunedukr/222649399705" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/print-niceday.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Today is a Nice Day</span> <span class="press-row__outlet">(Yeongam Sign Language Interpretation Center newsletter ‘Boiso’ No. 5)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://blog.naver.com/sunedukr/222987053004" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/gogosing-people-2023.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Goyoisim People: People who narrow the distance in disability awareness — Writer Sunyoung Roh</span> <span class="press-row__outlet">(Goyoisim, Catholic Univ. of Korea ‘I AM A’ social magazine, 2023)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://blog.naver.com/sunedukr/222431070407" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/textbook-career-vocation.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Writer Sunyoung Roh featured in the middle-school textbook ‘Career and Vocation’</span> <span class="press-row__outlet">(Wonkyojaesa middle-school textbook ‘Career and Vocation’)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://blog.naver.com/sunedukr/222170465306" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/gogosing-magazine-2020.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Magazine ‘Goyoisim PEOPLE’: People who narrow the distance in awareness — Writer Sunyoung Roh</span> <span class="press-row__outlet">(Goyoisim PEOPLE, 2020 Dec. Vol. 1)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://blog.naver.com/sunedukr/222038906783" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/biblelife-catholic-magazine.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Following the language of the heart — Deaf writer Sunyoung Roh</span> <span class="press-row__outlet">(Catholic Living Bible, July 2019)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://blog.naver.com/sunedukr/220029018010" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/yes24-masters-study.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">YES24 ‘Myeongsa’s Study’ — “I try never to lose my feel for books”</span> <span class="press-row__outlet">(YES24 Channel Yes)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
             </ul>
-          </details>
-        </div>
-        <div class="press-panel press-panel--column">
-          <ul class="press-list">
-            <li>
-              <a class="press-row" href="https://www.snunews.com/news/articleView.html?idxno=34625" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/snunews.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Different ways of speaking: a university we must learn together</span> <span class="press-row__outlet">(SNU Newspaper)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.kead-webzine.or.kr/2024/march/sub/think.php" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/kead.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">The countries that erased the term ‘disabled workers’—and why Korea has no reason not to</span> <span class="press-row__outlet">(Work &amp; People)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.ieum.or.kr/user/webzine/view.do?idx=411" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/ieum-411.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Working with Modu Planning: On That Quiet Commotion</span> <span class="press-row__outlet">(Ieum Online)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.ieum.or.kr/user/webzine/view.do?idx=438" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/ieum-438.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">The aesthetics of accessibility at the Royal Museums of Fine Arts of Belgium</span> <span class="press-row__outlet">(Ieum Online)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-          </ul>
-          <details class="press-tab-more">
-            <summary><span class="press-tab-more__more">+ Show more</span><span class="press-tab-more__less">Show less</span></summary>
-            <ul class="press-list press-list--more">
-            <li>
-              <a class="press-row" href="https://ieum.or.kr/user/webzine/view.do?idx=455" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/ieum-455.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Deaf culture: you see as much as you know</span> <span class="press-row__outlet">(Ieum Online)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=96711" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/able-96711.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">What kind of education does Japan’s Meisei Gakuen School for the Deaf offer?</span> <span class="press-row__outlet">(AbleNews)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=95905" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/able-95905.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Which countries recognize sign language as an official language by law?</span> <span class="press-row__outlet">(AbleNews)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=95770" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/able-95770.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Education for Deaf learners is a built-in barrier and a ceiling</span> <span class="press-row__outlet">(AbleNews)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=95496" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/able-95496.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">10 points of etiquette between Deaf and hearing people</span> <span class="press-row__outlet">(AbleNews)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=94971" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/able-94971.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">How to live alongside disability assistance dogs in Korea</span> <span class="press-row__outlet">(AbleNews)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=94344" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/able-94344.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">How do other countries run disability awareness education?</span> <span class="press-row__outlet">(AbleNews)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=93702" target="_blank" rel="noopener">
-                <span class="press-row__thumb"><img src="../assets/img/press/able-93702.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-                <span class="press-row__title"><span class="press-row__text">Helen Keller revisited in the 21st century</span> <span class="press-row__outlet">(AbleNews)</span></span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
+          </div>
+
+          <div class="press-panel press-panel--column">
+            <ul class="press-list press-list--archive">
+              <li>
+                            <a class="press-row" href="https://www.snunews.com/news/articleView.html?idxno=34625" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/snunews.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Different ways of speaking: a university we must learn together</span> <span class="press-row__outlet">(SNU Newspaper)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.kead-webzine.or.kr/2024/march/sub/think.php" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/kead.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">The countries that erased the term ‘disabled workers’—and why Korea has no reason not to</span> <span class="press-row__outlet">(Work &amp; People)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.ieum.or.kr/user/webzine/view.do?idx=411" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/ieum-411.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Working with Modu Planning: On That Quiet Commotion</span> <span class="press-row__outlet">(Ieum Online)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.ieum.or.kr/user/webzine/view.do?idx=438" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/ieum-438.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">The aesthetics of accessibility at the Royal Museums of Fine Arts of Belgium</span> <span class="press-row__outlet">(Ieum Online)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://ieum.or.kr/user/webzine/view.do?idx=455" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/ieum-455.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Deaf culture: you see as much as you know</span> <span class="press-row__outlet">(Ieum Online)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=96711" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/able-96711.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">What kind of education does Japan’s Meisei Gakuen School for the Deaf offer?</span> <span class="press-row__outlet">(AbleNews)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=95905" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/able-95905.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Which countries recognize sign language as an official language by law?</span> <span class="press-row__outlet">(AbleNews)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=95770" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/able-95770.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Education for Deaf learners is a built-in barrier and a ceiling</span> <span class="press-row__outlet">(AbleNews)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=95496" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/able-95496.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">10 points of etiquette between Deaf and hearing people</span> <span class="press-row__outlet">(AbleNews)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=94971" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/able-94971.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">How to live alongside disability assistance dogs in Korea</span> <span class="press-row__outlet">(AbleNews)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=94344" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/able-94344.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">How do other countries run disability awareness education?</span> <span class="press-row__outlet">(AbleNews)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+              <li>
+                            <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=93702" target="_blank" rel="noopener">
+                              <span class="press-row__thumb"><img src="../assets/img/press/able-93702.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                              <span class="press-row__title"><span class="press-row__text">Helen Keller revisited in the 21st century</span> <span class="press-row__outlet">(AbleNews)</span></span>
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
             </ul>
-          </details>
+          </div>
         </div>
-      </div>
+      </details>
     </div>
   </section>
 
@@ -2758,22 +2824,26 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
     }
   </style>
 
-  <!-- ===== Blog (mirrors the Korean #blog — posts are published in Korean on Naver Blog) ===== -->
-  <section class="blog-latest" id="blog" aria-labelledby="blogTitle">
+  <!-- ===== Korean Blog — slim bar (2026-12-27: kept as its own section; the 4 latest Korean posts live inside <details>) ===== -->
+  <section class="blog-latest blog-latest--slim" id="blog" aria-labelledby="blogTitle">
     <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2 class="sec-title" id="blogTitle">Latest from the Blog</h2>
+      <div class="blog-slim">
+        <div class="blog-slim__text">
+          <p class="eyebrow">KOREAN BLOG</p>
+          <h2 class="blog-slim__title" id="blogTitle">Latest Korean Blog Posts</h2>
+          <p class="blog-slim__meta">Posts are written in Korean · latest post 2026.11.2</p>
         </div>
-        <a class="btn btn--outline" href="https://blog.naver.com/sunedukr" target="_blank" rel="noopener">View all posts →</a>
+        <a class="btn btn--outline" href="https://blog.naver.com/sunedukr" target="_blank" rel="noopener">Read on Naver Blog ↗</a>
       </div>
-      <div class="blog-grid">
-        <a class="blog-card" href="https://blog.naver.com/sunedukr/224461992481" target="_blank" rel="noopener"><div class="blog-card__thumb"><img src="https://blogthumb.pstatic.net/MjAyNjExMDJfMTU2/MDAxNzkzNTgzNjY4NTM4.JUkILrZvqWQi0mhJIYdp7j32dH7NbWkvBiDfLq74oegg.FOccNq0ubwJjdLfXo4ob9VyBP3Cy4cbvcdadAo_5o8Ug.PNG/900_1793583620288.png?type=s3" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;noimg&quot;>N</div>'"></div><div class="blog-card__body"><span class="blog-card__cat">Lecture Notes</span><h3 class="blog-card__title">Seongsu’s talk of the town: the courage I found at ‘A Night of Flowing Connection’</h3><span class="blog-card__date">2026.11.2</span></div></a>
-        <a class="blog-card" href="https://blog.naver.com/sunedukr/224057761513" target="_blank" rel="noopener"><div class="blog-card__thumb"><img src="https://blogthumb.pstatic.net/MjAyNTEwMjlfMzYg/MDAxNzYxNzE4NzcyMDQw.9agt6V4auxsDmm38uGyjaoSsnmkyqwp095O4n3AM1_gg.j-njfVWgyzI0XnAXUXRDfKF2ZG2fYtahqcr4m7RG3tIg.PNG/KakaoTalk_20251029_141129190.png?type=s3" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;noimg&quot;>N</div>'"></div><div class="blog-card__body"><span class="blog-card__cat">Lecture Notes</span><h3 class="blog-card__title">A Deaf culture lecture with SNU’s sign language club, Sonmal Sarang</h3><span class="blog-card__date">2025.10.29</span></div></a>
-        <a class="blog-card" href="https://blog.naver.com/sunedukr/224021024703" target="_blank" rel="noopener"><div class="blog-card__thumb"><img src="https://blogthumb.pstatic.net/MjAyNTA5MjVfMjIg/MDAxNzU4NzYxNjkyNTY5.TJnJBMGIQklJOkP_kLCNbfQaqV61-TD3MsiyM21r-AAg.2C4rTRJHYZGYE-_PWsXLeMNJoSQc9Znfl8r5NOjc-3Ag.JPEG/insta_01_thumbnail_1.jpg?type=s3" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;noimg&quot;>N</div>'"></div><div class="blog-card__body"><span class="blog-card__cat">Lecture Notes</span><h3 class="blog-card__title">Sunyoung Roh, research presenter at the Seoul Metropolitan Youth Center</h3><span class="blog-card__date">2025.9.25</span></div></a>
-        <a class="blog-card" href="https://blog.naver.com/sunedukr/223951438084" target="_blank" rel="noopener"><div class="blog-card__thumb"><img src="https://blogthumb.pstatic.net/MjAyNTA3MjlfOTUg/MDAxNzUzNzc1NTkyNDI5.BRyl4gZ6DPLXxjs30mOx7GLGo3lLR_NZ7jLSycsuq2kg.btQ-VM7yXCTAiTDIgyaY5wd9lsDAu7jknbfLAWLILuQg.PNG/content_%282%29.png?type=s3" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;noimg&quot;>N</div>'"></div><div class="blog-card__body"><span class="blog-card__cat">Field Notes from the Classroom</span><h3 class="blog-card__title">A moving day at Deogeun Hangang Middle School: disability empathy education and the moment we connected</h3><span class="blog-card__date">2025.7.29</span></div></a>
-      </div>
-      <p class="updated">Posts are written in Korean · latest post 2026.11.2</p>
+      <details class="blog-slim__more">
+        <summary><span class="blog-slim__more-open">See latest 4 posts</span><span class="blog-slim__more-close">Close</span></summary>
+          <div class="blog-grid">
+            <a class="blog-card" href="https://blog.naver.com/sunedukr/224461992481" target="_blank" rel="noopener"><div class="blog-card__thumb"><img src="https://blogthumb.pstatic.net/MjAyNjExMDJfMTU2/MDAxNzkzNTgzNjY4NTM4.JUkILrZvqWQi0mhJIYdp7j32dH7NbWkvBiDfLq74oegg.FOccNq0ubwJjdLfXo4ob9VyBP3Cy4cbvcdadAo_5o8Ug.PNG/900_1793583620288.png?type=s3" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;noimg&quot;>N</div>'"></div><div class="blog-card__body"><span class="blog-card__cat">Lecture Notes</span><h3 class="blog-card__title">Seongsu’s talk of the town: the courage I found at ‘A Night of Flowing Connection’</h3><span class="blog-card__date">2026.11.2</span></div></a>
+            <a class="blog-card" href="https://blog.naver.com/sunedukr/224057761513" target="_blank" rel="noopener"><div class="blog-card__thumb"><img src="https://blogthumb.pstatic.net/MjAyNTEwMjlfMzYg/MDAxNzYxNzE4NzcyMDQw.9agt6V4auxsDmm38uGyjaoSsnmkyqwp095O4n3AM1_gg.j-njfVWgyzI0XnAXUXRDfKF2ZG2fYtahqcr4m7RG3tIg.PNG/KakaoTalk_20251029_141129190.png?type=s3" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;noimg&quot;>N</div>'"></div><div class="blog-card__body"><span class="blog-card__cat">Lecture Notes</span><h3 class="blog-card__title">A Deaf culture lecture with SNU’s sign language club, Sonmal Sarang</h3><span class="blog-card__date">2025.10.29</span></div></a>
+            <a class="blog-card" href="https://blog.naver.com/sunedukr/224021024703" target="_blank" rel="noopener"><div class="blog-card__thumb"><img src="https://blogthumb.pstatic.net/MjAyNTA5MjVfMjIg/MDAxNzU4NzYxNjkyNTY5.TJnJBMGIQklJOkP_kLCNbfQaqV61-TD3MsiyM21r-AAg.2C4rTRJHYZGYE-_PWsXLeMNJoSQc9Znfl8r5NOjc-3Ag.JPEG/insta_01_thumbnail_1.jpg?type=s3" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;noimg&quot;>N</div>'"></div><div class="blog-card__body"><span class="blog-card__cat">Lecture Notes</span><h3 class="blog-card__title">Sunyoung Roh, research presenter at the Seoul Metropolitan Youth Center</h3><span class="blog-card__date">2025.9.25</span></div></a>
+            <a class="blog-card" href="https://blog.naver.com/sunedukr/223951438084" target="_blank" rel="noopener"><div class="blog-card__thumb"><img src="https://blogthumb.pstatic.net/MjAyNTA3MjlfOTUg/MDAxNzUzNzc1NTkyNDI5.BRyl4gZ6DPLXxjs30mOx7GLGo3lLR_NZ7jLSycsuq2kg.btQ-VM7yXCTAiTDIgyaY5wd9lsDAu7jknbfLAWLILuQg.PNG/content_%282%29.png?type=s3" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;noimg&quot;>N</div>'"></div><div class="blog-card__body"><span class="blog-card__cat">Field Notes from the Classroom</span><h3 class="blog-card__title">A moving day at Deogeun Hangang Middle School: disability empathy education and the moment we connected</h3><span class="blog-card__date">2025.7.29</span></div></a>
+          </div>
+      </details>
     </div>
   </section>
 
@@ -2834,7 +2904,8 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
               <div class="qa__a" id="faq-a1" role="region">
                 <div class="qa__a-in">
                   <p>Sunyoung Roh lectures through <strong>multimodal communication that connects the senses</strong> — <strong>clear, measured speech</strong> with sign language and gesture, alongside <strong>intuitive slides built on image and text</strong> — so everyone can follow the same content, however they listen.</p>
-                  <p>Q&amp;A flows naturally too. When someone in the audience asks by microphone, she reads the question right away through a <strong>live speech-to-text captioning app</strong>, then <strong>writes on the board or replies clearly in spoken words</strong>. <strong>Written notes</strong> or <strong>real-time captioning (stenography)</strong> can be added when the room needs it.</p>
+                  <p><strong>AI tools carry the words in real time, and human-centered design makes sure no one is left out.</strong> Spoken content appears on screen through <strong>real-time AI speech-to-text captioning</strong>, with <strong>AI-powered live translation and summarization</strong> and the matching slides shown at the same time. Questions from the room are collected on a <strong>live digital Q&amp;A board</strong> that participants open on their phones with a QR code, so everyone can read each question as it is asked. When the room needs it, we also coordinate <strong>sign language interpretation</strong> with your event team.</p>
+                  <p>In Q&amp;A, when someone asks by microphone, she reads the question right away through the <strong>live AI captioning app</strong>, then <strong>writes on the board or replies clearly in spoken words</strong>. The latest AI communication technology and human-centered sensory diversity design work together, so each person can take in the lecture in the way that works best for them. Written notes or real-time captioning (stenography) can be added alongside when the room needs it.</p>
                 </div>
               </div>
             </div>
@@ -2887,7 +2958,7 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
               </button>
               <div class="qa__a" id="faq-a5" role="region">
                 <div class="qa__a-in">
-                  <p>Fees depend on group size, length, and location; once we receive your request, we send a <strong>free quotation</strong>. There is no travel fee in the Seoul metropolitan area; elsewhere transport and accommodation are billed at cost. Tell us the format, length, and travel needs, and we will reply with a tailored proposal and quotation.</p>
+                  <p>Fees depend on group size, length, and location; once we receive your request, we send a <strong>free quotation</strong>. There is no travel fee in the Seoul metropolitan area; for regional events outside it, only transportation costs are billed at cost. Tell us the format, length, and travel needs, and we will reply with a tailored proposal and quotation.</p>
                 </div>
               </div>
             </div>
@@ -2914,7 +2985,7 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
               <div class="qa__a" id="faq-a7" role="region">
                 <div class="qa__a-in">
                   <p>A room, a microphone (wireless preferred), a whiteboard or blackboard, and a screen for slides are all we need. Content, props, and activity materials come with us.</p>
-                  <p>We travel anywhere in Korea (including Jeju and the islands) and internationally for conferences and universities. There is no travel fee in the Seoul metropolitan area; domestic and international travel and accommodation are arranged transparently.</p>
+                  <p>We travel anywhere in Korea (including Jeju and the islands) and internationally for conferences and universities. There is no travel fee in the Seoul metropolitan area; for regional events outside it, only transportation costs are billed at cost, and international travel is arranged transparently.</p>
                   <p>For stage or online sessions we also ask for a wireless or lapel microphone that keeps hands free for sign language, and good stage lighting. If interpretation or live captioning is planned, we share our script outline and English slides ahead of time so interpreters can prepare.</p>
                 </div>
               </div>
@@ -3045,22 +3116,21 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
         display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
         gap: 28px; align-items: stretch; max-width: 1160px; margin: 0 auto;
       }
-      /* 2026-12-27 (2차 배포): 탈리 칸 폭 확대 — Tally 576px 반응형 기준을 넘겨
-         PC에서도 연락처|이메일 · 희망 일정|희망 시간 · 진행 방식 3열이 가로 1줄로 보이게 한다.
-         · 1200px~ : 요청 그리드만 좌우로 넓혀(최대 1320px) 0.85 : 1.25 → Tally iframe 620px+
-         · 1024~1199px : 열 비율 0.70 : 1.30 · gap 20px → Tally iframe 576px+ */
-      @media (min-width: 1200px) {
+      /* 2026-12-27 (3차): 1024px~1440px 전 구간 좌우 균형 — 그리드를 화면 폭에 맞춰 최대 1320px까지 넓히고
+         왼쪽 FAQ 0.8fr · 오른쪽 신청서 1.2fr (신청서 칸 1024px에서 569px+ / 1440px에서 775px).
+         align-items: stretch로 좌우 카드 높이를 맞추고, 두 칸 모두 min-width: 0으로 잘림 방지 */
+      @media (min-width: 1024px) {
         #contact .request-grid {
           --rg-w: min(1320px, calc(100vw - 48px));
-          grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.25fr);
+          grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+          gap: 28px;
           width: var(--rg-w); max-width: none;
           margin-left: calc((100% - var(--rg-w)) / 2);
           margin-right: calc((100% - var(--rg-w)) / 2);
         }
       }
-      @media (min-width: 1024px) and (max-width: 1199px) {
-        #contact .request-grid { grid-template-columns: minmax(0, 0.70fr) minmax(0, 1.30fr); gap: 20px; }
-      }
+      #contact .request-grid > .req-faq,
+      #contact .request-grid > .request-form-col { min-width: 0; }
       #contact .request-grid > .req-faq {
         max-width: none; margin: 0; display: flex; flex-direction: column;
       }
@@ -3068,7 +3138,20 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
         flex: 1; display: flex; flex-direction: column; justify-content: space-between;
       }
       #contact .request-grid > .req-faq .qa__q { padding: 18px 0; }
-      #contact .request-grid > .request-form-col { max-width: none; margin: 0; padding-top: 0; align-self: start; }
+      /* 오른쪽 신청서 카드 — align-self: stretch로 왼쪽 FAQ와 높이를 맞춘다 */
+      #contact .request-grid > .request-form-col {
+        max-width: none; margin: 0; padding-top: 0; min-width: 0;
+        display: flex; flex-direction: column; align-self: stretch;
+      }
+      #contact .request-grid > .request-form-col > .req-lang-en {
+        min-width: 0; display: flex; flex-direction: column; flex: 1;
+      }
+      #contact .request-grid > .request-form-col .en-inquiry-form {
+        flex: 1; min-width: 0; display: flex; flex-direction: column;
+      }
+      #contact .request-grid > .request-form-col .en-inquiry-form .en-form-grid,
+      #contact .request-grid > .request-form-col .en-inquiry-form .en-field { min-width: 0; }
+      #contact .request-grid > .request-form-col .en-inquiry-form .en-form-actions { margin-top: auto; }
     }
     /* 2026-12-27: 자주 묻는 질문 글자를 옆 신청서(Tally) 질문 라벨과 같은 크기·굵기로 — 16px / 600 / 1.45 (KO·EN 동일) */
     #contact .req-faq .qa__q {
@@ -3110,26 +3193,24 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
     }
   </style>
 
-  <!-- ===== Newsletter (Brevo) ===== -->
-  <section class="section newsletter" id="newsletter" aria-labelledby="newsletterTitle">
+  <!-- ===== Newsletter (Brevo) — slim one-line subscribe bar (2026-12-27; same Apps Script /exec form) ===== -->
+  <section class="section newsletter newsletter--slim" id="newsletter" aria-labelledby="newsletterTitle">
     <div class="wrap">
-      <div class="newsletter__card">
-        <div class="newsletter__letter">
-          <p class="eyebrow">NEWSLETTER</p>
+      <div class="newsletter__bar">
+        <div class="newsletter__bar-text">
+          <span class="newsletter__bar-eyebrow">NEWSLETTER</span>
           <h2 class="newsletter__title" id="newsletterTitle">Stories Seen <em class="nl-hl">More Deeply</em> in Silence</h2>
-          <p class="newsletter__desc">Subscribe to our monthly newsletter — essays, lecture notes, and book news, sent lightly.</p>
+          <span class="newsletter__bar-desc">Monthly · essays, lecture notes, book news</span>
         </div>
-        <div class="newsletter__panel">
-          <form class="subscribe" action="https://script.google.com/macros/s/AKfycbz5XINv_ArdBkwW3HIL8p7CwMXDge0WFn4KAc36NgpMRleygmATarAcEnnYDZqjdtQn9g/exec" method="post" target="_blank" accept-charset="utf-8">
-            <div class="subscribe__row">
-              <div class="subscribe__field">
-                <label class="sr-only" for="subEmail">Email address</label>
-                <input id="subEmail" name="email" type="email" required autocomplete="email" placeholder="Enter your email address">
-              </div>
-              <button class="btn subscribe__submit" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"></rect><path d="M3.4 6.6 12 13l8.6-6.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Subscribe</span></button>
+        <form class="subscribe newsletter__bar-form" action="https://script.google.com/macros/s/AKfycbz5XINv_ArdBkwW3HIL8p7CwMXDge0WFn4KAc36NgpMRleygmATarAcEnnYDZqjdtQn9g/exec" method="post" target="_blank" accept-charset="utf-8">
+          <div class="subscribe__row">
+            <div class="subscribe__field">
+              <label class="sr-only" for="subEmail">Email address</label>
+              <input id="subEmail" name="email" type="email" required autocomplete="email" placeholder="Enter your email address">
             </div>
-          </form>
-        </div>
+            <button class="btn subscribe__submit" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"></rect><path d="M3.4 6.6 12 13l8.6-6.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Subscribe</span></button>
+          </div>
+        </form>
       </div>
     </div>
   </section>
@@ -3154,6 +3235,104 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
       </div>
     </div>
   </section>
+  <style id="en-slim-2026-12-27">
+    /* EN slim mockup (2026-12-27) — 로컬 시안 전용. 공용 style.css · 국문 index.html 무변경.
+       1) #press  : 최신 뉴스 4건만 노출(PC 2열) + 전체 68건 아카이브 <details>(뉴스·매거진·칼럼 3탭)
+       2) #blog   : Korean Blog 1줄 바 + 최신글 4카드 <details>
+       3) #newsletter : 얇은 1줄 구독 바 (Brevo /exec 폼 그대로) */
+
+    /* --- 1) #press featured + archive --- */
+    #press .press-list--featured {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px;
+      max-width: 1080px; margin: 16px auto 0;
+    }
+    #press .press-list--featured > li { border-bottom: 1px solid #e3e8f3; }
+    #press .press-list--featured .press-row { padding: 12px 10px; }
+    #press .press-archive-all { max-width: 1080px; margin: 14px auto 0; }
+    #press .press-archive-all > summary {
+      list-style: none; display: flex; align-items: center; justify-content: center; gap: 4px;
+      width: fit-content; margin: 0 auto; padding: 9px 20px;
+      border: 1px solid #dbe2f2; border-radius: 999px; background: #fff; cursor: pointer;
+      font-size: calc(13.5px * var(--a11y-scale, 1)); font-weight: 600; line-height: 1.3; color: #4e63be;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+    #press .press-archive-all > summary::-webkit-details-marker { display: none; }
+    #press .press-archive-all > summary:hover { background: #f4f8ff; border-color: #b8c6ee; }
+    #press .press-archive-all > summary:focus-visible { outline: 2px solid #4e63be; outline-offset: 2px; }
+    #press .press-archive-all__close { display: none; }
+    #press .press-archive-all[open] > summary .press-archive-all__open { display: none; }
+    #press .press-archive-all[open] > summary .press-archive-all__close { display: inline; }
+    #press .press-archive-all > .press-tabs { margin-top: 16px; }
+    #press .press-archive-all .press-list { margin-top: 14px; }
+    @media (max-width: 900px) {
+      #press .press-list--featured { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #press .press-archive-all > summary { transition: none; }
+    }
+    html[data-a11y-motion="on"] #press .press-archive-all > summary { transition: none; }
+    html[data-a11y-contrast="on"] #press .press-archive-all > summary { color: #000 !important; border-color: #000; }
+
+    /* --- 2) #blog — one-line Korean blog bar --- */
+    #blog.blog-latest { padding: 22px 0 22px; }
+    body.en-global-page #blog .blog-slim {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 24px;
+    }
+    body.en-global-page #blog .blog-slim__text { min-width: 0; }
+    body.en-global-page #blog .blog-slim .eyebrow { margin: 0 0 2px; font-size: calc(11px * var(--a11y-scale, 1)); }
+    body.en-global-page #blog .blog-slim__title {
+      display: inline-block; margin: 0; font-size: calc(21px * var(--a11y-scale, 1)); line-height: 1.3;
+      letter-spacing: -0.02em; font-weight: 800;
+    }
+    body.en-global-page #blog .blog-slim__meta { margin: 3px 0 0; font-size: calc(12px * var(--a11y-scale, 1)); line-height: 1.45; color: #6b7280; }
+    body.en-global-page #blog .blog-slim__more { margin-top: 8px; }
+    body.en-global-page #blog .blog-slim__more > summary {
+      list-style: none; display: inline-flex; align-items: center; gap: 4px;
+      padding: 5px 2px; cursor: pointer;
+      font-size: calc(13px * var(--a11y-scale, 1)); font-weight: 600; line-height: 1.4; color: #4e63be;
+      text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+      text-decoration-color: rgba(78, 99, 190, 0.35);
+    }
+    body.en-global-page #blog .blog-slim__more > summary::-webkit-details-marker { display: none; }
+    body.en-global-page #blog .blog-slim__more > summary:hover { color: #2f56c9; text-decoration-color: #4e63be; }
+    body.en-global-page #blog .blog-slim__more > summary:focus-visible { outline: 2px solid #4e63be; outline-offset: 2px; border-radius: 4px; }
+    body.en-global-page #blog .blog-slim__more-close { display: none; }
+    body.en-global-page #blog .blog-slim__more[open] .blog-slim__more-open { display: none; }
+    body.en-global-page #blog .blog-slim__more[open] .blog-slim__more-close { display: inline; }
+    body.en-global-page #blog .blog-slim__more[open] .blog-grid { margin-top: 12px; }
+    html[data-a11y-contrast="on"] body.en-global-page #blog .blog-slim__more > summary { color: #000; text-decoration-color: #000; }
+
+    /* --- 3) #newsletter — slim one-line subscribe bar --- */
+    body.en-global-page .newsletter--slim { padding: 0 0 20px; }
+    body.en-global-page .newsletter--slim .newsletter__bar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 28px;
+      padding: 12px 22px; border-radius: 14px; background: #fff; border: 1px solid #e5ebf6;
+      box-shadow: 0 6px 22px rgba(33, 43, 80, 0.05);
+    }
+    body.en-global-page .newsletter--slim .newsletter__bar-text {
+      display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; min-width: 0;
+    }
+    body.en-global-page .newsletter--slim .newsletter__bar-eyebrow {
+      font-size: calc(11px * var(--a11y-scale, 1)); font-weight: 800; letter-spacing: 0.18em; color: var(--blue-deep); white-space: nowrap;
+    }
+    body.en-global-page .newsletter--slim .newsletter__title {
+      margin: 0; font-size: calc(17px * var(--a11y-scale, 1)); line-height: 1.35; font-weight: 800;
+      letter-spacing: -0.02em; color: #1b2543;
+    }
+    body.en-global-page .newsletter--slim .newsletter__bar-desc { font-size: calc(12.5px * var(--a11y-scale, 1)); line-height: 1.4; color: #5f6678; }
+    body.en-global-page .newsletter--slim .newsletter__bar-form { flex: 1 1 320px; max-width: 460px; }
+    body.en-global-page .newsletter--slim .subscribe__field input[type="email"] { min-height: 40px; padding: 8px 16px; font-size: calc(13.5px * var(--a11y-scale, 1)); }
+    body.en-global-page .newsletter--slim .subscribe__submit { min-height: 40px; padding: 8px 18px; font-size: calc(13px * var(--a11y-scale, 1)); box-shadow: 0 6px 14px rgba(121, 155, 242, 0.26); }
+    @media (max-width: 640px) {
+      body.en-global-page .newsletter--slim { padding: 0 0 18px; }
+      body.en-global-page .newsletter--slim .newsletter__bar { padding: 12px 14px; gap: 10px; border-radius: 12px; }
+      body.en-global-page .newsletter--slim .newsletter__title { font-size: calc(16px * var(--a11y-scale, 1)); }
+      body.en-global-page .newsletter--slim .newsletter__bar-form { flex: 1 1 100%; max-width: none; }
+    }
+    html[data-a11y-contrast="on"] body.en-global-page .newsletter--slim .newsletter__bar { background: #fff !important; border: 2px solid #000; }
+    html[data-a11y-contrast="on"] body.en-global-page .newsletter--slim .newsletter__title,
+    html[data-a11y-contrast="on"] body.en-global-page .newsletter--slim .newsletter__bar-desc { color: #000 !important; }
+  </style>
 </main>
 
 <!-- ===== Footer ===== -->
