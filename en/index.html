@@ -727,27 +727,27 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
 </header>
 
   <style id="nav-size-polish">
-    /* 2026-12-27: 상단 가운데 메뉴 6개 — 로고 대비 작고 가벼워 보이던 글자를 17.5px / 600 으로 키우고
-       항목 간격을 26px 로 정돈 (데스크톱 901px~ 전용 · 모바일 햄버거 메뉴는 기존 규칙 유지).
-       style.css 는 건드리지 않고 이 스타일 블록만으로 덮어쓴다. */
+    /* 2026-12-27 v11: 상단 가운데 메뉴 6개 — 토스·애플풍 세련된 미디엄 (14.5px / 500 · #334155 ·
+       자간 -0.02em · 항목 간격 32px, 좁은 데스크톱 구간은 24~16px). 데스크톱 901px~ 전용 ·
+       모바일 햄버거 메뉴는 기존 규칙 유지. style.css 는 건드리지 않고 이 스타일 블록만으로 덮어쓴다. */
     @media (min-width: 901px) {
-      .site-header .gnb > ul { gap: 26px; }
+      .site-header .gnb > ul { gap: 32px; }
       .site-header .gnb > ul > li > a {
-        font-size: calc(17.5px * var(--a11y-scale, 1));
-        font-weight: 600;
-        color: #2b3240;
-        letter-spacing: -0.01em;
+        font-size: calc(14.5px * var(--a11y-scale, 1));
+        font-weight: 500;
+        color: #334155;
+        letter-spacing: -0.02em;
         white-space: nowrap;
       }
       .site-header .gnb > ul > li > a:hover,
       .site-header .gnb > ul > li.is-active > a,
-      .site-header .gnb > ul > li > a.is-active { color: var(--blue); }
+      .site-header .gnb > ul > li > a.is-active { color: #111827; }
     }
     @media (min-width: 901px) and (max-width: 1180px) {
-      .site-header .gnb > ul { gap: 18px; }
+      .site-header .gnb > ul { gap: 24px; }
     }
     @media (min-width: 901px) and (max-width: 1024px) {
-      .site-header .gnb > ul { gap: 13px; }
+      .site-header .gnb > ul { gap: 16px; }
     }
   </style>
 
