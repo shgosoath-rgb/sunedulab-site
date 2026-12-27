@@ -53,7 +53,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gaegu:wght@400;700&display=swap">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261227a">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261227b">
 <style>
 /* /en/ only — .panel__btns styles anchors; make the Speaker Kit button match them */
 .panel__btns button.a1 { flex: 1; min-height: 54px; padding: 0 16px; border: 0; font-family: inherit; font-size: calc(15px * var(--a11y-scale, 1)); }
@@ -426,7 +426,7 @@
     <ul>
       <li><a href="#about">About</a>
         <ul>
-          <li><a href="#credentials">Career &amp; credentials</a></li>
+          <li><a href="#aud-story">Career &amp; credentials</a></li>
           <li><a href="#talk">Signature Talks</a></li>
           <li><a href="#books">Books</a></li>
         </ul>
@@ -475,10 +475,6 @@
         </div>
       </div>
     </div>
-    <div class="hero__actions hero__actions--overlay">
-      <a class="btn-hero btn-hero--primary" href="#request">Book a Keynote →</a>
-      <a class="btn-hero" href="#talk">Watch Sebasi Talks <span aria-hidden="true">↓</span></a>
-    </div>
     <button class="hero__arrow hero__arrow--prev" aria-label="Previous slide">&#10094;</button>
     <button class="hero__arrow hero__arrow--next" aria-label="Next slide">&#10095;</button>
     <div class="hero__dots">
@@ -489,7 +485,7 @@
   </section>
 
   <!-- ===== About ===== -->
-  <section class="section" id="about" aria-labelledby="aboutTitle">
+  <section class="section" id="about" aria-labelledby="aboutTitle" style="padding-bottom:32px">
     <div class="wrap">
       <p class="eyebrow">ABOUT</p>
       <h2 class="sec-title" id="aboutTitle">Director Sunyoung Roh</h2>
@@ -514,26 +510,11 @@
         </div>
       </div>
 
-      <!-- Brand story — Why a butterfly? (collapsed by default) -->
-      <div class="story" data-story>
-        <button class="story__head" type="button" data-story-head aria-expanded="false" aria-controls="aboutStory">
-          <span class="story__title">🦋 Why a Butterfly? · Brand Story</span>
-          <span class="story__chev" aria-hidden="true"></span>
-        </button>
-        <div class="story__panel" id="aboutStory">
-          <div class="story__inner">
-            <p class="story__lead">“Education is a bridge that connects differences.”</p>
-            <p>Everyone was once small and fragile like a caterpillar, yet by earnestly dreaming of wings, we grow step by step through learning.</p>
-            <p>A butterfly cannot hear sound, yet it lives by sensing the world through its antennae. I, too, am someone who sees the world with my eyes—spreading my own wings and soaring freely in my own way.</p>
-            <p>Until the day we all become butterflies and take flight, may we continue to grow together and create new paths.</p>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
   <!-- ===== Signature Talks (Sebasi) — top of page, same layout as the Korean / 대표 강의 ===== -->
-  <section class="section talk-block" id="talk" aria-labelledby="talkTitle">
+  <section class="section talk-block" id="talk" aria-labelledby="talkTitle" style="padding-top:32px">
     <div class="wrap">
       <p class="eyebrow">TALK</p>
       <h2 class="sec-title" id="talkTitle">Signature Talks</h2>
@@ -556,22 +537,120 @@
     </div>
   </section>
 
-  <!-- ===== Stage photos & career highlights ===== -->
-  <section class="section" id="credentials" aria-label="Stage photos and career highlights">
+  <style id="aud-card-photo-style">
+    /* Audience cards — photo (top) + text (bottom) in one boxed card (scoped to #audience; style.css untouched) */
+    #audience .sec-title { margin-bottom: 26px; }
+    #audience .aud-card { padding: 0; overflow: hidden; height: 100%; }
+    #audience .aud-card__photo { margin: 0; aspect-ratio: 16 / 10; overflow: hidden; background: #eef2fa; }
+    #audience .aud-card__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+    #audience .aud-card__photo--forum img { object-position: 50% 46%; }
+    #audience .aud-card__photo--smile img { object-position: 50% 32%; }
+    #audience .aud-card__photo--hand img { object-position: 50% 26%; }
+    #audience .aud-card__photo--caption img { object-position: 50% 50%; }
+    #audience .aud-card__body { display: flex; flex-direction: column; flex: 1; padding: 20px 22px 22px; }
+    #audience .aud-card__top { margin-bottom: 14px; }
+    #aud-story .story { margin-top: 0; }   /* where the gallery used to be — 40px between the cards and the accordion */
+    @media (hover: hover) { #audience .aud-card:hover .aud-card__photo img { transform: scale(1.04); } }
+    @media (max-width: 640px) {
+      #audience .sec-title { margin-bottom: 18px; }
+      #audience .audience__grid { grid-template-columns: 1fr; gap: 14px; }
+      #audience .aud-card__body { padding: 16px 18px 18px; }
+      #audience .aud-card__top { margin-bottom: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) { #audience .aud-card__photo img { transition: none; } #audience .aud-card:hover .aud-card__photo img { transform: none; } }
+    html[data-a11y-motion="on"] #audience .aud-card__photo img { transition: none; }
+    html[data-a11y-motion="on"] #audience .aud-card:hover .aud-card__photo img { transform: none; }
+  </style>
+  <!-- ===== Audience ===== -->
+  <section class="audience" id="audience" aria-labelledby="audienceTitle" style="padding-top:40px;padding-bottom:8px">
     <div class="wrap">
-      <div class="about-gallery">
-        <figure class="about-gallery__item about-gallery__item--hand">
-          <img src="../assets/img/stage-sebasi-hand.webp" alt="Sunyoung Roh telling her story with sign language on the Sebasi stage" width="373" height="280" loading="lazy" decoding="async">
-        </figure>
-        <figure class="about-gallery__item about-gallery__item--smile">
-          <img src="../assets/img/stage-smile.webp" alt="Sunyoung Roh smiling warmly and speaking with both hands on stage" width="900" height="675" loading="lazy" decoding="async">
-        </figure>
-        <figure class="about-gallery__item about-gallery__item--caption">
-          <img src="../assets/img/stage-caption.webp?v=2" alt="Sunyoung Roh lecturing in front of a live captioning screen with an audience" width="900" height="675" loading="lazy" decoding="async">
-        </figure>
-        <figure class="about-gallery__item about-gallery__item--forum">
-          <img src="../assets/img/stage-forum.webp?v=2" alt="A conversation with young researchers at the 2025 Seoul Youth Issue Research Forum, with captioning and sign language interpretation" width="900" height="675" loading="lazy" decoding="async">
-        </figure>
+      <p class="eyebrow">AUDIENCE</p>
+      <h2 class="sec-title" id="audienceTitle">Education Tailored to Each Audience</h2>
+      <div class="audience__grid">
+        <article class="aud-card">
+          <figure class="aud-card__photo aud-card__photo--forum">
+            <img src="../assets/img/stage-forum.webp?v=2" alt="A conversation with young researchers at the 2025 Seoul Youth Issue Research Forum, with captioning and sign language interpretation" width="900" height="675" loading="lazy" decoding="async">
+          </figure>
+          <div class="aud-card__body">
+            <div class="aud-card__top">
+              <span class="aud-card__no">01</span>
+              <span class="aud-card__ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5.5a1.5 1.5 0 0 1 1.5-1.5h8A1.5 1.5 0 0 1 15 5.5V21"/><path d="M15 10h3.5A1.5 1.5 0 0 1 20 11.5V21"/><path d="M2.5 21h19"/><path d="M7 8h2M11 8h2M7 12h2M11 12h2M7 16h2M11 16h2"/></svg>
+              </span>
+            </div>
+            <h3 class="aud-card__title">Public Institutions &amp; Organizations</h3>
+            <p class="aud-card__q">“We want to change our culture. Where do we begin?”</p>
+          </div>
+        </article>
+
+        <article class="aud-card">
+          <figure class="aud-card__photo aud-card__photo--smile">
+            <img src="../assets/img/stage-smile.webp" alt="Sunyoung Roh smiling warmly and speaking with both hands on stage" width="900" height="675" loading="lazy" decoding="async">
+          </figure>
+          <div class="aud-card__body">
+            <div class="aud-card__top">
+              <span class="aud-card__no">02</span>
+              <span class="aud-card__ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5-9 4.5-9-4.5Z"/><path d="M6.5 9.8V15c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3V9.8"/><path d="M21 7.5V13"/></svg>
+              </span>
+            </div>
+            <h3 class="aud-card__title">School Students</h3>
+            <p class="aud-card__q">“I'm not sure how to approach a friend with a disability.”</p>
+          </div>
+        </article>
+
+        <article class="aud-card">
+          <figure class="aud-card__photo aud-card__photo--hand">
+            <img src="../assets/img/stage-sebasi-hand.webp" alt="Sunyoung Roh telling her story with sign language on the Sebasi stage" width="373" height="280" loading="lazy" decoding="async">
+          </figure>
+          <div class="aud-card__body">
+            <div class="aud-card__top">
+              <span class="aud-card__no">03</span>
+              <span class="aud-card__ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7.5" r="3.2"/><path d="M3.5 20c0-3.3 2.5-5.8 5.5-5.8s5.5 2.5 5.5 5.8"/><path d="M16.5 7.5h5M19 5v5"/></svg>
+              </span>
+            </div>
+            <h3 class="aud-card__title">People with Disabilities</h3>
+            <p class="aud-card__q">“Where can I find a coach who understands my story?”</p>
+          </div>
+        </article>
+
+        <article class="aud-card">
+          <figure class="aud-card__photo aud-card__photo--caption">
+            <img src="../assets/img/stage-caption.webp?v=2" alt="Sunyoung Roh lecturing in front of a live captioning screen with an audience" width="900" height="675" loading="lazy" decoding="async">
+          </figure>
+          <div class="aud-card__body">
+            <div class="aud-card__top">
+              <span class="aud-card__no">04</span>
+              <span class="aud-card__ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-9.1A4 4 0 0 1 12 7.7a4 4 0 0 1 7 3.2C19 15.7 12 20 12 20Z"/></svg>
+              </span>
+            </div>
+            <h3 class="aud-card__title">Parents of Children with Disabilities</h3>
+            <p class="aud-card__q">“Will my child be able to walk through the world alongside others?”</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Brand Story & Career Credentials ===== -->
+  <section class="section" id="aud-story" aria-label="Brand Story and career credentials" style="padding-top:32px;padding-bottom:32px">
+    <div class="wrap">
+      <!-- Brand story — Why a butterfly? (collapsed by default) -->
+      <div class="story" data-story>
+        <button class="story__head" type="button" data-story-head aria-expanded="false" aria-controls="aboutStory">
+          <span class="story__title">🦋 Why a Butterfly? · Brand Story</span>
+          <span class="story__chev" aria-hidden="true"></span>
+        </button>
+        <div class="story__panel" id="aboutStory">
+          <div class="story__inner">
+            <p class="story__lead">“Education is a bridge that connects differences.”</p>
+            <p>Everyone was once small and fragile like a caterpillar, yet by earnestly dreaming of wings, we grow step by step through learning.</p>
+            <p>A butterfly cannot hear sound, yet it lives by sensing the world through its antennae. I, too, am someone who sees the world with my eyes—spreading my own wings and soaring freely in my own way.</p>
+            <p>Until the day we all become butterflies and take flight, may we continue to grow together and create new paths.</p>
+          </div>
+        </div>
       </div>
 
       <!-- Full career accordion -->
@@ -680,60 +759,6 @@
             </div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Audience ===== -->
-  <section class="audience" id="audience" aria-labelledby="audienceTitle">
-    <div class="wrap">
-      <p class="eyebrow">AUDIENCE</p>
-      <h2 class="sec-title" id="audienceTitle">Education Tailored to Each Audience</h2>
-      <p class="sec-sub">Every audience brings a different question — and education begins with that question.</p>
-      <div class="audience__grid">
-        <article class="aud-card">
-          <div class="aud-card__top">
-            <span class="aud-card__no">01</span>
-            <span class="aud-card__ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5.5a1.5 1.5 0 0 1 1.5-1.5h8A1.5 1.5 0 0 1 15 5.5V21"/><path d="M15 10h3.5A1.5 1.5 0 0 1 20 11.5V21"/><path d="M2.5 21h19"/><path d="M7 8h2M11 8h2M7 12h2M11 12h2M7 16h2M11 16h2"/></svg>
-            </span>
-          </div>
-          <h3 class="aud-card__title">Public Institutions &amp; Organizations</h3>
-          <p class="aud-card__q">“We want to change our culture. Where do we begin?”</p>
-        </article>
-
-        <article class="aud-card">
-          <div class="aud-card__top">
-            <span class="aud-card__no">02</span>
-            <span class="aud-card__ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5-9 4.5-9-4.5Z"/><path d="M6.5 9.8V15c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3V9.8"/><path d="M21 7.5V13"/></svg>
-            </span>
-          </div>
-          <h3 class="aud-card__title">School Students</h3>
-          <p class="aud-card__q">“I'm not sure how to approach a friend with a disability.”</p>
-        </article>
-
-        <article class="aud-card">
-          <div class="aud-card__top">
-            <span class="aud-card__no">03</span>
-            <span class="aud-card__ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7.5" r="3.2"/><path d="M3.5 20c0-3.3 2.5-5.8 5.5-5.8s5.5 2.5 5.5 5.8"/><path d="M16.5 7.5h5M19 5v5"/></svg>
-            </span>
-          </div>
-          <h3 class="aud-card__title">People with Disabilities</h3>
-          <p class="aud-card__q">“Where can I find a coach who understands my story?”</p>
-        </article>
-
-        <article class="aud-card">
-          <div class="aud-card__top">
-            <span class="aud-card__no">04</span>
-            <span class="aud-card__ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-9.1A4 4 0 0 1 12 7.7a4 4 0 0 1 7 3.2C19 15.7 12 20 12 20Z"/></svg>
-            </span>
-          </div>
-          <h3 class="aud-card__title">Parents of Children with Disabilities</h3>
-          <p class="aud-card__q">“Will my child be able to walk through the world alongside others?”</p>
-        </article>
       </div>
     </div>
   </section>
@@ -1597,10 +1622,9 @@
     </div>
     <div class="footer-family">
       <span class="footer-family__label">Made by SunEduLab</span>
-      <a href="../ai/">SunEdu AI</a>
+      <a href="../art/">AI Art</a>
       <a href="../lab/">AI Lab</a>
       <a href="../class/">AI Class</a>
-      <a href="../art/">AI Art</a>
     </div>
     <p class="footer-copy">© 2026 Sun Education Research Institute. All rights reserved.</p>
   </div>
