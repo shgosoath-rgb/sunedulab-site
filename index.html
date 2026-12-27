@@ -1325,13 +1325,13 @@
     </div>
   </section>
 
-  <!-- ===== ⑨ 언론보도 (2026-12-27 리뉴얼: 위=콜라주+3줄 설명 복구 · 아래=수어원 스타일 4건 리스트) ===== -->
+  <!-- ===== ⑨ 언론보도 및 칼럼 (2026-12-27: 콜라주 + 텍스트 전용 리스트 · + 더보기 14건) ===== -->
   <section class="section" id="press" aria-labelledby="pressTitle">
     <div class="wrap">
       <p class="eyebrow">MEDIA</p>
-      <h2 class="sec-title" id="pressTitle">언론보도</h2>
+      <h2 class="sec-title" id="pressTitle">언론보도 및 칼럼</h2>
 
-      <!-- ① 기존 콜라주 복구 (커밋 f87fa7d 원문 그대로) -->
+      <!-- ① 콜라주 + 3줄 캡션 (그대로 유지) -->
       <figure class="press-collage press-collage--min">
         <img src="assets/img/press-collage.png" alt="언론보도 모음 — KBS 여유만만, 국어·진로 교과서 수록, 채널예스·한국장애인고용공단·에듀진로" loading="lazy">
       </figure>
@@ -1341,135 +1341,240 @@
         <li><strong>채널예스 · 한국장애인고용공단 · 에듀진로</strong> 도전과 강연 인터뷰</li>
       </ul>
 
-      <!-- ② 아래쪽 4건 리스트 (연도 없이 매체명만 · 얇은 가로 구분선 · 왼쪽 16:10 라운드 썸네일) -->
-      <p class="press-intro">노선영 대표를 다룬 주요 언론 보도를 최신순이 아닌 매체 공신력 순으로 정리했습니다.</p>
+      <!-- ② 텍스트 전용 리스트 — 얇은 가로선 + 매체명 + 제목 + ↗ (기본 4건) -->
       <ul class="press-list">
         <li>
           <a class="press-row" href="https://www.mk.co.kr/news/special-edition/5310879" target="_blank" rel="noopener">
-            <span class="press-row__thumb press-row__thumb--mk" aria-hidden="true">
-              <img src="assets/img/press/mk.jpg" alt="" width="480" height="300" loading="lazy">
-            </span>
-            <span class="press-row__body">
-              <span class="press-row__meta"><span class="press-row__outlet">매일경제</span></span>
-              <span class="press-row__title">농아인의 특별한 지식포럼</span>
-            </span>
+            <span class="press-row__outlet">매일경제</span>
+            <span class="press-row__title">농아인의 특별한 지식포럼</span>
             <span class="press-row__arrow" aria-hidden="true">↗</span>
             <span class="sr-only"> (새 창에서 열림)</span>
           </a>
         </li>
         <li>
           <a class="press-row" href="https://www.joongang.co.kr/article/23505494" target="_blank" rel="noopener">
-            <span class="press-row__thumb press-row__thumb--joongang" aria-hidden="true">
-              <img src="assets/img/press/joongang.jpg" alt="" width="480" height="300" loading="lazy">
-            </span>
-            <span class="press-row__body">
-              <span class="press-row__meta"><span class="press-row__outlet">중앙일보</span></span>
-              <span class="press-row__title">청각장애인 체험전 ‘고요 속의 대화’</span>
-            </span>
+            <span class="press-row__outlet">중앙일보</span>
+            <span class="press-row__title">청각장애인 체험전 ‘고요 속의 대화’</span>
             <span class="press-row__arrow" aria-hidden="true">↗</span>
             <span class="sr-only"> (새 창에서 열림)</span>
           </a>
         </li>
         <li>
           <a class="press-row" href="https://www.nocutnews.co.kr/news/1148984" target="_blank" rel="noopener">
-            <span class="press-row__thumb press-row__thumb--nocut" aria-hidden="true">
-              <img src="assets/img/press/nocut.jpg" alt="" width="480" height="300" loading="lazy">
-            </span>
-            <span class="press-row__body">
-              <span class="press-row__meta"><span class="press-row__outlet">노컷뉴스 (CBS)</span></span>
-              <span class="press-row__title">세바시, 국내 최초로 청각장애인을 위한 ‘말 없는’강연회 선보여</span>
-            </span>
+            <span class="press-row__outlet">노컷뉴스 (CBS)</span>
+            <span class="press-row__title">세바시, 국내 최초로 청각장애인을 위한 ‘말 없는’ 강연회 선보여</span>
             <span class="press-row__arrow" aria-hidden="true">↗</span>
             <span class="sr-only"> (새 창에서 열림)</span>
           </a>
         </li>
         <li>
           <a class="press-row" href="https://www.snunews.com/news/articleView.html?idxno=34625" target="_blank" rel="noopener">
-            <span class="press-row__thumb press-row__thumb--snu" aria-hidden="true">
-              <img src="assets/img/press/snunews.jpg" alt="" width="480" height="300" loading="lazy">
-            </span>
-            <span class="press-row__body">
-              <span class="press-row__meta"><span class="press-row__outlet">대학신문 (서울대)</span></span>
-              <span class="press-row__title">다르게 말하는 언어, 함께 배워야 할 대학</span>
-            </span>
+            <span class="press-row__outlet">대학신문 (서울대)</span>
+            <span class="press-row__title">다르게 말하는 언어, 함께 배워야 할 대학</span>
             <span class="press-row__arrow" aria-hidden="true">↗</span>
             <span class="sr-only"> (새 창에서 열림)</span>
           </a>
         </li>
       </ul>
+
+      <!-- ③ + 더보기 (14) — 순수 HTML/CSS <details> 토글 -->
+      <details class="press-more">
+        <summary><span class="press-more__open">+ 더보기 (14)</span><span class="press-more__close">접기</span></summary>
+        <ul class="press-list press-list--more">
+          <li>
+            <a class="press-row" href="https://www.ieum.or.kr/user/webzine/view.do?idx=411" target="_blank" rel="noopener">
+              <span class="press-row__outlet">이음온라인</span>
+              <span class="press-row__title">모두기획 협업, 그 고요한 소란에 관하여</span>
+              <span class="press-row__arrow" aria-hidden="true">↗</span>
+              <span class="sr-only"> (새 창에서 열림)</span>
+            </a>
+          </li>
+          <li>
+            <a class="press-row" href="https://www.ieum.or.kr/user/webzine/view.do?idx=438" target="_blank" rel="noopener">
+              <span class="press-row__outlet">이음온라인</span>
+              <span class="press-row__title">벨기에왕립미술관에서 만난 접근성의 미학</span>
+              <span class="press-row__arrow" aria-hidden="true">↗</span>
+              <span class="sr-only"> (새 창에서 열림)</span>
+            </a>
+          </li>
+          <li>
+            <a class="press-row" href="https://ieum.or.kr/user/webzine/view.do?idx=455" target="_blank" rel="noopener">
+              <span class="press-row__outlet">이음온라인</span>
+              <span class="press-row__title">아는 만큼 보이는 농문화</span>
+              <span class="press-row__arrow" aria-hidden="true">↗</span>
+              <span class="sr-only"> (새 창에서 열림)</span>
+            </a>
+          </li>
+          <li>
+            <a class="press-row" href="https://www.kead-webzine.or.kr/2024/march/sub/think.php" target="_blank" rel="noopener">
+              <span class="press-row__outlet">장애인과 일터</span>
+              <span class="press-row__title">‘장애인 근로자’라는 단어를 없애 버린 선진국들, 한국도 못할 이유 없다</span>
+              <span class="press-row__arrow" aria-hidden="true">↗</span>
+              <span class="sr-only"> (새 창에서 열림)</span>
+            </a>
+          </li>
+          <li>
+            <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=96711" target="_blank" rel="noopener">
+              <span class="press-row__outlet">에이블뉴스</span>
+              <span class="press-row__title">일본 메이세이농학교는 어떤 교육을 하고 있을까?</span>
+              <span class="press-row__arrow" aria-hidden="true">↗</span>
+              <span class="sr-only"> (새 창에서 열림)</span>
+            </a>
+          </li>
+          <li>
+            <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=95905" target="_blank" rel="noopener">
+              <span class="press-row__outlet">에이블뉴스</span>
+              <span class="press-row__title">수어를 법적인 공식 언어로 인정한 나라 어디일까요?</span>
+              <span class="press-row__arrow" aria-hidden="true">↗</span>
+              <span class="sr-only"> (새 창에서 열림)</span>
+            </a>
+          </li>
+          <li>
+            <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=95770" target="_blank" rel="noopener">
+              <span class="press-row__outlet">에이블뉴스</span>
+              <span class="press-row__title">농인 대상 교육은 사회 안의 차별장치이자 한계점</span>
+              <span class="press-row__arrow" aria-hidden="true">↗</span>
+              <span class="sr-only"> (새 창에서 열림)</span>
+            </a>
+          </li>
+          <li>
+            <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=95496" target="_blank" rel="noopener">
+              <span class="press-row__outlet">에이블뉴스</span>
+              <span class="press-row__title">농인과 청인 사이의 에티켓 10가지</span>
+              <span class="press-row__arrow" aria-hidden="true">↗</span>
+              <span class="sr-only"> (새 창에서 열림)</span>
+            </a>
+          </li>
+          <li>
+            <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=94971" target="_blank" rel="noopener">
+              <span class="press-row__outlet">에이블뉴스</span>
+              <span class="press-row__title">한국에서 장애견과 더불어 살아가는 방법</span>
+              <span class="press-row__arrow" aria-hidden="true">↗</span>
+              <span class="sr-only"> (새 창에서 열림)</span>
+            </a>
+          </li>
+          <li>
+            <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=94344" target="_blank" rel="noopener">
+              <span class="press-row__outlet">에이블뉴스</span>
+              <span class="press-row__title">해외 장애인식개선교육 프로그램 어떻게 진행되고 있나?</span>
+              <span class="press-row__arrow" aria-hidden="true">↗</span>
+              <span class="sr-only"> (새 창에서 열림)</span>
+            </a>
+          </li>
+          <li>
+            <a class="press-row" href="https://www.ablenews.co.kr/news/articleView.html?idxno=93702" target="_blank" rel="noopener">
+              <span class="press-row__outlet">에이블뉴스</span>
+              <span class="press-row__title">21세기, 재조명하는 헬렌켈러 이야기</span>
+              <span class="press-row__arrow" aria-hidden="true">↗</span>
+              <span class="sr-only"> (새 창에서 열림)</span>
+            </a>
+          </li>
+          <li>
+            <a class="press-row" href="https://d-tv.co.kr/story/view?idx=103" target="_blank" rel="noopener">
+              <span class="press-row__outlet">덴티스테 D-TV</span>
+              <span class="press-row__title">If you love, Diversity : 노선영 작가</span>
+              <span class="press-row__arrow" aria-hidden="true">↗</span>
+              <span class="sr-only"> (새 창에서 열림)</span>
+            </a>
+          </li>
+          <li>
+            <a class="press-row" href="https://www.viva100.com/article/201707024062069" target="_blank" rel="noopener">
+              <span class="press-row__outlet">브릿지경제</span>
+              <span class="press-row__title">마음으로 듣습니다. 불편하지만 불행하지는 않으니</span>
+              <span class="press-row__arrow" aria-hidden="true">↗</span>
+              <span class="sr-only"> (새 창에서 열림)</span>
+            </a>
+          </li>
+          <li>
+            <a class="press-row" href="https://mbn.co.kr/news/entertainment/1764358" target="_blank" rel="noopener">
+              <span class="press-row__outlet">MBN</span>
+              <span class="press-row__title">청각장애 작가 노선영 “도전하는 열정에 장애는 없다” (여유만만)</span>
+              <span class="press-row__arrow" aria-hidden="true">↗</span>
+              <span class="sr-only"> (새 창에서 열림)</span>
+            </a>
+          </li>
+        </ul>
+      </details>
     </div>
   </section>
   <style id="press-list-style">
-    /* 언론보도 — 위 콜라주(style.css 기존 규칙) + 아래 4건 리스트. style.css는 건드리지 않고 #press 안에만 적용 */
-    #press .press-intro { max-width: 1080px; margin: 20px auto 20px; font-size: calc(15px * var(--a11y-scale, 1)); line-height: 1.55; color: #7c869c; word-break: keep-all; }
-    #press .press-list { max-width: 1080px; margin: 0 auto; border-top: 1px solid #e3e8f3; }
+    /* 언론보도 및 칼럼 — 위 콜라주(style.css 기존 규칙) + 아래 텍스트 전용 리스트(얇은 가로선 · 매체명 · 제목 · ↗).
+       style.css는 건드리지 않고 #press 안에만 적용 */
+    #press .press-list { max-width: 1080px; margin: 26px auto 0; padding: 0; list-style: none; border-top: 1px solid #e3e8f3; }
     #press .press-list > li { border-bottom: 1px solid #e3e8f3; }
     #press .press-row {
-      display: grid; grid-template-columns: 132px minmax(0, 1fr) 26px; align-items: center; gap: 22px;
-      padding: 16px 14px; border-radius: 12px; color: inherit; text-decoration: none;
+      display: grid; grid-template-columns: 190px minmax(0, 1fr) 26px; grid-template-areas: "outlet title arrow";
+      align-items: center; column-gap: 22px; padding: 15px 14px; border-radius: 10px;
+      color: inherit; text-decoration: none;
       transition: background-color 0.22s ease;
     }
     #press .press-row:hover { background: #f4f8ff; }
     #press .press-row:focus-visible { outline: 2px solid #4e63be; outline-offset: -2px; }
-    /* 왼쪽 16:10 라운드 썸네일 — 사진(cover) */
-    #press .press-row__thumb {
-      position: relative; display: block; width: 100%; aspect-ratio: 16 / 10;
-      border-radius: 10px; overflow: hidden; background: #eef1f7;
-      border: 1px solid #dfe6f4; box-shadow: 0 1px 2px rgba(35, 55, 110, 0.06);
-    }
-    #press .press-row__thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    /* 얼굴이 잘리지 않도록 사진별 object-position 개별 지정 (원본을 16:10으로 미리 크롭해 두었으므로 보정용 안전장치) */
-    #press .press-row__thumb--mk img { object-position: 50% 24%; }
-    #press .press-row__thumb--joongang img { object-position: 50% 50%; }
-    #press .press-row__thumb--nocut img { object-position: 50% 30%; }
-    #press .press-row__thumb--snu img { object-position: 50% 12%; }
-    /* 사진을 못 쓰는 기사용 대체 스타일 — 다크 네이비 타이포 배지 (수어원 레퍼런스의 '고용노동부 보도자료' 칸)
-       사용법: <span class="press-row__thumb press-row__thumb--badge" aria-hidden="true"><span class="press-row__cat">보도자료</span><span class="press-row__name">매일경제</span></span> */
-    #press .press-row__thumb--badge {
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-      padding: 10px 8px; text-align: center; border: 0;
-      background: linear-gradient(150deg, #1b2a4a 0%, #27407a 100%);
-    }
-    #press .press-row__thumb--badge .press-row__cat { font-size: calc(11px * var(--a11y-scale, 1)); font-weight: 700; letter-spacing: 0.02em; color: #b9c9f2; }
-    #press .press-row__thumb--badge .press-row__name { margin-top: 0; font-size: calc(15px * var(--a11y-scale, 1)); font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; color: #fff; word-break: keep-all; }
-    /* 본문 — 매체명(연도 없음) + 제목 */
-    #press .press-row__body { min-width: 0; }
-    #press .press-row__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; font-size: calc(13px * var(--a11y-scale, 1)); line-height: 1.45; color: #5f6c85; }
-    #press .press-row__outlet { font-weight: 700; color: #5f6c85; letter-spacing: -0.01em; word-break: keep-all; }
-    #press .press-row__title { display: block; margin-top: 4px; font-size: calc(16px * var(--a11y-scale, 1)); font-weight: 700; line-height: 1.45; letter-spacing: -0.015em; color: #111827; word-break: keep-all; overflow-wrap: anywhere; transition: color 0.18s ease; }
+    #press .press-row__outlet { grid-area: outlet; font-size: calc(14px * var(--a11y-scale, 1)); font-weight: 700; line-height: 1.45; letter-spacing: -0.01em; color: #4e63be; word-break: keep-all; }
+    #press .press-row__title { grid-area: title; min-width: 0; font-size: calc(16px * var(--a11y-scale, 1)); font-weight: 700; line-height: 1.45; letter-spacing: -0.015em; color: #111827; word-break: keep-all; overflow-wrap: anywhere; transition: color 0.18s ease; }
     #press .press-row:hover .press-row__title, #press .press-row:focus-visible .press-row__title { color: #2f56c9; }
-    #press .press-row__arrow { justify-self: end; font-size: calc(19px * var(--a11y-scale, 1)); line-height: 1; color: #9aa6c0; transition: color 0.18s ease, transform 0.18s ease; }
+    #press .press-row__arrow { grid-area: arrow; justify-self: end; font-size: calc(19px * var(--a11y-scale, 1)); line-height: 1; color: #9aa6c0; transition: color 0.18s ease, transform 0.18s ease; }
     #press .press-row:hover .press-row__arrow, #press .press-row:focus-visible .press-row__arrow { color: #4e63be; transform: translate(2px, -2px); }
+    /* + 더보기 (14) — 순수 HTML/CSS <details> 토글 (스크립트 없음) */
+    #press .press-more { max-width: 1080px; margin: 0 auto; }
+    #press .press-more > summary {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 15px 12px; list-style: none; cursor: pointer; border-radius: 10px;
+      font-size: calc(14px * var(--a11y-scale, 1)); font-weight: 700; letter-spacing: -0.01em; color: #3f55a8;
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+    #press .press-more > summary::-webkit-details-marker { display: none; }
+    #press .press-more > summary::marker { content: ""; }
+    #press .press-more > summary:hover { background: #f4f8ff; color: #22409e; }
+    #press .press-more > summary:focus-visible { outline: 2px solid #4e63be; outline-offset: -2px; }
+    #press .press-more__close { display: none; }
+    #press .press-more[open] .press-more__open { display: none; }
+    #press .press-more[open] .press-more__close { display: inline; }
+    #press .press-list--more { margin-top: 0; border-top: 0; }
     @media (max-width: 640px) {
-      #press .press-intro { margin: 16px auto 18px; font-size: calc(14px * var(--a11y-scale, 1)); }
-      #press .press-row { grid-template-columns: 100px minmax(0, 1fr) 16px; gap: 12px; padding: 13px 2px; }
-      #press .press-row__thumb { border-radius: 8px; }
-      #press .press-row__thumb--badge { padding: 8px 4px; }
-      #press .press-row__thumb--badge .press-row__cat { font-size: calc(10px * var(--a11y-scale, 1)); }
-      #press .press-row__thumb--badge .press-row__name { font-size: calc(13px * var(--a11y-scale, 1)); }
-      #press .press-row__meta { gap: 0 4px; font-size: calc(12px * var(--a11y-scale, 1)); }
-      #press .press-row__title { margin-top: 3px; font-size: calc(15px * var(--a11y-scale, 1)); line-height: 1.42; }
+      #press .press-row {
+        grid-template-columns: minmax(0, 1fr) 18px; grid-template-areas: "outlet arrow" "title arrow";
+        row-gap: 3px; column-gap: 12px; padding: 13px 2px;
+      }
+      #press .press-row__outlet { font-size: calc(12.5px * var(--a11y-scale, 1)); }
+      #press .press-row__title { font-size: calc(15px * var(--a11y-scale, 1)); line-height: 1.42; }
       #press .press-row__arrow { font-size: calc(15px * var(--a11y-scale, 1)); }
+      #press .press-more > summary { padding: 13px 8px; font-size: calc(13.5px * var(--a11y-scale, 1)); }
     }
     @media (prefers-reduced-motion: reduce) {
-      #press .press-row, #press .press-row__title, #press .press-row__arrow { transition: none; }
+      #press .press-row, #press .press-row__title, #press .press-row__arrow, #press .press-more > summary { transition: none; }
       #press .press-row:hover .press-row__arrow, #press .press-row:focus-visible .press-row__arrow { transform: none; }
     }
     html[data-a11y-motion="on"] #press .press-row,
     html[data-a11y-motion="on"] #press .press-row__title,
-    html[data-a11y-motion="on"] #press .press-row__arrow { transition: none; }
+    html[data-a11y-motion="on"] #press .press-row__arrow,
+    html[data-a11y-motion="on"] #press .press-more > summary { transition: none; }
     html[data-a11y-motion="on"] #press .press-row:hover .press-row__arrow { transform: none; }
-    html[data-a11y-contrast="on"] #press .press-row__thumb { background: #fff; border: 2px solid #000; box-shadow: none; }
-    html[data-a11y-contrast="on"] #press .press-row__thumb--badge { background: #000; border: 2px solid #000; }
-    html[data-a11y-contrast="on"] #press .press-row__thumb--badge .press-row__cat,
-    html[data-a11y-contrast="on"] #press .press-row__thumb--badge .press-row__name,
     html[data-a11y-contrast="on"] #press .press-row__outlet,
     html[data-a11y-contrast="on"] #press .press-row__title,
-    html[data-a11y-contrast="on"] #press .press-row__arrow { color: #000 !important; }
-    html[data-a11y-contrast="on"] #press .press-row__thumb--badge .press-row__cat,
-    html[data-a11y-contrast="on"] #press .press-row__thumb--badge .press-row__name { color: #fff !important; }
+    html[data-a11y-contrast="on"] #press .press-row__arrow,
+    html[data-a11y-contrast="on"] #press .press-more > summary { color: #000 !important; }
     html[data-a11y-contrast="on"] #press .press-row:hover { background: #fff; }
   </style>
+
+  <!-- ===== ⑩ 최신 글 ===== -->
+  <section class="blog-latest" id="blog" aria-labelledby="blogTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title" id="blogTitle">최신 글</h2>
+        </div>
+        <a class="btn btn--outline" href="https://blog.naver.com/sunedukr" target="_blank" rel="noopener">소식 전체 보기 →</a>
+      </div>
+      <div class="blog-grid" data-blog-grid data-blog-limit="4">
+        <a class="blog-card" href="https://blog.naver.com/sunedukr/224461992481" target="_blank" rel="noopener"><div class="blog-card__thumb"><img src="https://blogthumb.pstatic.net/MjAyNjExMDJfMTU2/MDAxNzkzNTgzNjY4NTM4.JUkILrZvqWQi0mhJIYdp7j32dH7NbWkvBiDfLq74oegg.FOccNq0ubwJjdLfXo4ob9VyBP3Cy4cbvcdadAo_5o8Ug.PNG/900_1793583620288.png?type=s3" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;noimg&quot;>N</div>'"></div><div class="blog-card__body"><span class="blog-card__cat">강연 소식</span><h3 class="blog-card__title">요즘 성수에서 가장 주목받는 그곳! 소통이 흐르는 밤에서 찾은 나만의 용기</h3><p class="blog-card__desc">여러분은 삶을 살아가면서 '용기'가 가장 필요한 순간이 언제인가요? 글로벌 소통의 장을 넓히고 다양한 가치를 나누는 에이유디(AUD) 사회적협동조합에서 주최·주관하는 특별한 행사가 열립니다. 바로 '2026 소통이 흐르는 밤 용기의 정석'인데요! 📌 행사 기본 정보 행사명: 2026 소통이 흐르는 밤 일…</p><span class="blog-card__date">2026.11.2</span></div></a>
+        <a class="blog-card" href="https://blog.naver.com/sunedukr/224057761513" target="_blank" rel="noopener"><div class="blog-card__thumb"><img src="https://blogthumb.pstatic.net/MjAyNTEwMjlfMzYg/MDAxNzYxNzE4NzcyMDQw.9agt6V4auxsDmm38uGyjaoSsnmkyqwp095O4n3AM1_gg.j-njfVWgyzI0XnAXUXRDfKF2ZG2fYtahqcr4m7RG3tIg.PNG/KakaoTalk_20251029_141129190.png?type=s3" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;noimg&quot;>N</div>'"></div><div class="blog-card__body"><span class="blog-card__cat">강연 소식</span><h3 class="blog-card__title">서울대 수어동아리 손말사랑과 함께하는 노선영 강사의 농문화 특강</h3><p class="blog-card__desc">서울대학교 수어동아리 손말사랑에서 준비한 특별한 강연이 열립니다. ⏰ 2025년 11월 6일(수) 오후 7시 📍 서울대학교 관악캠퍼스 사범대 10동 105호 ALC 강의실 🎙 강연자: 노선영 (서울대 교육학과 석사과정 / 농인) 이번 특강은 ‘농문화(Deaf Culture)’를 주제로, 수어와 시각적 언…</p><span class="blog-card__date">2025.10.29</span></div></a>
+        <a class="blog-card" href="https://blog.naver.com/sunedukr/224021024703" target="_blank" rel="noopener"><div class="blog-card__thumb"><img src="https://blogthumb.pstatic.net/MjAyNTA5MjVfMjIg/MDAxNzU4NzYxNjkyNTY5.TJnJBMGIQklJOkP_kLCNbfQaqV61-TD3MsiyM21r-AAg.2C4rTRJHYZGYE-_PWsXLeMNJoSQc9Znfl8r5NOjc-3Ag.JPEG/insta_01_thumbnail_1.jpg?type=s3" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;noimg&quot;>N</div>'"></div><div class="blog-card__body"><span class="blog-card__cat">강연 소식</span><h3 class="blog-card__title">서울광역청년센터 연구 발표자 노선영</h3><p class="blog-card__desc">2025 서울이슈 청년포럼 미래를 여는 답, 청년정책을 찾다 청년 실무자, 전문가, 연구자가 함께 모여 청년정책의 미래를 논의하는 자리, 「2025 서울이슈 청년포럼」에 여러분을 초대합니다. 일시: 2025년 9월 25일(목) 14:00 ~ 17:00 장소: 동대문디자인플라자(DDP) 서울-온 화상스튜디…</p><span class="blog-card__date">2025.9.25</span></div></a>
+        <a class="blog-card" href="https://blog.naver.com/sunedukr/223951438084" target="_blank" rel="noopener"><div class="blog-card__thumb"><img src="https://blogthumb.pstatic.net/MjAyNTA3MjlfOTUg/MDAxNzUzNzc1NTkyNDI5.BRyl4gZ6DPLXxjs30mOx7GLGo3lLR_NZ7jLSycsuq2kg.btQ-VM7yXCTAiTDIgyaY5wd9lsDAu7jknbfLAWLILuQg.PNG/content_%282%29.png?type=s3" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;noimg&quot;>N</div>'"></div><div class="blog-card__body"><span class="blog-card__cat">교육현장 르포</span><h3 class="blog-card__title">한강 덕은중에서 감동받은 이야기(ft. 장애공감 교육, 그리고 우리가 연결되는 순간)</h3><p class="blog-card__desc">작가님의 이야기를 가까이에서 들을 수 있었던 오늘 수업은 울림이 있었고 저에게 정말 특별한 시간이었습니다. 앞으로의 꿈이 명확해졌고 감사했습니다. 안녕하세요, 선한 영향력을 전하는 작가 노선영입니다. 며칠 전, 덕은중학교에서 장애공감 교육을 진행하고 왔습니다. 청각장애학생이 있다고 들어서 ‘이건 꼭 가야…</p><span class="blog-card__date">2025.7.29</span></div></a>
+        </div>
+      <p class="updated" data-blog-updated>최신 글 자동 반영 · 기준 2026.12.23</p>
+    </div>
+  </section>
 
 <!-- ===== ⑪ 클라이언트 ===== -->
   <section class="clients" aria-labelledby="clientTitle">
