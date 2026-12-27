@@ -1735,9 +1735,7 @@
     <div class="wrap">
       <p class="eyebrow">CONTACT</p>
       <h2 class="sec-title" id="requestTitle">교육의뢰</h2>
-      <p class="sec-sub" data-en="Our staff will reach out to you via email shortly.">빠른 시일 내에 직원을 통해 메일로 연락드리겠습니다.</p>
-
-      <div class="request-grid">
+<div class="request-grid">
         <!-- ===== 자주 묻는 질문 (교육의뢰 전) ===== -->
         <div class="req-faq" id="faq" aria-labelledby="faqTitle">
             <p class="eyebrow">FAQ</p>
@@ -1867,9 +1865,9 @@
         </div>
       </div>
         </div>
-      </div>
+      
 
-      <!-- 신청서 · 섹션 맨 아래 (상단 '교육 문의' 버튼의 이동 지점) -->
+      <!-- 신청서 · 오른쪽 컬럼 (PC 2열: 왼쪽 FAQ · 오른쪽 신청서) -->
       <div class="request-form-col" id="request">
         <h3 class="req-form__title" data-en="Speaking &amp; Education Inquiry Form">교육 의뢰 신청서</h3>
         <div class="tally-wrap req-lang-ko">
@@ -1946,16 +1944,26 @@
           </form>
         </div>
       </div>
+      </div>
     </div>
   </section>
 
   <!-- 2026-12-27: 교육의뢰(#contact) · 신청서 영역을 #blog(최신 글)와 같은 은은한 블루 바탕으로 -->
   <style id="contact-blue-bg">
-    /* #blog computed background: rgb(247, 249, 253) / #f7f9fd */
+    /* #contact 바탕 #f7f9fd · 흰 카드 #fff */
     #contact { background: #f7f9fd; }
     #contact .req-faq,
     #contact .tally-wrap,
     #contact .en-inquiry-form { background: #fff; }
+    /* 2026-12-27: PC(960px~) 2열 — 왼쪽 FAQ · 오른쪽 신청서(Tally / EN form). 960px 미만은 1열 유지 */
+    @media (min-width: 960px) {
+      #contact .request-grid {
+        display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        gap: 28px; align-items: start; max-width: 1160px; margin: 0 auto;
+      }
+      #contact .request-grid > .req-faq { max-width: none; margin: 0; }
+      #contact .request-grid > .request-form-col { max-width: none; margin: 0; padding-top: 0; }
+    }
   </style>
 
   <!-- ===== ⑬ 들리지 않기에 더 깊게 본 이야기 — 에세이 레터 (스티비) ===== -->
