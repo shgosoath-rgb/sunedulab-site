@@ -2384,13 +2384,17 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
       font-size: calc(11px * var(--a11y-scale, 1)); letter-spacing: 0.14em;
     }
     body.en-global-page #contact .en-inquiry-form .req-form__title {
-      margin: 3px 0 14px; font-size: calc(19px * var(--a11y-scale, 1)); line-height: 1.3;
+      margin: 3px 0 10px; font-size: calc(19px * var(--a11y-scale, 1)); line-height: 1.3;
       font-weight: 800; color: #243055; letter-spacing: -0.02em;
     }
+    /* 2열(960px~)에서는 왼쪽 #faq 가 flex 라 eyebrow(3px)+제목(3px)=6px — 오른쪽도 6px 로 맞춘다 */
     body.en-global-page #contact .en-inquiry-form .en-kit-banner { margin: 0 0 16px; }
+    @media (min-width: 960px) {
+      body.en-global-page #contact .en-inquiry-form .req-form__title { margin-top: 6px; }
+    }
     @media (max-width: 640px) {
       body.en-global-page #contact .en-inquiry-form { padding: 14px 14px 16px; border-radius: 14px; }
-      body.en-global-page #contact .en-inquiry-form .req-form__title { font-size: calc(18px * var(--a11y-scale, 1)); }
+      body.en-global-page #contact .en-inquiry-form .req-form__title { font-size: calc(18px * var(--a11y-scale, 1)); margin-top: 3px; }
     }
   </style>
 
