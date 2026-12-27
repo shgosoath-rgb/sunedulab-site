@@ -58,6 +58,12 @@
 /* /en/ only — .panel__btns styles anchors; make the Speaker Kit button match them */
 .panel__btns button.a1 { flex: 1; min-height: 54px; padding: 0 16px; border: 0; font-family: inherit; font-size: calc(15px * var(--a11y-scale, 1)); }
 .panel__btns button.a1.a1--soft { border: 1px solid #cddaf8; }
+/* /en/ only — very narrow phones (≤382px): keep the header and the press captions inside the viewport */
+@media (max-width: 382px) {
+  html[lang="en"] .header-actions .head-link { display: none; } /* Book a Talk stays in the mobile menu and the floating Book button */
+  html[lang="en"] .press-caps li { display: block; }
+  html[lang="en"] .press-caps strong { display: inline; margin-right: 6px; }
+}
 </style>
 <script type="application/ld+json">
 {
@@ -636,6 +642,7 @@
 
   <!-- ===== Brand Story & Career Credentials ===== -->
   <section class="section" id="aud-story" aria-label="Brand Story and career credentials" style="padding-top:32px;padding-bottom:32px">
+    <span id="credentials" aria-hidden="true"></span>
     <div class="wrap">
       <!-- Brand story — Why a butterfly? (collapsed by default) -->
       <div class="story" data-story>
