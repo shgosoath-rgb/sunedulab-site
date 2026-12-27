@@ -608,7 +608,7 @@
           </div>
         </div>
         <div class="about-body">
-          <h3 class="about-quote" data-en-html="“Beyond differences, building a world where we learn together.”">“다름을 넘어, <span class="about-quote__hand">함께<span class="about-quote__dots" aria-hidden="true"><i></i><i></i></span><img class="about-quote__bfly" src="assets/img/about-butterfly.png" alt="" aria-hidden="true" width="762" height="1000" loading="eager" decoding="async"></span> 배우는 세상을 만듭니다.”</h3>
+          <h3 class="about-quote" data-en-html="“Beyond differences, building a world where we learn together.”<img class='about-quote__en-bfly' src='assets/img/about-butterfly.png' alt='' aria-hidden='true' width='762' height='1000' loading='eager' decoding='async'>">“다름을 넘어, <span class="about-quote__hand">함께<span class="about-quote__dots" aria-hidden="true"><i></i><i></i></span><img class="about-quote__bfly" src="assets/img/about-butterfly.png" alt="" aria-hidden="true" width="762" height="1000" loading="eager" decoding="async"></span> 배우는 세상을 만듭니다.”</h3>
           <p class="about-lead" data-en-html="Because I cannot hear, I observed more deeply—and moved hearts across <span class='hl hl--yellow'>more than 1,000 stages</span>. Combining lived experience as a Deaf educator with Seoul National University pedagogy research, I deliver a <span class='hl hl--blue'>language of communication</span> you can put into practice right away.">들리지 않기에 더 깊게 보았고, <span class="hl hl--yellow">1,000번의 무대</span>에서 마음을 움직였습니다. 청각장애 당사자의 경험 위에 서울대 교육학 연구를 더해, 바로 실천할 수 있는 <span class="hl hl--blue">소통의 언어</span>를 전합니다.</p>
           <ul class="prose about-career">
             <li data-en-html="<strong>MA in Education, Seoul National University (Aug 2026)</strong> · <strong>PhD Student</strong>"><strong>서울대학교 교육학과 석사 졸업(2026.08)</strong> · <strong>박사과정 재학 중</strong></li>
@@ -892,7 +892,7 @@
     <div class="wrap">
       <p class="eyebrow">PROGRAM</p>
       <h2 class="sec-title" id="programsTitle">교육 프로그램</h2>
-      <p class="sec-sub">당사자만이 전할 수 있는 이야기로, 삶과 책 이야기를 담은 스토리텔링 강연을 기관의 목적과 대상에 맞춰 설계합니다.</p>
+      <p class="sec-sub" data-en-html="Through stories <span class='hl hl--yellow'>only someone who has lived it can tell</span>, we design storytelling lectures that weave life and books together, <span class='hl hl--blue'>shaped to each organization's purpose and audience</span>."><span class="hl hl--yellow">당사자만이 전할 수 있는 이야기</span>로, 삶과 책 이야기를 담은 스토리텔링 강연을 기관의 <span class="hl hl--blue">목적과 대상에 맞춰 설계</span>합니다.</p>
 
       <!-- 4탭: 순수 HTML/CSS 라디오 input 4개(name="prog-tab") — JS 0 · 숫자 없음 -->
       <div class="prog-tabs" role="radiogroup" aria-label="교육 프로그램 대상별 분류">
@@ -900,10 +900,11 @@
         <label class="prog-tab" for="prog-tab-corp">기업·공공</label>
         <input class="prog-tab-input" type="radio" name="prog-tab" id="prog-tab-school">
         <label class="prog-tab" for="prog-tab-school">학교·학생</label>
+        <br class="v14-tab-br" aria-hidden="true">
         <input class="prog-tab-input" type="radio" name="prog-tab" id="prog-tab-family">
         <label class="prog-tab" for="prog-tab-family">당사자·가족</label>
         <input class="prog-tab-input" type="radio" name="prog-tab" id="prog-tab-sign">
-        <label class="prog-tab" for="prog-tab-sign">수어·북토크</label>
+        <label class="prog-tab" for="prog-tab-sign">수어·스토리텔링·북토크</label>
 
         <!-- ========== 1. 기업·공공 ========== -->
         <div class="prog-panel prog-panel--corp">
@@ -1073,7 +1074,7 @@
           </ul>
         </div>
 
-        <!-- ========== 4. 수어·북토크 ========== -->
+        <!-- ========== 4. 수어·스토리텔링·북토크 ========== -->
         <div class="prog-panel prog-panel--sign">
           <div class="prog-head">
             <figure class="prog-hero">
@@ -1081,7 +1082,7 @@
               <figcaption class="prog-hero__cap">서울도서관 생각마루 강연 현장 · 2025. 12</figcaption>
             </figure>
             <div class="prog-head__text">
-              <p class="prog-head__kicker">수어 · 북토크</p>
+              <p class="prog-head__kicker">수어 · 스토리텔링 · 북토크</p>
               <p class="prog-head__title">손으로 말하고,<br>책으로 이어지는 만남</p>
               <p class="prog-lead">한국수어·국제수어 체험 특강, 작가와의 만남·북콘서트, 창작 글쓰기와 농인 학습자 특강. 손끝과 글로 이어지는 참여형 강연입니다.</p>
             </div>
@@ -1206,7 +1207,7 @@
   </section>
 
   <style id="programs-tabs-style">
-    /* 교육 프로그램 — 대상별 4탭(기업·공공 / 학교·학생 / 당사자·가족 / 수어·북토크),
+    /* 교육 프로그램 — 대상별 4탭(기업·공공 / 학교·학생 / 당사자·가족 / 수어·스토리텔링·북토크),
        순수 HTML/CSS 라디오 input 4개(name="prog-tab") · JS 0 · 숫자 없음.
        각 탭: 16:10 현장 사진 1장 + 캡션 1줄 + 프로그램 행(제목·배지·1줄 요약 → details 펼침).
        아래: 교육 시간 · 준비물 · STEP 1–8 · 전시·포럼 이력(접힘).
@@ -1538,7 +1539,7 @@
           <div class="stat__num">800+</div>
         </div>
       </div>
-      <p class="stats__note" data-en="Based on talks given and institution satisfaction surveys from 2015 to 2026.">※ 2015~2026년 누적 강연 및 기관 만족도 조사 집계 기준</p>
+      <p class="stats__note" data-en-html="Based on <span class='hl hl--yellow'>talks given and institution satisfaction surveys</span> from 2015 to 2026.">※ 2015~2026년 <span class="hl hl--yellow">누적 강연 및 기관 만족도</span> 조사 집계 기준</p>
     </div>
   </section>
 
@@ -3040,6 +3041,98 @@
       main > section#contact {
         padding-top: 24px !important;
         padding-bottom: 24px !important;
+      }
+    }
+  </style>
+  <!-- 2026-12-27 v14: 국문 전 구간 넓은 공백 축소 — 데스크톱 섹션 상·하 112/96→48px(.talk-block 112→48),
+       모바일 내부 간격(제목 아래·#about 책↔인용구 80→24·#contact·CS CENTER 하단 56→32·stats) 정돈
+       + #programs 리드문·.stats 기준문구에 #about 과 같은 형광펜(hl--yellow / hl--blue) 모션 -->
+  <style id="v14-spacing-2026-12-27">
+    /* ===== (A) 데스크톱(≥901px) ===== */
+    @media (min-width: 901px) {
+      main > section#about,
+      main > section#talk,
+      main > section#audience,
+      main > section#programs,
+      main > section.stats,
+      main > section#press,
+      main > section#blog.blog-latest { padding-top: 48px; padding-bottom: 48px; }
+      main > section#contact { padding-top: 48px; }
+      main > section.cs-section { padding-bottom: 48px; }
+      /* 섹션 제목 아래 간격 40→24, #about 그리드 위 36→16 */
+      #about .sec-title, #programs .sec-title, #contact .sec-title { margin-bottom: 24px; }
+      #about .about-grid { margin-top: 16px; }
+    }
+    /* ===== (A-2) 1열 레이아웃(901~1180px) — #about 미니 책↔인용구 80→24 ===== */
+    @media (min-width: 901px) and (max-width: 1180px) {
+      #about .about-grid { gap: 24px; }
+      #about .about-body { padding-top: 0; }
+      #about .about-quote__bfly { top: -0.78em; left: calc(100% - 0.04em); width: 0.80em; }
+    }
+    /* ===== (B) 모바일(≤900px) ===== */
+    @media (max-width: 900px) {
+      /* ABOUT — 제목 아래 76→32, 미니 책↔인용구 80→24 */
+      #about .sec-title { margin-bottom: 16px; }
+      #about .about-grid { margin-top: 16px; gap: 24px; }
+      #about .about-body { padding-top: 0; }
+      /* 나비가 24px 틈에 자연스럽게 얹히도록 크기·높이 조정 */
+      #about .about-quote__bfly { top: -0.78em; left: calc(100% - 0.04em); width: 0.80em; }
+      /* PROGRAMS — 제목 아래 56→14 */
+      #programs .sec-title { margin-bottom: 14px; }
+      #programs .sec-sub { margin-top: 0; }
+      /* CONTACT — 제목 아래 40→14, FAQ↔신청서 50→16 */
+      #contact .sec-title { margin-bottom: 14px; }
+      #contact .request-form-col { margin-top: 16px; padding-top: 0; }
+      /* BLOG — 제목 줄↔카드 22→14 */
+      #blog .sec-head { margin-bottom: 14px; }
+      /* STATS — 기준 문구 위 18→12, 카드 패딩 소폭 축소 */
+      .stats__note { margin-top: 12px; }
+      .stat { padding: 20px 10px 22px; }
+      /* CS CENTER 하단 56→32 */
+      main > section.cs-section { padding-bottom: 32px; }
+    }
+    /* 4번째 탭 라벨이 길어져(수어·스토리텔링·북토크) 390px에서 3+1로 어색하게 깨지지 않도록 2+2 줄바꿈 */
+    .v14-tab-br { display: none; }
+    @media (max-width: 640px) {
+      .v14-tab-br { display: inline; }
+      /* 360px 이하 좁은 화면에서도 2+2가 한 줄씩 유지되도록 탭 글자·간격만 소폭 축소 */
+      @media (max-width: 380px) {
+        #programs .prog-tab { margin-right: 10px; font-size: calc(13px * var(--a11y-scale, 1)); }
+      }
+    }
+    /* ===== (C) 형광펜 — #about .about-lead .hl 과 동일한 노랑/파랑 스타일 + 스윕 모션 ===== */
+    #programs .sec-sub .hl,
+    .stats__note .hl {
+      background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0 34%, var(--hl) 34% 100%);
+      background-repeat: no-repeat;
+      background-position: left center;
+      background-size: 100% 100%;
+      padding: 0 0.06em;
+      border-radius: 0.08em;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+      transition: none;
+    }
+    #programs .sec-sub .hl--yellow, .stats__note .hl--yellow { --hl: rgba(255, 241, 118, 0.62); }
+    #programs .sec-sub .hl--blue, .stats__note .hl--blue { --hl: rgba(121, 155, 242, 0.50); }
+    #programs .sec-sub.rv .hl { background-size: 0% 100%; }
+    #programs .sec-sub.rv.is-in .hl { animation: hl-sweep 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both; }
+    #programs .sec-sub.rv.is-in .hl--blue { animation-delay: 0.82s; }
+    @supports (animation-timeline: view()) {
+      .stats__note .hl { animation: hl-sweep 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; animation-timeline: view(); animation-range: entry 30% cover 30%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sec-sub .hl, .stats__note .hl { background-size: 100% 100% !important; animation: none !important; }
+    }
+    /* ===== (D) EN 전환(html[lang=en]) #about 나비 — 모바일에서는 ::after 대신 문장 끝 인라인 나비만 ===== */
+    .about-quote__en-bfly { display: none; }
+    @media (max-width: 1180px) {
+      html[lang="en"] .about-quote::after { content: none; }
+      html[lang="en"] .about-quote__en-bfly {
+        display: inline-block; width: 1.05em; height: auto; margin-left: 0.16em;
+        vertical-align: -0.14em; transform: rotate(-6deg);
+        filter: drop-shadow(0 2px 5px rgba(94, 131, 230, 0.13));
+        pointer-events: none; user-select: none;
       }
     }
   </style>
