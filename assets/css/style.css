@@ -3455,16 +3455,16 @@ html[data-a11y-contrast="on"] .mobile-menu__head .lang-switch .lang-switch__link
   .site-header .header-actions { gap: 8px; align-items: center; }
   .site-header .header-actions > .head-link { display: none; }
 
-  /* 언어 전환 (2026-12-28 mob4) — KR · EN 둘 다 나란히 붙은 32px 슬림 알약 토글
-     · 바깥 컨테이너 32px(테두리 1 + 패딩 2 + 버튼 26 + 패딩 2 + 테두리 1) · 1px 얇은 테두리 · 흰 배경
-     · 내부 KR/EN 버튼 26px · 좌우 8px · 11.5px / 600 / 자간 .02em
-     · 활성: 브랜드 블루(var(--blue) = #799BF2) 알약 + 흰 글씨 / 비활성: #64748b 투명 배경
+  /* 언어 전환 (2026-12-28 mob4 · yelhdr) — KR · EN 둘 다 나란히 붙은 32px 슬림 알약 토글
+     · 바깥 컨테이너 32px(테두리 1 + 패딩 2 + 버튼 26 + 패딩 2 + 테두리 1) · 1px 얇은 노란 테두리 · 반투명 옐로 배경
+     · 내부 KR/EN 버튼 26px · 좌우 8px · 12px / 600 / 자간 .02em
+     · 활성: 브랜드 옐로(var(--yellow) = #ffe535) 알약 + 진한 파랑(#243470, 노란 바탕 대비 9.2:1) 글씨 / 비활성: 옐로 글씨 투명 배경
      · 글자 원문(KOR/ENG)은 font-size:0으로 숨기고 ::after로 KR · EN만 표시 */
   .site-header .header-actions > .lang-switch {
     display: inline-flex; align-items: center; gap: 0;
     height: 32px; padding: 2px; box-sizing: border-box;
-    border: 1px solid rgba(15, 23, 42, 0.10); border-radius: 999px;
-    background: #fff; box-shadow: none;
+    border: 1px solid var(--yellow); border-radius: 999px;
+    background: rgba(255, 229, 53, 0.10); box-shadow: none;
   }
   .site-header .header-actions > .lang-switch > .lang-switch__sep { display: none; }
   .site-header .header-actions > .lang-switch > button,
@@ -3473,7 +3473,7 @@ html[data-a11y-contrast="on"] .mobile-menu__head .lang-switch .lang-switch__link
     display: inline-flex; align-items: center; justify-content: center;
     height: 26px; min-height: 26px; min-width: 0; padding: 0 8px;
     border: 0; border-radius: 999px; background: transparent;
-    color: #64748b; font-size: 0; font-weight: 600; letter-spacing: 0.02em; line-height: 1;
+    color: var(--yellow); font-size: 0; font-weight: 600; letter-spacing: 0.02em; line-height: 1;
     text-decoration: none; box-shadow: none; white-space: nowrap;
     transition: background 0.16s, color 0.16s;
   }
@@ -3492,10 +3492,10 @@ html[data-a11y-contrast="on"] .mobile-menu__head .lang-switch .lang-switch__link
   .site-header .header-actions > .lang-switch > button.is-active,
   .site-header .header-actions > .lang-switch > a.lang-switch__link.is-active,
   .site-header .header-actions > .lang-switch > span.lang-switch__link.is-active {
-    color: #fff; background: var(--blue); cursor: default;
+    color: #243470; background: var(--yellow); cursor: default;
   }
   .site-header .header-actions > .lang-switch > :not(.is-active):hover {
-    color: #0f172a; background: #f1f5f9;
+    color: #ffffff; background: rgba(255, 229, 53, 0.20);
   }
 
   /* 접근성 버튼 — 32×32 원형 아이콘 버튼 */
@@ -3504,18 +3504,18 @@ html[data-a11y-contrast="on"] .mobile-menu__head .lang-switch .lang-switch__link
     position: relative;
     width: 32px; height: 32px; min-width: 32px; padding: 0; gap: 0;
     justify-content: center; border-radius: 999px;
-    border: 1px solid rgba(15, 23, 42, 0.10); background: #fff; color: #334155;
+    border: 1px solid var(--yellow); background: transparent; color: var(--yellow);
     transition: background 0.16s, border-color 0.16s, color 0.16s;
   }
   .site-header .a11y-toggle svg { width: 18px; height: 18px; stroke-width: 1.7; }
-  .site-header .a11y-toggle:hover { background: #f8fafc; border-color: rgba(15, 23, 42, 0.18); color: #0f172a; }
-  .site-header .a11y-toggle[aria-expanded="true"] { background: #191f28; border-color: #191f28; color: #fff; }
+  .site-header .a11y-toggle:hover { background: rgba(255, 229, 53, 0.20); border-color: var(--yellow); color: #ffffff; }
+  .site-header .a11y-toggle[aria-expanded="true"] { background: var(--yellow); border-color: var(--yellow); color: #243470; }
   .site-header .a11y-toggle.has-on::after { position: absolute; top: 4px; right: 4px; margin-left: 0; width: 5px; height: 5px; }
 
-  /* 햄버거 — 32×32, 같은 선 굵기·크기 */
+  /* 햄버거 — 32×32, 같은 선 굵기·크기 · 브랜드 옐로 */
   .site-header .menu-btn {
     width: 32px; height: 32px; padding: 0; border-radius: 999px;
-    color: #334155; justify-content: center;
+    color: var(--yellow); justify-content: center;
   }
   .site-header .menu-btn svg { width: 18px; height: 18px; stroke-width: 1.7; }
 }
@@ -3572,11 +3572,11 @@ html[data-a11y-contrast="on"] .site-header .menu-btn { color: #000 !important; }
   .site-header .menu-btn svg { width: 20px; height: 20px; }
 }
 /* ==========================================================================
-   2026-12-28 — 브랜드 블루 단색 헤더 (#799bf2) + 노란 글씨 로고 · 노란 굵은 메뉴
+   2026-12-28 — 브랜드 블루 단색 헤더 (#799bf2) + 브랜드 옐로(#ffe535) 로고·메뉴·컨트롤
    · .site-header::before 3px 띠 제거, 헤더는 var(--blue) 단색. 교육 문의 버튼은 숨김.
-   · 로고는 흰 알약 캡슐 없이 노란 글씨 로고(logo-wordmark-yellow.png)를 그림자와 함께 얹는다.
-   · 중앙 메뉴는 브랜드 옐로(#FFF25F) · 800 굵기, hover/active는 흰 글씨 + 흰 밑줄.
-   · 오른쪽 컨트롤은 흰색/반투명 화이트 톤.
+   · 로고는 흰 알약 캡슐 없이 노란 글씨 로고(logo-wordmark-yellow.png, #FFE535)를 그림자와 함께 얹는다.
+   · 중앙 메뉴는 브랜드 옐로(var(--yellow) = #ffe535) · 800 굵기, hover/active는 흰 글씨 + 흰 밑줄.
+   · 오른쪽 컨트롤(언어 전환·접근성·검색·햄버거)도 모두 브랜드 옐로(var(--yellow)).
    · 고대비 모드(html[data-a11y-contrast="on"])는 흰 바탕·검정 글씨 규칙을 그대로 지킨다.
    ========================================================================== */
 .site-header .header-actions .head-link { display: none !important; }
@@ -3593,9 +3593,9 @@ html[data-a11y-contrast="on"] .site-header .menu-btn { color: #000 !important; }
 .site-header .brand::after { inset: 0; }
 .site-header .brand img { filter: drop-shadow(0 2px 5px rgba(20, 35, 85, 0.35)); }
 
-/* 중앙 메뉴 — 브랜드 옐로 굵은 글씨, hover/active는 흰 글씨 + 흰 밑줄 */
+/* 중앙 메뉴 — 브랜드 옐로(var(--yellow) = #ffe535) 굵은 글씨, hover/active는 흰 글씨 + 흰 밑줄 */
 .site-header .gnb > ul > li > a {
-  color: #FFF25F;
+  color: var(--yellow);
   font-weight: 800;
   text-shadow: 0 1px 3px rgba(20, 35, 85, 0.25);
 }
@@ -3612,34 +3612,35 @@ html[data-a11y-contrast="on"] .site-header .menu-btn { color: #000 !important; }
 }
 .site-header .gnb .caret { opacity: 0.85; }
 
-/* 언어 전환 (데스크톱) — 반투명 화이트 칩 + 활성은 흰 알약 */
+/* 언어 전환 (데스크톱) — 브랜드 옐로 테두리·글씨, 활성은 옐로 알약 + 진한 파랑(#243470) 글씨 */
 .site-header .lang-switch {
-  border-color: rgba(255, 255, 255, 0.55);
-  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--yellow);
+  background: rgba(255, 229, 53, 0.10);
 }
-.site-header .lang-switch button { color: rgba(255, 255, 255, 0.82); }
+.site-header .lang-switch button { color: var(--yellow); }
 .site-header .lang-switch button:hover { color: #ffffff; }
-.site-header .lang-switch button.is-active { color: var(--blue-deep); background: #ffffff; }
-.site-header .lang-switch__sep { color: rgba(255, 255, 255, 0.55); }
-.site-header .lang-switch__link { color: rgba(255, 255, 255, 0.82); }
+.site-header .lang-switch button.is-active { color: #243470; background: var(--yellow); }
+.site-header .lang-switch__sep { color: var(--yellow); }
+.site-header .lang-switch__link { color: var(--yellow); }
 .site-header .lang-switch__link:hover:not(.is-active) { color: #ffffff; }
-.site-header .lang-switch__link.is-active { color: var(--blue-deep); background: #ffffff; border-radius: 999px; font-weight: 800; }
+.site-header .lang-switch__link.is-active { color: #243470; background: var(--yellow); border-radius: 999px; font-weight: 800; }
 
-/* 접근성 토글 — 반투명 화이트, 열려 있을 때는 흰 바탕 + 진한 파랑 */
+/* 접근성 토글 — 브랜드 옐로 테두리·아이콘·글씨, 열려 있을 때는 옐로 바탕 + 진한 파랑(#243470) */
 .site-header .a11y-toggle {
-  border-color: rgba(255, 255, 255, 0.55);
-  background: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
+  border-color: var(--yellow);
+  background: transparent;
+  color: var(--yellow);
 }
-.site-header .a11y-toggle:hover { background: rgba(255, 255, 255, 0.28); border-color: #ffffff; color: #ffffff; }
-.site-header .a11y-toggle[aria-expanded="true"] { background: #ffffff; border-color: #ffffff; color: var(--blue-deep); }
-.site-header .a11y-toggle[aria-expanded="true"]::after { background: #c2410c; }
+.site-header .a11y-toggle:hover { background: rgba(255, 229, 53, 0.20); border-color: var(--yellow); color: #ffffff; }
+.site-header .a11y-toggle[aria-expanded="true"] { background: var(--yellow); border-color: var(--yellow); color: #243470; }
+.site-header .a11y-toggle.has-on::after { background: #ffffff; }
+.site-header .a11y-toggle[aria-expanded="true"]::after { background: #243470; }
 
-/* 검색·메뉴 아이콘 — 흰색 */
+/* 검색·메뉴 아이콘 — 브랜드 옐로, hover는 흰색 */
 .site-header .icon-btn,
-.site-header .menu-btn { color: #ffffff; }
+.site-header .menu-btn { color: var(--yellow); }
 .site-header .icon-btn:hover,
-.site-header .menu-btn:hover { color: #fff872; }
+.site-header .menu-btn:hover { color: #ffffff; }
 
 /* 헤더 위 키보드 포커스 링 */
 .site-header :focus-visible { outline-color: #ffe600; }

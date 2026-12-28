@@ -727,7 +727,7 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
 </header>
 
   <style id="nav-size-polish">
-    /* 2026-12-28: 브랜드 블루 단색 헤더(#799bf2) 위 노란 글씨 메뉴 — 14.5px / 800 · 자간 -0.02em ·
+    /* 2026-12-28: 브랜드 블루 단색 헤더(#799bf2) 위 브랜드 옐로(var(--yellow)=#ffe535) 글씨 메뉴 — 14.5px / 800 · 자간 -0.02em ·
        항목 간격 32px, 좁은 데스크톱 구간은 24~16px. hover/active는 흰 글씨(#ffffff) + 흰 밑줄.
        데스크톱 901px~ 전용 · 모바일 햄버거 메뉴는 기존 규칙 유지. */
     @media (min-width: 901px) {
@@ -735,7 +735,7 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
       .site-header .gnb > ul > li > a {
         font-size: calc(14.5px * var(--a11y-scale, 1));
         font-weight: 800;
-        color: #FFF25F;
+        color: var(--yellow);
         letter-spacing: -0.02em;
         white-space: nowrap;
         text-shadow: 0 1px 3px rgba(20, 35, 85, 0.25);
