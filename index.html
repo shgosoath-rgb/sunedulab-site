@@ -57,7 +57,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gaegu:wght@400;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=20261228c">
+<link rel="stylesheet" href="assets/css/style.css?v=20261228d">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1152,47 +1152,6 @@
           </ul>
         </div>
       </div>
-
-      <!-- 진행 안내 — 기존 ‘진행 방식 · 맞춤 설계’ 탭을 한 카드로 정돈.
-           섹션 길이를 줄이려 <details> 접힘(기본 닫힘) — 펼치면 교육 시간·준비물·STEP 1–8 -->
-      <details class="prog-guide" id="programs-guide">
-        <summary class="prog-guide__sum">
-          <h3 class="prog-guide__title">진행 안내</h3>
-          <span class="prog-guide__lead">교육 시간 · 준비물 · 진행 절차(STEP 1–8) — 대상과 목적에 맞춰 1:1로 설계합니다.</span>
-          <span class="prog-guide__toggle"><span class="prog-guide__toggle-open">자세히 보기</span><span class="prog-guide__toggle-close">접기</span></span>
-        </summary>
-        <div class="prog-guide__body">
-          <p class="prog-guide__desc">무엇을 얼마나, 어떤 순서로 진행하는지 먼저 확인하고 의뢰해 주세요.</p>
-
-        <div class="prog-guide__card">
-          <div class="prog-grow">
-            <h4 class="prog-guide__sub">교육 시간</h4>
-            <ul class="prog-times">
-              <li><strong>40분</strong><span>핵심 체험 · 소규모 · 간단 진행</span></li>
-              <li><strong>60분</strong><span>표준 과정 · 가장 많이 선택</span></li>
-              <li><strong>120분</strong><span>심화 과정 · 깊이 있는 변화</span></li>
-            </ul>
-          </div>
-          <div class="prog-grow">
-            <h4 class="prog-guide__sub">준비물</h4>
-            <p class="prog-ready">교육 장소, 마이크, 화이트보드(또는 칠판)만 준비해 주세요. 콘텐츠와 교구·활동 자료·수료증 템플릿은 저희가 전부 준비합니다.</p>
-          </div>
-          <div class="prog-grow">
-            <h4 class="prog-guide__sub">진행 절차 <span>STEP 1–8</span></h4>
-            <ol class="prog-steps">
-              <li><span>STEP 1</span><b>간편 신청</b><em>온라인 폼 / 이메일 / 카카오톡</em></li>
-              <li><span>STEP 2</span><b>맞춤 상담</b><em>교육 목표와 대상 파악</em></li>
-              <li><span>STEP 3</span><b>일정 협의</b><em>날짜·시간·장소 확정</em></li>
-              <li><span>STEP 4</span><b>계약 체결</b><em>명확한 조건으로 안심</em></li>
-              <li><span>STEP 5</span><b>사전 준비</b><em>자료·교구 모두 준비</em></li>
-              <li><span>STEP 6</span><b>교육 진행</b><em>40 / 60 / 120분</em></li>
-              <li><span>STEP 7</span><b>만족도 조사</b><em>효과 측정과 피드백</em></li>
-              <li><span>STEP 8</span><b>사후 지원</b><em>궁금증 해소와 지속 관리</em></li>
-            </ol>
-          </div>
-        </div>
-        </div>
-      </details>
 
       <!-- ===== FLEXIBLE FORMATS: 기관 일정에 맞춘 3가지 진행 구성 ===== -->
       <div class="flex-formats" aria-labelledby="flexFormatsTitle">
@@ -2554,6 +2513,51 @@
           <img src="assets/img/clients/kofrd.webp" alt="" aria-hidden="true" loading="lazy">
           <img src="assets/img/clients/aud.webp" alt="" aria-hidden="true" loading="lazy">
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ⑪ 진행 안내 (Toss 스타일 선형 타임라인 · 교육의뢰 직전 배치) ===== -->
+  <section class="section process-sec" id="programs-guide" aria-labelledby="processTitle">
+    <div class="wrap">
+      <div class="process-sec__head">
+        <p class="eyebrow">PROCESS</p>
+        <h2 class="sec-title" id="processTitle" data-en="How It Works">진행 안내</h2>
+        <p class="process-sec__lead" data-en="From inquiry to follow-up, tailored in four simple steps.">신청부터 사후 지원까지, 복잡한 절차 없이 4단계로 간편하게 진행됩니다.</p>
+      </div>
+      <ol class="proc-steps">
+        <li class="proc-step">
+          <span class="proc-step__num" aria-hidden="true">01</span>
+          <div class="proc-step__body">
+            <h3 class="proc-step__title" data-en="Inquiry &amp; Consultation">신청 · 맞춤 상담</h3>
+            <p class="proc-step__desc" data-en="Share your goals via form, email, or KakaoTalk and we design a 1:1 session.">온라인 폼·카톡·이메일로 접수하면 교육 목적과 대상에 맞춰 1:1로 설계합니다.</p>
+          </div>
+        </li>
+        <li class="proc-step">
+          <span class="proc-step__num" aria-hidden="true">02</span>
+          <div class="proc-step__body">
+            <h3 class="proc-step__title" data-en="Scheduling &amp; Prep">일정 확정 · 사전 준비</h3>
+            <p class="proc-step__desc" data-en="Once confirmed, we prepare all slides, props, and certificate templates.">일정과 조건을 확정한 뒤 강의 자료·교구·수료증 템플릿까지 연구소가 전부 준비합니다.</p>
+          </div>
+        </li>
+        <li class="proc-step">
+          <span class="proc-step__num" aria-hidden="true">03</span>
+          <div class="proc-step__body">
+            <h3 class="proc-step__title" data-en="Live Session">현장 교육 진행</h3>
+            <p class="proc-step__desc" data-en="Delivered in 40, 60, or 120-minute formats tailored to your schedule.">40분·60분·120분 기관 일정에 맞춰 현장 또는 온라인으로 진행합니다.</p>
+          </div>
+        </li>
+        <li class="proc-step">
+          <span class="proc-step__num" aria-hidden="true">04</span>
+          <div class="proc-step__body">
+            <h3 class="proc-step__title" data-en="Feedback &amp; Follow-Up">피드백 · 사후 지원</h3>
+            <p class="proc-step__desc" data-en="We review satisfaction feedback and support follow-up questions.">만족도 조사로 교육 효과를 확인하고, 강연 후 궁금증까지 계속 함께합니다.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="proc-ready">
+        <span class="proc-ready__badge" data-en="What to prepare">기관 준비물</span>
+        <p class="proc-ready__text" data-en-html="<strong>Room, microphone, and whiteboard</strong> only — we bring all content, props, activity sheets, and certificates."><strong>교육 장소 · 마이크 · 화이트보드(칠판)</strong>만 준비해 주세요. 콘텐츠·교구·활동 자료·수료증 템플릿은 연구소가 모두 준비합니다.</p>
       </div>
     </div>
   </section>
