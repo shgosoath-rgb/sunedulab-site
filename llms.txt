@@ -170,9 +170,9 @@
 - [저서 소개](https://sunedu.kr/books.html)
 - [감각다양성 교육 · 소통 접근성](https://sunedu.kr/sensory.html) — 감각다양성의 정의, 기업·학교에 필요한 이유, 체험형 소통 워크숍·소통 접근성 진단·조직·교실 가이드 3가지 방법, FAQ
 - [교육서비스](https://sunedu.kr/services.html)
-- [프로그램](https://sunedu.kr/programs.html)
-- [커리큘럼·시간표 추천기](https://sunedu.kr/planner.html)
-- [자주 묻는 질문](https://sunedu.kr/faq.html)
+- [프로그램](https://sunedu.kr/programs.html) — 장애인식개선교육·직장 내 장애인식개선교육(법정의무교육)·학교 장애이해교육·감각다양성 워크숍 프로그램과 FAQ
+- [커리큘럼·시간표 추천기](https://sunedu.kr/planner.html) — 기관 유형·교육 시간·인원에 맞춘 장애인식개선교육 분 단위 시간표·기획안 무료 생성, 1월 31일 결과 보고·학교 장애이해교육 FAQ
+- [자주 묻는 질문](https://sunedu.kr/faq.html) — 비용·일정·출장·준비물과 직장 내 장애인식개선교육 의무·1월 31일 결과 보고·학교 장애이해교육 FAQ
 - [언론보도 및 후기](https://sunedu.kr/press.html)
 - [교육의뢰](https://sunedu.kr/request.html)
 - [소식](https://sunedu.kr/news.html)
