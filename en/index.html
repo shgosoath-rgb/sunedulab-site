@@ -53,7 +53,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gaegu:wght@400;700&display=swap">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261228d">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261228e">
 <style>
 /* /en/ only — .panel__btns styles anchors; make the Speaker Kit button match them */
 .panel__btns button.a1 { flex: 1; min-height: 54px; padding: 0 16px; border: 0; font-family: inherit; font-size: calc(15px * var(--a11y-scale, 1)); }
@@ -1316,6 +1316,11 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
               </details>
             </li>
           </ul>
+          <div class="prog-orgs">
+            <span class="prog-orgs__badge">Past Clients</span>
+            <p class="prog-orgs__list">Ministry of the Interior &amp; Safety · Ministry of National Defense · Seoul High Prosecutors’ Office · Jeju Air</p>
+            <a class="prog-orgs__more" href="cases.html">Case Studies →</a>
+          </div>
         </div>
 
         <!-- ========== 2. Schools ========== -->
@@ -1366,6 +1371,11 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
               </details>
             </li>
           </ul>
+          <div class="prog-orgs">
+            <span class="prog-orgs__badge">Past Schools</span>
+            <p class="prog-orgs__list">Seoul National Univ. · Ewha Womans Univ. · Sungshin Women’s Univ. · Catholic Univ. · Inheon HS</p>
+            <a class="prog-orgs__more" href="cases.html">Case Studies →</a>
+          </div>
         </div>
 
         <!-- ========== 3. Deaf & Families ========== -->
@@ -1416,6 +1426,11 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
               </details>
             </li>
           </ul>
+          <div class="prog-orgs">
+            <span class="prog-orgs__badge">Past Partners</span>
+            <p class="prog-orgs__list">AUD Social Cooperative · Seodaemun Deaf Welfare Center · Seoul Youth Center · Yesan County</p>
+            <a class="prog-orgs__more" href="cases.html">Case Studies →</a>
+          </div>
         </div>
 
         <!-- ========== 4. Sign · Storytelling · Book Talk ========== -->
@@ -1482,6 +1497,11 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
               </details>
             </li>
           </ul>
+          <div class="prog-orgs">
+            <span class="prog-orgs__badge">Past Stages</span>
+            <p class="prog-orgs__list">Seoul Metropolitan Library · Sebasi #378 &amp; #525 · Book Forum Talks · National Hangeul Museum</p>
+            <a class="prog-orgs__more" href="cases.html">Case Studies →</a>
+          </div>
         </div>
       </div>
 
@@ -1515,13 +1535,6 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
             <p class="flex-format-card__desc">Immersive school &amp; team format<br>Discussion, hands-on practice &amp; feedback</p>
           </article>
         </div>
-      </div>
-
-      <div class="programs-cta-row">
-        <a class="btn btn--blue" href="#request">Invite for a Keynote →</a>
-        <a class="btn btn--outline" href="cases.html">Speaking Case Studies →</a>
-        <button class="btn btn--outline js-print-kit" type="button">Save Speaker Kit (PDF)</button>
-        <a class="btn btn--outline" href="#programs-guide">How a session runs →</a>
       </div>
     </div>
   </section>
@@ -2800,26 +2813,23 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
     }
   </style>
 
-  <!-- ===== Korean Blog — slim bar (2026-12-27: kept as its own section; the 4 latest Korean posts live inside <details>) ===== -->
-  <section class="blog-latest blog-latest--slim" id="blog" aria-labelledby="blogTitle">
+  <!-- ===== Latest Blog Posts (same 4-thumbnail card grid as Korean homepage) ===== -->
+  <section class="blog-latest" id="blog" aria-labelledby="blogTitle">
     <div class="wrap">
-      <div class="blog-slim">
-        <div class="blog-slim__text">
+      <div class="sec-head">
+        <div>
           <p class="eyebrow">KOREAN BLOG</p>
-          <h2 class="blog-slim__title" id="blogTitle">Latest Korean Blog Posts</h2>
-          <p class="blog-slim__meta">Posts are written in Korean · latest post 2026.11.2</p>
+          <h2 class="sec-title" id="blogTitle">Latest Blog Posts</h2>
         </div>
-        <a class="btn btn--outline" href="https://blog.naver.com/sunedukr" target="_blank" rel="noopener">Read on Naver Blog ↗</a>
+        <a class="btn btn--outline" href="https://blog.naver.com/sunedukr" target="_blank" rel="noopener">Read on Naver Blog →</a>
       </div>
-      <details class="blog-slim__more">
-        <summary><span class="blog-slim__more-open">See latest 4 posts</span><span class="blog-slim__more-close">Close</span></summary>
-          <div class="blog-grid">
-            <a class="blog-card" href="https://blog.naver.com/sunedukr/224461992481" target="_blank" rel="noopener"><div class="blog-card__thumb"><img src="https://blogthumb.pstatic.net/MjAyNjExMDJfMTU2/MDAxNzkzNTgzNjY4NTM4.JUkILrZvqWQi0mhJIYdp7j32dH7NbWkvBiDfLq74oegg.FOccNq0ubwJjdLfXo4ob9VyBP3Cy4cbvcdadAo_5o8Ug.PNG/900_1793583620288.png?type=s3" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;noimg&quot;>N</div>'"></div><div class="blog-card__body"><span class="blog-card__cat">Lecture Notes</span><h3 class="blog-card__title">Seongsu’s talk of the town: the courage I found at ‘A Night of Flowing Connection’</h3><span class="blog-card__date">2026.11.2</span></div></a>
-            <a class="blog-card" href="https://blog.naver.com/sunedukr/224057761513" target="_blank" rel="noopener"><div class="blog-card__thumb"><img src="https://blogthumb.pstatic.net/MjAyNTEwMjlfMzYg/MDAxNzYxNzE4NzcyMDQw.9agt6V4auxsDmm38uGyjaoSsnmkyqwp095O4n3AM1_gg.j-njfVWgyzI0XnAXUXRDfKF2ZG2fYtahqcr4m7RG3tIg.PNG/KakaoTalk_20251029_141129190.png?type=s3" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;noimg&quot;>N</div>'"></div><div class="blog-card__body"><span class="blog-card__cat">Lecture Notes</span><h3 class="blog-card__title">A Deaf culture lecture with SNU’s sign language club, Sonmal Sarang</h3><span class="blog-card__date">2025.10.29</span></div></a>
-            <a class="blog-card" href="https://blog.naver.com/sunedukr/224021024703" target="_blank" rel="noopener"><div class="blog-card__thumb"><img src="https://blogthumb.pstatic.net/MjAyNTA5MjVfMjIg/MDAxNzU4NzYxNjkyNTY5.TJnJBMGIQklJOkP_kLCNbfQaqV61-TD3MsiyM21r-AAg.2C4rTRJHYZGYE-_PWsXLeMNJoSQc9Znfl8r5NOjc-3Ag.JPEG/insta_01_thumbnail_1.jpg?type=s3" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;noimg&quot;>N</div>'"></div><div class="blog-card__body"><span class="blog-card__cat">Lecture Notes</span><h3 class="blog-card__title">Sunyoung Roh, research presenter at the Seoul Metropolitan Youth Center</h3><span class="blog-card__date">2025.9.25</span></div></a>
-            <a class="blog-card" href="https://blog.naver.com/sunedukr/223951438084" target="_blank" rel="noopener"><div class="blog-card__thumb"><img src="https://blogthumb.pstatic.net/MjAyNTA3MjlfOTUg/MDAxNzUzNzc1NTkyNDI5.BRyl4gZ6DPLXxjs30mOx7GLGo3lLR_NZ7jLSycsuq2kg.btQ-VM7yXCTAiTDIgyaY5wd9lsDAu7jknbfLAWLILuQg.PNG/content_%282%29.png?type=s3" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;noimg&quot;>N</div>'"></div><div class="blog-card__body"><span class="blog-card__cat">Field Notes from the Classroom</span><h3 class="blog-card__title">A moving day at Deogeun Hangang Middle School: disability empathy education and the moment we connected</h3><span class="blog-card__date">2025.7.29</span></div></a>
-          </div>
-      </details>
+      <div class="blog-grid">
+        <a class="blog-card" href="https://blog.naver.com/sunedukr/224461992481" target="_blank" rel="noopener"><div class="blog-card__thumb"><img src="https://blogthumb.pstatic.net/MjAyNjExMDJfMTU2/MDAxNzkzNTgzNjY4NTM4.JUkILrZvqWQi0mhJIYdp7j32dH7NbWkvBiDfLq74oegg.FOccNq0ubwJjdLfXo4ob9VyBP3Cy4cbvcdadAo_5o8Ug.PNG/900_1793583620288.png?type=s3" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;noimg&quot;>N</div>'"></div><div class="blog-card__body"><span class="blog-card__cat">Lecture Notes</span><h3 class="blog-card__title">Seongsu’s talk of the town: the courage I found at ‘A Night of Flowing Connection’</h3><span class="blog-card__date">2026.11.2</span></div></a>
+        <a class="blog-card" href="https://blog.naver.com/sunedukr/224057761513" target="_blank" rel="noopener"><div class="blog-card__thumb"><img src="https://blogthumb.pstatic.net/MjAyNTEwMjlfMzYg/MDAxNzYxNzE4NzcyMDQw.9agt6V4auxsDmm38uGyjaoSsnmkyqwp095O4n3AM1_gg.j-njfVWgyzI0XnAXUXRDfKF2ZG2fYtahqcr4m7RG3tIg.PNG/KakaoTalk_20251029_141129190.png?type=s3" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;noimg&quot;>N</div>'"></div><div class="blog-card__body"><span class="blog-card__cat">Lecture Notes</span><h3 class="blog-card__title">A Deaf culture lecture with SNU’s sign language club, Sonmal Sarang</h3><span class="blog-card__date">2025.10.29</span></div></a>
+        <a class="blog-card" href="https://blog.naver.com/sunedukr/224021024703" target="_blank" rel="noopener"><div class="blog-card__thumb"><img src="https://blogthumb.pstatic.net/MjAyNTA5MjVfMjIg/MDAxNzU4NzYxNjkyNTY5.TJnJBMGIQklJOkP_kLCNbfQaqV61-TD3MsiyM21r-AAg.2C4rTRJHYZGYE-_PWsXLeMNJoSQc9Znfl8r5NOjc-3Ag.JPEG/insta_01_thumbnail_1.jpg?type=s3" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;noimg&quot;>N</div>'"></div><div class="blog-card__body"><span class="blog-card__cat">Lecture Notes</span><h3 class="blog-card__title">Sunyoung Roh, research presenter at the Seoul Metropolitan Youth Center</h3><span class="blog-card__date">2025.9.25</span></div></a>
+        <a class="blog-card" href="https://blog.naver.com/sunedukr/223951438084" target="_blank" rel="noopener"><div class="blog-card__thumb"><img src="https://blogthumb.pstatic.net/MjAyNTA3MjlfOTUg/MDAxNzUzNzc1NTkyNDI5.BRyl4gZ6DPLXxjs30mOx7GLGo3lLR_NZ7jLSycsuq2kg.btQ-VM7yXCTAiTDIgyaY5wd9lsDAu7jknbfLAWLILuQg.PNG/content_%282%29.png?type=s3" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;noimg&quot;>N</div>'"></div><div class="blog-card__body"><span class="blog-card__cat">Field Notes</span><h3 class="blog-card__title">A moving day at Deogeun Hangang Middle School: disability empathy education</h3><span class="blog-card__date">2025.7.29</span></div></a>
+      </div>
+      <p class="updated">Posts are written in Korean · latest post 2026.11.2</p>
     </div>
   </section>
 
@@ -2929,6 +2939,10 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
           </div>
         </div>
       </details>
+      <div class="proc-cta">
+        <button class="btn btn--blue js-print-kit" type="button">Save Speaker Kit (PDF)</button>
+        <p class="proc-cta__hint">Print or save a concise PDF speaker kit for your team.</p>
+      </div>
     </div>
   </section>
 
