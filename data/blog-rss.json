@@ -1,0 +1,45 @@
+{
+  "source": "https://rss.blog.naver.com/sunedukr.xml",
+  "blog": "https://blog.naver.com/sunedukr",
+  "generator": "scripts/sync_naver_blog_rss.py",
+  "updated": "2026-12-28T07:00:00+09:00",
+  "count": 4,
+  "items": [
+    {
+      "title": "옆나라인데 수어는 딴세상? 영국(BSL) & 아일랜드(ISL) 알파벳 비교",
+      "link": "https://blog.naver.com/sunedukr/224532839456",
+      "date": "2026-12-28T07:00:00+09:00",
+      "category": "세계 농인과 국제수어",
+      "summary": "몇년 전에 영국 농인 기관에서 하는 워크숍에 참여했어요. 그때 영국수어(BSL) 알파벳을 외우고 있었어요. 두 손을 겹치고 맞대어 글자를 만드는 게 신기해서 하나씩 손으로 따라 해 봤던 기억이 나요. 그런데 얼마 뒤 더블린에서 본 아일랜드수어(ISL) 도판은 한 손이었어요. 바다 하나를 사이에 둔 바로…",
+      "tags": [],
+      "thumbnail": "https://blogthumb.pstatic.net/MjAyNjEyMjhfMTE1/MDAxNzk4NDEyMjEzNDU2.iH7qIv5KeJkv4T76EWwIAvWPr4ILMx37OUGcQxvluBQg.MbNAnjuXIg-nw3TUPZLhscmtRwv3fTnKPOFra5PgEaog.JPEG/thumb_3_warm_field_web.jpg?type=s3"
+    },
+    {
+      "title": "서울대 박사과정 1학기 끝, 나는 왜 후회했을까",
+      "link": "https://blog.naver.com/sunedukr/224532792118",
+      "date": "2026-12-27T19:05:20+09:00",
+      "category": "대학원 로그",
+      "summary": "석사 졸업하자마자 바로 박사과정으로 넘어온 지 어느덧 첫 학기가 끝나가네요. 주변에서는 \"이제 진짜 연구자네\", \"좋겠다\" 하고 많이 응원해 주시는데, 사실 속으로는 이번 학기 내내 '아, 이건 내가 좀 잘못 생각했나' 싶은 순간이 꽤 있었어요. 박사과정 진학을 고민 중이시거나 저처럼 이제 막 1학기를…",
+      "tags": [],
+      "thumbnail": "https://blogthumb.pstatic.net/MjAyNjEyMjdfMzEg/MDAxNzk4MzY2NzA2MDM1.lsEwQjjSqZV5SHCsLV14NONtVfmp2_BAnuAtGSdWe9Ug.j5RozM9ll0AZWplBj9zQ5cBN5GEA5atbtG1z6VVEJ28g.PNG/900_1796821688659.png?type=s3"
+    },
+    {
+      "title": "제주항공 임직원 장애공감 강연｜라운지에서 나눈 소통·수어 특강",
+      "link": "https://blog.naver.com/sunedukr/224532691499",
+      "date": "2026-12-27T17:27:34+09:00",
+      "category": "교육현장 르포",
+      "summary": "제주항공 항공지원센터 1층에서 열린 '모두 樂(락)' 특강에 다녀왔어요. 제주항공 임직원분들과 마주 앉아 서로의 이야기를 나눈 따뜻한 시간이었어요. 강연은 'JEJUair LOUNGE'라는 공간에서 사회자와 수어통역사가 함께 진행했어요. 서로 다른 방식으로 살아가는 사람들의 이야기를 나누고, 서로의 다름…",
+      "tags": [],
+      "thumbnail": "https://blogthumb.pstatic.net/MjAyNjEyMjdfNTMg/MDAxNzk4MzY4NzUzODA1._iwcrx1OVrh6Y1s8lIFmTEf0OJckOvPfm0NVuNC5peEg.sXxL1WYGL_CO7eUMWMn8unY_wvmF4dr7ZBbdMj3o4SEg.PNG/jejuair_sig_yellow_v2.png?type=s3"
+    },
+    {
+      "title": "크레마 공짜로 쓰는 법｜예스24 크레마클럽 무제한 이용권 등록 방법",
+      "link": "https://blog.naver.com/sunedukr/224521517686",
+      "date": "2026-12-18T12:56:17+09:00",
+      "category": "대학원 로그",
+      "summary": "종이책 한 권 가격도 만만치 않은 요즘, 서울대학교 중앙도서관에서 국내 전자책을 무제한으로 볼 수 있는 구독형 플랫폼 「yes24 크레마클럽」을 제공하고 있다는 소식 들으셨나요? 유료 구독 서비스를 학교 구성원 혜택으로 무료(추가 비용 없이) 이용할 수 있다니, 저도 소식을 듣자마자 바로 등록 방법부터…",
+      "tags": [],
+      "thumbnail": "https://blogthumb.pstatic.net/MjAyNjEyMTdfMTk3/MDAxNzk3NDkzMjI4Nzky.1wdnmksfgj8EEF8WNt4Ww-qZroKM9o1ZUXu0r5rutqcg.CE3etv0XeUx7uLBCSnqr0rcQBZjIVIhx-qhNFMUS-fIg.JPEG/04_ereader_closeup.jpg?type=s3"
+    }
+  ]
+}
