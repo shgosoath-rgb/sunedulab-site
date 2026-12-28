@@ -592,7 +592,7 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
           "name": "How should we get in touch to discuss a program?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A request form, email (contact@sunedu.kr), the KakaoTalk channel, or an international text (+82-10-2025-9684) is the fastest, most reliable way to reach us. For international inquiries, email or the English form on this page is quickest. We recommend booking at least two weeks ahead; in peak seasons (March–June, September–November) a month ahead is safer. For international in-person events, 2–3 months ahead is ideal; for live virtual keynotes, 3–4 weeks."
+            "text": "A request form, email (contact@sunedu.kr), the KakaoTalk channel, or phone (+82-10-2025-9684) is the fastest, most reliable way to reach us. For international inquiries, email or the English form on this page is quickest. We recommend booking at least two weeks ahead; in peak seasons (March–June, September–November) a month ahead is safer. For international in-person events, 2–3 months ahead is ideal; for live virtual keynotes, 3–4 weeks."
           }
         },
         {
@@ -648,7 +648,7 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
           "name": "How do we book a workplace disability-awareness trainer, and what is the January 31 reporting deadline?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Every employer must provide workplace disability-awareness training at least once a year, and employers with 50 or more regular employees submit the previous year's results to the Korea Employment Agency for Persons with Disabilities by January 31 (Enforcement Decree Art. 5-2 · Enforcement Rule Art. 4-2 of the Act on the Employment Promotion and Vocational Rehabilitation of Persons with Disabilities). National and public institutions and schools provide it at least once a year under Article 25 of the Welfare of Disabled Persons Act. Sunyoung Roh, a Deaf trainer, delivers the session in person. Tell us the group size, length, and goal, and we will tailor the session and send a free quotation. Contact us by email (contact@sunedu.kr), SMS (+82-10-2025-9684), or the KakaoTalk channel. We can provide certificate templates, a lesson plan, and a trainer confirmation letter."
+            "text": "Every employer must provide workplace disability-awareness training at least once a year, and employers with 50 or more regular employees submit the previous year's results to the Korea Employment Agency for Persons with Disabilities by January 31 (Enforcement Decree Art. 5-2 · Enforcement Rule Art. 4-2 of the Act on the Employment Promotion and Vocational Rehabilitation of Persons with Disabilities). National and public institutions and schools provide it at least once a year under Article 25 of the Welfare of Disabled Persons Act. Sunyoung Roh, a Deaf trainer, delivers the session in person. Tell us the group size, length, and goal, and we will tailor the session and send a free quotation. Contact us by email (contact@sunedu.kr), phone (+82-10-2025-9684), or the KakaoTalk channel. We can provide certificate templates, a lesson plan, and a trainer confirmation letter."
           }
         }
       ]
@@ -2820,6 +2820,18 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
       animation: procFinalRing 1s cubic-bezier(0.22, 1, 0.36, 1) both;
       animation-delay: calc(var(--proc-d) + 180ms);
     }
+    /* 04 완료 배지 리플: 공식 레몬(#FFE535) 원이 바깥으로 넓게 퍼지며 사라지길 반복 (파란 배지·얇은 레몬 링은 그대로 유지) */
+    .process-sec .proc-step__num { overflow: visible; }
+    html.proc-motion-ready .process-sec.proc-motion-in .proc-step:last-child .proc-step__num::before {
+      content: ""; position: absolute; inset: -5px; border-radius: 999px;
+      border: 2px solid #FFE535; opacity: 0; pointer-events: none; transform: scale(1);
+      animation: proc-final-ripple 2.6s ease-out infinite;
+      animation-delay: calc(var(--proc-d) + 1.2s);
+    }
+    @keyframes proc-final-ripple {
+      0% { opacity: 0.78; transform: scale(1); }
+      100% { opacity: 0; transform: scale(2.1); }
+    }
     @keyframes procNumDone {
       0% { background: #eef3ff; border-color: #c7d5fa; box-shadow: none; }
       100% { background: #e8eefd; border-color: #a9bdf5; box-shadow: 0 2px 8px rgba(121, 155, 242, 0.18); }
@@ -2845,12 +2857,15 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
       html.proc-motion-ready .process-sec .proc-step__num { opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important; }
       html.proc-motion-ready .process-sec .proc-step::before { display: none !important; }
       .process-sec .proc-step__num::after { animation: none !important; opacity: 0 !important; }
+      .process-sec .proc-step__num::before { animation: none !important; opacity: 0 !important; }
     }
     html[data-a11y-motion="on"] .process-sec .proc-step,
     html[data-a11y-motion="on"] .process-sec .proc-step__num { opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important; }
     html[data-a11y-motion="on"] .process-sec .proc-step::before { display: none !important; }
     html[data-a11y-motion="on"] .process-sec .proc-step__num::after { animation: none !important; opacity: 0 !important; }
+    html[data-a11y-motion="on"] .process-sec .proc-step__num::before { animation: none !important; opacity: 0 !important; }
     html[data-a11y-contrast="on"] .process-sec .proc-step__num::after { border-color: #0033cc; }
+    html[data-a11y-contrast="on"] .process-sec .proc-step__num::before { border-color: #0033cc; }
     html[data-a11y-contrast="on"] .process-sec .proc-step::before { background: #000; }
   </style>
 
@@ -2911,7 +2926,7 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
               </button>
               <div class="qa__a" id="faq-a2" role="region">
                 <div class="qa__a-in">
-                  <p>A <strong>request form, email (contact@sunedu.kr), the KakaoTalk channel, or an international text (+82-10-2025-9684)</strong> is the fastest, most reliable way to reach us. For international inquiries, email or the English form below is quickest.</p>
+                  <p>A <strong>request form, email (contact@sunedu.kr), the KakaoTalk channel, or phone (+82-10-2025-9684)</strong> is the fastest, most reliable way to reach us. For international inquiries, email or the English form below is quickest.</p>
                   <p>We recommend booking at least two weeks ahead; in peak seasons (March–June, September–November) a month ahead is safer. For international in-person events, 2–3 months ahead is ideal; for live virtual keynotes, 3–4 weeks.</p>
                 </div>
               </div>
@@ -3007,7 +3022,7 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
               <div class="qa__a" id="faq-a9" role="region">
                 <div class="qa__a-in">
                   <p>Every employer must provide <strong>workplace disability-awareness training at least once a year</strong>, and employers with 50 or more regular employees submit the previous year's results to the Korea Employment Agency for Persons with Disabilities <strong>by January 31</strong> (Enforcement Decree Art. 5-2 · Enforcement Rule Art. 4-2 of the Act on the Employment Promotion and Vocational Rehabilitation of Persons with Disabilities). National and public institutions and schools provide it at least once a year under Article 25 of the Welfare of Disabled Persons Act.</p>
-                  <p>Sunyoung Roh, a Deaf trainer, delivers the session in person. Tell us the group size, length, and goal, and we will tailor the session and send a <strong>free quotation</strong>. For bookings, contact us by email (contact@sunedu.kr), SMS (+82-10-2025-9684), or the KakaoTalk channel. We can provide certificate templates, a lesson plan, and a trainer confirmation letter.</p>
+                  <p>Sunyoung Roh, a Deaf trainer, delivers the session in person. Tell us the group size, length, and goal, and we will tailor the session and send a <strong>free quotation</strong>. For bookings, contact us by email (contact@sunedu.kr), phone (+82-10-2025-9684), or the KakaoTalk channel. We can provide certificate templates, a lesson plan, and a trainer confirmation letter.</p>
                 </div>
               </div>
             </div>
@@ -3217,8 +3232,8 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
       <div class="panel cs-card">
         <div class="cs-card__head">
           <h2 id="globalContactTitle">GLOBAL BOOKING DESK</h2>
-          <a class="phone" href="sms:+82-10-2025-9684"><span class="phone__label">Text / SMS</span> +82-10-2025-9684</a>
-          <p class="hours">Please email or text us — we reply within 1–2 business days.</p>
+          <a class="phone" href="tel:+82-10-2025-9684"><span class="phone__label">Contact</span> +82-10-2025-9684</a>
+          <p class="hours">We reply within 1–2 business days.</p>
           <p class="hours">Office hours: Mon–Fri 10:00–18:00 KST (UTC+9) / lunch 12:00–13:00 KST</p>
           <p class="hours">Closed on weekends and Korean public holidays</p>
           <p class="hours">Email: <a href="mailto:contact@sunedu.kr" style="color:#799bf2">contact@sunedu.kr</a></p>
@@ -3447,7 +3462,7 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
     <div class="footer-info">
       <div>Sun Education Research Institute (노선영교육연구소)</div>
       <div class="biz">Director: Sunyoung Roh | 45 World Cup buk-ro, Seogyo-dong, Mapo-gu, Seoul, South Korea</div>
-      <div>Privacy Officer: Yunjung Kim | International SMS: <a href="sms:+82-10-2025-9684">+82-10-2025-9684</a> | Email: <a href="mailto:contact@sunedu.kr">contact@sunedu.kr</a></div>
+      <div>Privacy Officer: Yunjung Kim | Phone: <a href="tel:+82-10-2025-9684">+82-10-2025-9684</a> | Email: <a href="mailto:contact@sunedu.kr">contact@sunedu.kr</a></div>
     </div>
     <div class="footer-legal">
       <a href="cases.html">Speaking Case Studies</a>
@@ -3476,7 +3491,7 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
   </div>
 </div>
 
-<script src="../assets/js/main.js?v=20261228f"></script>
+<script src="../assets/js/main.js?v=20261228g"></script>
 <script>
 /* 2026-12-28 #newsletter: 같은 페이지 인라인 구독 — 새 탭 없이 Brevo 연동 Apps Script(/exec)로
    fetch(mode: no-cors) POST하고, 같은 자리에 완료 문구를 표시한다. (실패 시 오류 안내 + Brevo 폼 링크) */
