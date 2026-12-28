@@ -3329,3 +3329,88 @@ html[data-a11y-contrast="on"] .proc-ready,
 html[data-a11y-contrast="on"] .proc-intl { background: #fff !important; border: 2px solid #000 !important; }
 html[data-a11y-contrast="on"] .proc-ready__badge { background: #0033cc !important; color: #fff !important; }
 
+/* 6) 프로그램 탭 내 주요 출강 기관 바 · 시간표 추천기 인라인 링크 · 프로세스 제안서 버튼 */
+#programs .prog-orgs {
+  margin-top: 12px;
+  padding: 11px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid #e6ecf7;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+#programs .prog-orgs__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #eef3ff;
+  color: var(--blue-deep);
+  font-size: calc(11.5px * var(--a11y-scale, 1));
+  font-weight: 800;
+  white-space: nowrap;
+}
+#programs .prog-orgs__list {
+  flex: 1 1 220px;
+  margin: 0;
+  font-size: calc(13px * var(--a11y-scale, 1));
+  line-height: 1.5;
+  color: #4e5968;
+  word-break: keep-all;
+}
+#programs .prog-orgs__more {
+  margin-left: auto;
+  font-size: calc(12.5px * var(--a11y-scale, 1));
+  font-weight: 700;
+  color: var(--blue-deep);
+  white-space: nowrap;
+  text-decoration: none;
+}
+#programs .prog-orgs__more:hover { text-decoration: underline; text-underline-offset: 3px; }
+.flex-formats__foot {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: calc(13.5px * var(--a11y-scale, 1));
+  line-height: 1.55;
+  color: #6b7684;
+  word-break: keep-all;
+}
+.flex-formats__foot a {
+  display: inline-block;
+  margin-left: 6px;
+  font-weight: 700;
+  color: var(--blue-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.proc-cta {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+.proc-cta__hint {
+  margin: 0;
+  font-size: calc(13.5px * var(--a11y-scale, 1));
+  color: #6b7684;
+  word-break: keep-all;
+}
+@media (max-width: 640px) {
+  #programs .prog-orgs { padding: 10px 12px; border-radius: 12px; gap: 5px 8px; }
+  #programs .prog-orgs__badge { font-size: calc(11px * var(--a11y-scale, 1)); padding: 2px 8px; }
+  #programs .prog-orgs__list { font-size: calc(12px * var(--a11y-scale, 1)); }
+  #programs .prog-orgs__more { margin-left: 0; font-size: calc(12px * var(--a11y-scale, 1)); }
+  .flex-formats__foot { margin-top: 14px; font-size: calc(12.5px * var(--a11y-scale, 1)); }
+  .proc-cta { margin-top: 18px; }
+  .proc-cta .btn { padding: 11px 18px; font-size: calc(14px * var(--a11y-scale, 1)); }
+  .proc-cta__hint { font-size: calc(12.5px * var(--a11y-scale, 1)); }
+}
+html[data-a11y-contrast="on"] #programs .prog-orgs { background: #fff !important; border: 2px solid #000 !important; }
+html[data-a11y-contrast="on"] #programs .prog-orgs__badge { background: #0033cc !important; color: #fff !important; }
+html[data-a11y-contrast="on"] #programs .prog-orgs__more,
+html[data-a11y-contrast="on"] .flex-formats__foot a { color: #0033cc !important; }
+
