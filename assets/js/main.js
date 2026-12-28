@@ -920,6 +920,8 @@
 
       if (href.indexOf("pf.kakao.com") !== -1) {
         track("cta_kakao_click", { link_location: loc });
+      } else if (href.indexOf("tally.so") !== -1) {
+        track("cta_inquiry_click", { channel: "tally", link_location: loc });
       } else if (href.indexOf("proposal.html") !== -1) {
         track("cta_proposal_pdf", { link_location: loc, doc_type: "proposal_pdf" });
       } else if (target.classList.contains("js-print-kit")) {
