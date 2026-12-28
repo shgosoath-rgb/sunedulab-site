@@ -947,8 +947,6 @@
         track("cta_proposal_pdf", { link_location: loc, doc_type: "proposal_pdf" });
       } else if (target.classList.contains("js-print-kit")) {
         track("cta_proposal_pdf", { link_location: loc, doc_type: "speaker_kit_pdf" });
-      } else if (href.indexOf("sms:") === 0) {
-        track("cta_inquiry_click", { channel: "sms", link_location: loc });
       } else if (href.indexOf("mailto:") === 0) {
         track("cta_inquiry_click", { channel: "email", link_location: loc });
       } else if (href === "#request" || href === "#contact" || href.indexOf("request.html") !== -1) {
