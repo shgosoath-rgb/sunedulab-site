@@ -18,12 +18,13 @@
 
 :root {
   --blue: #799bf2;
+  --emblem-blue: #7b9bf2; /* 2026-12-28: 로고 원형 엠블럼에서 스포이드한 하늘블루(rgb 123,155,242) — 헤더 바탕 전용 */
   --blue-deep: #4e63be;
   --blue-mid: #6d8be3;
   --blue-light: #c7d5fa;
   --blue-pale: #e8eefd;
   --blue-soft: #8aa7f4;
-  --yellow: #fff873; /* 공식 포인트 레몬옐로 (2026-12-28 송하윤 팀장 확인) */
+  --yellow: #fee233; /* 2026-12-28: 로고 원형 엠블럼 해·책에서 스포이드한 노랑(rgb 254,226,51) — 헤더 글씨·아이콘·로고 글씨 */
   --yellow-bright: #fff872;
   --ink: #212121;
   --ink-soft: #191f28;
@@ -99,18 +100,19 @@ figure { margin: 0; }
 .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 
 /* ============================ 헤더 ============================ */
-/* 브랜드 헤더 (2026-12-28) — 공식 보조 딥블루(#4e63be) 단색 바탕 + 포인트 레몬옐로(#fff873) 글씨.
-   #799bf2 바탕 위 #fff873 글씨는 대비 2.43:1로 WCAG AA 미달이라, 같은 팔레트의 딥블루를 바탕으로 써서 4.91:1을 맞춘다.
-   상단 3px 띠는 없다. */
+/* 브랜드 헤더 (2026-12-28 emblem) — 로고 원형 엠블럼에서 스포이드한 두 색만 쓴다.
+   바탕 var(--emblem-blue) = #7b9bf2 (엠블럼 하늘블루) · 글씨·로고·컨트롤 var(--yellow) = #fee233 (엠블럼 해·책 노랑).
+   엠블럼 원이 헤더 바탕에 그대로 녹아들도록 그라데이션도 아래 테두리 선도 두지 않는다.
+   (참고: #fee233 글씨 / #7b9bf2 바탕 대비는 2.07:1 — 로고 색을 그대로 쓰라는 지시에 따른 값.) */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: var(--blue-deep);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  background: var(--emblem-blue);
+  border-bottom: 0;
   transition: border-color 0.3s var(--ease-out-soft), box-shadow 0.3s var(--ease-out-soft), background-color 0.3s var(--ease-out-soft);
 }
 .site-header.is-stuck {
-  border-bottom-color: rgba(255, 255, 255, 0.24);
-  box-shadow: 0 10px 28px -18px rgba(36, 61, 145, 0.55);
+  border-bottom-color: transparent;
+  box-shadow: 0 8px 20px -16px rgba(24, 33, 74, 0.42);
 }
 .site-header__inner {
   max-width: 1600px; margin: 0 auto; padding: 0 40px;
@@ -128,7 +130,7 @@ figure { margin: 0; }
   height: var(--header-h); letter-spacing: -0.01em;
   transition: color 0.2s;
 }
-.gnb > ul > li > a:hover, .gnb > ul > li.is-active > a, .gnb > ul > li > a.is-active { color: #fff872; }
+.gnb > ul > li > a:hover, .gnb > ul > li.is-active > a, .gnb > ul > li > a.is-active { color: #243470; }
 .gnb > ul > li > a.is-active { font-weight: 700; }
 .gnb .caret {
   width: 6px; height: 6px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor;
@@ -3458,9 +3460,9 @@ html[data-a11y-contrast="on"] .mobile-menu__head .lang-switch .lang-switch__link
   .site-header .header-actions > .head-link { display: none; }
 
   /* 언어 전환 (2026-12-28 brand) — KR · EN 둘 다 나란히 붙은 32px 슬림 알약 토글
-     · 바깥 컨테이너 32px(테두리 1 + 패딩 2 + 버튼 26 + 패딩 2 + 테두리 1) · 1px 레몬옐로 테두리 · 단색 투명 바탕
+     · 바깥 컨테이너 32px(테두리 1 + 패딩 2 + 버튼 26 + 패딩 2 + 테두리 1) · 1px 엠블럼 노랑 테두리 · 단색 투명 바탕
      · 내부 KR/EN 버튼 26px · 좌우 8px · 12px / 600 / 자간 .02em
-     · 활성·hover: 레몬옐로(var(--yellow) = #FFF873) 알약 + 진한 파랑(#243470, 10.5:1) 글씨 / 비활성: 레몬옐로 글씨(#4e63be 바탕 4.91:1)
+     · 활성·hover: 엠블럼 노랑(var(--yellow) = #FEE233) 알약 + 진한 파랑(#243470, 8.97:1) 글씨 / 비활성: 엠블럼 노랑 글씨(#7b9bf2 바탕)
      · 글자 원문(KOR/ENG)은 font-size:0으로 숨기고 ::after로 KR · EN만 표시 */
   .site-header .header-actions > .lang-switch {
     display: inline-flex; align-items: center; gap: 0;
@@ -3574,13 +3576,13 @@ html[data-a11y-contrast="on"] .site-header .menu-btn { color: #000 !important; }
   .site-header .menu-btn svg { width: 20px; height: 20px; }
 }
 /* ==========================================================================
-   2026-12-28 (brand) — 공식 브랜딩 색상 단색 헤더
-   · 바탕: 공식 보조 딥블루 var(--blue-deep) = #4E63BE (그라데이션 없음, 상단 3px 띠 없음).
-   · 글씨·로고·컨트롤: 공식 포인트 레몬옐로 var(--yellow) = #FFF873 (#4E63BE 바탕 대비 4.91:1, AA 통과).
-     (#799BF2 바탕 위 #FFF873 글씨는 2.43:1로 AA 미달이라 딥블루 바탕을 쓴다.)
-   · 로고는 흰 알약 캡슐 없이 레몬옐로 글씨 로고(logo-wordmark-yellow.png, #FFF873)를 그림자와 함께 얹는다.
-   · 중앙 메뉴는 레몬옐로 · 800 굵기, hover/active는 흰 글씨(5.45:1) + 흰 밑줄.
-   · 활성·눌림 알약(언어 전환·접근성)은 레몬옐로 바탕 + 진한 파랑 #243470 글씨(10.5:1).
+   2026-12-28 (emblem) — 로고 원형 엠블럼 스포이드 색 그대로 헤더에
+   · 바탕: 엠블럼 하늘블루 var(--emblem-blue) = #7B9BF2 (단색·그라데이션 없음·아래 테두리 선 없음).
+   · 글씨·로고·컨트롤: 엠블럼 해·책 노랑 var(--yellow) = #FEE233 (단색).
+     (엠블럼 픽셀: 바탕 123,155,242 / 해·책 254,226,51 · 페이지의 --blue #799bf2와는 1~2 차이)
+   · 로고는 logo-wordmark-yellow.png 글씨 #FEE233, 원형 엠블럼 픽셀은 그대로. 원이 바탕에 녹도록 그림자 필터 없음.
+   · 중앙 메뉴는 엠블럼 노랑 · 800 굵기, hover/active는 진한 파랑 #243470 + 같은 색 밑줄(바탕 대비 4.34:1).
+   · 활성·눌림 알약(언어 전환·접근성)은 엠블럼 노랑 바탕 + 진한 파랑 #243470 글씨(8.97:1).
    · 고대비 모드(html[data-a11y-contrast="on"])는 흰 바탕·검정 글씨 규칙을 그대로 지킨다.
    ========================================================================== */
 .site-header .header-actions .head-link { display: none !important; }
@@ -3595,27 +3597,28 @@ html[data-a11y-contrast="on"] .site-header .menu-btn { color: #000 !important; }
 }
 /* 로고 빛 스윕 마스크는 로고 이미지 영역 그대로에 맞춘다 */
 .site-header .brand::after { inset: 0; }
-.site-header .brand img { filter: drop-shadow(0 2px 5px rgba(15, 23, 42, 0.28)); }
+/* 그림자 없음 — 원형 엠블럼(#7B9BF2)이 헤더 바탕(#7B9BF2) 위에 그대로 녹아들도록 */
+.site-header .brand img { filter: none; }
 
-/* 중앙 메뉴 — 레몬옐로(var(--yellow) = #FFF873) 굵은 글씨, hover/active는 흰 글씨 + 흰 밑줄 */
+/* 중앙 메뉴 — 엠블럼 노랑(var(--yellow) = #FEE233) 굵은 글씨, hover/active는 진한 파랑 #243470 + 같은 색 밑줄 */
 .site-header .gnb > ul > li > a {
   color: var(--yellow);
   font-weight: 800;
 }
 .site-header .gnb > ul > li > a:hover,
 .site-header .gnb > ul > li.is-active > a,
-.site-header .gnb > ul > li > a.is-active { color: #ffffff; }
+.site-header .gnb > ul > li > a.is-active { color: #243470; }
 .site-header .gnb > ul > li > a:hover,
 .site-header .gnb > ul > li.is-active > a,
 .site-header .gnb > ul > li > a.is-active {
   text-decoration: underline;
-  text-decoration-color: #ffffff;
+  text-decoration-color: #243470;
   text-underline-offset: 6px;
   text-decoration-thickness: 2px;
 }
 .site-header .gnb .caret { opacity: 0.85; }
 
-/* 언어 전환 (데스크톱) — 레몬옐로 테두리·글씨, 활성·hover는 레몬옐로 알약 + 진한 파랑(#243470) 글씨 */
+/* 언어 전환 (데스크톱) — 엠블럼 노랑 테두리·글씨, 활성·hover는 엠블럼 노랑 알약 + 진한 파랑(#243470) 글씨 */
 .site-header .lang-switch {
   border-color: var(--yellow);
   background: transparent;
@@ -3628,7 +3631,7 @@ html[data-a11y-contrast="on"] .site-header .menu-btn { color: #000 !important; }
 .site-header .lang-switch__link:hover:not(.is-active) { color: #243470; background: var(--yellow); }
 .site-header .lang-switch__link.is-active { color: #243470; background: var(--yellow); border-radius: 999px; font-weight: 800; }
 
-/* 접근성 토글 — 레몬옐로 테두리·아이콘·글씨, hover·열림 상태는 레몬옐로 바탕 + 진한 파랑(#243470) */
+/* 접근성 토글 — 엠블럼 노랑 테두리·아이콘·글씨, hover·열림 상태는 엠블럼 노랑 바탕 + 진한 파랑(#243470) */
 .site-header .a11y-toggle {
   border-color: var(--yellow);
   background: transparent;
@@ -3639,14 +3642,14 @@ html[data-a11y-contrast="on"] .site-header .menu-btn { color: #000 !important; }
 .site-header .a11y-toggle.has-on::after { background: #ffffff; }
 .site-header .a11y-toggle[aria-expanded="true"]::after { background: #243470; }
 
-/* 검색·메뉴 아이콘 — 레몬옐로, hover는 흰색 */
+/* 검색·메뉴 아이콘 — 엠블럼 노랑, hover는 진한 파랑 #243470 */
 .site-header .icon-btn,
 .site-header .menu-btn { color: var(--yellow); }
 .site-header .icon-btn:hover,
-.site-header .menu-btn:hover { color: #ffffff; }
+.site-header .menu-btn:hover { color: #243470; }
 
 /* 헤더 위 키보드 포커스 링 */
-.site-header :focus-visible { outline-color: #FFF873; }
+.site-header :focus-visible { outline-color: #FEE233; }
 
 /* 고대비 모드 — 흰 바탕·검정 글씨 규칙을 지키도록 파란 헤더용 흰색 규칙만 되돌린다 */
 html[data-a11y-contrast="on"] .site-header .brand { background: transparent !important; padding: 0; box-shadow: none !important; }
