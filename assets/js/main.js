@@ -280,7 +280,7 @@
     var grid = document.querySelector("[data-blog-grid]");
     if (!grid) return;
     var updated = document.querySelector("[data-blog-updated]");
-    var url = "data/blog-posts.json";
+    var url = grid.getAttribute("data-blog-src") || "data/blog-posts.json";
     function isEN() {
       return !!(window.SunEduI18N && window.SunEduI18N.lang && window.SunEduI18N.lang() === "en");
     }
