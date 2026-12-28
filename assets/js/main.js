@@ -204,7 +204,7 @@
       if (!id || card.getAttribute("data-inline-mounted") === "true") return;
       card.setAttribute("data-inline-mounted", "true");
 
-      var muted = !!(opts && opts.muted); // PC 스크롤 자동재생(무음 + 자막)
+      var muted = !!(opts && opts.muted); // 스크롤 자동재생(무음 + 자막)
       var enMode = isEN();
       var params = ["autoplay=1", "rel=0", "playsinline=1"];
       var start = parseInt(card.getAttribute("data-start"), 10);
@@ -243,13 +243,9 @@
       });
     });
 
-    /* PC(넓은 화면·마우스)에서만 스크롤 도달 시 무음 + 자막 자동재생. 모바일은 기존 클릭 재생(facade) 유지. */
-    var pcView = !!(window.matchMedia && (
-      window.matchMedia("(min-width: 900px)").matches ||
-      window.matchMedia("(hover: hover) and (pointer: fine)").matches
-    ));
+    /* PC·모바일 모두 스크롤 도달 시 무음 + 자막 자동재생 (prefers-reduced-motion: reduce면 클릭 재생 유지). */
     var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    if (pcView && !reduceMotion && "IntersectionObserver" in window) {
+    if (!reduceMotion && "IntersectionObserver" in window) {
       var autoIO = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
