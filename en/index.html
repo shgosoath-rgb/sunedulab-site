@@ -1238,8 +1238,8 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
       <h2 class="sec-title" id="programsTitle">Programs</h2>
       <p class="sec-sub"><span class="hl hl--yellow">Keynotes, workshops, and communication access advisory</span>, <span class="hl hl--blue">built around your audience</span>.</p>
 
-      <!-- All-view default + 5 audience pill filters (pure HTML/CSS, JS 0) -->
-      <div class="prog-tabs" role="radiogroup" aria-label="Filter programs by audience">
+      <!-- All-view default (first 4 cards in 2×2, show-all toggle) + 5 audience pill filters (pure HTML/CSS, JS 0) -->
+      <div class="prog-tabs" role="group" aria-label="Filter programs by audience">
         <input class="prog-tab-input" type="radio" name="prog-tab" id="prog-tab-all" checked>
         <label class="prog-tab" for="prog-tab-all">All</label>
         <input class="prog-tab-input" type="radio" name="prog-tab" id="prog-tab-corp">
@@ -1251,6 +1251,7 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
         <input class="prog-tab-input" type="radio" name="prog-tab" id="prog-tab-sign">
         <label class="prog-tab" for="prog-tab-sign">Sign &amp; Book Talk</label>
 
+        <input class="prog-more-input" type="checkbox" id="prog-more">
         <ul class="prog-list">
           <li class="prog-card" data-cat="corp">
             <details class="prog-item">
@@ -1416,6 +1417,10 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
           </li>
         </ul>
 
+        <div class="prog-more-wrap">
+          <label class="prog-more-btn" for="prog-more"><span class="prog-more-btn__open">View all programs (10)</span><span class="prog-more-btn__close">Show fewer</span></label>
+        </div>
+
         <div class="prog-orgs prog-orgs--all">
           <span class="prog-orgs__badge">Past Clients</span>
           <p class="prog-orgs__list">Ministry of the Interior &amp; Safety · Ministry of National Defense · Seoul National Univ. · Ewha · Jeju Air · Sebasi · 800+ orgs</p>
@@ -1499,6 +1504,34 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
     }
     #programs .prog-tab-input:focus-visible + .prog-tab { outline: 2px solid #4e63be; outline-offset: 2px; }
 
+    /* 전체 보기 / 접기 토글 — 전체 탭일 때만 표시(순수 HTML/CSS) */
+    #programs .prog-more-input {
+      position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    #programs .prog-more-wrap { display: none; margin-top: 14px; text-align: center; }
+    #programs #prog-tab-all:checked ~ .prog-more-wrap { display: block; }
+    #programs .prog-more-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 11px 22px; border-radius: 999px;
+      background: #ffffff; border: 1px solid #cbd7f2; color: #4e63be;
+      font-size: calc(14.5px * var(--a11y-scale, 1)); font-weight: 700; line-height: 1.25;
+      letter-spacing: -0.015em; cursor: pointer;
+      box-shadow: 0 2px 8px rgba(78, 99, 190, 0.06);
+      transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    #programs .prog-more-btn:hover { background: #f6f9ff; border-color: #9db4ee; box-shadow: 0 4px 12px rgba(78, 99, 190, 0.10); }
+    #programs .prog-more-btn::after {
+      content: ""; display: inline-block; width: 7px; height: 7px; margin-top: -4px;
+      border-right: 1.8px solid currentColor; border-bottom: 1.8px solid currentColor;
+      transform: rotate(45deg); transition: transform 0.18s ease;
+    }
+    #programs .prog-more-btn__close { display: none; }
+    #programs #prog-more:checked ~ .prog-more-wrap .prog-more-btn__open { display: none; }
+    #programs #prog-more:checked ~ .prog-more-wrap .prog-more-btn__close { display: inline; }
+    #programs #prog-more:checked ~ .prog-more-wrap .prog-more-btn::after { transform: rotate(-135deg); margin-top: 3px; }
+    #programs .prog-more-input:focus-visible ~ .prog-more-wrap .prog-more-btn { outline: 2px solid #4e63be; outline-offset: 2px; }
+
     /* 필터링 로직: 기본 전체 10개(2열×5줄), 특정 대상 선택 시 해당 카드만 표시 */
     #programs #prog-tab-corp:checked ~ .prog-list > .prog-card:not([data-cat="corp"]),
     #programs #prog-tab-school:checked ~ .prog-list > .prog-card:not([data-cat="school"]),
@@ -1506,6 +1539,12 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
     #programs #prog-tab-sign:checked ~ .prog-list > .prog-card:not([data-cat="sign"]) { display: none; }
     #programs #prog-tab-corp:checked ~ .prog-list > .prog-card--odd-tail,
     #programs #prog-tab-sign:checked ~ .prog-list > .prog-card--odd-tail { grid-column: 1 / -1; }
+
+    /* 접힘 기본 — 전체 탭에서는 핵심 4개(2×2)만 보이고 5~10번째 카드는 숨김.
+       다른 대상 탭을 고르면 접힘과 무관하게 해당 카드 전부 표시(위 필터 규칙 그대로).
+       카드는 DOM에서 빼지 않고 display로만 접어 SEO 보존. */
+    #programs .prog-tabs:has(#prog-tab-all:checked) .prog-list > .prog-card:nth-child(n+5) { display: none; }
+    #programs .prog-tabs:has(#prog-tab-all:checked):has(#prog-more:checked) .prog-list > .prog-card:nth-child(n+5) { display: list-item; }
 
     /* 활성 필터별 주요 출강 기관 바 */
     #programs .prog-orgs { display: none; }
@@ -1603,6 +1642,8 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
       #programs .prog-tab { margin: 0 5px 7px 0; padding: 7px 12px; font-size: calc(13px * var(--a11y-scale, 1)); }
       #programs .prog-list { margin-top: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       #programs .prog-item { border-radius: 16px; }
+      #programs .prog-more-wrap { margin-top: 12px; }
+      #programs .prog-more-btn { padding: 10px 18px; font-size: calc(13.5px * var(--a11y-scale, 1)); }
       #programs .prog-item__sum { padding: 13px 12px; border-radius: 16px; }
       #programs .prog-item__title { font-size: calc(14.5px * var(--a11y-scale, 1)); line-height: 1.35; }
       #programs .prog-item__sub { font-size: calc(11px * var(--a11y-scale, 1)); margin-left: 2px; }
@@ -1617,12 +1658,15 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
     }
     @media (prefers-reduced-motion: reduce) {
       #programs .prog-tab, #programs .prog-item, #programs .prog-item__toggle,
-      #programs .prog-item__toggle::after { transition: none; }
+      #programs .prog-item__toggle::after,
+      #programs .prog-more-btn, #programs .prog-more-btn::after { transition: none; }
     }
     html[data-a11y-motion="on"] #programs .prog-tab,
     html[data-a11y-motion="on"] #programs .prog-item,
     html[data-a11y-motion="on"] #programs .prog-item__toggle,
     html[data-a11y-motion="on"] #programs .prog-item__toggle::after { transition: none; }
+    html[data-a11y-motion="on"] #programs .prog-more-btn,
+    html[data-a11y-motion="on"] #programs .prog-more-btn::after { transition: none; }
     html[data-a11y-contrast="on"] #programs .prog-tab { background: #fff !important; border-color: #000 !important; color: #000 !important; box-shadow: none !important; }
     html[data-a11y-contrast="on"] #programs .prog-tab-input:checked + .prog-tab { background: #0033cc !important; border-color: #0033cc !important; color: #fff !important; }
     html[data-a11y-contrast="on"] #programs .prog-item__title,
@@ -1633,6 +1677,7 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
     html[data-a11y-contrast="on"] #programs .prog-spec dd { color: #000 !important; }
     html[data-a11y-contrast="on"] #programs .prog-item,
     html[data-a11y-contrast="on"] #programs .prog-item__toggle { border-color: #000; }
+    html[data-a11y-contrast="on"] #programs .prog-more-btn { background: #fff !important; border-color: #000 !important; color: #000 !important; box-shadow: none !important; }
     html[data-a11y-contrast="on"] #programs .prog-badge { background: #fff; border-color: #000; }
   </style>
 
@@ -2716,6 +2761,99 @@ body.en-global-page .footer-copy { font-size: calc(11.5px * var(--a11y-scale, 1)
       </div>
     </div>
   </section>
+
+  <style id="process-motion-style">
+    /* 진행 안내(PROCESS) 4단계 스크롤 모션 (2026-12-28) — 스크롤 도달 시 진행선 좌→우 드로잉 + 01→04 순차 등장.
+       html.proc-motion-ready는 JS가 IntersectionObserver 지원·모션 최소화 아님을 확인한 뒤에만 붙인다.
+       JS 꺼짐·미지원이면 proc-motion-ready가 없어 아래 초기 숨김 규칙이 적용되지 않으므로 내용이 그대로 보인다. */
+    html.proc-motion-ready .process-sec .proc-step { opacity: 0; transform: translateY(14px); }
+    html.proc-motion-ready .process-sec .proc-step__num { transform: scale(0.9); }
+    html.proc-motion-ready .process-sec .proc-step__num::after {
+      content: ""; position: absolute; inset: -5px; border-radius: 999px;
+      border: 2px solid #FFE535; opacity: 0; pointer-events: none; transform: scale(0.82);
+    }
+    .process-sec .proc-step { --proc-d: 0ms; }
+    .process-sec .proc-step:nth-child(2) { --proc-d: 160ms; }
+    .process-sec .proc-step:nth-child(3) { --proc-d: 320ms; }
+    .process-sec .proc-step:nth-child(4) { --proc-d: 480ms; }
+
+    /* PC 가로 배치: 01→04 연결선 위로 채워지는 진행선 오버레이(왼쪽→오른쪽) */
+    @media (min-width: 761px) {
+      html.proc-motion-ready .process-sec .proc-step::before {
+        content: ""; position: absolute; top: 19px; left: 46px; right: -22px; height: 2px;
+        border-radius: 2px; background: var(--blue-deep);
+        transform: scaleX(0); transform-origin: left center; opacity: 0; z-index: 1; pointer-events: none;
+      }
+    }
+
+    html.proc-motion-ready .process-sec.proc-motion-in .proc-step {
+      opacity: 1; transform: translateY(0);
+      transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+      transition-delay: var(--proc-d);
+    }
+    html.proc-motion-ready .process-sec.proc-motion-in .proc-step__num {
+      transform: scale(1);
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition-delay: calc(var(--proc-d) + 100ms);
+    }
+    html.proc-motion-ready .process-sec.proc-motion-in .proc-step__num::after {
+      animation: procNumRing 0.95s ease-out both;
+      animation-delay: calc(var(--proc-d) + 200ms);
+    }
+    @media (min-width: 761px) {
+      html.proc-motion-ready .process-sec.proc-motion-in .proc-step::before {
+        animation: procLineDraw 0.62s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+        animation-delay: calc(var(--proc-d) + 120ms);
+      }
+    }
+    @keyframes procLineDraw {
+      0% { transform: scaleX(0); opacity: 1; }
+      70% { transform: scaleX(1); opacity: 1; }
+      100% { transform: scaleX(1); opacity: 0; }
+    }
+    @keyframes procNumRing {
+      0% { opacity: 0; transform: scale(0.82); }
+      30% { opacity: 0.95; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.38); }
+    }
+
+    /* 접근성: 동작 최소화 설정·접근성 '모션 끄기'·고대비 모드 */
+    @media (prefers-reduced-motion: reduce) {
+      html.proc-motion-ready .process-sec .proc-step,
+      html.proc-motion-ready .process-sec .proc-step__num { opacity: 1 !important; transform: none !important; transition: none !important; }
+      html.proc-motion-ready .process-sec .proc-step::before { display: none !important; }
+      .process-sec .proc-step__num::after { animation: none !important; opacity: 0 !important; }
+    }
+    html[data-a11y-motion="on"] .process-sec .proc-step,
+    html[data-a11y-motion="on"] .process-sec .proc-step__num { opacity: 1 !important; transform: none !important; transition: none !important; }
+    html[data-a11y-motion="on"] .process-sec .proc-step::before { display: none !important; }
+    html[data-a11y-motion="on"] .process-sec .proc-step__num::after { animation: none !important; opacity: 0 !important; }
+    html[data-a11y-contrast="on"] .process-sec .proc-step__num::after { border-color: #0033cc; }
+    html[data-a11y-contrast="on"] .process-sec .proc-step::before { background: #000; }
+  </style>
+
+  <script id="process-motion-js">
+  /* 진행 안내(PROCESS) 4단계 모션 — 섹션이 화면에 25% 들어올 때 1회만: 진행선 좌→우 드로잉 + 01→04 순차 등장·번호 팝업.
+     JS 꺼짐·IntersectionObserver 미지원·모션 최소화(또는 접근성 '모션 끄기')면 proc-motion-ready를 붙이지 않아 정적으로 그대로 보인다. */
+  (function () {
+    var sec = document.getElementById('programs-guide');
+    if (!sec || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var root = document.documentElement;
+    if (root.getAttribute('data-a11y-motion') === 'on') return;
+    var io = new IntersectionObserver(function (entries, obs) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) {
+          sec.classList.add('proc-motion-in');
+          obs.disconnect();
+          return;
+        }
+      }
+    }, { threshold: 0.25 });
+    io.observe(sec);
+    root.classList.add('proc-motion-ready');
+  })();
+  </script>
 
   <!-- ===== Contact: FAQ → Inquiry form ===== -->
   <section class="section" id="contact" aria-labelledby="requestTitle">
