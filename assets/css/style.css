@@ -3424,3 +3424,36 @@ html[data-a11y-contrast="on"] #programs .prog-orgs__badge { background: #0033cc 
 html[data-a11y-contrast="on"] #programs .prog-orgs__more,
 html[data-a11y-contrast="on"] .flex-formats__foot a { color: #0033cc !important; }
 
+/* ==========================================================================
+   2026-12-28 모바일(≤900px) 다듬기 2곳 — PC(901px~) 규칙은 손대지 않는다.
+   ① 히어로 문구를 아래쪽(화살표·페이지 점 위)으로 내리고 하단 스크림을 조금 더 깊게
+   ② 헤더의 KOR/ENG 토글은 모바일에서 숨기고(햄버거 드로어 상단에 그대로 노출),
+      드로어 안 토글을 손가락으로 누르기 편하게 정돈
+   ========================================================================== */
+@media (max-width: 900px) {
+  /* ① 히어로 */
+  .hero__slide { align-items: flex-end; }
+  .hero__inner { padding-bottom: 84px; }
+  .hero__slide::after {
+    background: linear-gradient(180deg, rgba(8, 10, 20, 0.50) 0%, rgba(8, 10, 20, 0.64) 40%, rgba(8, 10, 20, 0.90) 72%, rgba(8, 10, 20, 0.96) 100%);
+  }
+
+  /* ② 상단바 · 드로어 KOR/ENG */
+  .site-header .header-actions > .lang-switch { display: none; }
+  .mobile-menu__head .lang-switch {
+    min-height: 36px; padding: 3px 4px; gap: 2px;
+    border-color: rgba(78, 99, 190, 0.35); background: rgba(232, 238, 253, 0.65);
+  }
+  .mobile-menu__head .lang-switch button,
+  .mobile-menu__head .lang-switch .lang-switch__link {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 30px; min-width: 36px; padding: 7px 8px;
+    border-radius: 999px; font-size: calc(13px * var(--a11y-scale, 1));
+    font-weight: 800; letter-spacing: 0.02em; line-height: 1;
+  }
+  .mobile-menu__head .lang-switch .lang-switch__link { color: #8792ad; }
+  .mobile-menu__head .lang-switch .lang-switch__link.is-active { color: #fff; background: var(--blue); }
+  .mobile-menu__head .lang-switch .lang-switch__sep { font-size: calc(11px * var(--a11y-scale, 1)); }
+}
+html[data-a11y-contrast="on"] .mobile-menu__head .lang-switch .lang-switch__link { color: #000; }
+html[data-a11y-contrast="on"] .mobile-menu__head .lang-switch .lang-switch__link.is-active { background: #000; color: #fff; }
