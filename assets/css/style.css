@@ -99,31 +99,16 @@ figure { margin: 0; }
 .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 
 /* ============================ 헤더 ============================ */
-/* 슬림 리퀴드 글래스 헤더 — 반투명 화이트 + 백드롭 블러 + 1px 은은한 경계선 */
+/* 브랜드 블루 헤더 (2026-12-28) — #799bf2 단색 + 흰 글씨. 상단 3px 띠는 없다. */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(255, 255, 255, 0.85);
-  -webkit-backdrop-filter: saturate(180%) blur(18px);
-  backdrop-filter: saturate(180%) blur(18px);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  background: var(--blue);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
   transition: border-color 0.3s var(--ease-out-soft), box-shadow 0.3s var(--ease-out-soft), background-color 0.3s var(--ease-out-soft);
 }
-@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  .site-header { background: rgba(255, 255, 255, 0.97); }
-}
 .site-header.is-stuck {
-  border-bottom-color: rgba(0, 0, 0, 0.06);
-  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.03), 0 12px 32px -22px rgba(15, 23, 42, 0.24);
-}
-/* 상단 브랜드 띠 — 블루 → 레몬 3px 라인 (2026-12-28) */
-.site-header::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--blue-deep) 0%, var(--blue) 45%, var(--yellow) 100%);
-  pointer-events: none;
-  z-index: 2;
+  border-bottom-color: rgba(255, 255, 255, 0.24);
+  box-shadow: 0 10px 28px -18px rgba(36, 61, 145, 0.55);
 }
 .site-header__inner {
   max-width: 1600px; margin: 0 auto; padding: 0 40px;
@@ -137,11 +122,11 @@ figure { margin: 0; }
 .gnb > ul > li { position: relative; }
 .gnb > ul > li > a {
   display: inline-flex; align-items: center; gap: 6px;
-  font-size: calc(16px * var(--a11y-scale, 1)); font-weight: 500; color: #2f2f2f;
+  font-size: calc(16px * var(--a11y-scale, 1)); font-weight: 500; color: #ffffff;
   height: var(--header-h); letter-spacing: -0.01em;
   transition: color 0.2s;
 }
-.gnb > ul > li > a:hover, .gnb > ul > li.is-active > a, .gnb > ul > li > a.is-active { color: var(--blue); }
+.gnb > ul > li > a:hover, .gnb > ul > li.is-active > a, .gnb > ul > li > a.is-active { color: #fff872; }
 .gnb > ul > li > a.is-active { font-weight: 700; }
 .gnb .caret {
   width: 6px; height: 6px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor;
@@ -160,9 +145,10 @@ figure { margin: 0; }
 .gnb .sub a:hover { color: var(--blue); background: var(--blue-pale); }
 
 .header-actions { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
-/* 교육 문의 : 연블루 알약 버튼 */
+/* 교육 문의 버튼 — 2026-12-28 브랜드 블루 헤더 개편으로 전 페이지에서 숨김 */
 .header-actions .head-link {
-  display: inline-flex; align-items: center; justify-content: center;
+  display: none !important;
+  align-items: center; justify-content: center;
   font-size: calc(15px * var(--a11y-scale, 1)); font-weight: 700; letter-spacing: -0.01em; line-height: 1;
   color: #fff; background: var(--blue); border-radius: 999px;
   padding: 11px 20px 12px; white-space: nowrap;
@@ -3585,3 +3571,82 @@ html[data-a11y-contrast="on"] .site-header .menu-btn { color: #000 !important; }
   .site-header .menu-btn::before { content: ""; position: absolute; inset: -2px; }
   .site-header .menu-btn svg { width: 20px; height: 20px; }
 }
+/* ==========================================================================
+   2026-12-28 — 브랜드 블루 단색 헤더 (#799bf2 + 흰 글씨 · 상단 띠/교육 문의 버튼 제거)
+   · .site-header::before 3px 띠 제거, 헤더는 var(--blue) 단색.
+   · 로고는 흰 알약 캡슐에 담아 파란 글씨·원이 배경에 묻히지 않게 한다.
+   · 중앙 메뉴는 흰 글씨(hover/active 레몬 옐로 + 밑줄), 오른쪽 컨트롤은 흰색/반투명 화이트 톤.
+   · 고대비 모드(html[data-a11y-contrast="on"])는 흰 바탕·검정 글씨 규칙을 그대로 지킨다.
+   ========================================================================== */
+.site-header .header-actions .head-link { display: none !important; }
+
+/* 로고 — 흰색 알약 캡슐 */
+.site-header .brand {
+  --brand-pill-y: 4px;
+  --brand-pill-x: 12px;
+  padding: var(--brand-pill-y) var(--brand-pill-x);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 2px 10px rgba(36, 61, 145, 0.16);
+}
+/* 로고 빛 스윕 마스크가 캡슐 여백만큼 밀리지 않도록 이미지 영역에 맞춘다 */
+.site-header .brand::after { inset: var(--brand-pill-y) var(--brand-pill-x); }
+@media (max-width: 900px) {
+  .site-header .brand { --brand-pill-y: 4px; --brand-pill-x: 10px; }
+}
+@media (max-width: 350px) {
+  .site-header .brand { --brand-pill-y: 3px; --brand-pill-x: 8px; }
+}
+
+/* 중앙 메뉴 — 흰색 글씨, hover/active는 레몬 옐로 + 밑줄 */
+.site-header .gnb > ul > li > a { color: #ffffff; text-shadow: 0 1px 2px rgba(28, 48, 120, 0.28); }
+.site-header .gnb > ul > li > a:hover,
+.site-header .gnb > ul > li.is-active > a,
+.site-header .gnb > ul > li > a.is-active { color: #fff872; text-shadow: none; }
+.site-header .gnb > ul > li > a:hover,
+.site-header .gnb > ul > li > a.is-active { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.site-header .gnb .caret { opacity: 0.85; }
+
+/* 언어 전환 (데스크톱) — 반투명 화이트 칩 + 활성은 흰 알약 */
+.site-header .lang-switch {
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.16);
+}
+.site-header .lang-switch button { color: rgba(255, 255, 255, 0.82); }
+.site-header .lang-switch button:hover { color: #ffffff; }
+.site-header .lang-switch button.is-active { color: var(--blue-deep); background: #ffffff; }
+.site-header .lang-switch__sep { color: rgba(255, 255, 255, 0.55); }
+.site-header .lang-switch__link { color: rgba(255, 255, 255, 0.82); }
+.site-header .lang-switch__link:hover:not(.is-active) { color: #ffffff; }
+.site-header .lang-switch__link.is-active { color: var(--blue-deep); background: #ffffff; border-radius: 999px; font-weight: 800; }
+
+/* 접근성 토글 — 반투명 화이트, 열려 있을 때는 흰 바탕 + 진한 파랑 */
+.site-header .a11y-toggle {
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+.site-header .a11y-toggle:hover { background: rgba(255, 255, 255, 0.28); border-color: #ffffff; color: #ffffff; }
+.site-header .a11y-toggle[aria-expanded="true"] { background: #ffffff; border-color: #ffffff; color: var(--blue-deep); }
+.site-header .a11y-toggle[aria-expanded="true"]::after { background: #c2410c; }
+
+/* 검색·메뉴 아이콘 — 흰색 */
+.site-header .icon-btn,
+.site-header .menu-btn { color: #ffffff; }
+.site-header .icon-btn:hover,
+.site-header .menu-btn:hover { color: #fff872; }
+
+/* 헤더 위 키보드 포커스 링 */
+.site-header :focus-visible { outline-color: #ffe600; }
+
+/* 고대비 모드 — 흰 바탕·검정 글씨 규칙을 지키도록 파란 헤더용 흰색 규칙만 되돌린다 */
+html[data-a11y-contrast="on"] .site-header .brand { background: transparent !important; padding: 0; box-shadow: none !important; }
+html[data-a11y-contrast="on"] .site-header .brand::after { display: none; }
+html[data-a11y-contrast="on"] .site-header .gnb > ul > li > a,
+html[data-a11y-contrast="on"] .site-header .gnb > ul > li > a:hover,
+html[data-a11y-contrast="on"] .site-header .gnb > ul > li.is-active > a,
+html[data-a11y-contrast="on"] .site-header .gnb > ul > li > a.is-active { color: #000000 !important; text-shadow: none; }
+html[data-a11y-contrast="on"] .site-header .icon-btn,
+html[data-a11y-contrast="on"] .site-header .menu-btn { color: #000000 !important; }
+html[data-a11y-contrast="on"] .site-header .lang-switch__link { color: #000000 !important; background: transparent !important; }
+html[data-a11y-contrast="on"] .site-header .lang-switch__link.is-active { background: #000000 !important; color: #ffffff !important; }
