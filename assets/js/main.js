@@ -889,4 +889,102 @@
     });
   })();
 
+  /* ---------------- GA4 마케팅·전환 이벤트 추적 (G-S9RY4HHR6L · 2026-12-28) ---------------- */
+  (function ga4MarketingEvents() {
+    var pageLang = (document.documentElement.getAttribute("lang") || "ko").toLowerCase().indexOf("en") === 0 ? "en" : "ko";
+    function track(eventName, params) {
+      if (typeof window.gtag !== "function") return;
+      try {
+        var payload = Object.assign({ page_lang: pageLang }, params || {});
+        window.gtag("event", eventName, payload);
+      } catch (e) {}
+    }
+    function detectLocation(el) {
+      if (!el || !el.closest) return "page";
+      if (el.closest(".float-stack")) return "float";
+      if (el.closest("header, .site-header")) return "header";
+      if (el.closest(".hero")) return "hero";
+      if (el.closest("#programs-guide, .process-sec")) return "process";
+      if (el.closest("#programs")) return "programs";
+      if (el.closest("#contact")) return "contact";
+      if (el.closest(".cs-section")) return "cs";
+      if (el.closest("footer, .site-footer")) return "footer";
+      return "page";
+    }
+
+    document.addEventListener("click", function (e) {
+      var target = e.target && e.target.closest ? e.target.closest("a, button") : null;
+      if (!target) return;
+      var href = (target.getAttribute("href") || "").trim();
+      var loc = detectLocation(target);
+
+      if (href.indexOf("pf.kakao.com") !== -1) {
+        track("cta_kakao_click", { link_location: loc });
+      } else if (href.indexOf("proposal.html") !== -1) {
+        track("cta_proposal_pdf", { link_location: loc, doc_type: "proposal_pdf" });
+      } else if (target.classList.contains("js-print-kit")) {
+        track("cta_proposal_pdf", { link_location: loc, doc_type: "speaker_kit_pdf" });
+      } else if (href.indexOf("sms:") === 0) {
+        track("cta_inquiry_click", { channel: "sms", link_location: loc });
+      } else if (href.indexOf("mailto:") === 0) {
+        track("cta_inquiry_click", { channel: "email", link_location: loc });
+      } else if (href === "#request" || href === "#contact" || href.indexOf("request.html") !== -1) {
+        track("cta_inquiry_click", { channel: "form_jump", link_location: loc });
+      } else if (href.indexOf("cases.html") !== -1) {
+        track("case_study_click", { link_location: loc });
+      } else if (href.indexOf("planner.html") !== -1) {
+        track("planner_click", { link_location: loc });
+      } else if (href.indexOf("blog.naver.com") !== -1) {
+        track("blog_post_click", { link_location: loc, link_url: href });
+      } else if (target.classList.contains("js-play-video")) {
+        track("video_play", {
+          video_id: target.getAttribute("data-video") || "",
+          video_title: target.getAttribute("data-autoplay-title") || ""
+        });
+      }
+    }, true);
+
+    /* 프로그램 필터 선택 & 커리큘럼 펼침 추적 */
+    var filterInputs = document.querySelectorAll("#programs .prog-tab-input");
+    filterInputs.forEach(function (input) {
+      input.addEventListener("change", function () {
+        if (!input.checked) return;
+        track("program_filter", { category: (input.id || "").replace("prog-tab-", "") || "all" });
+      });
+    });
+    var progItems = document.querySelectorAll("#programs details.prog-item");
+    progItems.forEach(function (det) {
+      det.addEventListener("toggle", function () {
+        if (!det.open) return;
+        var titleEl = det.querySelector(".prog-item__title");
+        var cardEl = det.closest(".prog-card");
+        track("program_curriculum_open", {
+          program_title: titleEl ? titleEl.textContent.replace(/\s+/g, " ").trim().slice(0, 60) : "",
+          category: cardEl ? (cardEl.getAttribute("data-cat") || "") : ""
+        });
+      });
+    });
+
+    /* 뉴스레터 구독 제출 추적 */
+    var nlForm = document.getElementById("newsletterForm");
+    if (nlForm) {
+      nlForm.addEventListener("submit", function () {
+        track("newsletter_subscribe", { form_id: "newsletterForm" });
+      });
+    }
+
+    /* 교육의뢰 신청서(#request) 도달 1회 추적 */
+    var reqEl = document.getElementById("request");
+    if (reqEl && "IntersectionObserver" in window) {
+      var reqIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          track("view_request_form", { section_id: "request" });
+          reqIO.disconnect();
+        });
+      }, { threshold: 0.25 });
+      reqIO.observe(reqEl);
+    }
+  })();
+
 })();
