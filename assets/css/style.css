@@ -3472,7 +3472,7 @@ html[data-a11y-contrast="on"] .mobile-menu__head .lang-switch .lang-switch__link
   /* 언어 전환 (2026-12-28 mob4) — KR · EN 둘 다 나란히 붙은 32px 슬림 알약 토글
      · 바깥 컨테이너 32px(테두리 1 + 패딩 2 + 버튼 26 + 패딩 2 + 테두리 1) · 1px 얇은 테두리 · 흰 배경
      · 내부 KR/EN 버튼 26px · 좌우 8px · 11.5px / 600 / 자간 .02em
-     · 활성: 브랜드 블루(#4E63BE) 알약 + 흰 글씨 / 비활성: #64748b 투명 배경
+     · 활성: 브랜드 블루(var(--blue) = #799BF2) 알약 + 흰 글씨 / 비활성: #64748b 투명 배경
      · 글자 원문(KOR/ENG)은 font-size:0으로 숨기고 ::after로 KR · EN만 표시 */
   .site-header .header-actions > .lang-switch {
     display: inline-flex; align-items: center; gap: 0;
@@ -3506,7 +3506,7 @@ html[data-a11y-contrast="on"] .mobile-menu__head .lang-switch .lang-switch__link
   .site-header .header-actions > .lang-switch > button.is-active,
   .site-header .header-actions > .lang-switch > a.lang-switch__link.is-active,
   .site-header .header-actions > .lang-switch > span.lang-switch__link.is-active {
-    color: #fff; background: var(--blue-deep, #4e63be); cursor: default;
+    color: #fff; background: var(--blue); cursor: default;
   }
   .site-header .header-actions > .lang-switch > :not(.is-active):hover {
     color: #0f172a; background: #f1f5f9;
