@@ -165,6 +165,16 @@
 - [언론보도 및 후기](https://sunedu.kr/press.html)
 - [교육의뢰](https://sunedu.kr/request.html)
 - [소식](https://sunedu.kr/news.html)
+- [노선영 대표 소개 — 상세 프로필](https://sunedu.kr/director.html) — 노선영 대표의 소개, 핵심 경력과 대표강의. 청각장애 당사자 강사·작가
+- [연구소 소개](https://sunedu.kr/research.html) — 나비와 책을 모티브로 한 노선영교육연구소의 브랜드 스토리·보이스·아이덴티티·컬러
+- [스토리](https://sunedu.kr/story.html) — 장애는 결핍이 아니라 세상을 다른 방식으로 마주하는 또 하나의 가능성
+- [강의 활동 사진](https://sunedu.kr/gallery.html) — 전국 기관에서 진행한 장애인식개선교육·강연 현장 사진
+- [작가에게 물어보기](https://sunedu.kr/ask.html) — 강연·책·인터뷰·연구 관련 질문을 남기는 방법 안내
+- [AI 아트 갤러리 (SunEdu Art)](https://sunedu.kr/art/) — 장애 예술가가 AI로 구현한 무한의 캔버스, AI 아트 갤러리 & NFT 컬렉션
+- [AI 랩 (SunEdu Lab)](https://sunedu.kr/lab/) — 장애인 보조공학·에이블테크 R&D 연구소, 생성형 AI 장애인 예술 교육 표준 모델(P.A.M.) 연구
+- [AI 클래스 (SunEdu Class)](https://sunedu.kr/class/) — 복지관·기관 맞춤형 AI 아트 클래스, 사업계획서 작성, 장애인식개선교육
+- [이용약관](https://sunedu.kr/policy.html) — 노선영교육연구소 웹사이트 및 교육 서비스 이용약관
+- [개인정보처리방침](https://sunedu.kr/privacy.html) — 노선영교육연구소 개인정보처리방침
 - [LinkedIn](https://www.linkedin.com/in/sunyoungroh)
 - [Wikidata (Q117133850)](https://www.wikidata.org/wiki/Q117133850)
 - [카카오톡 채널](https://pf.kakao.com/_KxoSws)
