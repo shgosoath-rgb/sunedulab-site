@@ -53,7 +53,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gaegu:wght@400;700&display=swap">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261228blue">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261228bluehdr">
 <style>
 /* /en/ only — .panel__btns styles anchors; make the Speaker Kit button match them */
 .panel__btns button.a1 { flex: 1; min-height: 54px; padding: 0 16px; border: 0; font-family: inherit; font-size: calc(15px * var(--a11y-scale, 1)); }
@@ -727,21 +727,21 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
 </header>
 
   <style id="nav-size-polish">
-    /* 2026-12-27 v11: 상단 가운데 메뉴 6개 — 토스·애플풍 세련된 미디엄 (14.5px / 500 · #334155 ·
-       자간 -0.02em · 항목 간격 32px, 좁은 데스크톱 구간은 24~16px). 데스크톱 901px~ 전용 ·
-       모바일 햄버거 메뉴는 기존 규칙 유지. style.css 는 건드리지 않고 이 스타일 블록만으로 덮어쓴다. */
+    /* 2026-12-28: 브랜드 블루 단색 헤더(#799bf2) 위 흰 글씨 메뉴 — 14.5px / 500 · 자간 -0.02em ·
+       항목 간격 32px, 좁은 데스크톱 구간은 24~16px. hover/active는 레몬 옐로(#fff872).
+       데스크톱 901px~ 전용 · 모바일 햄버거 메뉴는 기존 규칙 유지. */
     @media (min-width: 901px) {
       .site-header .gnb > ul { gap: 32px; }
       .site-header .gnb > ul > li > a {
         font-size: calc(14.5px * var(--a11y-scale, 1));
         font-weight: 500;
-        color: #334155;
+        color: #ffffff;
         letter-spacing: -0.02em;
         white-space: nowrap;
       }
       .site-header .gnb > ul > li > a:hover,
       .site-header .gnb > ul > li.is-active > a,
-      .site-header .gnb > ul > li > a.is-active { color: #111827; }
+      .site-header .gnb > ul > li > a.is-active { color: #fff872; }
     }
     @media (min-width: 901px) and (max-width: 1180px) {
       .site-header .gnb > ul { gap: 24px; }
