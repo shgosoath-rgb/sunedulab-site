@@ -199,16 +199,24 @@
 
     var mounted = [];
 
-    function mountInline(card) {
+    function mountInline(card, opts) {
       var id = card.getAttribute("data-video");
       if (!id || card.getAttribute("data-inline-mounted") === "true") return;
       card.setAttribute("data-inline-mounted", "true");
 
+      var muted = !!(opts && opts.muted); // PC 스크롤 자동재생(무음 + 자막)
       var enMode = isEN();
       var params = ["autoplay=1", "rel=0", "playsinline=1"];
       var start = parseInt(card.getAttribute("data-start"), 10);
       if (!isNaN(start) && start > 0) params.push("start=" + start);
-      if (enMode) {
+      if (muted) {
+        params.push("mute=1", "cc_load_policy=1");
+        if (enMode) {
+          params.push("cc_lang_pref=en", "hl=en");
+        } else {
+          params.push("cc_lang_pref=ko", "hl=ko");
+        }
+      } else if (enMode) {
         params.push("cc_load_policy=1", "cc_lang_pref=en", "hl=en");
       } else {
         params.push("cc_load_policy=0");
@@ -219,7 +227,7 @@
       var iframe = document.createElement("iframe");
       iframe.src = "https://www.youtube.com/embed/" + encodeURIComponent(id) + "?" + params.join("&");
       iframe.setAttribute("title", labelFor(card));
-      iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture");
+      iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
       iframe.setAttribute("allowfullscreen", "");
       iframe.setAttribute("frameborder", "0");
       box.appendChild(iframe);
@@ -234,6 +242,23 @@
         mountInline(card);
       });
     });
+
+    /* PC(넓은 화면·마우스)에서만 스크롤 도달 시 무음 + 자막 자동재생. 모바일은 기존 클릭 재생(facade) 유지. */
+    var pcView = !!(window.matchMedia && (
+      window.matchMedia("(min-width: 900px)").matches ||
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    ));
+    var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    if (pcView && !reduceMotion && "IntersectionObserver" in window) {
+      var autoIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          autoIO.unobserve(entry.target);
+          mountInline(entry.target, { muted: true });
+        });
+      }, { threshold: 0.25, rootMargin: "120px 0px" });
+      cards.forEach(function (card) { autoIO.observe(card); });
+    }
 
     if (window.MutationObserver) {
       new MutationObserver(function () {
