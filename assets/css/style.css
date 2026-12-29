@@ -3901,6 +3901,7 @@ html[data-a11y-contrast="on"] .site-header :focus-visible { outline-color: #0000
    · hover/열림: 흰 바탕 유지 + #243470 글씨·테두리. text-shadow·drop-shadow 제거로 선명하게.
    · 고대비 모드: 기존 검정 테두리·검정 글씨·흰 바탕 유지, 그림자 없음.
    ========================================================================== */
+.site-header .header-actions > .a11y { display: flex; align-items: center; }
 .site-header .a11y-toggle {
   box-sizing: border-box;
   height: 30px;
