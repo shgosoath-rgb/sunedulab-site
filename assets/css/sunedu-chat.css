@@ -89,7 +89,7 @@ html[lang="en"] .se-trigger__label,
 html[data-lang="en"] .se-trigger__label {
   font-size: calc(9.5px * var(--a11y-scale, 1));
   white-space: normal;
-  max-width: 46px;
+  max-width: 40px;
   line-height: 1.05;
 }
 
