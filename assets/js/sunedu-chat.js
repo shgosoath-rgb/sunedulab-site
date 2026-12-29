@@ -3,7 +3,7 @@
  * ---------------------------------------------------------------------------
  * · 100% 자체 호스팅 · 외부 요청 0 · 의존성 0 · 비용 0원 · 순수 JS
  * · 정적 시나리오(질문 카드 6개) + 키워드 매칭 — 서버·LLM·키 없음
- * · UI 레퍼런스: pungnyeonjesa.com 'AI 상담' (오른쪽 풀-높이 드로어)
+ * · UI 레퍼런스: pungnyeonjesa.com 상담 위젯 (오른쪽 풀-높이 드로어) — 버튼 문구 '빠른 상담' / 'Quick Chat' (2026-12-29)
  * · 접근성: role=dialog · Escape 닫기 · 포커스 트랩/복귀 · aria-live ·
  *           prefers-reduced-motion · 사이트 data-a11y-* 설정 연동
  * · 언어: html[lang] / html[data-lang] (사이트 KR|EN 토글, sunedu:lang) 감지
@@ -44,10 +44,10 @@
 
   var KO = {
     ui: {
-      trigger: 'AI 상담',
-      brand: '노선영교육연구소 AI 상담',
+      trigger: '빠른 상담',
+      brand: '노선영교육연구소 빠른 상담',
       close: '상담 창 닫기',
-      dialog: '노선영교육연구소 AI 상담',
+      dialog: '노선영교육연구소 빠른 상담',
       title: '무엇이 궁금하세요?',
       sub: '골라 주시거나 적어 주시면 바로 답해 드립니다.',
       grid: '자주 묻는 질문',
@@ -291,10 +291,10 @@
 
   var EN = {
     ui: {
-      trigger: 'AI Chat',
-      brand: 'Sun Education Research Institute AI Chat',
+      trigger: 'Quick Chat',
+      brand: 'Sun Education Research Institute Quick Chat',
       close: 'Close chat',
-      dialog: 'Sun Education Research Institute AI Chat',
+      dialog: 'Sun Education Research Institute Quick Chat',
       title: 'What are you curious about?',
       sub: 'Pick a question or type your own — we answer right away.',
       grid: 'Frequently asked questions',
@@ -564,7 +564,7 @@
   var data = KO;
   var root, trigger, triggerLabel, drawer, brandEl, closeBtn, titleEl, subEl, gridEl,
     bodyEl, welcomeEl, threadEl, formEl, inputEl, sendBtn, noteEl;
-  var barBtn = null, barLabel = null, opener = null; /* barBtn: 모바일 하단 고정바 첫 칸 'AI 상담' (2026-12-29) */
+  var barBtn = null, barLabel = null, opener = null; /* barBtn: 모바일 하단 고정바 첫 칸 '빠른 상담' (2026-12-29) */
   var SVGS = {
     chat: '<svg class="se-trigger__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 11.3a8 8 0 0 1-11.6 7.1L4 19.8l1.4-4.6A8 8 0 1 1 20.5 11.3Z"/><path d="M8.8 11.3h.01M12 11.3h.01M15.2 11.3h.01" stroke-width="2.4"/></svg>',
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg>',
@@ -635,7 +635,7 @@
     noteEl = root.querySelector('#seNote');
   }
 
-  /* ---- 모바일 하단 고정바(.float-stack) 맨 앞에 'AI 상담' 칸 삽입 ----
+  /* ---- 모바일 하단 고정바(.float-stack) 맨 앞에 '빠른 상담' 칸 삽입 ----
      · 기존 HTML은 건드리지 않고 JS로만 삽입 · 이미 있으면 중복 삽입하지 않음
      · PC(≥901px)에서는 CSS로 display:none — PC는 우하단 알약 트리거 그대로 */
   function mountBarButton() {
@@ -681,7 +681,7 @@
     var ui = data.ui;
     triggerLabel.textContent = ui.trigger;
     if (barBtn && barLabel) {
-      barLabel.textContent = ui.trigger;           /* KO 'AI 상담' → EN 'AI Chat' 자동 전환 */
+      barLabel.textContent = ui.trigger;           /* KO '빠른 상담' → EN 'Quick Chat' 자동 전환 */
       barBtn.setAttribute('aria-label', ui.trigger);
     }
     drawer.setAttribute('aria-label', ui.dialog);
