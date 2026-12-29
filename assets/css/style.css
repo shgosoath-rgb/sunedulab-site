@@ -4115,3 +4115,53 @@ html[data-a11y-contrast="on"] .site-header .a11y-toggle[aria-expanded="true"] { 
 
 /* 데스크톱 키보드 초점 — 원형 유지 + 또렷한 링 */
 .float-btn:focus-visible { border-radius: 50%; outline: 3px solid #1a4fd6; outline-offset: 3px; }
+
+/* ==========================================================================
+   2026-12-29 drw — 모바일 드로어(KOR | ENG) 언어 토글 = 텍스트 토글
+   · 알약 테두리·배경·라운드 제거, 글자만 남긴 KOR | ENG
+   · 활성 #4E63BE(흰 바탕 5.45:1) 800 + 1.5px 밑줄 · 비활성 #68758F(4.64:1) 600
+   · 구분선 '/' 글자 숨김 → 1×12px 세로선 rgba(78,99,190,.30), margin 0 8px
+   · 터치 영역 44px · 좌우 padding 7px
+   PC(901px~)·상단바·본문 규칙은 손대지 않는다.
+   ========================================================================== */
+@media (max-width: 900px) {
+  .mobile-menu__head .lang-switch {
+    display: inline-flex; align-items: center; gap: 0;
+    min-height: 0; padding: 0; margin: 0;
+    border: 0; border-radius: 0; background: transparent; box-shadow: none;
+  }
+  .mobile-menu__head .lang-switch button,
+  .mobile-menu__head .lang-switch .lang-switch__link {
+    position: relative;
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; min-width: 0; padding: 0 7px;
+    border: 0; border-radius: 0; background: transparent;
+    font-size: calc(13px * var(--a11y-scale, 1)); font-weight: 600;
+    letter-spacing: 0.06em; line-height: 1; color: #68758f;
+    transition: color 0.16s;
+  }
+  .mobile-menu__head .lang-switch button:hover { color: #4E63BE; background: transparent; }
+  .mobile-menu__head .lang-switch button.is-active,
+  .mobile-menu__head .lang-switch .lang-switch__link.is-active {
+    color: #4E63BE; background: transparent; font-weight: 800;
+    text-decoration: underline; text-decoration-color: #4E63BE;
+    text-decoration-thickness: 1.5px; text-underline-offset: 5px;
+    text-decoration-skip-ink: none;
+  }
+  .mobile-menu__head .lang-switch .lang-switch__sep {
+    display: inline-block; align-self: center; flex: 0 0 auto;
+    width: 1px; height: 12px; margin: 0 8px; padding: 0;
+    font-size: 0; line-height: 0; color: transparent; overflow: hidden;
+    background: rgba(78, 99, 190, 0.30);
+  }
+}
+/* 고대비 모드 — 드로어 토글도 글자 전용 유지(검정 글씨 + 밑줄, 알약 배경 없음) */
+html[data-a11y-contrast="on"] .mobile-menu__head .lang-switch button,
+html[data-a11y-contrast="on"] .mobile-menu__head .lang-switch .lang-switch__link { color: #000 !important; background: transparent !important; }
+html[data-a11y-contrast="on"] .mobile-menu__head .lang-switch button.is-active,
+html[data-a11y-contrast="on"] .mobile-menu__head .lang-switch .lang-switch__link.is-active {
+  color: #000 !important; background: transparent !important;
+  text-decoration: underline !important; text-decoration-thickness: 1.5px !important; text-underline-offset: 5px !important;
+  text-decoration-skip-ink: none !important;
+}
+html[data-a11y-contrast="on"] .mobile-menu__head .lang-switch .lang-switch__sep { background: #000 !important; color: transparent !important; }
