@@ -236,6 +236,17 @@ figure { margin: 0; }
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(90deg, rgba(8, 10, 20, 0.72) 0%, rgba(8, 10, 20, 0.42) 45%, rgba(8, 10, 20, 0.10) 100%);
 }
+/* 2026-12-29: 세바시 무대 사진 히어로(1번 환한 미소 · 4번 손 하트) */
+.hero__slide--photo { background-image: none; background-color: #05070e; }
+.hero__slide--photo .hero__pic { position: absolute; inset: 0; display: block; }
+.hero__slide--photo .hero__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+/* 1번 환한 미소: 인물이 왼쪽 1/3에 있어 위쪽을 덜 자르고(14%) 얼굴·미소·모은 두 손을 살린다. 글은 인물 반대쪽(오른쪽)에 앉혀 얼굴을 가리지 않는다 */
+.hero__slide--photo-smile .hero__img { object-position: 50% 14%; }
+.hero .hero__slide--photo-smile::after { background: linear-gradient(270deg, rgba(8, 10, 20, 0.84) 0%, rgba(8, 10, 20, 0.62) 30%, rgba(8, 10, 20, 0.26) 56%, rgba(8, 10, 20, 0.02) 78%, rgba(8, 10, 20, 0) 100%); }
+.hero__slide--text-right .hero__inner { display: flex; justify-content: flex-end; }
+/* 4번 손 하트: 아래 빨간 원형 무대를 기준(p 100%)으로 앉히고, 남는 높이는 위 대화면 배젤에서만 덜어낸다 */
+.hero__slide--photo-hope .hero__img { object-position: 50% 100%; }
+.hero .hero__slide--photo-hope::after { background: linear-gradient(90deg, rgba(8, 10, 20, 0.74) 0%, rgba(8, 10, 20, 0.52) 22%, rgba(8, 10, 20, 0.24) 40%, rgba(8, 10, 20, 0.06) 58%, rgba(8, 10, 20, 0) 72%); }
 .hero__inner {
   position: relative; z-index: 2; width: 100%; max-width: 1600px; margin: 0 auto; padding: 0 60px;
 }
@@ -1282,6 +1293,18 @@ html[lang="en"] .about-quote::after {
   .hero__slide::after {
     background: linear-gradient(180deg, rgba(8, 10, 20, 0.55) 0%, rgba(8, 10, 20, 0.74) 48%, rgba(8, 10, 20, 0.9) 100%);
   }
+  /* 모바일: 글자 오버레이가 아래로 오는 기존 리듬을 따르되, 세바시 사진 두 장은 아래 그라데이션을 조금 더 밀어 글을 읽힌다 */
+  .hero__slide--text-right .hero__inner { display: block; }
+  /* 모바일: 환한 미소는 세로로 채우고 가로만 12%에서 시작해 인물을 왼쪽에 둔다 */
+  .hero__slide--photo-smile .hero__img { object-position: 12% 50%; }
+  .hero .hero__slide--photo-smile::after {
+    background: linear-gradient(180deg, rgba(8, 10, 20, 0.5) 0%, rgba(8, 10, 20, 0.68) 44%, rgba(8, 10, 20, 0.92) 100%);
+  }
+  /* 모바일: 손 하트는 연사·무대·세바시 15분 로고가 담긴 728px 세로 크롭(hero-sebasi-hope-mobile.jpg)을 그대로 채운다 */
+  .hero__slide--photo-hope .hero__img { object-position: 50% 50%; }
+  .hero .hero__slide--photo-hope::after {
+    background: linear-gradient(180deg, rgba(8, 10, 20, 0.34) 0%, rgba(8, 10, 20, 0.5) 44%, rgba(8, 10, 20, 0.88) 100%);
+  }
 
 }
 @media (max-width: 900px) {
@@ -2034,6 +2057,7 @@ html[data-a11y-contrast="on"] .a11y-switch[aria-pressed="true"] .a11y-switch__t:
 html[data-a11y-contrast="on"] .hero,
 html[data-a11y-contrast="on"] .hero__slide { background-color: #000 !important; background-image: none !important; }
 html[data-a11y-contrast="on"] .hero__slide::after { display: none; }
+html[data-a11y-contrast="on"] .hero__slide--photo .hero__img { display: none; }
 html[data-a11y-contrast="on"] .hero :is(h1, .hero__headline, p, span, strong, .hero__eyebrow) { color: #fff !important; }
 html[data-a11y-contrast="on"] .hero .hero__text :is(h1, .hero__headline) strong { color: #ffe600 !important; }
 html[data-a11y-contrast="on"] .hero .hero__actions .btn-hero { background: #fff !important; border: 2px solid #000 !important; color: #000 !important; }

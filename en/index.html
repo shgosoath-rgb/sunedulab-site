@@ -53,7 +53,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gaegu:wght@400;700&display=swap">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261229crisp">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261229hero">
 <style>
 /* /en/ only — .panel__btns styles anchors; make the Speaker Kit button match them */
 .panel__btns button.a1 { flex: 1; min-height: 54px; padding: 0 16px; border: 0; font-family: inherit; font-size: calc(15px * var(--a11y-scale, 1)); }
@@ -117,6 +117,10 @@ body.en-global-page .reviews .sec-title { margin-bottom: 0; }
 
 /* ---- 3) 히어로 ---- */
 body.en-global-page .hero__eyebrow { margin-bottom: 10px; line-height: 1.55; letter-spacing: 0.05em; text-wrap: balance; }
+/* 2026-12-29: 4번 손 하트 슬라이드 — 가운데 연사를 가리지 않도록 영문 헤드라인을 조금 줄여 왼쪽 여백에 앉힌다 */
+@media (min-width: 901px) {
+  body.en-global-page .hero__slide--photo-hope .hero__headline { font-size: clamp(calc(21px * var(--a11y-scale, 1)), calc(1.85vw * var(--a11y-scale, 1)), calc(28px * var(--a11y-scale, 1))); }
+}
 
 /* ---- 4) 소개(About) ---- */
 body.en-global-page .about-grid { margin-top: 20px; gap: 36px; }
@@ -798,7 +802,10 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
 
   <!-- ===== Hero ===== -->
   <section class="hero" id="top" aria-label="Key message">
-    <div class="hero__slide is-active hero__slide--sebasi" style="background-image:url('../assets/img/08c50f063d854.jpg')">
+    <div class="hero__slide is-active hero__slide--photo hero__slide--photo-smile hero__slide--text-right">
+      <picture class="hero__pic">
+        <img class="hero__img" src="../assets/img/hero-sebasi-smile.jpg?v=20261229hero" width="1440" height="962" fetchpriority="high" decoding="async" alt="Sunyoung Roh standing on the Sebasi stage with a bright smile, her hands clasped together">
+      </picture>
       <div class="hero__inner">
         <div class="hero__text">
           <p class="hero__eyebrow">Communication Access Advisor · Deaf Educator · Inclusive Education Researcher</p>
@@ -822,12 +829,25 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
         </div>
       </div>
     </div>
+    <div class="hero__slide hero__slide--photo hero__slide--photo-hope">
+      <picture class="hero__pic">
+        <source media="(max-width: 900px)" srcset="../assets/img/hero-sebasi-hope-mobile.jpg?v=20261229hero">
+        <img class="hero__img" src="../assets/img/hero-sebasi-hope.jpg?v=20261229hero" width="2048" height="1165" decoding="async" alt="Sunyoung Roh speaking on the Sebasi 15-minute stage. Behind her, a large screen shows hands forming a heart and the Korean caption '여기 새로운 희망을 발견했기 때문입니다.' ('Because I found new hope here.')">
+      </picture>
+      <div class="hero__inner">
+        <div class="hero__text">
+          <div class="hero__headline">Where learning begins,<br>we open <strong>new hope</strong>.</div>
+          <p class="hero__sub">— Sun Education Research Institute</p>
+        </div>
+      </div>
+    </div>
     <button class="hero__arrow hero__arrow--prev" aria-label="Previous slide">&#10094;</button>
     <button class="hero__arrow hero__arrow--next" aria-label="Next slide">&#10095;</button>
     <div class="hero__dots">
       <button class="is-active" aria-label="Slide 1"></button>
       <button aria-label="Slide 2"></button>
       <button aria-label="Slide 3"></button>
+      <button aria-label="Slide 4"></button>
     </div>
   </section>
 
