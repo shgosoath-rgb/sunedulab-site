@@ -2,9 +2,27 @@
   "source": "https://rss.blog.naver.com/sunedukr.xml",
   "blog": "https://blog.naver.com/sunedukr",
   "generator": "scripts/sync_naver_blog_rss.py",
-  "updated": "2026-12-28T07:00:00+09:00",
+  "updated": "2026-12-29T08:40:00+09:00",
   "count": 4,
   "items": [
+    {
+      "title": "UN 국제구호 NGO 더프라미스 장애공감 강연｜포용적 소통을 위한 첫걸음",
+      "link": "https://blog.naver.com/sunedukr/224533779962",
+      "date": "2026-12-29T08:40:00+09:00",
+      "category": "교육현장 르포",
+      "summary": "오늘은 재난 현장에서 필요한 지원을 하고, 피해를 겪은 사람들이 다시 일상을 회복하도록 돕는 단체 더프라미스의 임직원분들을 만났어요. 더프라미스는 2008년에 설립됐으며, UN 경제사회이사회(ECOSOC) NGO 특별협의 지위를 갖고 있어요. 줌 화면 너머로 만난 만큼, 설명부터 늘어놓기보다 화면을 함께…",
+      "tags": [],
+      "thumbnail": "https://blogthumb.pstatic.net/MjAyNjEyMjhfOTEg/MDAxNzk4NDMxNzY2MDM1.VADrC2P5JBzXQaQXBUCIYE1SFjuTQlvgUjTpXFS8_-4g.w2oyltKTZfCNpvnCzCzidpRs2mTkDHR3HzhtQnY7aJcg.PNG/promise_blue_v2.png?type=s3"
+    },
+    {
+      "title": "수어 배우면 치매 예방까지? 뇌가 젊어지는 진짜 이유",
+      "link": "https://blog.naver.com/sunedukr/224533718799",
+      "date": "2026-12-29T07:00:00+09:00",
+      "category": "농인과 수어",
+      "summary": "수어는 흔히 ‘장애인을 돕는 언어’로 소개돼요. 저는 청각장애 당사자로서 그럴 때마다 아쉬움을 느껴요. 수어에 관심이 있어도 “내가 왜 배우지?”라는 질문 앞에서 멈추는 사람이 많거든요. 그 답을 뇌과학 연구에서 찾아보려 해요. 성인기에 수어를 배운 사람들의 뇌를 살핀 연구에서는, 수어를 함께 사용한 사…",
+      "tags": [],
+      "thumbnail": "https://blogthumb.pstatic.net/MjAyNjEyMjlfMjEx/MDAxNzk4NDk5Nzg0MjM5.2DuKpgWIVfd2KZ6QFowlDFdzLgE02VYE09NzNDoTEmIg.q0K_Qo-rZANX7lKh5O8gbrIeVp4JP3-bbclHl7jLMLsg.JPEG/900_1798499783891.jpg?type=s3"
+    },
     {
       "title": "옆나라인데 수어는 딴세상? 영국(BSL) & 아일랜드(ISL) 알파벳 비교",
       "link": "https://blog.naver.com/sunedukr/224532839456",
@@ -22,24 +40,6 @@
       "summary": "석사 졸업하자마자 바로 박사과정으로 넘어온 지 어느덧 첫 학기가 끝나가네요. 주변에서는 \"이제 진짜 연구자네\", \"좋겠다\" 하고 많이 응원해 주시는데, 사실 속으로는 이번 학기 내내 '아, 이건 내가 좀 잘못 생각했나' 싶은 순간이 꽤 있었어요. 박사과정 진학을 고민 중이시거나 저처럼 이제 막 1학기를…",
       "tags": [],
       "thumbnail": "https://blogthumb.pstatic.net/MjAyNjEyMjdfMzEg/MDAxNzk4MzY2NzA2MDM1.lsEwQjjSqZV5SHCsLV14NONtVfmp2_BAnuAtGSdWe9Ug.j5RozM9ll0AZWplBj9zQ5cBN5GEA5atbtG1z6VVEJ28g.PNG/900_1796821688659.png?type=s3"
-    },
-    {
-      "title": "제주항공 임직원 장애공감 강연｜라운지에서 나눈 소통·수어 특강",
-      "link": "https://blog.naver.com/sunedukr/224532691499",
-      "date": "2026-12-27T17:27:34+09:00",
-      "category": "교육현장 르포",
-      "summary": "제주항공 항공지원센터 1층에서 열린 '모두 樂(락)' 특강에 다녀왔어요. 제주항공 임직원분들과 마주 앉아 서로의 이야기를 나눈 따뜻한 시간이었어요. 강연은 'JEJUair LOUNGE'라는 공간에서 사회자와 수어통역사가 함께 진행했어요. 서로 다른 방식으로 살아가는 사람들의 이야기를 나누고, 서로의 다름…",
-      "tags": [],
-      "thumbnail": "https://blogthumb.pstatic.net/MjAyNjEyMjdfNTMg/MDAxNzk4MzY4NzUzODA1._iwcrx1OVrh6Y1s8lIFmTEf0OJckOvPfm0NVuNC5peEg.sXxL1WYGL_CO7eUMWMn8unY_wvmF4dr7ZBbdMj3o4SEg.PNG/jejuair_sig_yellow_v2.png?type=s3"
-    },
-    {
-      "title": "크레마 공짜로 쓰는 법｜예스24 크레마클럽 무제한 이용권 등록 방법",
-      "link": "https://blog.naver.com/sunedukr/224521517686",
-      "date": "2026-12-18T12:56:17+09:00",
-      "category": "대학원 로그",
-      "summary": "종이책 한 권 가격도 만만치 않은 요즘, 서울대학교 중앙도서관에서 국내 전자책을 무제한으로 볼 수 있는 구독형 플랫폼 「yes24 크레마클럽」을 제공하고 있다는 소식 들으셨나요? 유료 구독 서비스를 학교 구성원 혜택으로 무료(추가 비용 없이) 이용할 수 있다니, 저도 소식을 듣자마자 바로 등록 방법부터…",
-      "tags": [],
-      "thumbnail": "https://blogthumb.pstatic.net/MjAyNjEyMTdfMTk3/MDAxNzk3NDkzMjI4Nzky.1wdnmksfgj8EEF8WNt4Ww-qZroKM9o1ZUXu0r5rutqcg.CE3etv0XeUx7uLBCSnqr0rcQBZjIVIhx-qhNFMUS-fIg.JPEG/04_ereader_closeup.jpg?type=s3"
     }
   ]
 }
