@@ -240,9 +240,10 @@ figure { margin: 0; }
 .hero__slide--photo { background-image: none; background-color: #05070e; }
 .hero__slide--photo .hero__pic { position: absolute; inset: 0; display: block; }
 .hero__slide--photo .hero__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
-/* 1번 환한 미소: 2026-12-29s1zoom — 세바시 무대를 16:9 와이드 컷으로 아웃페인팅(별빛 진남색→코발트 하늘·스포트라이트·무대 바닥)한 판에서 인물이 작고 우아하게 서도록 아래쪽(60%) 기준으로 앉힌다. 글은 인물 반대쪽(오른쪽)에 앉혀 얼굴을 가리지 않는다 */
-.hero__slide--photo-smile .hero__img { object-position: 50% 60%; }
-.hero .hero__slide--photo-smile::after { background: linear-gradient(270deg, rgba(8, 10, 20, 0.84) 0%, rgba(8, 10, 20, 0.62) 30%, rgba(8, 10, 20, 0.26) 56%, rgba(8, 10, 20, 0.02) 78%, rgba(8, 10, 20, 0) 100%); }
+/* 1번 환한 미소: 2026-12-29s1real — 세바시 15분 실제 무대 컷(59번)을 왼쪽 그대로 두고 오른쪽 빈 무대 벽만 자연 확장한 2.91:1 와이드 판(hero-sebasi-smile.jpg, 2200×756).
+   데스크톱 히어로(86vh)가 세로로 잘라내도 머리 위 여백·발·무대 바닥·'세바시 15' 로고가 모두 살아 있도록 왼쪽 정렬(0% 50%)로 앉히고, 글은 빈 무대 벽(오른쪽)에 얹는다. 오버레이는 보라 무대 벽 색을 살리며 글자만 받치도록 옅게(우측 0.62 → 0). */
+.hero__slide--photo-smile .hero__img { object-position: 0% 50%; }
+.hero .hero__slide--photo-smile::after { background: linear-gradient(270deg, rgba(8, 10, 20, 0.62) 0%, rgba(8, 10, 20, 0.42) 28%, rgba(8, 10, 20, 0.14) 54%, rgba(8, 10, 20, 0.02) 78%, rgba(8, 10, 20, 0) 100%); }
 .hero__slide--text-right .hero__inner { display: flex; justify-content: flex-end; }
 /* 4번 손 하트: 아래 빨간 원형 무대를 기준(p 100%)으로 앉히고, 남는 높이는 위 대화면 배젤에서만 덜어낸다 */
 .hero__slide--photo-hope .hero__img { object-position: 50% 100%; }
@@ -1295,7 +1296,7 @@ html[lang="en"] .about-quote::after {
   }
   /* 모바일: 글자 오버레이가 아래로 오는 기존 리듬을 따르되, 세바시 사진 두 장은 아래 그라데이션을 조금 더 밀어 글을 읽힌다 */
   .hero__slide--text-right .hero__inner { display: block; }
-  /* 모바일: 환한 미소는 9:16 세로 와이드 판(hero-sebasi-smile-mobile.jpg, 인물이 작게 서고 위로 별빛 하늘·아래로 무대 바닥)을 아래 기준(100%)으로 앉혀 문구가 무대 바닥 위에 놓이게 한다 */
+  /* 모바일: 환한 미소는 실제 무대 컷(59번)의 9:16 세로 판(hero-sebasi-smile-mobile.jpg, 인물이 작게 서고 위로 별빛 하늘·아래로 무대 바닥·'세바시 15' 로고)을 아래 기준(100%)으로 앉혀 문구가 로고 아래 무대 바닥 위에 놓이게 한다 */
   .hero__slide--photo-smile .hero__img { object-position: 50% 100%; }
   .hero .hero__slide--photo-smile::after {
     background: linear-gradient(180deg, rgba(8, 10, 20, 0.10) 0%, rgba(8, 10, 20, 0.20) 40%, rgba(8, 10, 20, 0.48) 60%, rgba(8, 10, 20, 0.82) 80%, rgba(8, 10, 20, 0.94) 100%);
@@ -4027,10 +4028,10 @@ html[data-a11y-contrast="on"] .site-header .a11y-toggle[aria-expanded="true"] { 
     flex-direction: row; align-items: stretch; gap: 0;
     height: calc(48px + env(safe-area-inset-bottom, 0px));
     padding-bottom: env(safe-area-inset-bottom, 0px);
-    background: rgba(255, 255, 255, 0.96);
-    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-    border-top: 1px solid rgba(36, 52, 112, 0.10);
-    box-shadow: 0 -2px 12px rgba(36, 52, 112, 0.07);
+    /* 2026-12-29 s1real: 상단바와 대칭 — 시그니처 연노랑 #FFF56C 바탕 + #4E63BE 글씨·아이콘 (4.81:1, WCAG AA) */
+    background: #FFF56C;
+    border-top: 1px solid rgba(78, 99, 190, 0.22);
+    box-shadow: 0 -2px 12px rgba(78, 99, 190, 0.10);
   }
   .float-stack > .float-btn {
     flex: 1 1 0; width: auto; height: 48px; min-width: 0;
@@ -4041,13 +4042,13 @@ html[data-a11y-contrast="on"] .site-header .a11y-toggle[aria-expanded="true"] { 
     padding: 0 6px;
     -webkit-tap-highlight-color: transparent;
   }
-  .float-stack > .float-btn + .float-btn { border-left: 1px solid rgba(36, 52, 112, 0.10); }
+  .float-stack > .float-btn + .float-btn { border-left: 1px solid rgba(78, 99, 190, 0.22); }
   /* 언어별 버튼 전환 규칙을 바(bar)의 display:flex보다 우선 유지 */
   .float-stack > .float-btn.float-only-en { display: none; }
   html[data-lang="en"] .float-stack > .float-btn.float-only-ko { display: none !important; }
   html[data-lang="en"] .float-stack > .float-btn.float-only-en { display: flex; }
   .float-stack > .float-btn:hover { transform: none; box-shadow: none; }
-  .float-stack > .float-btn:active { background: rgba(79, 99, 190, 0.08); }
+  .float-stack > .float-btn:active { background: rgba(78, 99, 190, 0.10); }
 
   /* 문의 — 브랜드 블루 진한 톤 텍스트 + 말풍선 아이콘 */
   .float-stack > .float-btn--inquiry,
@@ -4059,10 +4060,12 @@ html[data-a11y-contrast="on"] .site-header .a11y-toggle[aria-expanded="true"] { 
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z'/%3E%3C/svg%3E") center / contain no-repeat;
   }
 
-  /* 카톡 — 노란 말풍선 아이콘(기존 SVG) + 텍스트 */
+  /* 카톡 — 연노랑 바탕 위에서 묻히지 않게 단색 #4E63BE 말풍선 + 바탕색(#FFF56C) 글자로 정돈 */
   .float-stack > .float-btn--kakao,
   .float-stack > .float-btn--kakao:hover { background: transparent; color: #4E63BE; }
   .float-stack > .float-btn--kakao svg { width: 22px; height: 22px; flex: 0 0 auto; }
+  .float-stack > .float-btn--kakao svg > path { fill: #4E63BE; }
+  .float-stack > .float-btn--kakao svg g { stroke: #FFF56C; }
   .float-stack > .float-btn--kakao::after { content: "카톡"; }
 
   /* 이메일(영문 서브페이지) */
@@ -4096,6 +4099,8 @@ html[data-a11y-contrast="on"] .site-header .a11y-toggle[aria-expanded="true"] { 
   html[data-a11y-contrast="on"] .float-stack > .float-btn:first-child { border-left: 0 !important; }
   html[data-a11y-contrast="on"] .float-stack > .float-btn--inquiry,
   html[data-a11y-contrast="on"] .float-stack > .float-btn--inquiry:hover { background: #0033cc !important; color: #fff !important; }
+  html[data-a11y-contrast="on"] .float-stack > .float-btn--kakao svg > path { fill: #0033cc !important; }
+  html[data-a11y-contrast="on"] .float-stack > .float-btn--kakao svg g { stroke: #fff !important; }
   html[data-a11y-contrast="on"] .float-stack > .float-btn:focus-visible { outline-color: #000; }
 }
 

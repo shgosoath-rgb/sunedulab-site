@@ -48,7 +48,7 @@
 
     /* 히어로 */
     "청각장애 당사자 교육전문가": "A Deaf educator, speaking from lived experience",
-    "삶으로 증명하고, 연구로 이어 갑니다.": "Proven by lived experience, carried forward through research.",
+    "800+기관 현장 경험과 연구로, 다름을 소통으로 잇습니다.": "Connecting differences through research and 800+ institutional trainings.",
     "교육의뢰 하기": "Request a Program",
     "프로그램 보기": "Explore Programs",
     "소개 보기": "Meet the Director",
