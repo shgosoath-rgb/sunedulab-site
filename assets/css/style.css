@@ -4189,3 +4189,181 @@ html[data-a11y-contrast="on"] .mobile-menu__head .lang-switch .lang-switch__link
   text-decoration-skip-ink: none !important;
 }
 html[data-a11y-contrast="on"] .mobile-menu__head .lang-switch .lang-switch__sep { background: #000 !important; color: transparent !important; }
+
+/* ==========================================================================
+   2026-12-29 v3 — 투명 고정 헤더(상단 30px 여백) · 스크롤 시 로얄 블루 컴팩트 바
+   · 메인(body:has(.hero)): top 0 투명 고정 헤더 + padding-top 30px(로고·메뉴)
+     스크롤(.is-stuck) 시 padding-top 0 · 로얄 블루 반투명 바(PC 54px / 모바일 48px)
+   · 서브페이지(body:not(:has(.hero))): 처음부터 top 0 로얄 블루 단색 바
+   · 신규 로고(logo-2027-white-lemon.png) 흰색 + 소프트레몬 · 브랜드 빛 스윕 끔
+   · 히어로 1번(hero-sebasi-smile): PC 사진 판 left 250px·top 180px(인물 15 앞으로)
+     모바일 top 54px · object-position 50% 0%
+   · 고대비 모드(html[data-a11y-contrast="on"])는 이 블록의 대상에서 빼 기존 흑백 규칙을 유지한다.
+   ========================================================================== */
+
+/* 1) 메인 — top:0 투명 고정 헤더 + 상단 30px 여백 */
+html:not([data-a11y-contrast="on"]) body:has(.hero) .site-header {
+  position: fixed !important;
+  top: 0 !important; left: 0 !important; right: 0 !important;
+  background: transparent !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  padding-top: 30px !important;
+  transition: padding-top 0.28s ease, background-color 0.28s ease, box-shadow 0.28s ease !important;
+}
+html:not([data-a11y-contrast="on"]) body:has(.hero) .site-header .site-header__inner { height: 54px; }
+
+/* 2) 메인 스크롤 — 로얄 블루 컴팩트 고정 바 (padding-top 0 · PC 54px / 모바일 48px) */
+html:not([data-a11y-contrast="on"]) body:has(.hero) .site-header.is-stuck {
+  padding-top: 0 !important;
+  background: rgba(47, 75, 181, 0.95) !important;
+  -webkit-backdrop-filter: saturate(140%) blur(10px) !important;
+          backdrop-filter: saturate(140%) blur(10px) !important;
+  box-shadow: 0 10px 28px -18px rgba(10, 18, 62, 0.62) !important;
+}
+
+/* 3) 서브페이지 — 처음부터 로얄 블루 단색 바 (흰 배경에서 사라지지 않게) */
+html:not([data-a11y-contrast="on"]) body:not(:has(.hero)) .site-header {
+  position: fixed !important;
+  top: 0 !important; left: 0 !important; right: 0 !important;
+  background: rgba(47, 75, 181, 0.98) !important;
+  border-bottom: 0 !important;
+  padding-top: 0 !important;
+  box-shadow: none;
+  transition: background-color 0.28s ease, box-shadow 0.28s ease !important;
+}
+html:not([data-a11y-contrast="on"]) body:not(:has(.hero)) .site-header .site-header__inner { height: 54px; }
+html:not([data-a11y-contrast="on"]) body:not(:has(.hero)) .site-header.is-stuck {
+  background: rgba(47, 75, 181, 0.98) !important;
+  box-shadow: 0 10px 28px -18px rgba(10, 18, 62, 0.62) !important;
+}
+/* 고정 헤더가 차지하던 높이를 본문 위 여백으로 보존(스크롤 시작 위치 동일) */
+html:not([data-a11y-contrast="on"]) body:not(:has(.hero)) { padding-top: 54px; }
+@media print {
+  html:not([data-a11y-contrast="on"]) body:not(:has(.hero)) { padding-top: 0 !important; }
+}
+
+/* 4) 로고 — 흰색 + #FFF078 투명 PNG, 옛 빛 스윕 마스크는 끔 */
+html:not([data-a11y-contrast="on"]) body .site-header .brand { overflow: visible; }
+html:not([data-a11y-contrast="on"]) body .site-header .brand::after { display: none !important; }
+html:not([data-a11y-contrast="on"]) body .site-header .brand img { filter: none; }
+@media (min-width: 901px) {
+  html:not([data-a11y-contrast="on"]) body .site-header .brand img { height: 36px; width: auto; }
+}
+
+/* 5) 데스크톱 메뉴 — 흰색, hover·활성은 소프트레몬 + 밑줄 */
+html:not([data-a11y-contrast="on"]) body .site-header .gnb > ul > li > a {
+  color: #ffffff !important;
+  text-shadow: 0 1px 10px rgba(6, 14, 52, 0.55) !important;
+}
+html:not([data-a11y-contrast="on"]) body .site-header .gnb > ul > li > a:hover,
+html:not([data-a11y-contrast="on"]) body .site-header .gnb > ul > li.is-active > a,
+html:not([data-a11y-contrast="on"]) body .site-header .gnb > ul > li > a.is-active {
+  color: #FFF078 !important;
+  text-decoration: underline !important;
+  text-decoration-color: #FFF078 !important;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+  text-shadow: none !important;
+}
+
+/* 6) KOR | ENG — 흰색, 활성은 흰색 + 소프트레몬 밑줄 */
+html:not([data-a11y-contrast="on"]) body .site-header .lang-switch button,
+html:not([data-a11y-contrast="on"]) body .site-header .lang-switch .lang-switch__link {
+  color: rgba(255, 255, 255, 0.80) !important;
+  text-shadow: 0 1px 8px rgba(6, 14, 52, 0.5) !important;
+}
+html:not([data-a11y-contrast="on"]) body .site-header .lang-switch button.is-active,
+html:not([data-a11y-contrast="on"]) body .site-header .lang-switch .lang-switch__link.is-active {
+  color: #ffffff !important;
+  text-decoration-color: #FFF078 !important;
+  text-shadow: 0 1px 8px rgba(6, 14, 52, 0.5) !important;
+}
+html:not([data-a11y-contrast="on"]) body .site-header .lang-switch button:hover,
+html:not([data-a11y-contrast="on"]) body .site-header .lang-switch .lang-switch__link:hover:not(.is-active) {
+  color: #FFF078 !important;
+  background: transparent !important;
+}
+html:not([data-a11y-contrast="on"]) body .site-header .lang-switch__sep {
+  background: rgba(255, 255, 255, 0.45) !important;
+}
+
+/* 7) 검색·햄버거 아이콘 — 흰색 (접근성 알약은 기존 화이트 글래스 유지) */
+html:not([data-a11y-contrast="on"]) body .site-header .icon-btn,
+html:not([data-a11y-contrast="on"]) body .site-header .menu-btn { color: #ffffff !important; }
+html:not([data-a11y-contrast="on"]) body .site-header .icon-btn:hover,
+html:not([data-a11y-contrast="on"]) body .site-header .menu-btn:hover { color: #FFF078 !important; }
+html:not([data-a11y-contrast="on"]) body .site-header .icon-btn svg,
+html:not([data-a11y-contrast="on"]) body .site-header .menu-btn svg { filter: drop-shadow(0 1px 6px rgba(6, 14, 52, 0.5)) !important; }
+html:not([data-a11y-contrast="on"]) body .site-header .icon-btn:hover svg,
+html:not([data-a11y-contrast="on"]) body .site-header .menu-btn:hover svg { filter: none !important; }
+html:not([data-a11y-contrast="on"]) body .site-header :focus-visible { outline-color: #FFF078 !important; }
+
+/* 8) 히어로 높이·위쪽 로얄 블루 베일 (헤더 30px 여백만큼 +30 보정) */
+@media (min-width: 901px) {
+  html:not([data-a11y-contrast="on"]) body:has(.hero) .hero { height: calc(clamp(520px, 86vh, 900px) + 94px); }
+}
+@media (max-width: 900px) {
+  html:not([data-a11y-contrast="on"]) body:has(.hero) .hero { height: calc(clamp(520px, 74vh, 760px) + 88px); }
+}
+html:not([data-a11y-contrast="on"]) body:has(.hero) .hero::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 226px;
+  z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg,
+    rgba(47, 75, 181, 0.94) 0px,
+    rgba(47, 75, 181, 0.92) 86px,
+    rgba(47, 75, 181, 0.78) 118px,
+    rgba(47, 75, 181, 0.46) 156px,
+    rgba(47, 75, 181, 0.16) 194px,
+    rgba(47, 75, 181, 0) 226px);
+}
+
+/* 9) PC(≥901px) 히어로 1번 — 사진 판 left 250px·top 180px (인물 '15' 앞으로) */
+@media (min-width: 901px) {
+  html:not([data-a11y-contrast="on"]) body .hero .hero__slide--photo-smile {
+    background-image:
+      linear-gradient(180deg, #101a56 0.0px, #0f1b56 38.2px, #121d55 76.4px, #121b50 114.7px, #141b53 152.9px, #151b52 191.1px, #171951 229.3px, #181a52 267.6px, #191956 305.8px, #1a175c 344.0px, #1f1764 382.2px, #221674 420.4px, #24128b 458.7px, #261271 496.9px, #2d0fbb 535.1px, #2f09d5 573.3px, #3102f1 611.6px, #3701ff 649.8px, #3901ff 687.1px, #3901ff 688px),
+      linear-gradient(90deg, #0f1955 0px, #0f1955 250px, #101a55 330px, #111c5b 410px, #131f60 490px, #142268 570px, #14297b 650px, #173483 730px, #142974 810px, #152669 890px, #172664 970px, #172967 1050px, #19316e 1130px, #1e366f 1210px, #1f3d72 1290px, #1e3c71 1370px, #1d3a6f 1440px);
+    background-size: 430px calc(100% - 180px), 100% 100%;
+    background-position: 0 180px, 0 0;
+    background-repeat: no-repeat;
+  }
+  html:not([data-a11y-contrast="on"]) body .hero .hero__slide--photo-smile .hero__pic {
+    top: 180px;
+    left: 250px;
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 1) 34px);
+            mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 1) 34px);
+  }
+  html:not([data-a11y-contrast="on"]) body .hero .hero__slide--photo-smile .hero__img {
+    -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 1) 36px);
+            mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 1) 36px);
+  }
+}
+
+/* 10) 모바일(≤900px) — 상단 바 48px·서브페이지 여백 48px, 히어로 1번은 수평 이동 없음 */
+@media (max-width: 900px) {
+  html:not([data-a11y-contrast="on"]) body:has(.hero) .site-header .site-header__inner { height: 48px; }
+  html:not([data-a11y-contrast="on"]) body:not(:has(.hero)) .site-header .site-header__inner { height: 48px; }
+  html:not([data-a11y-contrast="on"]) body:not(:has(.hero)) { padding-top: 48px; }
+
+  html:not([data-a11y-contrast="on"]) body .site-header .brand img { height: auto; }
+
+  html:not([data-a11y-contrast="on"]) body .site-header .header-actions > .lang-switch > button.is-active::after,
+  html:not([data-a11y-contrast="on"]) body .site-header .header-actions > .lang-switch > a.lang-switch__link.is-active::after,
+  html:not([data-a11y-contrast="on"]) body .site-header .header-actions > .lang-switch > span.lang-switch__link.is-active::after {
+    text-decoration-color: #FFF078 !important;
+  }
+
+  html:not([data-a11y-contrast="on"]) body .hero .hero__slide--photo-smile {
+    background-image: linear-gradient(90deg,
+      #0c1445 0%, #0d1648 7.7%, #0d174b 15.4%, #0f194e 23.1%, #101d56 30.8%,
+      #112464 38.5%, #132b6c 46.2%, #122462 53.8%, #122057 61.5%, #132054 69.2%,
+      #132356 76.9%, #15285a 84.6%, #182d5b 92.3%, #1a315d 100%);
+  }
+  html:not([data-a11y-contrast="on"]) body .hero .hero__slide--photo-smile .hero__pic {
+    top: 54px;
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 1) 12px);
+            mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 1) 12px);
+  }
+  html:not([data-a11y-contrast="on"]) body .hero .hero__slide--photo-smile .hero__img { object-position: 50% 0%; }
+}
