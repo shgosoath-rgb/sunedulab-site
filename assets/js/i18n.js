@@ -144,12 +144,48 @@
     "SMAT 서비스": "SMAT Service",
     "CS 리더스 관리사": "CS Leaders Management",
     "수상 내역": "Awards",
-    "평창올림픽 세계문화오픈대회 본상": "Main Prize, PyeongChang Olympics World Culture Open",
+    "서울대학교 글로벌창업경진대회 우수상":
+      "Excellence Award, Seoul National University Global Startup Competition",
+    "서울대학교 휴먼튜브 영상 우수상":
+      "Excellence Award, Seoul National University HumanTube Video Contest",
     "도전! K-Startup 경진대회 본선": "Finalist, K-Startup Challenge",
     "서울대학교 QoLT 산업기술지원센터 ICT 창업캠프 최우수상":
       "Grand Prize, ICT Startup Camp, SNU QoLT Center",
-    "국제수어 통역사 양성 교육 프로그램 최우수상":
-      "Grand Prize, International Sign Interpreter Training Program",
+    "문예글짓기대회 대한민국 국회 보건복지위원회 대상":
+      "Grand Prize, Health and Welfare Committee of the National Assembly, Literary Writing Contest",
+
+    /* WHY 비교표 (2026-12-29 노션 _Business-PLAN-SunEduLab 반영) */
+    "항목": "Topic",
+    "일반 교육": "General training",
+    "기존 교육과 노선영교육연구소 비교": "Comparison: General training vs Sun Education Research Institute",
+    "내용 전달 방식": "How it is delivered",
+    "반복적인 이론 위주": "Repetitive, theory-heavy lectures",
+    "경험 기반의 참여형·소통형, 스토리텔링을 활용한 몰입형 교육, 수어 체험으로 손으로 말하는 새로운 경험 제공":
+      "Experience-based participatory dialogue and storytelling, plus hands-on sign language — a new way of speaking with your hands",
+    "학습 효과": "Learning impact",
+    "단발성, 체화 어려움": "One-off, hard to retain",
+    "학습 몰입도 UP! 장기 기억에 남는 사례 기반 강의 + 공감형 소통":
+      "High engagement and long-term retention through case-based lectures and empathetic dialogue",
+    "동기 부여": "Motivation",
+    "강의 후 흥미 유발 X": "Little lasting interest afterwards",
+    "스스로 변화하고자 하는 동기와 열정을 심어줌":
+      "Instils the drive and passion to change on one's own",
+    "교육 퀄리티": "Quality",
+    "교육자 역량에 따라 상이": "Varies by the instructor",
+    "서울대 석·박사 기반 + 검증된 커리큘럼":
+      "Grounded in Seoul National University master's and PhD research with a proven curriculum",
+    "차별성": "What sets it apart",
+    "일반적인 시각": "A conventional perspective",
+    "장애 당사자가 직접 참여해 설계한 강연으로, 독창적이고 현실적인 시각 제공":
+      "A talk designed with Deaf lived experience at its centre — original and grounded in reality",
+    "국제적 관점": "Global perspective",
+    "국내 사례 중심": "Domestic cases only",
+    "해외 연수 및 국제 프로젝트 경험을 살려, 글로벌 시각을 반영한 교육 제공":
+      "International training and project experience brought into a global perspective",
+    "고객 지원": "Client support",
+    "느린 피드백, 낮은 답변 신뢰도": "Slow replies, low trust in answers",
+    "CS 전문가의 신속·정확 응대 (SMAT 1급, CS 리더스 관리사 보유)":
+      "Fast, accurate responses from CS specialists (SMAT Level 1, CS Leaders Manager)",
     "🇦🇺 호주": "🇦🇺 Australia",
     "🇯🇵 일본": "🇯🇵 Japan",
     "🇺🇸 미국": "🇺🇸 United States",

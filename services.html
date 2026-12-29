@@ -261,7 +261,88 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section method-sec" id="method" aria-labelledby="methodTitle">
+  <div class="wrap">
+    <p class="eyebrow">METHOD</p>
+    <h2 class="sec-title" id="methodTitle" data-en="Experiential 70:20:10 learning">체험 중심 70:20:10 교육법</h2>
+    <p class="sec-sub method-sec__lead" data-en="A scientific learning method built on real experience — not memorising facts, but understanding with the heart and practising in everyday life.">실제 경험을 통해 배우는 과학적 학습법입니다. 단순 암기가 아닌, 마음으로 느끼고 일상에서 실천하는 변화를 만듭니다.</p>
+    <div class="mth-grid">
+      <div class="mth-card mth-card--main">
+        <div class="mth-card__num" aria-hidden="true">70<span>%</span></div>
+        <h3 class="mth-card__title" data-en="Honest conversation">진솔한 대화 시간</h3>
+        <ul class="mth-card__list">
+          <li data-en="Sharing a range of cases">다양한 사례 공유</li>
+          <li data-en="Two-way dialogue with participants">참가자와의 쌍방향 소통</li>
+          <li data-en="Prejudice and misunderstanding dissolve naturally">편견과 오해를 자연스럽게 해소</li>
+        </ul>
+      </div>
+      <div class="mth-card">
+        <div class="mth-card__num" aria-hidden="true">20<span>%</span></div>
+        <h3 class="mth-card__title" data-en="Real-life experience">실제 상황 체험</h3>
+        <ul class="mth-card__list">
+          <li data-en="Understanding different disability situations">다양한 장애 상황 이해하기</li>
+          <li data-en="Thinking through problem-solving together">문제 해결 과정 함께 고민</li>
+          <li data-en="Learning how to be considerate in daily life">일상 속 배려 방법 학습</li>
+        </ul>
+      </div>
+      <div class="mth-card">
+        <div class="mth-card__num" aria-hidden="true">10<span>%</span></div>
+        <h3 class="mth-card__title" data-en="Sign language basics">수어 기초 실습</h3>
+        <ul class="mth-card__list">
+          <li data-en="Learning basic sign language">기본 수어 배우기</li>
+          <li data-en="Feeling the power of non-verbal communication">비언어 소통의 힘 체험</li>
+          <li data-en="Picking up skills you can actually use">실제로 활용할 수 있는 기술 습득</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mth-after">
+      <strong class="mth-after__label" data-en="After the session">교육 후 변화</strong>
+      <ul>
+        <li data-en="A lasting shift in disability awareness">장애에 대한 인식 개선</li>
+        <li data-en="Considerate action in everyday life">일상 속 자연스러운 배려 실천</li>
+        <li data-en="Basic sign-language communication skills">수어 기초 소통 능력 향상</li>
+        <li data-en="Better relationships with colleagues">동료 관계 개선</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style id="method-style">
+  /* METHOD — 체험 중심 70:20:10 교육법 (2026-12-29 노션 _Business-PLAN-SunEduLab 반영) */
+  #method .method-sec__lead { margin: -16px 0 30px; max-width: 820px; }
+  #method .mth-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  #method .mth-card { padding: 26px 24px 22px; border: 1px solid #E9EDFB; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
+  #method .mth-card--main { background: #F5F7FD; border-color: #2F4BB5; }
+  #method .mth-card__num { font-size: clamp(40px, 4.4vw, 56px); font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: #2F4BB5; }
+  #method .mth-card__num span { margin-left: 2px; font-size: 0.45em; font-weight: 800; vertical-align: 0.3em; color: #23398D; }
+  #method .mth-card__title { margin-top: 10px; font-size: calc(20px * var(--a11y-scale, 1)); font-weight: 800; color: #191f28; letter-spacing: -0.02em; }
+  #method .mth-card__list { margin-top: 14px; display: grid; gap: 8px; }
+  #method .mth-card__list li { position: relative; padding-left: 16px; font-size: calc(15px * var(--a11y-scale, 1)); line-height: 1.55; color: #4e5968; }
+  #method .mth-card__list li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 999px; background: #2F4BB5; }
+  #method .mth-after { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 16px 20px; border-radius: 16px; background: #fff; border: 1px solid #E9EDFB; }
+  #method .mth-after__label { font-size: calc(14px * var(--a11y-scale, 1)); font-weight: 800; color: #23398D; letter-spacing: -0.01em; }
+  #method .mth-after ul { display: flex; flex-wrap: wrap; gap: 8px; }
+  #method .mth-after li { padding: 6px 12px; border-radius: 999px; background: #F5F7FD; border: 1px solid #E3E9F8; font-size: calc(13.5px * var(--a11y-scale, 1)); font-weight: 600; color: #191f28; }
+  @media (max-width: 900px) {
+    #method .mth-grid { grid-template-columns: 1fr; gap: 12px; }
+    #method .mth-card { padding: 22px 20px 19px; }
+  }
+  @media (max-width: 640px) {
+    #method .method-sec__lead { margin: -10px 0 22px; }
+    #method .mth-after { padding: 14px 16px; }
+    #method .mth-after li { font-size: calc(13px * var(--a11y-scale, 1)); }
+  }
+  html[data-a11y-contrast="on"] #method .mth-card,
+  html[data-a11y-contrast="on"] #method .mth-after,
+  html[data-a11y-contrast="on"] #method .mth-after li { background: #fff !important; border-color: #000 !important; box-shadow: none !important; color: #000 !important; }
+  html[data-a11y-contrast="on"] #method .mth-card__num,
+  html[data-a11y-contrast="on"] #method .mth-card__title,
+  html[data-a11y-contrast="on"] #method .mth-card__list li,
+  html[data-a11y-contrast="on"] #method .mth-after__label { color: #000 !important; }
+  html[data-a11y-contrast="on"] #method .mth-card__list li::before { background: #000; }
+</style>
+
+<section class="section section--gray">
   <div class="wrap">
     <h2 class="sec-title">강연과정 <span style="font-size:15px;color:#2F4BB5;letter-spacing:.1em;vertical-align:middle">PROCESS</span></h2>
     <p class="sec-sub" style="margin-bottom:28px">노선영교육연구소의 모든 강연은 당사자 직접 경험 기반입니다.</p>
