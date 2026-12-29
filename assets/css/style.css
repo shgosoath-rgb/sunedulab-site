@@ -240,8 +240,8 @@ figure { margin: 0; }
 .hero__slide--photo { background-image: none; background-color: #05070e; }
 .hero__slide--photo .hero__pic { position: absolute; inset: 0; display: block; }
 .hero__slide--photo .hero__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
-/* 1번 환한 미소: 2026-12-29s1real — 세바시 15분 실제 무대 컷(59번)을 왼쪽 그대로 두고 오른쪽 빈 무대 벽만 자연 확장한 2.91:1 와이드 판(hero-sebasi-smile.jpg, 2200×756).
-   데스크톱 히어로(86vh)가 세로로 잘라내도 머리 위 여백·발·무대 바닥·'세바시 15' 로고가 모두 살아 있도록 왼쪽 정렬(0% 50%)로 앉히고, 글은 빈 무대 벽(오른쪽)에 얹는다. 오버레이는 보라 무대 벽 색을 살리며 글자만 받치도록 옅게(우측 0.62 → 0). */
+/* 1번 환한 미소: 2026-12-29s1gA — 실제 세바시 15분 무대 원본 59번(환영 손동작 합성·얼굴 잠금, 960×641)을 왼쪽 그대로 두고 오른쪽 빈 무대 벽만 행별 그라데이션으로 자연 확장한 2.91:1 와이드 판(hero-sebasi-smile.jpg, 2200×756).
+   데스크톱 히어로(86vh)가 세로로 잘라내도 머리 위 여백·얼굴·환영 손동작·'세바시 15' 로고가 모두 살아 있도록 왼쪽 정렬(0% 50%)로 앉히고, 글은 빈 무대 벽(오른쪽)에 얹는다. 오버레이는 보라 무대 벽 색을 살리며 글자만 받치도록 옅게(우측 0.62 → 0). */
 .hero__slide--photo-smile .hero__img { object-position: 0% 50%; }
 .hero .hero__slide--photo-smile::after { background: linear-gradient(270deg, rgba(8, 10, 20, 0.62) 0%, rgba(8, 10, 20, 0.42) 28%, rgba(8, 10, 20, 0.14) 54%, rgba(8, 10, 20, 0.02) 78%, rgba(8, 10, 20, 0) 100%); }
 .hero__slide--text-right .hero__inner { display: flex; justify-content: flex-end; }
@@ -1296,8 +1296,8 @@ html[lang="en"] .about-quote::after {
   }
   /* 모바일: 글자 오버레이가 아래로 오는 기존 리듬을 따르되, 세바시 사진 두 장은 아래 그라데이션을 조금 더 밀어 글을 읽힌다 */
   .hero__slide--text-right .hero__inner { display: block; }
-  /* 모바일: 환한 미소는 실제 무대 컷(59번)의 9:16 세로 판(hero-sebasi-smile-mobile.jpg, 인물이 작게 서고 위로 별빛 하늘·아래로 무대 바닥·'세바시 15' 로고)을 아래 기준(100%)으로 앉혀 문구가 로고 아래 무대 바닥 위에 놓이게 한다 */
-  .hero__slide--photo-smile .hero__img { object-position: 50% 100%; }
+  /* 모바일: 환한 미소는 실제 무대 원본 59번(환영 손동작)에서 위로 별빛 하늘·아래로 무대 바닥 반사를 이어 만든 9:16 세로 판(hero-sebasi-smile-mobile.jpg, 1170×2080)을 위 기준(15%)으로 앉혀 얼굴·오른손·'세바시 15' 로고가 온전하고 문구는 아래 바닥 위에 놓이게 한다 */
+  .hero__slide--photo-smile .hero__img { object-position: 50% 15%; }
   .hero .hero__slide--photo-smile::after {
     background: linear-gradient(180deg, rgba(8, 10, 20, 0.10) 0%, rgba(8, 10, 20, 0.20) 40%, rgba(8, 10, 20, 0.48) 60%, rgba(8, 10, 20, 0.82) 80%, rgba(8, 10, 20, 0.94) 100%);
   }
@@ -4028,64 +4028,73 @@ html[data-a11y-contrast="on"] .site-header .a11y-toggle[aria-expanded="true"] { 
     flex-direction: row; align-items: stretch; gap: 0;
     height: calc(48px + env(safe-area-inset-bottom, 0px));
     padding-bottom: env(safe-area-inset-bottom, 0px);
-    /* 2026-12-29 s1real: 상단바와 대칭 — 시그니처 연노랑 #FFF56C 바탕 + #4E63BE 글씨·아이콘 (4.81:1, WCAG AA) */
-    background: #FFF56C;
-    border-top: 1px solid rgba(78, 99, 190, 0.22);
-    box-shadow: 0 -2px 12px rgba(78, 99, 190, 0.10);
+    /* 2026-12-29 s1gA: A안 — 상단바(연노랑 바탕·블루 글씨)와 반전 대칭, 브랜드 블루 #799BF2 바탕 + 시그니처 연노랑 #FFF56C 글씨·아이콘 */
+    background: #799BF2;
+    border-top: 1px solid rgba(255, 245, 108, 0.35);
+    box-shadow: 0 -2px 12px rgba(36, 52, 112, 0.14);
   }
   .float-stack > .float-btn {
     flex: 1 1 0; width: auto; height: 48px; min-width: 0;
     border-radius: 0; border: 0; box-shadow: none;
     display: flex; align-items: center; justify-content: center; gap: 6px;
-    background: transparent; color: #4E63BE;
+    background: transparent; color: #FFF56C;
     font-size: calc(14px * var(--a11y-scale, 1)); font-weight: 800; letter-spacing: -0.01em;
     padding: 0 6px;
     -webkit-tap-highlight-color: transparent;
   }
-  .float-stack > .float-btn + .float-btn { border-left: 1px solid rgba(78, 99, 190, 0.22); }
+  .float-stack > .float-btn + .float-btn { border-left: 1px solid rgba(255, 245, 108, 0.35); }
   /* 언어별 버튼 전환 규칙을 바(bar)의 display:flex보다 우선 유지 */
   .float-stack > .float-btn.float-only-en { display: none; }
   html[data-lang="en"] .float-stack > .float-btn.float-only-ko { display: none !important; }
   html[data-lang="en"] .float-stack > .float-btn.float-only-en { display: flex; }
   .float-stack > .float-btn:hover { transform: none; box-shadow: none; }
-  .float-stack > .float-btn:active { background: rgba(78, 99, 190, 0.10); }
+  .float-stack > .float-btn:active { background: rgba(255, 245, 108, 0.14); }
 
-  /* 문의 — 브랜드 블루 진한 톤 텍스트 + 말풍선 아이콘 */
+  /* 교육의뢰(탈리) — 연노랑 #FFF56C 텍스트 + 말풍선 아이콘(브랜드 블루 바탕).
+     데스크톱 원형 버튼의 '문의' 글씨는 그대로 두고, 모바일 하단 바에서만 라벨을 '교육의뢰'(EN 'Inquiry')로 바꾼다. */
   .float-stack > .float-btn--inquiry,
-  .float-stack > .float-btn--inquiry:hover { background: transparent; color: #4E63BE; }
-  .float-stack > .float-btn--inquiry { font-size: calc(14px * var(--a11y-scale, 1)); }
-  .float-stack > .float-btn--inquiry:not(.float-only-en)::before {
+  .float-stack > .float-btn--inquiry:hover { background: transparent; color: #FFF56C; }
+  .float-stack > .float-btn--inquiry { font-size: 0; letter-spacing: -0.02em; }
+  .float-stack > .float-btn--inquiry::before {
     content: ""; width: 17px; height: 17px; flex: 0 0 auto; background: currentColor;
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z'/%3E%3C/svg%3E") center / contain no-repeat;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z'/%3E%3C/svg%3E") center / contain no-repeat;
   }
+  .float-stack > .float-btn--inquiry::after {
+    content: "교육의뢰"; font-size: calc(14px * var(--a11y-scale, 1)); font-weight: 800; white-space: nowrap;
+  }
+  html[data-lang="en"] .float-stack > .float-btn--inquiry::after,
+  html[lang="en"] .float-stack > .float-btn--inquiry::after { content: "Inquiry"; letter-spacing: 0; }
+  /* EN 페이지의 기본 'Book' 글씨는 숨기고 ::after 'Inquiry'만 보이게 */
+  html[data-lang="en"] .float-stack > .float-btn--inquiry,
+  html[lang="en"] .float-stack > .float-btn--inquiry { font-size: 0; letter-spacing: 0; }
 
-  /* 카톡 — 연노랑 바탕 위에서 묻히지 않게 단색 #4E63BE 말풍선 + 바탕색(#FFF56C) 글자로 정돈 */
+  /* 카톡 — 연노랑 #FFF56C 말풍선 + 바탕색(#799BF2) TALK 글자(단색) */
   .float-stack > .float-btn--kakao,
-  .float-stack > .float-btn--kakao:hover { background: transparent; color: #4E63BE; }
+  .float-stack > .float-btn--kakao:hover { background: transparent; color: #FFF56C; }
   .float-stack > .float-btn--kakao svg { width: 22px; height: 22px; flex: 0 0 auto; }
-  .float-stack > .float-btn--kakao svg > path { fill: #4E63BE; }
-  .float-stack > .float-btn--kakao svg g { stroke: #FFF56C; }
+  .float-stack > .float-btn--kakao svg > path { fill: #FFF56C; }
+  .float-stack > .float-btn--kakao svg g { stroke: #799BF2; }
   .float-stack > .float-btn--kakao::after { content: "카톡"; }
 
   /* 이메일(영문 서브페이지) */
   .float-stack > .float-btn--email,
-  .float-stack > .float-btn--email:hover { background: transparent; color: #4E63BE; }
+  .float-stack > .float-btn--email:hover { background: transparent; color: #FFF56C; }
   .float-stack > .float-btn--email svg { width: 20px; height: 20px; flex: 0 0 auto; }
   .float-stack > .float-btn--email::after { content: "Email"; }
 
   /* ↑ 맨 위로 — 좁은 폭 우측 */
   .float-stack > .float-btn--top {
     flex: 0 0 58px; width: 58px; height: 48px;
-    background: transparent; color: #4E63BE;
+    background: transparent; color: #FFF56C;
     font-size: calc(17px * var(--a11y-scale, 1)); font-weight: 800;
   }
-  .float-stack > .float-btn--top:hover { background: rgba(79, 99, 190, 0.08); }
+  .float-stack > .float-btn--top:hover { background: rgba(255, 245, 108, 0.12); }
 
   /* 영문 모드(index.html KR|EN 토글)에서 첫 보이는 버튼 왼쪽 경계선 제거 */
   html[data-lang="en"] .float-stack > .float-btn--inquiry.float-only-en { border-left: 0; }
 
-  .float-stack > .float-btn:focus-visible { border-radius: 0; outline: 3px solid #1a4fd6; outline-offset: -3px; }
+  .float-stack > .float-btn:focus-visible { border-radius: 0; outline: 3px solid #FFF56C; outline-offset: -3px; }
 
   /* 고대비 모드 — 흰 바탕·검정 구분선·진한 파랑 텍스트 */
   html[data-a11y-contrast="on"] .float-stack {
