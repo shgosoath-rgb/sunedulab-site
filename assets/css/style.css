@@ -4411,3 +4411,18 @@ html:not([data-a11y-contrast="on"]) body:has(.hero) .hero::before {
 @media (max-width: 900px) {
   .hero__slide--text-right .hero__inner { padding-bottom: 104px; }
 }
+
+/* ==========================================================================
+   2026-12-29 direct-2 — 헤더 '접근성' 알약 앞 소프트 레몬 포인트 점 (#FFF078)
+   · PC·모바일 공통: 아이콘과 '접근성' 글자 사이, 글자 바로 앞 7px 원형 점(정적).
+   · 투명 블루 헤더·스크롤 로얄 블루 바(.is-stuck)·서브페이지 로얄 블루 바 위 모두 동일.
+   · 패널 열림(흰 바탕+로얄 블루 글씨)에는 점도 로얄 블루, 고대비 모드에서는 글자색(currentColor).
+   ========================================================================== */
+.site-header .a11y-toggle .a11y-toggle__label { display: inline-flex; align-items: center; gap: 5px; }
+.site-header .a11y-toggle .a11y-toggle__label::before {
+  content: ""; display: block; flex: 0 0 auto;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #FFF078;
+}
+.site-header .a11y-toggle[aria-expanded="true"] .a11y-toggle__label::before { background: #2F4BB5; }
+html[data-a11y-contrast="on"] .site-header .a11y-toggle .a11y-toggle__label::before { background: currentColor !important; }
