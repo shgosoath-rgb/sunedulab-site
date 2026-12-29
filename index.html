@@ -61,7 +61,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gaegu:wght@400;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=20261229v3">
+<link rel="stylesheet" href="assets/css/style.css?v=20261229v4">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -3138,48 +3138,81 @@
     html[data-a11y-motion="on"] #press .press-archive-all > summary { transition: none; }
     html[data-a11y-contrast="on"] #press .press-archive-all > summary { color: #000 !important; border-color: #000; }
 
-    /* --- (4) #newsletter — slim one-line subscribe bar --- */
+    /* --- (4) #newsletter — 2026-12-29 가독성·크기 확대 (제목 17→26px · 입력칸/버튼 40→56px · 대비 강화) --- */
     .newsletter.newsletter--slim { padding: 0 0 20px; }
     .newsletter--slim .newsletter__bar {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 28px;
-      padding: 12px 22px; border-radius: 14px; background: #fff; border: 1px solid #E9EDFB;
-      box-shadow: 0 6px 22px rgba(33, 43, 80, 0.05);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px 36px;
+      padding: 26px 32px; border-radius: 22px; background: #F4F7FF; border: 2px solid #C9D4F5;
+      box-shadow: 0 10px 30px rgba(33, 43, 80, 0.08);
     }
     .newsletter--slim .newsletter__bar-text {
-      display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; min-width: 0;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 8px; flex: 1 1 320px; min-width: 0;
     }
     .newsletter--slim .newsletter__bar-eyebrow {
-      font-size: calc(12px * var(--a11y-scale, 1)); font-weight: 800; letter-spacing: 0.18em; color: var(--blue-deep); white-space: nowrap;
+      display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px;
+      background: #FFF078; color: #23398D;
+      font-size: calc(12.5px * var(--a11y-scale, 1)); font-weight: 800; letter-spacing: 0.14em; white-space: nowrap;
     }
     .newsletter--slim .newsletter__title {
-      margin: 0; font-size: calc(17px * var(--a11y-scale, 1)); line-height: 1.35; font-weight: 800;
+      margin: 0; font-size: calc(26px * var(--a11y-scale, 1)); line-height: 1.32; font-weight: 800;
       letter-spacing: -0.02em; color: #1b2543;
     }
-    .newsletter--slim .newsletter__bar-desc { font-size: calc(12.5px * var(--a11y-scale, 1)); line-height: 1.4; color: #5f6678; }
-    .newsletter--slim .newsletter__bar-form { flex: 1 1 320px; max-width: 460px; }
-    .newsletter--slim .subscribe__field input[type="email"] { min-height: 40px; padding: 8px 16px; font-size: calc(13.5px * var(--a11y-scale, 1)); }
-    .newsletter--slim .subscribe__submit { min-height: 40px; padding: 8px 18px; font-size: calc(13px * var(--a11y-scale, 1)); box-shadow: 0 6px 14px rgba(47, 75, 181, 0.26); }
-    .newsletter--slim .subscribe__msg { margin-top: 6px; font-size: calc(12.5px * var(--a11y-scale, 1)); line-height: 1.45; color: #c2410c; }
-    .newsletter--slim .subscribe__fallback { margin-top: 2px; font-size: calc(12px * var(--a11y-scale, 1)); line-height: 1.45; color: #5f6678; }
+    .newsletter--slim .newsletter__title .nl-hl {
+      background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0 52%, rgba(255, 240, 120, 0.78) 52% 100%);
+    }
+    .newsletter--slim .newsletter__bar-desc { font-size: calc(16px * var(--a11y-scale, 1)); line-height: 1.5; font-weight: 500; color: #3d4860; }
+    .newsletter--slim .newsletter__bar-form { flex: 1 1 380px; max-width: 520px; }
+    .newsletter--slim .subscribe__row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; }
+    .newsletter--slim .subscribe__field { flex: 1 1 220px; min-width: 0; }
+    .newsletter--slim .subscribe__field input[type="email"] {
+      width: 100%; min-height: 56px; padding: 14px 20px;
+      border: 2px solid #2F4BB5; border-radius: 999px; background: #fff; color: #1b2543;
+      font-size: calc(17px * var(--a11y-scale, 1)); font-weight: 500;
+    }
+    .newsletter--slim .subscribe__field input[type="email"]::placeholder { color: #3f4a66; opacity: 1; }
+    .newsletter--slim .subscribe__field input[type="email"]:hover { border-color: #23398D; }
+    .newsletter--slim .subscribe__field input[type="email"]:focus { border-color: #23398D; box-shadow: 0 0 0 4px rgba(47, 75, 181, 0.28); }
+    .newsletter--slim .subscribe__submit {
+      min-height: 56px; padding: 14px 28px; gap: 8px;
+      font-size: calc(17px * var(--a11y-scale, 1)); font-weight: 800;
+      background: #2F4BB5; color: #fff; box-shadow: 0 8px 18px rgba(47, 75, 181, 0.32);
+    }
+    .newsletter--slim .subscribe__submit svg { width: 20px; height: 20px; }
+    .newsletter--slim .subscribe__submit:hover,
+    .newsletter--slim .subscribe__submit:active { background: #23398D; }
+    .newsletter--slim .subscribe__msg { margin-top: 8px; font-size: calc(15px * var(--a11y-scale, 1)); line-height: 1.5; color: #b23a06; }
+    .newsletter--slim .subscribe__fallback { margin-top: 4px; font-size: calc(14.5px * var(--a11y-scale, 1)); line-height: 1.5; color: #3d4860; }
     .newsletter--slim .subscribe__fallback a { color: var(--blue-deep); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
-    .newsletter--slim .subscribe__done { display: flex; align-items: center; gap: 8px; min-height: 40px; margin: 0; font-size: calc(14px * var(--a11y-scale, 1)); font-weight: 800; color: #1b2543; }
-    .newsletter--slim .subscribe__done svg { width: 20px; height: 20px; flex: 0 0 auto; color: #1f9d61; }
+    .newsletter--slim .subscribe__done { display: flex; align-items: center; gap: 8px; min-height: 56px; margin: 0; font-size: calc(16.5px * var(--a11y-scale, 1)); font-weight: 800; color: #1b2543; }
+    .newsletter--slim .subscribe__done svg { width: 24px; height: 24px; flex: 0 0 auto; color: #1f9d61; }
     .newsletter--slim [hidden] { display: none !important; }
     .newsletter--slim .subscribe__submit:disabled { opacity: 0.65; cursor: default; box-shadow: none; }
     html[data-a11y-contrast="on"] .newsletter--slim .subscribe__msg,
     html[data-a11y-contrast="on"] .newsletter--slim .subscribe__done { color: #000 !important; }
     html[data-a11y-contrast="on"] .newsletter--slim .subscribe__done svg { color: #000; }
+    html[data-a11y-contrast="on"] .newsletter--slim .subscribe__fallback,
     html[data-a11y-contrast="on"] .newsletter--slim .subscribe__fallback a { color: #0033cc !important; }
+    @media (max-width: 900px) {
+      .newsletter--slim .newsletter__bar { padding: 22px 20px; gap: 16px; }
+    }
     @media (max-width: 640px) {
       .newsletter.newsletter--slim { padding: 0 0 18px; }
-      .newsletter--slim .newsletter__bar { padding: 12px 14px; gap: 10px; border-radius: 12px; }
-      .newsletter--slim .newsletter__title { font-size: calc(16px * var(--a11y-scale, 1)); }
+      .newsletter--slim .newsletter__bar { padding: 22px 18px; gap: 16px; border-radius: 18px; }
+      .newsletter--slim .newsletter__bar-text { flex: 1 1 100%; }
+      .newsletter--slim .newsletter__title { font-size: calc(22px * var(--a11y-scale, 1)); }
+      .newsletter--slim .newsletter__bar-desc { font-size: calc(15.5px * var(--a11y-scale, 1)); }
       .newsletter--slim .newsletter__bar-form { flex: 1 1 100%; max-width: none; }
+      .newsletter--slim .subscribe__row { display: block; }
+      .newsletter--slim .subscribe__field { width: 100%; }
+      .newsletter--slim .subscribe__field input[type="email"] { width: 100%; padding: 14px 18px; }
+      .newsletter--slim .subscribe__submit { width: 100%; margin-top: 10px; }
     }
     html[data-a11y-contrast="on"] .newsletter--slim .newsletter__bar { background: #fff !important; border: 2px solid #000; }
     html[data-a11y-contrast="on"] .newsletter--slim .newsletter__title,
     html[data-a11y-contrast="on"] .newsletter--slim .newsletter__bar-desc { color: #000 !important; }
-    html[data-a11y-contrast="on"] .newsletter--slim .newsletter__bar-eyebrow { color: #000 !important; }
+    html[data-a11y-contrast="on"] .newsletter--slim .newsletter__bar-eyebrow { background: #fff !important; border: 2px solid #000; color: #000 !important; }
+    html[data-a11y-contrast="on"] .newsletter--slim .subscribe__field input[type="email"] { border: 2px solid #000 !important; background: #fff !important; color: #000 !important; }
+    html[data-a11y-contrast="on"] .newsletter--slim .subscribe__field input[type="email"]::placeholder { color: #333 !important; }
   </style>
 
   <!-- 2026-12-27 v13: 모바일(<=900px) 전용 — (1) #newsletter·CS CENTER 좌우 폭을 #contact 카드와 동일하게

@@ -1928,31 +1928,32 @@ html[data-a11y-motion="on"] .bcard { transition: none; }
   background: var(--surface-soft); border: 1px solid var(--hairline);
 }
 .subscribe { margin: 0; }
-.subscribe__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.subscribe__field { flex: 1 1 190px; min-width: 0; }
+.subscribe__row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; }
+.subscribe__field { flex: 1 1 220px; min-width: 0; }
+/* 2026-12-29 가독성·크기 확대: 입력칸 56px · 17px · 2px 로얄 블루 테두리 · 플레이스홀더 대비 7:1 이상 */
 .subscribe__field input[type="email"] {
-  width: 100%; min-height: 48px; padding: 12px 20px;
-  border: 1px solid #E9EDFB; border-radius: 999px; background: #fff;
-  font-family: inherit; font-size: calc(16px * var(--a11y-scale, 1)); color: var(--ink);
+  width: 100%; min-height: 56px; padding: 14px 20px;
+  border: 2px solid #2F4BB5; border-radius: 999px; background: #fff;
+  font-family: inherit; font-size: calc(17px * var(--a11y-scale, 1)); font-weight: 500; color: #1b2543;
   transition: border-color 0.18s, box-shadow 0.18s;
 }
-.subscribe__field input[type="email"]::placeholder { color: #6b7899; }
-.subscribe__field input[type="email"]:hover { border-color: var(--blue); }
-.subscribe__field input[type="email"]:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(47, 75, 181, 0.18); }
+.subscribe__field input[type="email"]::placeholder { color: #3f4a66; opacity: 1; }
+.subscribe__field input[type="email"]:hover { border-color: #23398D; }
+.subscribe__field input[type="email"]:focus { border-color: #23398D; box-shadow: 0 0 0 4px rgba(47, 75, 181, 0.28); }
 .subscribe__submit {
-  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-  min-height: 48px; padding: 12px 28px; border: 0; border-radius: 999px;
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 56px; padding: 14px 28px; border: 0; border-radius: 999px;
   background: var(--blue);
-  color: #fff; font-size: calc(16px * var(--a11y-scale, 1)); font-weight: 800; letter-spacing: -0.01em;
-  box-shadow: 0 8px 18px rgba(47, 75, 181, 0.3);
+  color: #fff; font-size: calc(17px * var(--a11y-scale, 1)); font-weight: 800; letter-spacing: -0.01em;
+  box-shadow: 0 8px 18px rgba(47, 75, 181, 0.32);
   transition: background 0.18s, box-shadow 0.18s;
 }
-.subscribe__submit:hover { background: #4F66CC; box-shadow: 0 10px 22px rgba(47, 75, 181, 0.38); }
-.subscribe__submit:active { background: #4F66CC; box-shadow: 0 4px 10px rgba(47, 75, 181, 0.28); }
+.subscribe__submit:hover { background: #23398D; box-shadow: 0 10px 22px rgba(47, 75, 181, 0.38); }
+.subscribe__submit:active { background: #23398D; box-shadow: 0 4px 10px rgba(47, 75, 181, 0.28); }
 /* 전역 포커스 링이 모서리를 6px 로 덮어쓰지 않도록 필 모양 유지 */
 .subscribe__submit:focus-visible,
 .subscribe__field input[type="email"]:focus-visible { border-radius: 999px; }
-.subscribe__submit svg { width: 17px; height: 17px; flex: 0 0 auto; }
+.subscribe__submit svg { width: 20px; height: 20px; flex: 0 0 auto; }
 /* 동의 줄: 체크박스 + 문구 + 자세히(개인정보처리방침) */
 .subscribe__consent { display: flex; align-items: flex-start; gap: 9px; margin-top: 14px; }
 .subscribe__consent input[type="checkbox"] {
@@ -1982,7 +1983,7 @@ html[data-a11y-motion="on"] .bcard { transition: none; }
   .newsletter__desc { font-size: calc(16px * var(--a11y-scale, 1)); }
   .newsletter__panel { padding: 18px 16px 16px; border-radius: 14px; }
   .subscribe__row { display: block; }
-  .subscribe__submit { width: 100%; margin-top: 8px; }
+  .subscribe__submit { width: 100%; margin-top: 10px; }
 }
 @media (max-width: 380px) {
   .newsletter__card { padding: 22px 14px 20px; }
