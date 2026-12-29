@@ -372,6 +372,7 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
    숨기고(헤더의 'Book a Talk' 고정 버튼으로 대체) 그만큼 잡아 뒀던 오른쪽 여백을 되돌린다 ---- */
 @media (max-width: 900px) {
   body.en-global-page .float-stack { display: none !important; }
+  body.en-global-page { padding-bottom: 0; } /* 2026-12-29 crisp: 모바일 하단 고정 바 없음 — body 여백도 0 */
   body.en-global-page .newsletter .wrap,
   body.en-global-page .cs-section .wrap { padding-left: 18px; padding-right: 18px; }
 }
@@ -3485,15 +3486,12 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
 </footer>
 
 <!-- ===== Floating Actions ===== -->
-<div class="float-stack" id="floatStack">
+<div class="float-stack">
   <a class="float-btn float-btn--inquiry float-only-en" href="#request" aria-label="Book a speaking engagement">Book</a>
   <a class="float-btn float-btn--email float-only-en" href="mailto:contact@sunedu.kr?subject=%5BInternational%20Speaking%20Inquiry%5D%20Sunyoung%20Roh" aria-label="Email contact@sunedu.kr">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>
   </a>
   <button class="float-btn float-btn--top js-top" aria-label="Back to top">↑</button>
-  <button class="float-btn float-btn--toggle js-float-toggle" type="button" aria-label="Open quick menu" aria-expanded="false" aria-controls="floatStack" data-label-open="Open quick menu" data-label-close="Close quick menu">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
-  </button>
 </div>
 
 <!-- ===== Video Modal ===== -->

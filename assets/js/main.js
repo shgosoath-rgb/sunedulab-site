@@ -436,41 +436,6 @@
     b.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
   })();
 
-  /* ---------------- 모바일 우하단 빠른 메뉴(＋) 토글 (2026-12-29 crisp) ---------------- */
-  (function floatToggle() {
-    var stack = document.querySelector(".float-stack");
-    if (!stack) return;
-    var btn = stack.querySelector(".js-float-toggle");
-    if (!btn) return;
-    var mq = window.matchMedia("(max-width: 900px)");
-    function setOpen(on) {
-      stack.classList.toggle("is-open", on);
-      btn.setAttribute("aria-expanded", on ? "true" : "false");
-      var label = btn.getAttribute(on ? "data-label-close" : "data-label-open");
-      if (label) btn.setAttribute("aria-label", label);
-    }
-    btn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      setOpen(!stack.classList.contains("is-open"));
-    });
-    stack.addEventListener("click", function (e) {
-      var a = e.target && e.target.closest ? e.target.closest("a.float-btn") : null;
-      if (a && mq.matches) setOpen(false);
-    });
-    document.addEventListener("click", function (e) {
-      if (stack.classList.contains("is-open") && !stack.contains(e.target)) setOpen(false);
-    });
-    document.addEventListener("keydown", function (e) {
-      if ((e.key === "Escape" || e.key === "Esc") && stack.classList.contains("is-open")) {
-        var inside = stack.contains(document.activeElement);
-        setOpen(false);
-        if (inside) btn.focus();
-      }
-    });
-    function onChange() { if (!mq.matches) setOpen(false); }
-    if (mq.addEventListener) mq.addEventListener("change", onChange); else if (mq.addListener) mq.addListener(onChange);
-  })();
-
   /* ---------------- 자주 묻는 질문 아코디언 (전부 접힌 상태로 시작) ---------------- */
   (function faqAccordion() {
     var list = document.querySelector("[data-qa]");
