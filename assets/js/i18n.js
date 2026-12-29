@@ -25,6 +25,7 @@
     "스토리": "Story",
     "교육서비스 소개": "Education Services",
     "프로그램 내용": "Program Details",
+    "진행 안내": "How It Works",
     "강의 활동 사진": "Lecture Gallery",
     "언론보도 및 후기": "Press & Reviews",
     "소식 전체": "All News",
@@ -57,8 +58,6 @@
 
     /* 대표 소개 */
     "서울대학교 교육학과 석사 졸업 · 박사과정": "MA in Education, Seoul National University (Aug 2026) · PhD candidate",
-    "노선영교육연구소 대표 · 보건복지부 인증 우수강사":
-      "Director, Sun Education Research Institute · Accredited instructor, Ministry of Health and Welfare",
     "세바시 378회 · 525회 강연 / KBS 「여유만만」 출연":
       "Sebasi Talks #378 & #525 · KBS “Yeo Yu Man Man”",
     "저서 3권 출간 (『국제수어를 배우고 세계로 GO』 외 2권)":
