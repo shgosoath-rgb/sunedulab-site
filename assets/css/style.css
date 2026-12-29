@@ -240,8 +240,8 @@ figure { margin: 0; }
 .hero__slide--photo { background-image: none; background-color: #05070e; }
 .hero__slide--photo .hero__pic { position: absolute; inset: 0; display: block; }
 .hero__slide--photo .hero__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
-/* 1번 환한 미소: 인물이 왼쪽 1/3에 있어 위쪽을 덜 자르고(14%) 얼굴·미소·모은 두 손을 살린다. 글은 인물 반대쪽(오른쪽)에 앉혀 얼굴을 가리지 않는다 */
-.hero__slide--photo-smile .hero__img { object-position: 50% 14%; }
+/* 1번 환한 미소: 2026-12-29s1zoom — 세바시 무대를 16:9 와이드 컷으로 아웃페인팅(별빛 진남색→코발트 하늘·스포트라이트·무대 바닥)한 판에서 인물이 작고 우아하게 서도록 아래쪽(60%) 기준으로 앉힌다. 글은 인물 반대쪽(오른쪽)에 앉혀 얼굴을 가리지 않는다 */
+.hero__slide--photo-smile .hero__img { object-position: 50% 60%; }
 .hero .hero__slide--photo-smile::after { background: linear-gradient(270deg, rgba(8, 10, 20, 0.84) 0%, rgba(8, 10, 20, 0.62) 30%, rgba(8, 10, 20, 0.26) 56%, rgba(8, 10, 20, 0.02) 78%, rgba(8, 10, 20, 0) 100%); }
 .hero__slide--text-right .hero__inner { display: flex; justify-content: flex-end; }
 /* 4번 손 하트: 아래 빨간 원형 무대를 기준(p 100%)으로 앉히고, 남는 높이는 위 대화면 배젤에서만 덜어낸다 */
@@ -1295,10 +1295,10 @@ html[lang="en"] .about-quote::after {
   }
   /* 모바일: 글자 오버레이가 아래로 오는 기존 리듬을 따르되, 세바시 사진 두 장은 아래 그라데이션을 조금 더 밀어 글을 읽힌다 */
   .hero__slide--text-right .hero__inner { display: block; }
-  /* 모바일: 환한 미소는 세로로 채우고 가로만 12%에서 시작해 인물을 왼쪽에 둔다 */
-  .hero__slide--photo-smile .hero__img { object-position: 12% 50%; }
+  /* 모바일: 환한 미소는 9:16 세로 와이드 판(hero-sebasi-smile-mobile.jpg, 인물이 작게 서고 위로 별빛 하늘·아래로 무대 바닥)을 아래 기준(100%)으로 앉혀 문구가 무대 바닥 위에 놓이게 한다 */
+  .hero__slide--photo-smile .hero__img { object-position: 50% 100%; }
   .hero .hero__slide--photo-smile::after {
-    background: linear-gradient(180deg, rgba(8, 10, 20, 0.5) 0%, rgba(8, 10, 20, 0.68) 44%, rgba(8, 10, 20, 0.92) 100%);
+    background: linear-gradient(180deg, rgba(8, 10, 20, 0.10) 0%, rgba(8, 10, 20, 0.20) 40%, rgba(8, 10, 20, 0.48) 60%, rgba(8, 10, 20, 0.82) 80%, rgba(8, 10, 20, 0.94) 100%);
   }
   /* 모바일: 손 하트는 연사·무대·세바시 15분 로고가 담긴 728px 세로 크롭(hero-sebasi-hope-mobile.jpg)을 그대로 채운다 */
   .hero__slide--photo-hope .hero__img { object-position: 50% 50%; }
