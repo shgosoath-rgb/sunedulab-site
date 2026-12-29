@@ -3996,6 +3996,7 @@ html[data-a11y-contrast="on"] .site-header .a11y-toggle[aria-expanded="true"] { 
 
   /* 하단 고정 바에 가리지 않도록 body 아래 여백 확보 (바 48px + 홈 인디케이터 영역) */
   body { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px)); }
+  body:not(:has(.float-stack)) { padding-bottom: 0; } /* 플로팅 바가 없는 페이지(proposal.html)는 여백 없음 */
 
   .float-stack {
     left: 0; right: 0; bottom: 0; top: auto;
