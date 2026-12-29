@@ -3550,6 +3550,7 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
 
     var body = new URLSearchParams();
     body.append('email', email);
+    body.append('lang', isEN() ? 'en' : 'ko');
 
     fetch(endpoint, { method: 'POST', mode: 'no-cors', body: body })
       .then(function () {
