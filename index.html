@@ -572,6 +572,83 @@
     </div>
   </section>
 
+  <!-- ===== ①-2 교육 주제 키워드 티커 (2026-12-29) ===== -->
+  <style id="topic-ticker-style">
+    .topic-ticker {
+      background: #fff;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+      overflow: hidden;
+    }
+    .topic-ticker__track {
+      display: flex;
+      width: max-content;
+      animation: topic-ticker-flow 30s linear infinite;
+    }
+    .topic-ticker:hover .topic-ticker__track,
+    .topic-ticker:focus-within .topic-ticker__track,
+    .topic-ticker.is-paused .topic-ticker__track { animation-play-state: paused; }
+    .topic-ticker__group { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; }
+    .topic-ticker__item {
+      display: inline-flex; align-items: center; white-space: nowrap;
+      padding: 13px 0;
+      font-size: calc(14.5px * var(--a11y-scale, 1)); font-weight: 500; line-height: 1.4;
+      letter-spacing: -0.01em; color: #334155;
+    }
+    .topic-ticker__item::after {
+      content: "·"; display: inline-block; margin: 0 12px;
+      color: #799BF2; font-weight: 700; font-size: 1.15em; line-height: 1;
+    }
+    @keyframes topic-ticker-flow {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @media (max-width: 640px) {
+      .topic-ticker__item { padding: 12px 0; font-size: calc(14px * var(--a11y-scale, 1)); }
+      .topic-ticker__item::after { margin: 0 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .topic-ticker__track { animation: none; }
+      .topic-ticker { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    }
+    html[data-a11y-motion="on"] .topic-ticker__track { animation-play-state: paused !important; }
+    html[data-a11y-motion="on"] .topic-ticker { overflow-x: auto; }
+    html[data-a11y-contrast="on"] .topic-ticker { border-color: #000; }
+    html[data-a11y-contrast="on"] .topic-ticker__item { color: #000; }
+  </style>
+  <div class="topic-ticker" role="region" aria-label="교육 주제: 소통, 감각다양성, 포용 교육, 교육 연구, 접근성 자문, 교육콘텐츠">
+    <div class="topic-ticker__track" aria-hidden="true">
+        <ul class="topic-ticker__group" aria-hidden="true">
+          <li class="topic-ticker__item">소통</li>
+          <li class="topic-ticker__item">감각다양성</li>
+          <li class="topic-ticker__item">포용 교육</li>
+          <li class="topic-ticker__item">교육 연구</li>
+          <li class="topic-ticker__item">접근성 자문</li>
+          <li class="topic-ticker__item">교육콘텐츠</li>
+        </ul>
+        <ul class="topic-ticker__group" aria-hidden="true">
+          <li class="topic-ticker__item">소통</li>
+          <li class="topic-ticker__item">감각다양성</li>
+          <li class="topic-ticker__item">포용 교육</li>
+          <li class="topic-ticker__item">교육 연구</li>
+          <li class="topic-ticker__item">접근성 자문</li>
+          <li class="topic-ticker__item">교육콘텐츠</li>
+        </ul>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var ticker = document.querySelector('.topic-ticker');
+      if (!ticker || !window.PointerEvent) return;
+      var stop = function () { ticker.classList.add('is-paused'); };
+      var go = function () { ticker.classList.remove('is-paused'); };
+      ticker.addEventListener('pointerdown', stop);
+      ticker.addEventListener('pointerup', go);
+      ticker.addEventListener('pointercancel', go);
+      ticker.addEventListener('pointerleave', go);
+    })();
+  </script>
+
   <!-- ===== ② 소개 ===== -->
   <section class="section" id="about" aria-labelledby="aboutTitle">
     <div class="wrap">
@@ -1463,6 +1540,11 @@
             <p class="review__author">한국보건의료연구원 교육담당자</p>
             <p class="review__tags"><span>#공공기관</span><span>#장애인식개선</span><span>#정책연구</span></p>
             </article>
+            <article class="review review--flow">
+            <p class="review__text">강사님의 어려운 상황에서도 강의가 더 흥미롭고 집중할 수 있다는 점에 새삼 감동의 시간이었습니다.</p>
+            <p class="review__author">강연 만족도 조사</p>
+            <p class="review__tags"><span>#만족도조사</span><span>#강연후기</span><span>#감동후기</span></p>
+            </article>
           </div>
           <div class="rv-flow__group" aria-hidden="true">
             <article class="review review--flow">
@@ -1530,6 +1612,11 @@
             <p class="review__author">한국보건의료연구원 교육담당자</p>
             <p class="review__tags"><span>#공공기관</span><span>#장애인식개선</span><span>#정책연구</span></p>
             </article>
+            <article class="review review--flow">
+            <p class="review__text">강사님의 어려운 상황에서도 강의가 더 흥미롭고 집중할 수 있다는 점에 새삼 감동의 시간이었습니다.</p>
+            <p class="review__author">강연 만족도 조사</p>
+            <p class="review__tags"><span>#만족도조사</span><span>#강연후기</span><span>#감동후기</span></p>
+            </article>
           </div>
         </div>
       </div>
@@ -1576,6 +1663,11 @@
             <p class="review__author">킥오프 특강: 농인 대상 영어교육 프로그램 수강생</p>
             <p class="review__tags"><span>#특강</span><span>#영어교육</span><span>#장애인교육</span></p>
             </article>
+            <article class="review review--flow">
+            <p class="review__text">강사님의 어려운 상황에서도 강의가 더 흥미롭고 집중할 수 있다는 점에 새삼 감동의 시간이었습니다.</p>
+            <p class="review__author">강연 만족도 조사</p>
+            <p class="review__tags"><span>#만족도조사</span><span>#강연후기</span><span>#감동후기</span></p>
+            </article>
           </div>
           <div class="rv-flow__group" aria-hidden="true">
             <article class="review review--flow">
@@ -1617,6 +1709,11 @@
             <p class="review__text">영어를 배우는 데 장애가 더 이상 걸림돌이 되지 않는다는 점을 깨달았습니다. 특히 강사님의 경험담은 제가 영어를 도전해볼 용기를 얻는 데 큰 힘이 되었습니다.</p>
             <p class="review__author">킥오프 특강: 농인 대상 영어교육 프로그램 수강생</p>
             <p class="review__tags"><span>#특강</span><span>#영어교육</span><span>#장애인교육</span></p>
+            </article>
+            <article class="review review--flow">
+            <p class="review__text">강사님의 어려운 상황에서도 강의가 더 흥미롭고 집중할 수 있다는 점에 새삼 감동의 시간이었습니다.</p>
+            <p class="review__author">강연 만족도 조사</p>
+            <p class="review__tags"><span>#만족도조사</span><span>#강연후기</span><span>#감동후기</span></p>
             </article>
           </div>
         </div>
