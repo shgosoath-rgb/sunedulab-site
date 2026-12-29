@@ -3493,8 +3493,11 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
       .site-footer .footer-family__sep { color: #4b5563; font-weight: 400; }
       .site-footer .footer-family a { color: #23398D; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(29, 63, 168, 0.38); text-decoration-thickness: 1px; text-underline-offset: 3px; }
       .site-footer .footer-family a:hover, .site-footer .footer-family a:focus-visible { color: #142c7a; text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+      /* Partner row — directly below the 'Made by SunEduLab' row, same size and tone (full-width wrap) */
+      .site-footer .footer-family .footer-partner { flex: 1 0 100%; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px 14px; }
       @media (max-width: 640px) {
         .site-footer .footer-family { gap: 6px 10px; font-size: calc(13.5px * var(--a11y-scale, 1)); }
+        .site-footer .footer-family .footer-partner { gap: 6px 10px; }
       }
     </style>
     <div class="footer-family">
@@ -3505,6 +3508,11 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
       <a href="../lab/">AI Lab</a>
       <span class="footer-family__sep" aria-hidden="true">|</span>
       <a href="../class/">AI Class</a>
+      <div class="footer-partner">
+        <span class="footer-family__label">Partner</span>
+        <span class="footer-family__sep" aria-hidden="true">·</span>
+        <a href="https://signlanguage.pixel1.co.kr/" target="_blank" rel="noopener noreferrer">Sueowon (Sign Language Video) ↗</a>
+      </div>
     </div>
     <div class="footer-info">
       <div>Sun Education Research Institute (노선영교육연구소)</div>
