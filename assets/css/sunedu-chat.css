@@ -8,6 +8,8 @@
      - 우하단 알약 트리거 → 오른쪽에서 열리는 풀-높이 순백 드로어
      - 2026-12-29 2차: 버튼 문구 '빠른 상담' · 트리거=로얄 블루 #2F4BB5 알약 + #FFF078 글씨·아이콘
                      (모바일 하단바 첫 칸 글씨·아이콘도 #FFF078 소프트 레몬으로 통일)
+     - 2026-12-29 3차: 트리거를 원형(56×56)으로 · 흰 바탕 #FFFFFF + 로얄 블루 #2F4BB5 글씨·테두리
+                     (아래 '문의' #2F4BB5 버튼·'카톡' #FFF078 버튼과 색 구분)
      - 왼쪽은 기존 페이지가 그대로 보임(딤/블러 없음)
      - '무엇이 궁금하세요?' + 2열 질문 카드 6개 + 하단 둥근 입력창
    · 기존 사이트 규칙 준수: --a11y-scale 글자 크기 · data-a11y-contrast/motion
@@ -38,7 +40,7 @@
 .se-root *::before,
 .se-root *::after { box-sizing: border-box; }
 
-/* ============================ 1) 트리거 버튼 (로얄 블루 알약 · #FFF078 글씨·아이콘) ============================ */
+/* ============================ 1) 트리거 버튼 (흰 바탕 원형 · 로얄 블루 #2F4BB5 글씨·아이콘) ============================ */
 
 .se-trigger {
   position: fixed;
@@ -46,31 +48,50 @@
   bottom: 218px; /* float-stack: bottom 24 + height 182 + gap 12 */
   z-index: 81;
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  height: 46px;
-  padding: 0 17px 0 12px;
+  gap: 2px;
+  width: 56px;
+  height: 56px;
+  padding: 0;
   margin: 0;
-  border: 1px solid rgba(255, 240, 120, 0.35);
-  border-radius: 16px;
-  background: var(--se-blue);
-  color: var(--se-lemon);
+  border: 1.5px solid rgba(47, 75, 181, 0.28);
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #2F4BB5;
   font-family: inherit;
-  font-size: calc(14.5px * var(--a11y-scale, 1));
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1;
+  font-size: calc(10.5px * var(--a11y-scale, 1));
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  text-align: center;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
   -webkit-tap-highlight-color: transparent;
 }
-.se-trigger:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(0, 0, 0, 0.22); background: var(--se-blue-deep); }
+.se-trigger:hover { background: #EEF2FD; color: #23398D; border-color: #2F4BB5; transform: translateY(-3px); box-shadow: 0 10px 22px rgba(15, 23, 42, 0.22); }
 .se-trigger:active { transform: translateY(0); }
 .se-trigger:focus-visible { outline: 3px solid var(--se-blue-deep); outline-offset: 3px; }
-.se-trigger__ico { width: 19px; height: 19px; flex: 0 0 auto; display: block; }
+.se-trigger__ico { width: 18px; height: 18px; flex: 0 0 auto; display: block; }
+.se-trigger__label {
+  font-size: calc(10.5px * var(--a11y-scale, 1));
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  text-align: center;
+  white-space: nowrap;
+}
+/* 영문 'Quick Chat' — 원 안에 두 줄로 들어가게 */
+html[lang="en"] .se-trigger__label,
+html[data-lang="en"] .se-trigger__label {
+  font-size: calc(9.5px * var(--a11y-scale, 1));
+  white-space: normal;
+  max-width: 46px;
+  line-height: 1.05;
+}
 
 /* 플로팅 바가 없는 페이지(proposal.html 등)에서는 바닥에 붙여 */
 @media (min-width: 901px) {
@@ -337,13 +358,15 @@
   .se-trigger {
     right: 12px;
     bottom: calc(48px + env(safe-area-inset-bottom, 0px) + 12px); /* 하단 고정 바(48px) 위 */
-    height: 44px;
-    padding: 0 15px 0 11px;
-    border-radius: 14px;
-    font-size: calc(14px * var(--a11y-scale, 1));
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: calc(10px * var(--a11y-scale, 1));
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
   }
-  .se-trigger__ico { width: 18px; height: 18px; }
+  .se-trigger__ico { width: 16px; height: 16px; }
+  .se-trigger__label { font-size: calc(10px * var(--a11y-scale, 1)); }
   .se-trigger:hover { transform: none; }
 
   .se-drawer {
@@ -442,6 +465,7 @@ html[data-a11y-motion="on"] .se-msg--in { animation: none; }
 
 /* 고대비 모드 — 사이트 규칙(흰 바탕·검정 테두리·#0033CC)에 맞춤 */
 html[data-a11y-contrast="on"] .se-trigger { border: 2px solid #000; box-shadow: none; background: #fff; color: #000; }
+html[data-a11y-contrast="on"] .se-trigger:hover { background: #fff; color: #0033CC; border-color: #000; }
 html[data-a11y-contrast="on"] .se-drawer { border-left: 2px solid #000; box-shadow: none; }
 html[data-a11y-contrast="on"] .se-card { background: #fff; border: 2px solid #000; color: #000; }
 html[data-a11y-contrast="on"] .se-card:hover { background: #fff; border-color: #0033CC; color: #0033CC; }
