@@ -4427,6 +4427,14 @@ html:not([data-a11y-contrast="on"]) body:has(.hero) .hero::before {
 .site-header .a11y-toggle[aria-expanded="true"] .a11y-toggle__label::before { background: #2F4BB5; }
 html[data-a11y-contrast="on"] .site-header .a11y-toggle .a11y-toggle__label::before { background: currentColor !important; }
 
+/* 2026-12-29 one-dot — 접근성 설정을 켜도 노란 원은 앞의 1개만 (뒤쪽 has-on 점 제거)
+   · 기존: 앞 포인트 점(7px) + 설정 켜짐 표시 점(.has-on::after) → 켜면 노란 원이 2개.
+   · 이제: 헤더에서는 .has-on::after 점을 숨기고, 앞 점 1개가 켜짐 표시를 겸한다(켜짐 시 7px → 9px).
+   · 패널 열림 시 점은 로얄 블루, 고대비 모드에서는 글자색(currentColor) 그대로. */
+.site-header .a11y-toggle.has-on::after,
+.site-header .a11y-toggle[aria-expanded="true"].has-on::after { content: none !important; display: none !important; }
+.site-header .a11y-toggle.has-on .a11y-toggle__label::before { width: 9px; height: 9px; }
+
 /* ==========================================================================
    2026-12-29 mobhero — 모바일(≤900px) 히어로 높이 최적화: 'ABOUT / 노선영 대표' 살짝 보이게
    · 네이버/카카오 인앱 브라우저는 자체 하단 툴바(~56px)와 파란 하단 고정바(48px)가 겹쳐
