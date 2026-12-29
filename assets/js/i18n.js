@@ -220,7 +220,7 @@
     "누적 수강생": "Participants",
     "누적 후기": "Reviews received",
     "재초청률": "Re-invitation rate",
-    "출장 기관": "Organizations visited",
+    "출강 기관": "Organizations visited",
 
     /* 교육 프로그램 */
     "교육 프로그램": "Programs",
