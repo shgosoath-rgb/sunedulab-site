@@ -4394,3 +4394,20 @@ html:not([data-a11y-contrast="on"]) body:has(.hero) .hero::before {
   }
   html:not([data-a11y-contrast="on"]) body .hero .hero__slide--photo-smile .hero__img { object-position: 50% 0%; }
 }
+
+/* ==========================================================================
+   2026-12-29 direct — 히어로 오른쪽 '>' 화살표와 카피 간격 넓히기 + 최종 로고(allwhite) 메모
+   · 상단 블루 여백(30px)과 헤더/베일 높이는 그대로 둔다.
+   · PC(≥901px): 1번 슬라이드(오른쪽 정렬 카피)의 오른쪽 여백 96px → 128px
+     → 카피 오른쪽 끝과 화살표(46px·right 24px) 사이 26px → 58px.
+   · 모바일(≤900px): 1번 슬라이드 카피 아래 여백 84px → 104px
+     → 카피 아래와 화살표(36px·bottom 22px) 사이 26px → 46px.
+   · 로고(assets/img/logo-2027-white-lemon.png)는 2026-12-29 최종 확정본
+     (연·구 위 책 곡선까지 순백 #FFFFFF · 오른쪽 날개만 #FFF078)로 교체됨.
+   ========================================================================== */
+@media (min-width: 901px) {
+  .hero__slide--text-right .hero__inner { padding-right: 128px; }
+}
+@media (max-width: 900px) {
+  .hero__slide--text-right .hero__inner { padding-bottom: 104px; }
+}
