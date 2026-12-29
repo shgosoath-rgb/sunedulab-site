@@ -101,13 +101,13 @@ figure { margin: 0; }
 .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 
 /* ============================ 헤더 ============================ */
-/* 브랜드 헤더 (2026-12-29 ywy · 박채훈 팀장 확정) — 로얄 블루 #2F4BB5 바탕 단색 + 최종 로고(Y·W·Y).
-   바탕 #2F4BB5 · 메뉴·컨트롤 흰색 #FFFFFF · hover/활성 소프트레몬 #FFF078.
-   #FFFFFF / #2F4BB5 대비 8.6:1, #FFF078 / #2F4BB5 대비 6.44:1 (WCAG AA+).
-   그라데이션 없이 단색, 아래 테두리 선 없음. 스크롤 고정(.is-stuck) 시에만 옅은 헤어라인. */
+/* 브랜드 헤더 (2026-12-29 2027 리브랜딩 · 시그니처 소프트레몬) — 2027 Soft Lemon #FFF078 바탕 단색.
+   바탕 #FFF078 · 로고(2027 최종 로고 lemon 판)·메뉴·컨트롤 Royal Blue #2F4BB5 · hover/활성은 진남색 #243470.
+   #2F4BB5 / #FFF078 대비 6.44:1 (WCAG AA+) — 사용자가 고른 시그니처 연노랑 헤더를 유지하면서 대비는 크게 올라갔다.
+   그라데이션 없이 단색, 아래 테두리 선 없음. 스크롤 고정(.is-stuck) 시에만 0.5px 옅은 진남색 헤어라인. */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: #2F4BB5;
+  background: #FFF078;
   border-bottom: 0;
   transition: border-color 0.3s var(--ease-out-soft), box-shadow 0.3s var(--ease-out-soft), background-color 0.3s var(--ease-out-soft);
 }
@@ -131,7 +131,7 @@ figure { margin: 0; }
   height: var(--header-h); letter-spacing: -0.01em;
   transition: color 0.2s;
 }
-.gnb > ul > li > a:hover, .gnb > ul > li.is-active > a, .gnb > ul > li > a.is-active { color: #FFF078; }
+.gnb > ul > li > a:hover, .gnb > ul > li.is-active > a, .gnb > ul > li > a.is-active { color: #243470; }
 .gnb > ul > li > a.is-active { font-weight: 700; }
 .gnb .caret {
   width: 6px; height: 6px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor;
@@ -4368,62 +4368,3 @@ html:not([data-a11y-contrast="on"]) body:has(.hero) .hero::before {
   }
   html:not([data-a11y-contrast="on"]) body .hero .hero__slide--photo-smile .hero__img { object-position: 50% 0%; }
 }
-
-/* ==========================================================================
-   2026-12-29 ywy — 헤더 로얄 블루(#2F4BB5) 통일 · 최종 로고(Y·W·Y, alternating_Y_W_Y_enW) 적용
-   · 박채훈(@huni_park) 팀장 확정: 상단 헤더(스크롤 고정·하위 페이지 포함)를 로얄 블루 #2F4BB5 바탕으로.
-   · 헤더 UI(KOR|ENG · 메뉴 링크 · 검색/메뉴 아이콘) = 흰색 #FFFFFF, hover·활성 = 소프트레몬 #FFF078.
-     '접근성' 알약은 흰 글래스 알약(흰 바탕 + #23398D) 그대로 — 로얄 블루 위에서도 대비 충분.
-   · 위 v3 블록은 body:has(.hero)를 쓰므로, :has() 미지원 브라우저에서도 바탕 #2F4BB5·흰 글씨가 되도록
-     여기서 :has() 없이 같은 색을 한 번 더 지정한다(고대비 모드는 기존 흑백 규칙 유지 — 대상 제외).
-   ========================================================================== */
-html:not([data-a11y-contrast="on"]) .site-header {
-  background: #2F4BB5;
-  border-bottom: 0;
-}
-html:not([data-a11y-contrast="on"]) .site-header.is-stuck {
-  background: rgba(47, 75, 181, 0.95);
-  box-shadow: 0 10px 28px -18px rgba(10, 18, 62, 0.62);
-}
-html:not([data-a11y-contrast="on"]) .site-header .brand img { filter: none; }
-html:not([data-a11y-contrast="on"]) .site-header .gnb > ul > li > a {
-  color: #FFFFFF !important;
-  text-shadow: 0 1px 10px rgba(6, 14, 52, 0.55) !important;
-}
-html:not([data-a11y-contrast="on"]) .site-header .gnb > ul > li > a:hover,
-html:not([data-a11y-contrast="on"]) .site-header .gnb > ul > li.is-active > a,
-html:not([data-a11y-contrast="on"]) .site-header .gnb > ul > li > a.is-active {
-  color: #FFF078 !important;
-  text-decoration: underline !important;
-  text-decoration-color: #FFF078 !important;
-  text-underline-offset: 6px;
-  text-decoration-thickness: 2px;
-  text-shadow: none !important;
-}
-html:not([data-a11y-contrast="on"]) .site-header .lang-switch button,
-html:not([data-a11y-contrast="on"]) .site-header .lang-switch .lang-switch__link {
-  color: rgba(255, 255, 255, 0.80) !important;
-  text-shadow: 0 1px 8px rgba(6, 14, 52, 0.5) !important;
-}
-html:not([data-a11y-contrast="on"]) .site-header .lang-switch button.is-active,
-html:not([data-a11y-contrast="on"]) .site-header .lang-switch .lang-switch__link.is-active {
-  color: #FFFFFF !important;
-  text-decoration: underline !important;
-  text-decoration-color: #FFF078 !important;
-  text-shadow: 0 1px 8px rgba(6, 14, 52, 0.5) !important;
-}
-html:not([data-a11y-contrast="on"]) .site-header .lang-switch button:hover,
-html:not([data-a11y-contrast="on"]) .site-header .lang-switch .lang-switch__link:hover:not(.is-active) {
-  color: #FFF078 !important;
-  background: transparent !important;
-}
-html:not([data-a11y-contrast="on"]) .site-header .lang-switch__sep { background: rgba(255, 255, 255, 0.45) !important; }
-html:not([data-a11y-contrast="on"]) .site-header .icon-btn,
-html:not([data-a11y-contrast="on"]) .site-header .menu-btn { color: #FFFFFF !important; }
-html:not([data-a11y-contrast="on"]) .site-header .icon-btn:hover,
-html:not([data-a11y-contrast="on"]) .site-header .menu-btn:hover { color: #FFF078 !important; }
-html:not([data-a11y-contrast="on"]) .site-header .icon-btn svg,
-html:not([data-a11y-contrast="on"]) .site-header .menu-btn svg { filter: drop-shadow(0 1px 6px rgba(6, 14, 52, 0.5)) !important; }
-html:not([data-a11y-contrast="on"]) .site-header .icon-btn:hover svg,
-html:not([data-a11y-contrast="on"]) .site-header .menu-btn:hover svg { filter: none !important; }
-html:not([data-a11y-contrast="on"]) .site-header :focus-visible { outline-color: #FFF078 !important; }
