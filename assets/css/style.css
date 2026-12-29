@@ -4426,3 +4426,26 @@ html:not([data-a11y-contrast="on"]) body:has(.hero) .hero::before {
 }
 .site-header .a11y-toggle[aria-expanded="true"] .a11y-toggle__label::before { background: #2F4BB5; }
 html[data-a11y-contrast="on"] .site-header .a11y-toggle .a11y-toggle__label::before { background: currentColor !important; }
+
+/* ==========================================================================
+   2026-12-29 mobhero — 모바일(≤900px) 히어로 높이 최적화: 'ABOUT / 노선영 대표' 살짝 보이게
+   · 네이버/카카오 인앱 브라우저는 자체 하단 툴바(~56px)와 파란 하단 고정바(48px)가 겹쳐
+     가시 높이 ~647px(360×647)에서 기존 히어로(608px)가 ABOUT 섹션을 완전히 가렸다.
+   · 모바일 히어로 = 100svh − 143px (하단 고정바 48px + 흰색 여백 95px) →
+     가시 높이 612~844px 모두에서 ABOUT / 노선영 대표 흰 영역이 95px 보인다.
+   · PC(≥901px) 규칙은 건드리지 않는다.
+   · 4번 슬라이드(손 하트 사진)는 높이가 줄어도 얼굴이 카피에 가리지 않게 아래 기준(100%)으로.
+   · 1번 슬라이드(환한 미소) 모바일 사진 판은 top 54px → 24px로 30px 올려
+     짧아진 히어로에서도 카피가 얼굴·몸통이 아닌 무대 바닥 위에 놓이게 한다.
+   ========================================================================== */
+@media (max-width: 900px) {
+  .hero,
+  html:not([data-a11y-contrast="on"]) body:has(.hero) .hero {
+    height: calc(100vh - 143px);
+    height: calc(100svh - 143px);
+    min-height: 500px;
+    max-height: 760px;
+  }
+  .hero__slide--photo-hope .hero__img { object-position: 50% 100%; }
+  html:not([data-a11y-contrast="on"]) body .hero .hero__slide--photo-smile .hero__pic { top: 24px; }
+}
