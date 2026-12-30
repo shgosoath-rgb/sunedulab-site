@@ -180,7 +180,7 @@ figure { margin: 0; }
 .lang-switch button {
   border: 0; background: none; padding: 4px 6px; border-radius: 999px;
   font-size: calc(12px * var(--a11y-scale, 1)); font-weight: 800; letter-spacing: 0.02em; line-height: 1;
-  color: #8792ad; transition: color 0.18s, background 0.18s;
+  color: #5f6b85; transition: color 0.18s, background 0.18s;
 }
 .lang-switch button:hover { color: var(--blue-deep); }
 .lang-switch button.is-active { color: #fff; background: var(--blue); }
@@ -688,9 +688,9 @@ figure { margin: 0; }
 .footer-info .biz { margin-top: 4px; }
 .footer-legal { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 18px; margin: 14px 0 10px; }
 .footer-legal a { font-size: calc(14px * var(--a11y-scale, 1)); color: #666; white-space: nowrap; }
-.footer-copy { font-size: calc(12px * var(--a11y-scale, 1)); color: #8a8a8a; }
-.footer-family { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 2px 16px; margin: 0 0 10px; font-size: calc(12px * var(--a11y-scale, 1)); color: #8a8a8a; }
-.footer-family__label { color: #9a9a9a; letter-spacing: 0.02em; }
+.footer-copy { font-size: calc(12px * var(--a11y-scale, 1)); color: #5f6b85; }
+.footer-family { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 2px 16px; margin: 0 0 10px; font-size: calc(12px * var(--a11y-scale, 1)); color: #5f6b85; }
+.footer-family__label { color: #5f6b85; letter-spacing: 0.02em; }
 .footer-family a { color: #5f6b85; }
 .footer-family a:hover { color: var(--blue); }
 /* 2026-12-30 모바일(≤900px) 푸터 상·하 여백 축소 — 위 CS 카드↔푸터, 아래 Copyright↔하단 알약 도크 사이 빈틈 정리.
@@ -1147,7 +1147,7 @@ html[lang="en"] .about-quote::after {
 }
 .program-card h3 { margin-top: 14px; font-size: calc(20px * var(--a11y-scale, 1)); }
 .program-card > p { font-size: calc(16px * var(--a11y-scale, 1)); color: #555; line-height: 1.55; }
-.program-card__meta { margin-top: auto; padding-top: 16px; font-size: calc(14px * var(--a11y-scale, 1)); color: #8a8a8a; }
+.program-card__meta { margin-top: auto; padding-top: 16px; font-size: calc(14px * var(--a11y-scale, 1)); color: #5f6b85; }
 .program-card__spec { margin: 16px 0 0; padding: 0; list-style: none; }
 .program-card__spec li { display: grid; grid-template-columns: 56px 1fr; gap: 8px; font-size: calc(14px * var(--a11y-scale, 1)); line-height: 1.55; color: #5d6a8c; }
 .program-card__spec li + li { margin-top: 7px; }
@@ -3485,7 +3485,7 @@ html[data-a11y-contrast="on"] .flex-formats__foot a { color: #0033cc !important;
     border-radius: 999px; font-size: calc(13px * var(--a11y-scale, 1));
     font-weight: 800; letter-spacing: 0.02em; line-height: 1;
   }
-  .mobile-menu__head .lang-switch .lang-switch__link { color: #8792ad; }
+  .mobile-menu__head .lang-switch .lang-switch__link { color: #5f6b85; }
   .mobile-menu__head .lang-switch .lang-switch__link.is-active { color: #fff; background: var(--blue); }
   .mobile-menu__head .lang-switch .lang-switch__sep { font-size: calc(12px * var(--a11y-scale, 1)); }
 }
