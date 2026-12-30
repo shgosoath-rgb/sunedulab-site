@@ -4416,8 +4416,9 @@ html[data-a11y-contrast="on"] .site-header .a11y-toggle .a11y-toggle__label::bef
    2026-12-29 mobhero — 모바일(≤900px) 히어로 높이 최적화: 'ABOUT / 노선영 대표' 살짝 보이게
    · 네이버/카카오 인앱 브라우저는 자체 하단 툴바(~56px)와 파란 하단 고정바(48px)가 겹쳐
      가시 높이 ~647px(360×647)에서 기존 히어로(608px)가 ABOUT 섹션을 완전히 가렸다.
-   · 모바일 히어로 = 100svh − 143px (하단 고정바 48px + 흰색 여백 95px) →
-     가시 높이 612~844px 모두에서 ABOUT / 노선영 대표 흰 영역이 95px 보인다.
+   · 모바일 히어로 = 100svh − 179px (하단 플로팅 알약 60+14=74px + 흰색 여백 95px + 알약 위 여유 10px) →
+     가시 높이 612~844px 모두에서 ABOUT / 노선영 대표 흰 영역이 95px 보이고,
+     scrollY=0 첫 화면에서 제목(하단)이 알약(y 770~830)에 가리지 않는다(2026-12-30 알약 전환 보정: 143→179).
    · PC(≥901px) 규칙은 건드리지 않는다.
    · 4번 슬라이드(손 하트 사진)는 높이가 줄어도 얼굴이 카피에 가리지 않게 아래 기준(100%)으로.
    · 1번 슬라이드(환한 미소) 모바일 사진 판은 top 54px → 24px로 30px 올려
@@ -4426,10 +4427,15 @@ html[data-a11y-contrast="on"] .site-header .a11y-toggle .a11y-toggle__label::bef
 @media (max-width: 900px) {
   .hero,
   html:not([data-a11y-contrast="on"]) body:has(.hero) .hero {
-    height: calc(100vh - 143px);
-    height: calc(100svh - 143px);
+    height: calc(100vh - 179px);
+    height: calc(100svh - 179px);
     min-height: 500px;
     max-height: 760px;
+  }
+  /* 고대비 모드: 헤더(48px)가 히어로 위에 흐르므로 그만큼 빼서 일반 모드와 같은 히어로 끝 위치를 맞춘다 */
+  html[data-a11y-contrast="on"] .hero {
+    height: calc(100vh - 233px);
+    height: calc(100svh - 233px);
   }
   .hero__slide--photo-hope .hero__img { object-position: 50% 100%; }
   html:not([data-a11y-contrast="on"]) body .hero .hero__slide--photo-smile .hero__pic { top: 24px; }
@@ -4548,9 +4554,12 @@ html[data-a11y-contrast="on"] .schedule-banner__btn--ghost {
    · PC에서는 떠 있던 .se-trigger 원형과 문의·카톡 원형 버튼을 숨기고
      도크 3버튼(빠른 상담 · 교육 문의 · TALK)으로 정리한다.
    · ↑(맨 위로)는 우측 하단(bottom 24 · right 24) 작은 원형 버튼 하나로 단독 유지.
-   · 모바일(≤900px)은 전혀 건드리지 않는다 — .pc-dock 은 기본 display:none.
+   · 모바일(≤900px)은 아래 별도 블록에서 같은 #pcDock 을 플로팅 알약 바(3버튼)로 쓴다.
+     (단일 도크 DOM · 중복 DOM 없음 · 기본 .pc-dock 은 display:none)
    ========================================================================== */
 .pc-dock { display: none; }
+.pc-dock__label { display: inline-block; }
+.pc-dock__lbl-short { display: none; } /* 모바일(≤900px)에서만 PC 라벨 '교육 문의' 대신 '문의' */
 
 @media (min-width: 901px) {
   /* 도크가 생기면 PC 우하단 원형 묶음은 ↑ 하나만 남기고 숨긴다 */
@@ -4654,6 +4663,121 @@ html[data-a11y-contrast="on"] .schedule-banner__btn--ghost {
   html[data-a11y-contrast="on"] .pc-dock__btn--contact:hover { background: #0033CC; border-color: #0033CC; }
   html[data-a11y-contrast="on"] .pc-dock__btn--talk { background: #FFFFFF; color: #0033CC; border: 2px solid #000000; }
   html[data-a11y-contrast="on"] .pc-dock__btn--talk:hover { background: #FFFFFF; }
+  html[data-a11y-contrast="on"] .pc-dock__btn:focus-visible { outline-color: #000000; }
+}
+
+/* ==========================================================================
+   2026-12-30 dock-mobile — 모바일(≤900px) 플로팅 알약 하단바
+   · PC와 같은 단일 #pcDock(.pc-dock)을 반응형으로 쓴다(중복 DOM 없음).
+   · 모바일에서는 기존 풀폭 .float-stack 바를 시각적으로만 숨기고(DOM·링크·이벤트 유지)
+     알약 3버튼(빠른 상담 · 문의 · TALK)을 화면 아래 14px 띄워 띄운다.
+   · 라벨: KO 빠른 상담 · 문의 · TALK / EN Quick Chat · Contact · TALK
+     (390/360px 폭에선 PC의 '교육 문의' 대신 '문의'로 콤팩트 — .pc-dock__lbl-short)
+   · PC(≥901px) 규칙은 위 블록 그대로 — 건드리지 않는다.
+   ========================================================================== */
+@media (max-width: 900px) {
+  /* 도크가 있는 페이지(html.pc-dock-active)는 모바일에서 기존 풀폭 하단바·원형 트리거를 숨긴다 */
+  html.pc-dock-active .float-stack { display: none !important; }
+  html.pc-dock-active .se-trigger { display: none !important; }
+  /* 알약(60 + 14) 뒤로 페이지 끝 내용이 가리지 않게 아래 여백 확보 */
+  html.pc-dock-active body { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+
+  .pc-dock {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: max(14px, env(safe-area-inset-bottom, 0px));
+    margin: 0 auto;
+    max-width: 390px;
+    z-index: 85;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-sizing: border-box;
+    height: 60px;
+    padding: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.94);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(47, 75, 181, 0.14);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+    font-family: var(--font, "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif);
+    -webkit-font-smoothing: antialiased;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0s;
+  }
+
+  .pc-dock__btn {
+    box-sizing: border-box;
+    flex: 1 1 0;
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 46px;
+    padding: 0 8px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: calc(14px * var(--a11y-scale, 1));
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pc-dock__btn svg { display: block; width: 17px; height: 17px; flex: 0 0 auto; }
+  .pc-dock__btn:focus-visible { outline: 3px solid #23398D; outline-offset: 2px; }
+  .pc-dock__btn:active { transform: translateY(0.5px); }
+
+  /* 모바일 라벨: PC '교육 문의' → '문의' (EN은 둘 다 Contact) */
+  .pc-dock__lbl-full { display: none; }
+  .pc-dock__lbl-short { display: inline; }
+
+  /* 1) 빠른 상담 — 순백 고스트 + 로열 블루 글씨·말풍선 아이콘 */
+  .pc-dock__btn--chat {
+    background: #FFFFFF;
+    color: #2F4BB5;
+    border-color: rgba(47, 75, 181, 0.16);
+    font-weight: 700;
+    box-shadow: 0 4px 10px -6px rgba(47, 75, 181, 0.28);
+  }
+
+  /* 2) 문의 — 로열 블루 솔리드 + 순백 글씨·문서 아이콘 (메인 CTA) */
+  .pc-dock__btn--contact {
+    background: #2F4BB5;
+    color: #FFFFFF;
+    border-color: #2F4BB5;
+    font-weight: 800;
+    box-shadow: 0 6px 14px -5px rgba(47, 75, 181, 0.55);
+  }
+
+  /* 3) TALK — 소프트 레몬 + 다크 잉크 글씨·말풍선 아이콘 */
+  .pc-dock__btn--talk {
+    background: #FFF078;
+    color: #1E293B;
+    border-color: transparent;
+    font-weight: 800;
+    letter-spacing: 0.005em;
+    box-shadow: inset 0 0 0 1px rgba(47, 75, 181, 0.08);
+  }
+
+  /* 고대비 접근성 모드 — 흰 바탕·검정 테두리·진한 파랑(#0033CC) */
+  html[data-a11y-contrast="on"] .pc-dock {
+    background: #FFFFFF;
+    border: 2px solid #000000;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  html[data-a11y-contrast="on"] .pc-dock__btn { box-shadow: none; }
+  html[data-a11y-contrast="on"] .pc-dock__btn--chat { background: #FFFFFF; color: #0033CC; border: 2px solid #000000; }
+  html[data-a11y-contrast="on"] .pc-dock__btn--contact { background: #0033CC; color: #FFFFFF; border: 2px solid #0033CC; }
+  html[data-a11y-contrast="on"] .pc-dock__btn--talk { background: #FFFFFF; color: #0033CC; border: 2px solid #000000; }
   html[data-a11y-contrast="on"] .pc-dock__btn:focus-visible { outline-color: #000000; }
 }
 

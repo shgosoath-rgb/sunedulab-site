@@ -565,7 +565,7 @@
   var root, trigger, triggerLabel, drawer, brandEl, closeBtn, titleEl, subEl, gridEl,
     bodyEl, welcomeEl, threadEl, formEl, inputEl, sendBtn, noteEl;
   var barBtn = null, barLabel = null, opener = null; /* barBtn: 모바일 하단 고정바 첫 칸 '빠른 상담' (2026-12-29) */
-  var pcDock = null, pcChatBtn = null, pcChatLabel = null, pcContactBtn = null, pcContactLabel = null, pcTalkBtn = null; /* PC 하단 중앙 도크(2026-12-30) */
+  var pcDock = null, pcChatBtn = null, pcChatLabel = null, pcContactBtn = null, pcContactLabel = null, pcContactShort = null, pcTalkBtn = null; /* 하단 도크(2026-12-30) — PC 중앙 알약 / 모바일 플로팅 알약 공용 */
   var SVGS = {
     chat: '<svg class="se-trigger__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 11.3a8 8 0 0 1-11.6 7.1L4 19.8l1.4-4.6A8 8 0 1 1 20.5 11.3Z"/><path d="M8.8 11.3h.01M12 11.3h.01M15.2 11.3h.01" stroke-width="2.4"/></svg>',
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg>',
@@ -667,11 +667,12 @@
     btn.setAttribute('aria-expanded', state.open ? 'true' : 'false');
   }
 
-  /* ---- PC(≥901px) 하단 중앙 슬림 알약 도크(A안, 2026-12-30) ----
+  /* ---- 하단 슬림 알약 도크(2026-12-30) — PC 중앙 알약(A안) / 모바일 플로팅 알약 공용 ----
      · .float-stack 이 있는 페이지에서만 만든다(proposal.html 등 없음).
-     · 모바일(≤900px)에서는 CSS로 숨김 — 기존 하단 고정바·알약 그대로.
-     · PC에서는 [빠른 상담] [교육 문의] [TALK] 3버튼 도크로 정리하고
-       문의·카톡 주소는 .float-stack 의 기존 버튼 href 를 그대로 쓴다. */
+     · PC(≥901px): [빠른 상담] [교육 문의] [TALK] 3버튼 중앙 알약(높이 52px).
+     · 모바일(≤900px): 같은 도크를 플로팅 알약(높이 60px)으로 — 라벨은 [빠른 상담] [문의] [TALK]
+       (CSS가 .pc-dock__lbl-short 로 '문의'를 보여준다. EN은 Contact).
+     · 문의·카톡 주소는 .float-stack 의 기존 버튼 href 를 그대로 쓴다. */
   function mountPcDock() {
     var stack = document.querySelector('.float-stack');
     if (!stack) return;
@@ -682,6 +683,7 @@
       pcChatLabel = old.querySelector('#pcDockChatLabel');
       pcContactBtn = old.querySelector('#pcDockContact');
       pcContactLabel = old.querySelector('#pcDockContactLabel');
+      pcContactShort = old.querySelector('#pcDockContactShort');
       pcTalkBtn = old.querySelector('#pcDockTalk');
       return;
     }
@@ -701,7 +703,7 @@
         SVGS.chat + '<span class="pc-dock__label" id="pcDockChatLabel"></span>' +
       '</button>' +
       '<a class="pc-dock__btn pc-dock__btn--contact" id="pcDockContact" href="' + inquiryHref + '">' +
-        SVGS.form + '<span class="pc-dock__label" id="pcDockContactLabel"></span>' +
+        SVGS.form + '<span class="pc-dock__label"><span class="pc-dock__lbl-full" id="pcDockContactLabel"></span><span class="pc-dock__lbl-short" id="pcDockContactShort" aria-hidden="true"></span></span>' +
       '</a>' +
       '<a class="pc-dock__btn pc-dock__btn--talk" id="pcDockTalk" href="' + talkHref + '" target="_blank" rel="noopener">' +
         SVGS.talk + '<span class="pc-dock__label">TALK</span>' +
@@ -712,19 +714,22 @@
     pcChatLabel = pcDock.querySelector('#pcDockChatLabel');
     pcContactBtn = pcDock.querySelector('#pcDockContact');
     pcContactLabel = pcDock.querySelector('#pcDockContactLabel');
+    pcContactShort = pcDock.querySelector('#pcDockContactShort');
     pcTalkBtn = pcDock.querySelector('#pcDockTalk');
     pcChatBtn.addEventListener('click', function () { openDrawer(pcChatBtn); });
     document.documentElement.classList.add('pc-dock-active');
     refreshDockTexts();
   }
 
-  /* 도크 라벨 — KO '빠른 상담 · 교육 문의 · TALK' / EN 'Quick Chat · Contact · TALK' */
+  /* 도크 라벨 — PC KO '빠른 상담 · 교육 문의 · TALK' / 모바일 KO '빠른 상담 · 문의 · TALK'
+     / EN 'Quick Chat · Contact · TALK' */
   function refreshDockTexts() {
     if (!pcDock) return;
     var en = state.lang === 'en';
     var ui = (data && data.ui) || KO.ui;
     if (pcChatLabel) pcChatLabel.textContent = ui.trigger;
     if (pcContactLabel) pcContactLabel.textContent = en ? 'Contact' : '교육 문의';
+    if (pcContactShort) pcContactShort.textContent = en ? 'Contact' : '문의';
     if (pcContactBtn) pcContactBtn.setAttribute('aria-label', en ? 'Contact' : '교육 문의');
     if (pcTalkBtn) pcTalkBtn.setAttribute('aria-label', en ? 'KakaoTalk channel chat' : '카카오톡 채널 상담');
     pcDock.setAttribute('aria-label', en ? 'Quick menu' : '빠른 메뉴');

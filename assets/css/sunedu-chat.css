@@ -485,11 +485,11 @@ html[data-a11y-contrast="on"] .float-stack > .se-bar-btn + .float-btn { border-l
 html[data-a11y-contrast="on"] .se-bar-btn__ico { color: #0033cc !important; }
 html[data-a11y-contrast="on"] .float-stack > .se-bar-btn:focus-visible { outline-color: #000; }
 
-/* ============================ 5) PC 하단 중앙 도크 연동 (2026-12-30) ============================
-   · PC(≥901px)에서 JS가 #pcDock(.pc-dock)을 만든 페이지(html.pc-dock-active)는
-     떠 있던 원형 .se-trigger 를 숨기고 도크 첫 버튼 '빠른 상담'이 드로어를 연다.
+/* ============================ 5) 하단 도크 연동 (2026-12-30) ============================
+   · JS가 #pcDock(.pc-dock)을 만든 페이지(html.pc-dock-active)는 .se-trigger 를 숨기고
+     도크 첫 버튼 '빠른 상담'이 드로어를 연다.
    · 드로어가 열리면(html.se-open) 도크를 잠시 숨겨 드로어(z 86)·도크(z 85)가 겹치지 않게 한다.
-   · 모바일(≤900px)은 기존 하단 고정바·알약 그대로 — 아무것도 바뀌지 않는다. */
+   · PC(≥901px): 중앙 알약 도크 / 모바일(≤900px): 플로팅 알약 도크도 동일하게 숨긴다. */
 @media (min-width: 901px) {
   html.pc-dock-active .se-trigger { display: none !important; }
   html.pc-dock-active.se-open .pc-dock {
@@ -497,6 +497,15 @@ html[data-a11y-contrast="on"] .float-stack > .se-bar-btn:focus-visible { outline
     visibility: hidden;
     pointer-events: none;
     transform: translateX(-50%) translateY(10px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+  }
+}
+@media (max-width: 900px) {
+  html.pc-dock-active.se-open .pc-dock {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(10px);
     transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
   }
 }
