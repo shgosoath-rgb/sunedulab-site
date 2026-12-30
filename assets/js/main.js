@@ -926,7 +926,7 @@
       if (el.closest("header, .site-header")) return "header";
       if (el.closest(".hero")) return "hero";
       if (el.closest("#programs-guide, .process-sec")) return "process";
-      if (el.closest("#programs")) return "programs";
+      if (el.closest("#audience, #programs")) return "programs";
       if (el.closest("#contact")) return "contact";
       if (el.closest(".cs-section")) return "cs";
       if (el.closest("footer, .site-footer")) return "footer";
@@ -973,12 +973,12 @@
         track("program_filter", { category: (input.id || "").replace("prog-tab-", "") || "all" });
       });
     });
-    var progItems = document.querySelectorAll("#programs details.prog-item");
+    var progItems = document.querySelectorAll("#audience details.prog-item");
     progItems.forEach(function (det) {
       det.addEventListener("toggle", function () {
         if (!det.open) return;
         var titleEl = det.querySelector(".prog-item__title");
-        var cardEl = det.closest(".prog-card");
+        var cardEl = det.closest("[data-cat]");
         track("program_curriculum_open", {
           program_title: titleEl ? titleEl.textContent.replace(/\s+/g, " ").trim().slice(0, 60) : "",
           category: cardEl ? (cardEl.getAttribute("data-cat") || "") : ""
