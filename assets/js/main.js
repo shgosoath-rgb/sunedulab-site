@@ -20,7 +20,7 @@
     var dots = [].slice.call(root.querySelectorAll(".hero__dots button"));
     if (slides.length < 2) return;
     var i = 0, timer = null, paused = false;
-    var AUTO_MS = 2500;   // 2.5초 간격 · 확대 없이 부드러운 크로스페이드 (2026-12-10 확정)
+    var AUTO_MS = 1600;   // 1.6초 간격 · 확대 없이 부드러운 크로스페이드 (2026-12-30 2.5초→1.6초 단축, 모션 유지)
     var reduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
     function motionOff() {
       return !!(reduce && reduce.matches) || document.documentElement.hasAttribute("data-a11y-motion");
