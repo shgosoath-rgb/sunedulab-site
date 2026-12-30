@@ -49,7 +49,8 @@
 
     /* 히어로 */
     "청각장애 당사자 교육전문가": "A Deaf educator, speaking from lived experience",
-    "800+기관 현장 경험과 연구로, 다름을 소통으로 잇습니다.": "Connecting differences through research and 800+ institutional trainings.",
+    "800+기관 현장과 연구로 다름을 잇습니다.": "Connecting differences through research and 800+ trainings.",
+    "연구·접근성 자문 기반 소통·다양성 강연": "Communication & diversity talks grounded in research and accessibility consulting",
     "교육의뢰 하기": "Request a Program",
     "프로그램 보기": "Explore Programs",
     "소개 보기": "Meet the Director",

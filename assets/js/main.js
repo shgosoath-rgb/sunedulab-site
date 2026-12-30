@@ -20,7 +20,8 @@
     var dots = [].slice.call(root.querySelectorAll(".hero__dots button"));
     if (slides.length < 2) return;
     var i = 0, timer = null, paused = false;
-    var AUTO_MS = 1600;   // 1.6초 간격 · 확대 없이 부드러운 크로스페이드 (2026-12-30 2.5초→1.6초 단축, 모션 유지)
+    var AUTO_MS = 1600;   // 2~4번 슬라이드 1.6초 간격 · 크로스페이드 (2026-12-30 2.5초→1.6초 단축, 모션 유지)
+    var FIRST_MS = 2000;  // 1번 슬라이드는 첫 화면 여운을 위해 2초 (2026-12-30)
     var reduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
     function motionOff() {
       return !!(reduce && reduce.matches) || document.documentElement.hasAttribute("data-a11y-motion");
@@ -31,11 +32,16 @@
       slides.forEach(function (s, k) { s.classList.toggle("is-active", k === i); });
       dots.forEach(function (d, k) { d.classList.toggle("is-active", k === i); d.setAttribute("aria-current", k === i ? "true" : "false"); });
     }
+    function tick() {
+      timer = null;
+      if (!paused && !motionOff()) show(i + 1);
+      play();
+    }
     function play() {
       stop();
-      timer = setInterval(function () { if (!paused && !motionOff()) show(i + 1); }, AUTO_MS);
+      timer = setTimeout(tick, i === 0 ? FIRST_MS : AUTO_MS);
     }
-    function stop() { if (timer) clearInterval(timer); timer = null; }
+    function stop() { if (timer !== null) clearTimeout(timer); timer = null; }
 
     dots.forEach(function (d, k) {
       d.addEventListener("click", function () { show(k); play(); });
