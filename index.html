@@ -63,6 +63,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gaegu:wght@400;700&display=swap">
 <link rel="stylesheet" href="assets/css/style.css?v=20261229cta">
 <link rel="stylesheet" href="assets/css/sunedu-chat.css?v=20261229chat2">
+<link rel="stylesheet" href="assets/css/request-form.css?v=20261230req1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -2863,7 +2864,6 @@
       <div class="qa-list" data-qa>
         <div class="qa">
           <button class="qa__q" type="button" aria-expanded="false" aria-controls="faq-a1">
-            <span class="qa__ico" aria-hidden="true">💬</span>
             <span class="qa__t">청각장애 강사님과 강연 중 소통·질의응답은 어떻게 진행되나요?</span>
             <span class="qa__chev" aria-hidden="true"></span>
           </button>
@@ -2878,7 +2878,6 @@
 
         <div class="qa">
           <button class="qa__q" type="button" aria-expanded="false" aria-controls="faq-a2">
-            <span class="qa__ico" aria-hidden="true">📩</span>
             <span class="qa__t">사전 협의와 교육 의뢰는 어떻게 연락드리면 되나요?</span>
             <span class="qa__chev" aria-hidden="true"></span>
           </button>
@@ -2892,7 +2891,6 @@
 
         <div class="qa">
           <button class="qa__q" type="button" aria-expanded="false" aria-controls="faq-a3">
-            <span class="qa__ico" aria-hidden="true">🤟</span>
             <span class="qa__t">강연할 때 수어통역사나 문자통역이 꼭 필요한가요?</span>
             <span class="qa__chev" aria-hidden="true"></span>
           </button>
@@ -2905,7 +2903,6 @@
 
         <div class="qa">
           <button class="qa__q" type="button" aria-expanded="false" aria-controls="faq-a4">
-            <span class="qa__ico" aria-hidden="true">⏱️</span>
             <span class="qa__t">교육 시간은 어떻게 정하나요?</span>
             <span class="qa__chev" aria-hidden="true"></span>
           </button>
@@ -2918,7 +2915,6 @@
 
         <div class="qa">
           <button class="qa__q" type="button" aria-expanded="false" aria-controls="faq-a5">
-            <span class="qa__ico" aria-hidden="true">💰</span>
             <span class="qa__t">교육비는 어떻게 책정되나요?</span>
             <span class="qa__chev" aria-hidden="true"></span>
           </button>
@@ -2931,7 +2927,6 @@
 
         <div class="qa">
           <button class="qa__q" type="button" aria-expanded="false" aria-controls="faq-a6">
-            <span class="qa__ico" aria-hidden="true">💻</span>
             <span class="qa__t">온라인 교육도 가능한가요?</span>
             <span class="qa__chev" aria-hidden="true"></span>
           </button>
@@ -2944,7 +2939,6 @@
 
         <div class="qa">
           <button class="qa__q" type="button" aria-expanded="false" aria-controls="faq-a7">
-            <span class="qa__ico" aria-hidden="true">📍</span>
             <span class="qa__t">준비물과 출장 지역은 어떻게 되나요?</span>
             <span class="qa__chev" aria-hidden="true"></span>
           </button>
@@ -2958,7 +2952,6 @@
 
         <div class="qa">
           <button class="qa__q" type="button" aria-expanded="false" aria-controls="faq-a8">
-            <span class="qa__ico" aria-hidden="true">🌍</span>
             <span class="qa__t" data-en="Are you available for international speaking engagements and global online keynotes?">해외 강연이나 글로벌 온라인 특강도 가능한가요?</span>
             <span class="qa__chev" aria-hidden="true"></span>
           </button>
@@ -2972,7 +2965,6 @@
 
         <div class="qa">
           <button class="qa__q" type="button" aria-expanded="false" aria-controls="faq-a9">
-            <span class="qa__ico" aria-hidden="true">🏢</span>
             <span class="qa__t" data-en="How do we book a workplace disability-awareness trainer, and what is the January 31 reporting deadline?">직장 내 장애인식개선교육 강사 섭외와 1월 31일 결과 보고는 어떻게 준비하나요?</span>
             <span class="qa__chev" aria-hidden="true"></span>
           </button>
@@ -2992,11 +2984,112 @@
         <div class="req-form-card">
         <p class="eyebrow" data-en="REQUEST">REQUEST</p>
         <h3 class="req-form__title" data-en="Speaking &amp; Education Inquiry Form">교육 의뢰 신청서</h3>
-        <div class="tally-wrap req-lang-ko">
-            <iframe data-tally-src="https://tally.so/embed/LDbNNv?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1"
-              loading="lazy" width="100%" height="720" frameborder="0" marginheight="0" marginwidth="0"
-              title="강연 · 교육 의뢰 신청서" data-en-title-attr="Talk &amp; education request form"></iframe>
-            <p class="tally-fallback" data-en-html="If the form does not appear, <a href=&quot;https://tally.so/r/LDbNNv&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>open it here →</a>">신청서가 보이지 않으면 <a href="https://tally.so/r/LDbNNv" target="_blank" rel="noopener">여기서 열기 →</a></p>
+                <!-- 2026-12-30: Tally iframe → GAS 네이티브 신청서 (고급 미니멀 · 스팸 방지 허니팟 · 파일 첨부 · 접근성) -->
+        <div class="sunreq req-lang-ko">
+          <form class="sunreq__form" id="sunreqForm" novalidate data-lang="ko" data-source="sunedu.kr" data-endpoint="https://script.google.com/macros/s/AKfycbytzXUpq2-Ex9xrgSBVgPCsF90n8MXRYeFd8IDMPLtk5ldBucCQX1xkGa4bi_W9c7ECYQ/exec">
+            <div class="sunreq__hp" aria-hidden="true">
+              <label for="sunreqHp">이 칸은 비워 두세요</label>
+              <input id="sunreqHp" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <input type="hidden" name="form_ts" value="">
+            <input type="hidden" name="lang" value="ko">
+
+            <p class="sunreq__alert" id="sunreqAlert" role="alert" hidden></p>
+
+            <div class="sunreq__grid">
+              <div class="sunreq__field sunreq__field--full" data-field="org">
+                <label class="sunreq__label" for="sunreqOrg">기관명 / 담당자 성함 <span class="sunreq__req" aria-hidden="true">*</span></label>
+                <input class="sunreq__input" id="sunreqOrg" name="org" type="text" required aria-required="true" autocomplete="organization" placeholder="예: ○○기관·기업 / 김하늘 매니저" aria-describedby="sunreqOrgErr">
+                <p class="sunreq__err" id="sunreqOrgErr" hidden></p>
+              </div>
+
+              <div class="sunreq__row2" data-field="contact">
+                <div class="sunreq__field" data-field="email">
+                  <label class="sunreq__label" for="sunreqEmail">이메일 주소 <span class="sunreq__req" aria-hidden="true">*</span></label>
+                  <input class="sunreq__input" id="sunreqEmail" name="email" type="email" required aria-required="true" autocomplete="email" inputmode="email" placeholder="name@org.kr" aria-describedby="sunreqEmailErr">
+                  <p class="sunreq__err" id="sunreqEmailErr" hidden></p>
+                </div>
+                <div class="sunreq__field" data-field="phone">
+                  <label class="sunreq__label" for="sunreqPhone">휴대폰·직통번호 <span class="sunreq__opt">(선택)</span></label>
+                  <input class="sunreq__input" id="sunreqPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" maxlength="24" aria-describedby="sunreqPhoneErr">
+                  <p class="sunreq__err" id="sunreqPhoneErr" hidden></p>
+                </div>
+              </div>
+
+              <div class="sunreq__field sunreq__field--full" data-field="topic">
+                <label class="sunreq__label" for="sunreqTopic">희망 교육 주제 <span class="sunreq__req" aria-hidden="true">*</span></label>
+                <input class="sunreq__input" id="sunreqTopic" name="topic" type="text" required aria-required="true" placeholder="예: 명사 특강, 장애인식개선교육" aria-describedby="sunreqTopicHint sunreqTopicErr">
+                <p class="sunreq__hint" id="sunreqTopicHint">참고 예시 · 명사 특강, AI·디지털 교육, 접근성, DEI·조직문화, 소통·리더십, 수어·농문화, 장애인식개선교육</p>
+                <p class="sunreq__err" id="sunreqTopicErr" hidden></p>
+              </div>
+
+              <div class="sunreq__row2" data-field="schedule">
+                <div class="sunreq__field sunreq__field--date">
+                  <label class="sunreq__label" for="sunreqSchedule">희망 일정 <span class="sunreq__opt">(선택)</span></label>
+                  <input class="sunreq__input" id="sunreqSchedule" name="schedule" type="date" lang="ko-KR">
+                </div>
+                <div class="sunreq__field" data-field="time">
+                  <label class="sunreq__label" for="sunreqTime">희망 시간 <span class="sunreq__opt">(선택)</span></label>
+                  <input class="sunreq__input" id="sunreqTime" name="time" type="text" maxlength="60" placeholder="예: 14:00~15:30 / 오후" aria-describedby="sunreqRow2Hint">
+                </div>
+                <p class="sunreq__hint sunreq__row2-hint" id="sunreqRow2Hint">다른 일정·시간이 필요하신 경우 상의해서 결정합니다.</p>
+              </div>
+
+
+              <div class="sunreq__field sunreq__field--full" data-field="notes">
+                <label class="sunreq__label" for="sunreqNotes">기타 문의 · 요청사항 <span class="sunreq__opt">(선택)</span></label>
+                <textarea class="sunreq__textarea" id="sunreqNotes" name="notes" rows="2" placeholder="진행 방식(대면·비대면)·인원·예산 등을 자유롭게 적어 주세요."></textarea>
+              </div>
+
+              <div class="sunreq__field sunreq__field--full" data-field="attachment">
+                <label class="sunreq__label" id="sunreqFileLabel">관련 자료 첨부 <span class="sunreq__opt">(선택)</span> <span class="sunreq__opt">PDF·HWP·DOCX·JPG·PNG, 최대 10MB</span></label>
+                <div class="sunreq__file-zone" id="sunreqFileZone">
+                  <input class="sunreq__file-input" id="sunreqFile" name="attachment" type="file" accept=".pdf,.hwp,.hwpx,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png" hidden aria-labelledby="sunreqFileLabel" aria-describedby="sunreqFileTip sunreqFileErr">
+                  <div class="sunreq__file-row">
+                    <div class="sunreq__file-empty" id="sunreqFileEmpty">
+                      <button class="sunreq__file-btn" type="button" id="sunreqFileBtn">
+                        <span class="sunreq__file-plus" aria-hidden="true">+</span>
+                        <span class="sunreq__file-main">파일 첨부</span>
+                      </button>
+                    </div>
+                    <p class="sunreq__hint sunreq__file-tip" id="sunreqFileTip">공문·의뢰서·양식 파일을 함께 올려 주시면 협의 시간을 아낄 수 있어요.</p>
+                  </div>
+                  <div class="sunreq__file-picked" id="sunreqFilePicked" hidden>
+                    <span class="sunreq__file-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+                    <span class="sunreq__file-name" id="sunreqFileName"></span>
+                    <span class="sunreq__file-size" id="sunreqFileSize"></span>
+                    <button class="sunreq__file-remove" type="button" id="sunreqFileRemove">제거</button>
+                  </div>
+                </div>
+                <p class="sunreq__err" id="sunreqFileErr" hidden></p>
+              </div>
+
+              <div class="sunreq__field sunreq__field--full" data-field="consent">
+                <div class="sunreq__consent-box">
+                  <label class="sunreq__consent" for="sunreqConsent">
+                    <input id="sunreqConsent" name="consent" type="checkbox" value="동의합니다" required aria-required="true" aria-describedby="sunreqConsentNote sunreqConsentErr">
+                    <span>개인정보 수집·이용에 동의합니다 (필수) <span class="sunreq__opt" id="sunreqConsentNote">회신 목적 · 6개월 보관</span></span>
+                  </label>
+                  <p class="sunreq__err" id="sunreqConsentErr" hidden></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="sunreq__actions">
+              <button class="sunreq__submit" id="sunreqSubmit" type="submit">
+                <span class="sunreq__spinner" aria-hidden="true"></span>
+                <span class="sunreq__submit-label" id="sunreqSubmitLabel">문의 보내기</span>
+                <svg class="sunreq__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </button>
+            </div>
+          </form>
+
+          <div class="sunreq__done" id="sunreqDone" role="status" aria-live="polite" tabindex="-1" hidden>
+            <span class="sunreq__done-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.6l5 5 10-11"/></svg></span>
+            <h4 class="sunreq__done-title">신청이 접수되었습니다</h4>
+            <p class="sunreq__done-text">영업일 기준 <b>1~2일 안에</b> 입력하신 이메일로 회신드리겠습니다. 입력하신 이메일로 접수 확인 메일도 함께 보내드려요.</p>
+            <button class="sunreq__done-again" type="button" id="sunreqAgain">새 문의 작성하기</button>
+          </div>
         </div>
         <div class="req-lang-en" data-i18n-skip>
           <div class="en-kit-banner">
@@ -3085,7 +3178,8 @@
       #contact .request-grid {
         /* 2026-12-28: 우하단 플로팅(문의·카톡·↑, 왼쪽 경계 = 뷰포트 오른쪽 -78px)과 탈리 입력칸이
            겹치지 않도록 그리드 오른쪽에 76px 레일 여백을 둔다 (1280px에서 겹침 54px → 0) */
-        display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        /* 2026-12-30: 좌우 50:50 균형 (사용자 피드백 "왼쪽 날씬·오른쪽 두꺼움") */
+        display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 28px; align-items: stretch; max-width: 1160px; margin: 0 auto;
         padding-right: 76px;
       }
@@ -3096,7 +3190,8 @@
       @media (min-width: 1024px) {
         #contact .request-grid {
           --rg-w: min(1360px, calc(100vw - 48px));
-          grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+          /* 2026-12-30: 1024px~1440px에서도 좌우 50:50 (FAQ · 신청서 동일 너비) */
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
           gap: 28px;
           width: var(--rg-w); max-width: none;
           margin-left: calc((100% - var(--rg-w)) / 2);
@@ -3107,11 +3202,14 @@
       #contact .request-grid > .request-form-col { min-width: 0; }
       #contact .request-grid > .req-faq {
         max-width: none; margin: 0; display: flex; flex-direction: column;
+        /* 2026-12-30: 오른쪽 신청서 높이에 맞춰 늘어나지 않고 자연 높이 (질문 사이가 벙벙해 보이지 않게) */
+        align-self: start;
       }
       #contact .request-grid > .req-faq .qa-list {
-        flex: 1; display: flex; flex-direction: column; justify-content: space-between;
+        flex: 0 0 auto; display: flex; flex-direction: column; justify-content: flex-start;
       }
-      #contact .request-grid > .req-faq .qa__q { padding: 18px 0; }
+      /* 2026-12-30: 질문 행 간격 축소 (18px → 16px) */
+      #contact .request-grid > .req-faq .qa__q { padding: 16px 0; }
       /* 오른쪽 신청서 카드 — align-self: stretch로 왼쪽 FAQ와 높이를 맞춘다 */
       #contact .request-grid > .request-form-col {
         max-width: none; margin: 0; padding-top: 0; min-width: 0;
@@ -3137,12 +3235,13 @@
     /* 2026-12-27: 좌우 카드 통일감 — '교육 의뢰 신청서' 제목을 흰 카드 안쪽 맨 위로 옮기고
        왼쪽 '자주 묻는 질문' 카드와 같은 패딩·eyebrow(REQUEST)·글자 크기·색·제목 y선으로 맞춘다 */
     #contact .req-form-card {
-      padding: 22px 22px 8px; background: #fff; border: 1px solid rgba(15, 23, 42, 0.06); border-radius: 24px;
+      /* 2026-12-30: FAQ 카드 높이에 맞추는 콤팩트 패딩 (22→16px) */
+      padding: 13px 16px 4px; background: #fff; border: 1px solid rgba(15, 23, 42, 0.06); border-radius: 24px;
       box-shadow: 0 10px 30px -24px rgba(30, 50, 110, 0.45);
     }
     #contact .req-form-card .eyebrow { font-size: calc(12px * var(--a11y-scale, 1)); letter-spacing: 0.16em; }
     #contact .req-form-card .req-form__title {
-      margin: 6px 0 0; font-size: calc(20px * var(--a11y-scale, 1)); font-weight: 800;
+      margin: 2px 0 0; font-size: calc(19px * var(--a11y-scale, 1)); font-weight: 800;
       color: #243055; letter-spacing: -0.02em;
     }
     #contact .req-form-card .tally-wrap {
@@ -3153,7 +3252,7 @@
       border: 0; border-radius: 0; padding: 0; box-shadow: none; background: transparent;
     }
     @media (max-width: 1180px) {
-      #contact .req-form-card { padding: 20px 18px 6px; }
+      #contact .req-form-card { padding: 14px 16px 5px; }
     }
     /* #faq 로 남아 있던 56px 패딩을 카드 패딩(22px)으로 되돌려 좌우 카드 안쪽 제목 y선을 맞춘다 */
     @media (min-width: 960px) {
@@ -3213,7 +3312,6 @@
   </section>
 
 <!-- Tally 폼 임베드 -->
-<script async src="https://tally.so/widgets/embed.js"></script>
 
   <style id="v12-slim-2026-12-27">
     /* 2026-12-27 v12 — 국문 index.html 슬림 리뉴얼(EN 슬림2와 동일 구조). 공용 style.css 무변경.
@@ -3615,6 +3713,7 @@ window.SITE_SEARCH_INDEX = [
 </script>
 <script src="assets/js/i18n.js?v=20261229mobhero"></script>
 <script src="assets/js/main.js?v=20261229crisp"></script>
+<script src="assets/js/request-form.js?v=20261230req1" defer></script>
 <script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>
 <script type="text/javascript">
 if(!wcs_add) var wcs_add = {};

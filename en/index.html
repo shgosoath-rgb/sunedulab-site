@@ -59,6 +59,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gaegu:wght@400;700&display=swap">
 <link rel="stylesheet" href="../assets/css/style.css?v=20261229cta">
 <link rel="stylesheet" href="../assets/css/sunedu-chat.css?v=20261229chat2">
+<link rel="stylesheet" href="../assets/css/request-form.css?v=20261230req1">
 <style>
 /* /en/ only — .panel__btns styles anchors; make the Speaker Kit button match them */
 .panel__btns button.a1 { flex: 1; min-height: 54px; padding: 0 16px; border: 0; font-family: inherit; font-size: calc(15px * var(--a11y-scale, 1)); }
@@ -3053,7 +3054,6 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
           <div class="qa-list" data-qa>
             <div class="qa">
               <button class="qa__q" type="button" aria-expanded="false" aria-controls="faq-a1">
-                <span class="qa__ico" aria-hidden="true">💬</span>
                 <span class="qa__t">How do communication and Q&amp;A work during a lecture with a Deaf instructor?</span>
                 <span class="qa__chev" aria-hidden="true"></span>
               </button>
@@ -3068,7 +3068,6 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
 
             <div class="qa">
               <button class="qa__q" type="button" aria-expanded="false" aria-controls="faq-a2">
-                <span class="qa__ico" aria-hidden="true">📩</span>
                 <span class="qa__t">How should we get in touch to discuss a program?</span>
                 <span class="qa__chev" aria-hidden="true"></span>
               </button>
@@ -3082,7 +3081,6 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
 
             <div class="qa">
               <button class="qa__q" type="button" aria-expanded="false" aria-controls="faq-a3">
-                <span class="qa__ico" aria-hidden="true">🤟</span>
                 <span class="qa__t">Do we need a sign language interpreter or captioning for the lecture?</span>
                 <span class="qa__chev" aria-hidden="true"></span>
               </button>
@@ -3095,7 +3093,6 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
 
             <div class="qa">
               <button class="qa__q" type="button" aria-expanded="false" aria-controls="faq-a4">
-                <span class="qa__ico" aria-hidden="true">⏱️</span>
                 <span class="qa__t">How is the length of a session decided?</span>
                 <span class="qa__chev" aria-hidden="true"></span>
               </button>
@@ -3108,7 +3105,6 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
 
             <div class="qa">
               <button class="qa__q" type="button" aria-expanded="false" aria-controls="faq-a5">
-                <span class="qa__ico" aria-hidden="true">💰</span>
                 <span class="qa__t">How are fees set?</span>
                 <span class="qa__chev" aria-hidden="true"></span>
               </button>
@@ -3121,7 +3117,6 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
 
             <div class="qa">
               <button class="qa__q" type="button" aria-expanded="false" aria-controls="faq-a6">
-                <span class="qa__ico" aria-hidden="true">💻</span>
                 <span class="qa__t">Do you offer online sessions?</span>
                 <span class="qa__chev" aria-hidden="true"></span>
               </button>
@@ -3134,7 +3129,6 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
 
             <div class="qa">
               <button class="qa__q" type="button" aria-expanded="false" aria-controls="faq-a7">
-                <span class="qa__ico" aria-hidden="true">📍</span>
                 <span class="qa__t">What should we prepare, and where do you travel?</span>
                 <span class="qa__chev" aria-hidden="true"></span>
               </button>
@@ -3149,7 +3143,6 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
 
             <div class="qa">
               <button class="qa__q" type="button" aria-expanded="false" aria-controls="faq-a8">
-                <span class="qa__ico" aria-hidden="true">🌍</span>
                 <span class="qa__t">Are you available for international speaking engagements and global online keynotes?</span>
                 <span class="qa__chev" aria-hidden="true"></span>
               </button>
@@ -3163,7 +3156,6 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
 
             <div class="qa">
               <button class="qa__q" type="button" aria-expanded="false" aria-controls="faq-a9">
-                <span class="qa__ico" aria-hidden="true">🏢</span>
                 <span class="qa__t">How do we book a workplace disability-awareness trainer, and what is the January 31 reporting deadline?</span>
                 <span class="qa__chev" aria-hidden="true"></span>
               </button>
@@ -3181,76 +3173,115 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
       <!-- Inquiry form · right column (PC 2-col: FAQ left · form right) -->
       <div class="request-form-col" id="request">
         <span id="inquiry" aria-hidden="true"></span>
-        <div class="req-lang-en">
-          <form class="en-inquiry-form" data-en-inquiry-form novalidate>
-            <p class="eyebrow">REQUEST</p>
-            <h3 class="req-form__title">Speaking &amp; Education Inquiry Form</h3>
-            <div class="en-kit-banner">
-              <div>
-                <strong>Planning an international conference, university talk, or global DEI session?</strong>
-                <span>Fill in the form below and we will reply by email within 1–2 business days (Seoul, KST / UTC+9). Prefer a bilingual online form? You can also open our request form on Tally.</span>
+                <!-- 2026-12-30: Tally iframe → GAS 네이티브 신청서 (English) -->
+        <div class="sunreq-card">
+          <p class="eyebrow">REQUEST</p>
+          <h3 class="req-form__title">Speaking &amp; Education Inquiry Form</h3>
+          <div class="sunreq req-lang-en" data-i18n-skip>
+            <form class="sunreq__form" id="sunreqForm" novalidate data-lang="en" data-source="sunedu.kr/en" data-endpoint="https://script.google.com/macros/s/AKfycbytzXUpq2-Ex9xrgSBVgPCsF90n8MXRYeFd8IDMPLtk5ldBucCQX1xkGa4bi_W9c7ECYQ/exec">
+              <div class="sunreq__hp" aria-hidden="true">
+                <label for="sunreqHp">Leave this field empty</label>
+                <input id="sunreqHp" name="website" type="text" tabindex="-1" autocomplete="off">
               </div>
-              <a class="btn btn--outline" href="https://tally.so/r/LDbNNv" target="_blank" rel="noopener">Open request form (Tally) →</a>
+              <input type="hidden" name="form_ts" value="">
+              <input type="hidden" name="lang" value="en">
+
+              <p class="sunreq__alert" id="sunreqAlert" role="alert" hidden></p>
+
+              <div class="sunreq__grid">
+                <div class="sunreq__field sunreq__field--full" data-field="org">
+                  <label class="sunreq__label" for="sunreqOrg">Organization / Name <span class="sunreq__req" aria-hidden="true">*</span></label>
+                  <input class="sunreq__input" id="sunreqOrg" name="org" type="text" required aria-required="true" autocomplete="organization" placeholder="e.g., Global Inclusion Summit / Jane Doe" aria-describedby="sunreqOrgErr">
+                  <p class="sunreq__err" id="sunreqOrgErr" hidden></p>
+                </div>
+
+                <div class="sunreq__row2" data-field="contact">
+                  <div class="sunreq__field" data-field="email">
+                    <label class="sunreq__label" for="sunreqEmail">Email address <span class="sunreq__req" aria-hidden="true">*</span></label>
+                    <input class="sunreq__input" id="sunreqEmail" name="email" type="email" required aria-required="true" autocomplete="email" inputmode="email" placeholder="name@organization.org" aria-describedby="sunreqEmailErr">
+                    <p class="sunreq__err" id="sunreqEmailErr" hidden></p>
+                  </div>
+                  <div class="sunreq__field" data-field="phone">
+                    <label class="sunreq__label" for="sunreqPhone">Phone <span class="sunreq__opt">(Optional)</span></label>
+                    <input class="sunreq__input" id="sunreqPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+82 10-0000-0000" maxlength="24" aria-describedby="sunreqPhoneErr">
+                    <p class="sunreq__err" id="sunreqPhoneErr" hidden></p>
+                  </div>
+                </div>
+
+                <div class="sunreq__field sunreq__field--full" data-field="topic">
+                  <label class="sunreq__label" for="sunreqTopic">Topic <span class="sunreq__req" aria-hidden="true">*</span></label>
+                  <input class="sunreq__input" id="sunreqTopic" name="topic" type="text" required aria-required="true" placeholder="e.g., Keynote, Disability awareness" aria-describedby="sunreqTopicHint sunreqTopicErr">
+                  <p class="sunreq__hint" id="sunreqTopicHint">Examples · Keynote, AI &amp; digital education, accessibility, DEI &amp; workplace culture, communication &amp; leadership, sign language &amp; Deaf culture, disability awareness</p>
+                  <p class="sunreq__err" id="sunreqTopicErr" hidden></p>
+                </div>
+
+                <div class="sunreq__row2" data-field="schedule">
+                  <div class="sunreq__field sunreq__field--date">
+                    <label class="sunreq__label" for="sunreqSchedule">Preferred date <span class="sunreq__opt">(Optional)</span></label>
+                    <input class="sunreq__input" id="sunreqSchedule" name="schedule" type="date" lang="en">
+                  </div>
+                  <div class="sunreq__field" data-field="time">
+                    <label class="sunreq__label" for="sunreqTime">Preferred time <span class="sunreq__opt">(Optional)</span></label>
+                    <input class="sunreq__input" id="sunreqTime" name="time" type="text" maxlength="60" placeholder="e.g., 14:00–15:30 / afternoon" aria-describedby="sunreqRow2Hint">
+                  </div>
+                  <p class="sunreq__hint sunreq__row2-hint" id="sunreqRow2Hint">Other dates or times? Tell us and we will work it out together.</p>
+                </div>
+
+                <div class="sunreq__field sunreq__field--full" data-field="notes">
+                  <label class="sunreq__label" for="sunreqNotes">Notes &amp; requests <span class="sunreq__opt">(Optional)</span></label>
+                  <textarea class="sunreq__textarea" id="sunreqNotes" name="notes" rows="2" placeholder="Format (in-person / online), group size, budget, questions, etc."></textarea>
+                </div>
+
+                <div class="sunreq__field sunreq__field--full" data-field="attachment">
+                  <label class="sunreq__label" id="sunreqFileLabel">Attachment <span class="sunreq__opt">(Optional)</span> <span class="sunreq__opt">PDF·HWP·DOCX·JPG·PNG, max 10MB</span></label>
+                  <div class="sunreq__file-zone" id="sunreqFileZone">
+                    <input class="sunreq__file-input" id="sunreqFile" name="attachment" type="file" accept=".pdf,.hwp,.hwpx,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png" hidden aria-labelledby="sunreqFileLabel" aria-describedby="sunreqFileTip sunreqFileErr">
+                    <div class="sunreq__file-row">
+                      <div class="sunreq__file-empty" id="sunreqFileEmpty">
+                        <button class="sunreq__file-btn" type="button" id="sunreqFileBtn">
+                          <span class="sunreq__file-plus" aria-hidden="true">+</span>
+                          <span class="sunreq__file-main">Attach file</span>
+                        </button>
+                      </div>
+                      <p class="sunreq__hint sunreq__file-tip" id="sunreqFileTip">Sharing an official letter or brief along with your request saves us back-and-forth time.</p>
+                    </div>
+                    <div class="sunreq__file-picked" id="sunreqFilePicked" hidden>
+                      <span class="sunreq__file-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+                      <span class="sunreq__file-name" id="sunreqFileName"></span>
+                      <span class="sunreq__file-size" id="sunreqFileSize"></span>
+                      <button class="sunreq__file-remove" type="button" id="sunreqFileRemove">Remove</button>
+                    </div>
+                  </div>
+                  <p class="sunreq__err" id="sunreqFileErr" hidden></p>
+                </div>
+
+                <div class="sunreq__field sunreq__field--full" data-field="consent">
+                  <div class="sunreq__consent-box">
+                    <label class="sunreq__consent" for="sunreqConsent">
+                      <input id="sunreqConsent" name="consent" type="checkbox" value="동의합니다" required aria-required="true" aria-describedby="sunreqConsentNote sunreqConsentErr">
+                      <span>I agree to the collection and use of my personal information (Required) <span class="sunreq__opt" id="sunreqConsentNote">For a reply · kept for 6 months</span></span>
+                    </label>
+                    <p class="sunreq__err" id="sunreqConsentErr" hidden></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sunreq__actions">
+                <button class="sunreq__submit" id="sunreqSubmit" type="submit">
+                  <span class="sunreq__spinner" aria-hidden="true"></span>
+                  <span class="sunreq__submit-label" id="sunreqSubmitLabel">Send Request</span>
+                  <svg class="sunreq__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </button>
+              </div>
+            </form>
+
+            <div class="sunreq__done" id="sunreqDone" role="status" aria-live="polite" tabindex="-1" hidden>
+              <span class="sunreq__done-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.6l5 5 10-11"/></svg></span>
+              <h4 class="sunreq__done-title">Your request has been received</h4>
+              <p class="sunreq__done-text">We will reply to your email within <b>1–2 business days</b>. A confirmation email has been sent to your address.</p>
+              <button class="sunreq__done-again" type="button" id="sunreqAgain">Send another request</button>
             </div>
-            <div class="en-form-grid">
-              <div class="en-field">
-                <label for="homeEnOrg">Organization / Event Name <span class="req">*</span></label>
-                <input id="homeEnOrg" name="organization" type="text" required placeholder="e.g., Global Inclusion Summit / University of ...">
-              </div>
-              <div class="en-field">
-                <label for="homeEnName">Your Name &amp; Role <span class="req">*</span></label>
-                <input id="homeEnName" name="name" type="text" required placeholder="e.g., Jane Doe, Program Manager">
-              </div>
-              <div class="en-field">
-                <label for="homeEnEmail">Email Address <span class="req">*</span></label>
-                <input id="homeEnEmail" name="email" type="email" required placeholder="name@organization.org">
-              </div>
-              <div class="en-field">
-                <label for="homeEnCountry">Country &amp; Time Zone <span class="req">*</span></label>
-                <input id="homeEnCountry" name="location" type="text" required placeholder="e.g., London, UK (GMT) / Seoul (KST)">
-              </div>
-              <div class="en-field">
-                <label for="homeEnFormat">Format <span class="req">*</span></label>
-                <select id="homeEnFormat" name="format" required>
-                  <option value="In-person International Keynote / Workshop">In-person International Keynote / Workshop</option>
-                  <option value="Live Global Virtual Keynote / Workshop">Live Global Virtual Keynote / Workshop</option>
-                  <option value="In-person Event in South Korea">In-person Event in South Korea</option>
-                  <option value="Panel / Forum / Academic Lecture">Panel / Forum / Academic Lecture</option>
-                  <option value="Communication Access Audit / Advisory Engagement">Communication Access Audit / Advisory Engagement</option>
-                  <option value="Media Interview / Collaboration">Media Interview / Collaboration</option>
-                </select>
-              </div>
-              <div class="en-field">
-                <label for="homeEnTopic">Preferred Topic</label>
-                <select id="homeEnTopic" name="topic">
-                  <option value="Communication Access Audit &amp; Advisory">Communication Access Audit &amp; Advisory</option>
-                  <option value="Beyond Difference: Inclusive Communication &amp; DEI">Beyond Difference: Inclusive Communication &amp; DEI</option>
-                  <option value="International Sign &amp; Deaf Culture">International Sign &amp; Deaf Culture</option>
-                  <option value="Passion That Defies Limits: Leadership &amp; Resilience">Passion That Defies Limits: Leadership &amp; Resilience</option>
-                  <option value="Sensory Diversity Workshop">Sensory Diversity Workshop</option>
-                  <option value="Custom Topic (described below)">Custom Topic (described below)</option>
-                </select>
-              </div>
-              <div class="en-field">
-                <label for="homeEnDate">Preferred Date(s) &amp; Audience Size</label>
-                <input id="homeEnDate" name="date" type="text" placeholder="e.g., Oct 15, 2026 · ~150 attendees">
-              </div>
-              <div class="en-field">
-                <label for="homeEnLang">Language &amp; Interpretation Needs</label>
-                <input id="homeEnLang" name="interpretation" type="text" placeholder="e.g., English interpretation / International Sign / Live captions">
-              </div>
-              <div class="en-field en-field--full">
-                <label for="homeEnNotes">Event Details, Budget Range &amp; Questions</label>
-                <textarea id="homeEnNotes" name="notes" rows="4" placeholder="Tell us about your audience, session length (40–120 min), budget range, or any special requests."></textarea>
-              </div>
-            </div>
-            <div class="en-form-actions">
-              <button type="submit" class="btn btn--blue">Send Inquiry via Email →</button>
-              <button type="button" class="btn btn--outline" data-en-copy-btn>Copy Inquiry Text</button>
-              <a class="en-direct-mail" href="mailto:contact@sunedu.kr?subject=%5BSpeaking%20Inquiry%5D%20Sunyoung%20Roh">or email <strong>contact@sunedu.kr</strong> directly</a>
-            </div>
-            <p class="en-form-status" data-en-form-status role="status" aria-live="polite"></p>
-          </form>
+          </div>
         </div>
       </div>
       </div>
@@ -3270,7 +3301,8 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
     @media (min-width: 960px) {
       #contact .request-grid {
         /* 2026-12-28: 우하단 플로팅과 신청서 카드 겹침 방지 — 그리드 오른쪽 76px 레일 여백 */
-        display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        /* 2026-12-30: 좌우 50:50 균형 */
+        display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 28px; align-items: stretch; max-width: 1160px; margin: 0 auto;
         padding-right: 76px;
       }
@@ -3280,7 +3312,8 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
       @media (min-width: 1024px) {
         #contact .request-grid {
           --rg-w: min(1320px, calc(100vw - 48px));
-          grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+          /* 2026-12-30: 1024px~1440px에서도 좌우 50:50 */
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
           gap: 28px;
           width: var(--rg-w); max-width: none;
           margin-left: calc((100% - var(--rg-w)) / 2);
@@ -3291,11 +3324,14 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
       #contact .request-grid > .request-form-col { min-width: 0; }
       #contact .request-grid > .req-faq {
         max-width: none; margin: 0; display: flex; flex-direction: column;
+        /* 2026-12-30: 오른쪽 신청서 높이에 맞춰 늘어나지 않고 자연 높이 (질문 사이가 벙벙해 보이지 않게) */
+        align-self: start;
       }
       #contact .request-grid > .req-faq .qa-list {
-        flex: 1; display: flex; flex-direction: column; justify-content: space-between;
+        flex: 0 0 auto; display: flex; flex-direction: column; justify-content: flex-start;
       }
-      #contact .request-grid > .req-faq .qa__q { padding: 18px 0; }
+      /* 2026-12-30: 질문 행 간격 축소 (18px → 16px) */
+      #contact .request-grid > .req-faq .qa__q { padding: 16px 0; }
       /* 오른쪽 신청서 카드 — align-self: stretch로 왼쪽 FAQ와 높이를 맞춘다 */
       #contact .request-grid > .request-form-col {
         max-width: none; margin: 0; padding-top: 0; min-width: 0;
@@ -3682,6 +3718,7 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
 </div>
 
 <script src="../assets/js/main.js?v=20261229crisp"></script>
+<script src="../assets/js/request-form.js?v=20261230req1" defer></script>
 <script>
 /* 2026-12-28 #newsletter: 같은 페이지 인라인 구독 — 새 탭 없이 Brevo 연동 Apps Script(/exec)로
    fetch(mode: no-cors) POST하고, 같은 자리에 완료 문구를 표시한다. (실패 시 오류 안내 + Brevo 폼 링크) */
