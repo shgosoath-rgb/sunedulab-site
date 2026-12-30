@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-S9RY4HHR6L"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-S9RY4HHR6L');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* 접근성 설정을 화면이 그려지기 전에 되살린다 (깜빡임 방지) */
+(function () {
+  try {
+    if (localStorage.getItem("sunedu_a11y_contrast") === "on") document.documentElement.setAttribute("data-a11y-contrast", "on");
+  } catch (e) {}
+})();
+</script>
+<meta name="robots" content="noindex">
+<title>강연 후기 남기기 | 노선영교육연구소</title>
+<meta name="description" content="노선영교육연구소 강연 후기·만족도 조사. 오늘 강연에 함께해 주셔서 감사합니다. 30초면 충분해요.">
+<link rel="canonical" href="https://sunedu.kr/review/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="강연 후기 남기기 | 노선영교육연구소">
+<meta property="og:description" content="오늘 강연에 함께해 주셔서 감사합니다. 편하게 30초만 남겨 주세요.">
+<meta property="og:url" content="https://sunedu.kr/review/">
+<meta property="og:image" content="https://sunedu.kr/assets/img/og-banner-2027.png?v=20261229og7">
+<link rel="icon" href="/assets/img/favicon-2027.ico?v=20261229circle3">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png?v=20261229circle3">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png?v=20261229circle3">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=20261229circle3">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon-2027.png?v=20261229circle3">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  /* ======================================================================
+     sunedu.kr 강연 후기·만족도 조사 (GAS 네이티브 폼) — 2027 미니멀 연구소 에디션
+     교육의뢰 폼(request-form.css)과 같은 토큰·같은 결:
+     · 로열 블루 #2F4BB5 = 상단 얇은 포인트 바 · 선택 상태 · 제출 버튼
+     · 소프트 레몬 #FFF078 = 완료 배지 · 선택한 별점에만 절제 사용
+     · 화이트 카드 + 1px 헤어라인 #E2E6EF · 컬러 이모지 0개
+     ====================================================================== */
+  :root {
+    --rv-blue: #2F4BB5;
+    --rv-blue-hover: #26409E;
+    --rv-ink: #111827;
+    --rv-text: #111827;
+    --rv-muted: #64748B;
+    --rv-faint: #94A3B8;
+    --rv-line: #E2E6EF;
+    --rv-line-strong: #CBD5E1;
+    --rv-lemon: #FFF078;
+    --rv-err: #C93737;
+    --rv-bg: #F4F6FA;
+    --rv-card-title: #243055;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--rv-bg);
+    color: var(--rv-ink);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+      "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .sunrev__sr {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  /* ===== 캡처 영역 ===== */
+  #review { background: var(--rv-bg); }
+  .sunrev__topbar { display: block; width: 100%; height: 4px; background: var(--rv-blue); }
+
+  .sunrev { display: block; padding: 68px 0 84px; }
+  .sunrev__wrap {
+    width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 28px;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 592px);
+    gap: 56px; align-items: start;
+  }
+  .sunrev__intro { align-self: center; }
+
+  /* ===== 왼쪽 안내 ===== */
+  .sunrev__intro { min-width: 0; padding-top: 4px; }
+  .sunrev__eyebrow {
+    margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.18em;
+    color: var(--rv-blue); text-transform: uppercase;
+  }
+  .sunrev__title {
+    display: inline-block; margin: 0; padding-bottom: 14px;
+    font-size: 40px; line-height: 1.2; font-weight: 800; letter-spacing: -0.03em; color: var(--rv-ink);
+    background-image: linear-gradient(90deg, #2F4BB5 0%, #2F4BB5 42%, #8B9DE0 62%, #FFF078 86%, #FFF078 100%);
+    background-repeat: no-repeat; background-position: 0 100%; background-size: 100% 4px;
+  }
+  .sunrev__lead {
+    margin: 24px 0 0; max-width: 430px;
+    font-size: 17.5px; line-height: 1.68; letter-spacing: -0.01em; color: #3F4A63;
+  }
+  .sunrev__tips { list-style: none; margin: 30px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .sunrev__tips li { position: relative; padding-left: 18px; font-size: 15.5px; line-height: 1.5; color: #334155; letter-spacing: -0.01em; }
+  .sunrev__tips li::before {
+    content: ""; position: absolute; left: 0; top: 9px; width: 9px; height: 2px; border-radius: 1px; background: var(--rv-blue);
+  }
+
+  /* ===== 폼 카드 ===== */
+  .sunrev__card {
+    min-width: 0; padding: 22px 22px 20px;
+    background: #fff; border: 1px solid var(--rv-line); border-radius: 24px;
+    box-shadow: 0 10px 30px -24px rgba(30, 50, 110, 0.45);
+  }
+  .sunrev__card-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+  .sunrev__kicker { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; color: var(--rv-blue); text-transform: uppercase; }
+  .sunrev__card-title { margin: 3px 0 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: var(--rv-card-title); }
+  .sunrev__card-time { flex: none; padding-bottom: 3px; font-size: 12px; font-weight: 600; color: var(--rv-faint); letter-spacing: 0.01em; }
+
+  .sunrev__form { display: block; }
+  .sunrev__form[hidden] { display: none !important; }
+
+  /* 허니팟 — 보이지 않지만 봇은 채운다 */
+  .sunrev__hp {
+    position: absolute !important; left: -9999px !important; top: auto;
+    width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+
+  .sunrev__grid { display: grid; grid-template-columns: 1fr; gap: 17px; }
+  .sunrev__field { display: flex; flex-direction: column; gap: 7px; min-width: 0; margin: 0; padding: 0; border: 0; }
+  .sunrev__fieldset { min-width: 0; }
+
+  .sunrev__label {
+    display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 4px; padding: 0; margin: 0;
+    font-size: 13.5px; font-weight: 600; line-height: 1.32; color: var(--rv-ink); letter-spacing: -0.01em;
+  }
+  .sunrev__req { color: var(--rv-blue); font-weight: 700; }
+  .sunrev__opt { font-size: 12px; font-weight: 500; color: var(--rv-faint); }
+  .sunrev__hint { margin: 0; font-size: 12px; line-height: 1.5; color: var(--rv-muted); }
+  .sunrev__err { margin: 0; font-size: 12px; font-weight: 600; line-height: 1.4; color: var(--rv-err); }
+  .sunrev__err[hidden] { display: none; }
+
+  /* 글 입력 — 화이트 + 1px 헤어라인, 16px(모바일 자동 확대 방지) */
+  .sunrev__input, .sunrev__textarea {
+    width: 100%; min-height: 46px; padding: 10px 14px;
+    border: 1px solid var(--rv-line); border-radius: 12px; background: #fff;
+    font: inherit; font-size: 16px; line-height: 22px; color: var(--rv-text);
+    transition: border-color .16s ease, box-shadow .16s ease;
+    -webkit-appearance: none; appearance: none;
+  }
+  .sunrev__textarea { min-height: 104px; height: 104px; resize: vertical; }
+  .sunrev__textarea--sm { min-height: 76px; height: 76px; }
+  .sunrev__input::placeholder, .sunrev__textarea::placeholder { color: var(--rv-faint); opacity: 1; }
+  .sunrev__input:hover, .sunrev__textarea:hover { border-color: var(--rv-line-strong); }
+  .sunrev__input:focus, .sunrev__textarea:focus {
+    outline: none; border-color: var(--rv-blue); box-shadow: inset 0 0 0 0.5px var(--rv-blue), 0 0 0 3px rgba(47, 75, 181, .12);
+  }
+  .sunrev__input:focus-visible, .sunrev__textarea:focus-visible,
+  .sunrev__submit:focus-visible, .sunrev__done-again:focus-visible, .sunrev__more-sum:focus-visible {
+    outline: 2px solid var(--rv-blue); outline-offset: 2px;
+  }
+  .sunrev__field.is-invalid .sunrev__input, .sunrev__field.is-invalid .sunrev__textarea { border-color: var(--rv-err); }
+  .sunrev__field.is-invalid .sunrev__input:focus, .sunrev__field.is-invalid .sunrev__textarea:focus { box-shadow: 0 0 0 3px rgba(201, 55, 55, .12); }
+
+  /* 선택 버튼(칩) — 참여 대상 · 추천 (큼직하게, 한 손 엄지로 눌러지게) */
+  .sunrev__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sunrev__chip { position: relative; display: inline-flex; min-width: 0; }
+  .sunrev__chip input {
+    position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer;
+  }
+  .sunrev__chip-ui {
+    display: inline-flex; flex: 1 1 auto; align-items: center; justify-content: center;
+    min-height: 46px; padding: 0 16px;
+    border: 1px solid var(--rv-line); border-radius: 12px; background: #fff;
+    font-size: 15px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; color: #334155;
+    white-space: nowrap;
+    transition: background .14s ease, border-color .14s ease, color .14s ease, box-shadow .14s ease;
+  }
+  .sunrev__chip:hover .sunrev__chip-ui { border-color: var(--rv-line-strong); }
+  .sunrev__chip input:checked + .sunrev__chip-ui {
+    background: var(--rv-blue); border-color: var(--rv-blue); color: #fff; font-weight: 700;
+    box-shadow: 0 6px 14px -8px rgba(47, 75, 181, 0.55);
+  }
+  .sunrev__chip input:focus-visible + .sunrev__chip-ui { outline: 2px solid var(--rv-blue); outline-offset: 2px; }
+  .sunrev__field.is-invalid .sunrev__chip input:not(:checked) + .sunrev__chip-ui { border-color: #E7B4B4; }
+  .sunrev__duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sunrev__duo .sunrev__chip { display: flex; }
+
+  /* 별점 — 다섯 칸 모두 52px 터치 영역, 선택한 별은 소프트 레몬 + 로열 블루 선 */
+  .sunrev__legend {
+    display: flex; width: 100%; align-items: baseline; justify-content: space-between; gap: 10px;
+    margin: 0; padding: 0;
+  }
+  .sunrev__rating-val { flex: none; font-size: 13px; font-weight: 600; color: var(--rv-faint); white-space: nowrap; }
+  .sunrev__rating-val.is-set { color: var(--rv-blue); }
+  .sunrev__stars { position: relative; display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 2px; margin-left: -8px; }
+  .sunrev__stars input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+  .sunrev__star {
+    display: inline-flex; align-items: center; justify-content: center; width: 54px; height: 54px;
+    border-radius: 14px; cursor: pointer;
+  }
+  .sunrev__star svg { display: block; width: 40px; height: 40px; }
+  .sunrev__star svg path {
+    fill: #fff; stroke: var(--rv-line-strong); stroke-width: 1.5; stroke-linejoin: round;
+    transition: fill .12s ease, stroke .12s ease;
+  }
+  .sunrev__star:hover svg path { stroke: var(--rv-blue); }
+  .sunrev__stars input:checked ~ .sunrev__star svg path { fill: var(--rv-lemon); stroke: var(--rv-blue); }
+  .sunrev__stars input:focus-visible + .sunrev__star { outline: 2px solid var(--rv-blue); outline-offset: 1px; }
+  .sunrev__field.is-invalid .sunrev__star svg path { stroke: #E7B4B4; }
+
+  /* 더 남기기 (선택) — 기본은 접어 두어 30초 흐름을 짧게, PC 에서는 펼쳐 보여 준다 */
+  .sunrev__more { border: 1px solid var(--rv-line); border-radius: 14px; background: #fff; }
+  .sunrev__more-sum {
+    display: flex; align-items: center; gap: 10px; padding: 13px 14px; cursor: pointer; list-style: none;
+    border-radius: 14px;
+  }
+  .sunrev__more-sum::-webkit-details-marker { display: none; }
+  .sunrev__more-main { flex: none; font-size: 14px; font-weight: 700; color: var(--rv-ink); letter-spacing: -0.01em; white-space: nowrap; }
+  .sunrev__more-sub { flex: 1 1 auto; min-width: 0; font-size: 12px; color: var(--rv-muted); letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sunrev__chev {
+    flex: none; width: 9px; height: 9px; margin: -3px 2px 0 0;
+    border-right: 1.7px solid var(--rv-muted); border-bottom: 1.7px solid var(--rv-muted);
+    transform: rotate(45deg); transition: transform .16s ease;
+  }
+  .sunrev__more[open] .sunrev__chev { transform: rotate(225deg); margin-top: 5px; }
+  .sunrev__more-body { display: flex; flex-direction: column; gap: 16px; padding: 14px 14px 16px; border-top: 1px solid var(--rv-line); }
+
+  /* 제출 */
+  .sunrev__actions { margin-top: 18px; }
+  .sunrev__submit {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; min-height: 52px; padding: 10px 20px; border: 0; border-radius: 14px;
+    background: var(--rv-blue); color: #fff; font: inherit;
+    font-size: 16px; font-weight: 700; letter-spacing: -0.01em; cursor: pointer;
+    transition: background .16s ease, transform .12s ease;
+  }
+  .sunrev__submit:hover { background: var(--rv-blue-hover); }
+  .sunrev__submit:active { transform: translateY(1px); }
+  .sunrev__submit[disabled] { cursor: progress; opacity: .92; }
+  .sunrev__submit .sunrev__arrow { transition: transform .16s ease; }
+  .sunrev__submit:hover .sunrev__arrow { transform: translateX(3px); }
+  .sunrev__spinner {
+    display: none; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,.45); border-top-color: #fff;
+    border-radius: 50%; animation: sunrev-spin .8s linear infinite;
+  }
+  .sunrev__submit.is-loading .sunrev__spinner { display: inline-block; }
+  .sunrev__submit.is-loading .sunrev__arrow { display: none; }
+  @keyframes sunrev-spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .sunrev__spinner { animation-duration: 1.6s; } }
+
+  .sunrev__note { margin: 12px 0 0; font-size: 12px; line-height: 1.55; color: var(--rv-muted); text-align: center; }
+
+  /* 오류·실패 알림 */
+  .sunrev__alert {
+    margin: 0 0 14px; padding: 10px 12px; border: 1px solid #F0B6B6; border-radius: 10px; background: #FDF5F5;
+    font-size: 13px; font-weight: 600; line-height: 1.5; color: #A12626;
+  }
+  .sunrev__alert[hidden] { display: none; }
+  .sunrev__alert a { color: var(--rv-blue); text-decoration: underline; text-underline-offset: 2px; }
+
+  /* 완료 화면 — 소프트 레몬은 완료 배지에만 */
+  .sunrev__done { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 30px 18px 22px; }
+  .sunrev__done:focus { outline: none; }
+  .sunrev__done[hidden] { display: none; }
+  .sunrev__done-badge {
+    display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px;
+    border-radius: 50%; background: var(--rv-lemon); color: var(--rv-blue);
+  }
+  .sunrev__done-badge svg { width: 30px; height: 30px; }
+  .sunrev__done-title { margin: 18px 0 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: var(--rv-ink); }
+  .sunrev__done-text { margin: 8px 0 0; max-width: 340px; font-size: 14.5px; line-height: 1.65; color: var(--rv-muted); }
+  .sunrev__done-text b { color: var(--rv-ink); font-weight: 700; }
+  .sunrev__done-blog {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    margin-top: 20px; padding: 13px 24px; border-radius: 12px;
+    background: var(--rv-blue); color: #fff;
+    font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; text-decoration: none;
+    transition: background .16s ease;
+  }
+  .sunrev__done-blog:hover { background: var(--rv-blue-hover); }
+  .sunrev__done-blog:focus-visible { outline: 2px solid var(--rv-blue); outline-offset: 2px; }
+  .sunrev__done-blog .sunrev__arrow { transition: transform .16s ease; }
+  .sunrev__done-blog:hover .sunrev__arrow { transform: translateX(3px); }
+  .sunrev__done-again {
+    margin-top: 10px; padding: 10px 18px; border: 1px solid var(--rv-line); border-radius: 12px; background: #fff;
+    font: inherit; font-size: 13.5px; font-weight: 600; color: var(--rv-ink); cursor: pointer;
+    transition: border-color .14s ease, color .14s ease;
+  }
+  .sunrev__done-again:hover { border-color: var(--rv-blue); color: var(--rv-blue); }
+
+  /* ===== 반응형: 모바일 우선(QR 스캔) ===== */
+  @media (max-width: 959px) {
+    .sunrev { padding: 26px 0 44px; }
+    .sunrev__wrap { grid-template-columns: 1fr; gap: 18px; padding: 0 16px; max-width: 640px; }
+    .sunrev__intro { padding-top: 0; align-self: start; }
+    .sunrev__eyebrow { margin-bottom: 8px; font-size: 12px; letter-spacing: 0.16em; }
+    .sunrev__title { font-size: 30px; padding-bottom: 12px; }
+    .sunrev__lead { margin-top: 14px; font-size: 15px; line-height: 1.6; }
+    .sunrev__tips { display: none; }
+    .sunrev__card { padding: 18px 16px 18px; border-radius: 24px; }
+    .sunrev__card-head { margin-bottom: 15px; }
+    .sunrev__card-title { font-size: 18px; }
+    .sunrev__grid { gap: 16px; }
+    .sunrev__chip-ui { min-height: 48px; }
+    .sunrev__submit { min-height: 54px; font-size: 16px; }
+    .sunrev__textarea { resize: none; }
+  }
+  @media (max-width: 360px) {
+    .sunrev__chip-ui { padding: 0 12px; font-size: 14px; }
+    .sunrev__star { width: 48px; height: 48px; }
+    .sunrev__star svg { width: 32px; height: 32px; }
+  }
+
+  /* 고대비 모드 호환 (사이트 접근성 설정) */
+  html[data-a11y-contrast="on"] #review { --rv-blue: #0033cc; --rv-blue-hover: #0028a8; --rv-muted: #1a1a1a; --rv-text: #000; --rv-ink: #000; --rv-line: #000; --rv-faint: #333; }
+  html[data-a11y-contrast="on"] .sunrev__input,
+  html[data-a11y-contrast="on"] .sunrev__textarea { background: #fff !important; border: 2px solid #000 !important; color: #000 !important; }
+  html[data-a11y-contrast="on"] .sunrev__chip-ui { border: 2px solid #000; color: #000; }
+  html[data-a11y-contrast="on"] .sunrev__chip input:checked + .sunrev__chip-ui { background: #0033cc !important; color: #fff !important; }
+  html[data-a11y-contrast="on"] .sunrev__submit,
+  html[data-a11y-contrast="on"] .sunrev__done-blog { background: #0033cc !important; border: 2px solid #0033cc !important; color: #fff !important; }
+  html[data-a11y-contrast="on"] .sunrev__done-badge { background: #fff; border: 2px solid #000; color: #0033cc; }
+</style>
+</head>
+<body>
+
+<div id="review">
+  <div class="sunrev__topbar" aria-hidden="true"></div>
+
+  <section class="sunrev" aria-labelledby="reviewTitle">
+    <div class="sunrev__wrap">
+
+      <!-- 왼쪽: 안내 -->
+      <div class="sunrev__intro">
+        <p class="sunrev__eyebrow">REVIEW</p>
+        <h1 class="sunrev__title" id="reviewTitle">강연 후기</h1>
+        <p class="sunrev__lead">오늘 강연·교육에 함께해 주셔서 감사합니다. 30초면 충분해요. 지금 느낌 그대로 편하게 남겨 주세요.</p>
+        <ul class="sunrev__tips">
+          <li>참여 대상과 별점, 추천은 눌러서 고르면 돼요.</li>
+          <li>한 줄 후기만 적으면 보낼 수 있어요.</li>
+          <li>경품 추첨 안내와 뉴스레터를 받아 보실 이메일 주소도 남겨 주세요.</li>
+          <li>아쉬웠던 점·궁금한 점은 ‘더 남기기’에 적을 수 있어요.</li>
+        </ul>
+      </div>
+
+      <!-- 오른쪽: 후기 카드 -->
+      <div class="sunrev__card">
+        <div class="sunrev__card-head">
+          <div>
+            <p class="sunrev__kicker">SURVEY</p>
+            <h2 class="sunrev__card-title" id="reviewFormTitle">강연 후기·만족도 조사</h2>
+          </div>
+          <span class="sunrev__card-time">약 30초</span>
+        </div>
+
+        <div class="sunrev__body">
+          <form class="sunrev__form" id="sunrevForm" novalidate
+                data-lang="ko" data-source="sunedu.kr"
+                data-endpoint="https://script.google.com/macros/s/AKfycbzQnjA9gAD07j6QfWkNsOypY7UrmxwslLdc0bjiLQFaoNVLSpdjNsy0H4Z3ptrbO7RD/exec">
+
+            <!-- 스팸 방지: 허니팟 + 체류 시간 -->
+            <div class="sunrev__hp" aria-hidden="true">
+              <label for="sunrevHp">이 칸은 비워 두세요</label>
+              <input id="sunrevHp" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <input type="hidden" name="form_ts" value="">
+
+            <p class="sunrev__alert" id="sunrevAlert" role="alert" hidden></p>
+
+            <div class="sunrev__grid">
+
+              <!-- 1) 기관·학교명 (선택) -->
+              <div class="sunrev__field" data-field="org">
+                <label class="sunrev__label" for="sunrevOrg">기관·학교명 또는 참여 강연·교육 <span class="sunrev__opt">(선택)</span></label>
+                <input class="sunrev__input" id="sunrevOrg" name="org" type="text" maxlength="120"
+                       autocomplete="organization" placeholder="예: 중동중학교">
+              </div>
+
+              <!-- 2) 참여 대상 (필수 · 한 개) -->
+              <fieldset class="sunrev__field sunrev__fieldset" data-field="audience" aria-required="true" aria-describedby="sunrevAudienceErr">
+                <legend class="sunrev__label">참여 대상 <span class="sunrev__req" aria-hidden="true">*</span></legend>
+                <div class="sunrev__chips">
+                  <label class="sunrev__chip"><input type="radio" name="audience" value="학생" required><span class="sunrev__chip-ui">학생</span></label>
+                  <label class="sunrev__chip"><input type="radio" name="audience" value="교직원·담당자"><span class="sunrev__chip-ui">교직원·담당자</span></label>
+                  <label class="sunrev__chip"><input type="radio" name="audience" value="직장인·임직원"><span class="sunrev__chip-ui">직장인·임직원</span></label>
+                  <label class="sunrev__chip"><input type="radio" name="audience" value="학부모·시민"><span class="sunrev__chip-ui">학부모·시민</span></label>
+                  <label class="sunrev__chip"><input type="radio" name="audience" value="기타"><span class="sunrev__chip-ui">기타</span></label>
+                </div>
+                <p class="sunrev__err" id="sunrevAudienceErr" hidden></p>
+              </fieldset>
+
+              <!-- 3) 별점 (필수 · 1~5) -->
+              <fieldset class="sunrev__field sunrev__fieldset" data-field="rating" aria-required="true" aria-describedby="sunrevRatingErr">
+                <legend class="sunrev__legend">
+                  <span class="sunrev__label">오늘 강연·교육은 어떠셨나요? <span class="sunrev__req" aria-hidden="true">*</span></span>
+                  <span class="sunrev__rating-val" id="sunrevRatingVal" aria-live="polite">별점을 눌러 주세요</span>
+                </legend>
+                <div class="sunrev__stars">
+                  <input type="radio" id="sunrevRating5" name="rating" value="5" required><label class="sunrev__star" for="sunrevRating5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.86 5.8 6.4.93-4.63 4.51 1.09 6.37L12 17.41l-5.72 3 1.09-6.37L2.74 9.53l6.4-.93z"/></svg><span class="sunrev__sr">5점</span></label>
+                  <input type="radio" id="sunrevRating4" name="rating" value="4"><label class="sunrev__star" for="sunrevRating4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.86 5.8 6.4.93-4.63 4.51 1.09 6.37L12 17.41l-5.72 3 1.09-6.37L2.74 9.53l6.4-.93z"/></svg><span class="sunrev__sr">4점</span></label>
+                  <input type="radio" id="sunrevRating3" name="rating" value="3"><label class="sunrev__star" for="sunrevRating3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.86 5.8 6.4.93-4.63 4.51 1.09 6.37L12 17.41l-5.72 3 1.09-6.37L2.74 9.53l6.4-.93z"/></svg><span class="sunrev__sr">3점</span></label>
+                  <input type="radio" id="sunrevRating2" name="rating" value="2"><label class="sunrev__star" for="sunrevRating2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.86 5.8 6.4.93-4.63 4.51 1.09 6.37L12 17.41l-5.72 3 1.09-6.37L2.74 9.53l6.4-.93z"/></svg><span class="sunrev__sr">2점</span></label>
+                  <input type="radio" id="sunrevRating1" name="rating" value="1"><label class="sunrev__star" for="sunrevRating1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.86 5.8 6.4.93-4.63 4.51 1.09 6.37L12 17.41l-5.72 3 1.09-6.37L2.74 9.53l6.4-.93z"/></svg><span class="sunrev__sr">1점</span></label>
+                </div>
+                <p class="sunrev__err" id="sunrevRatingErr" hidden></p>
+              </fieldset>
+
+              <!-- 4) 추천 여부 (선택 · 1탭) — 새 제안 항목: 탈리 폼·기존 시트에는 없던 항목 -->
+              <fieldset class="sunrev__field sunrev__fieldset" data-field="recommend">
+                <legend class="sunrev__label">주변 기관·학교에 이 강연을 추천하시겠어요? <span class="sunrev__opt">(선택)</span></legend>
+                <div class="sunrev__duo">
+                  <label class="sunrev__chip"><input type="radio" name="recommend" value="네, 추천해요"><span class="sunrev__chip-ui">네, 추천해요</span></label>
+                  <label class="sunrev__chip"><input type="radio" name="recommend" value="아니요"><span class="sunrev__chip-ui">아니요</span></label>
+                </div>
+              </fieldset>
+
+              <!-- 5) 한 줄 후기 (필수) -->
+              <div class="sunrev__field" data-field="text">
+                <label class="sunrev__label" for="sunrevText">가장 기억에 남는 점이나 한 줄 후기를 남겨 주세요. <span class="sunrev__req" aria-hidden="true">*</span></label>
+                <textarea class="sunrev__textarea" id="sunrevText" name="text" rows="3" maxlength="1000" required
+                          placeholder="예: 3시간이 짧게 느껴질 만큼 유익했어요." aria-describedby="sunrevTextErr"></textarea>
+                <p class="sunrev__err" id="sunrevTextErr" hidden></p>
+              </div>
+
+              <!-- 6~7) 아쉬웠던 점 · 궁금한 점·연락처 (선택 — 모바일은 접힘, PC 는 펼침) -->
+              <details class="sunrev__more" id="sunrevMore">
+                <summary class="sunrev__more-sum">
+                  <span class="sunrev__more-main">더 남기기 <span class="sunrev__opt">(선택)</span></span>
+                  <span class="sunrev__more-sub">아쉬웠던 점 · 궁금한 점</span>
+                  <span class="sunrev__chev" aria-hidden="true"></span>
+                </summary>
+                <div class="sunrev__more-body">
+                  <div class="sunrev__field" data-field="improve">
+                    <label class="sunrev__label" for="sunrevImprove">아쉬웠던 점 · 개선 제안 <span class="sunrev__opt">(선택)</span></label>
+                    <textarea class="sunrev__textarea sunrev__textarea--sm" id="sunrevImprove" name="improve" rows="2" maxlength="1000"
+                              placeholder="더 좋았을 점이 있다면 편하게 적어 주세요."></textarea>
+                  </div>
+
+                  <div class="sunrev__field" data-field="contact">
+                    <label class="sunrev__label" for="sunrevContact">강연·교육 관련 궁금한 점·연락처 <span class="sunrev__opt">(선택)</span></label>
+                    <input class="sunrev__input" id="sunrevContact" name="contact" type="text" maxlength="200"
+                           placeholder="궁금한 점이나 연락처를 적어 주세요" aria-describedby="sunrevContactHint">
+                    <p class="sunrev__hint" id="sunrevContactHint">답변이 필요하실 때만 남겨 주세요. 외부에 공개되지 않아요.</p>
+                  </div>
+                </div>
+              </details>
+
+              <!-- 8) 경품 · 뉴스레터 이메일 (선택) — 모바일·PC 모두 접지 않고 제출 버튼 바로 위에 항상 보인다 -->
+              <div class="sunrev__field" data-field="newsletter">
+                <label class="sunrev__label" for="sunrevNewsletter">경품 · 뉴스레터 받으실 이메일 주소 <span class="sunrev__opt">(선택)</span></label>
+                <input class="sunrev__input" id="sunrevNewsletter" name="newsletter" type="email" inputmode="email"
+                       autocomplete="email" maxlength="200" placeholder="name@example.com"
+                       aria-describedby="sunrevNewsletterHint sunrevNewsletterErr">
+                <p class="sunrev__hint" id="sunrevNewsletterHint">경품 추첨 안내와 연구소 뉴스레터를 보내드려요.</p>
+                <p class="sunrev__err" id="sunrevNewsletterErr" hidden></p>
+              </div>
+            </div>
+
+            <div class="sunrev__actions">
+              <button class="sunrev__submit" id="sunrevSubmit" type="submit">
+                <span class="sunrev__spinner" aria-hidden="true"></span>
+                <span class="sunrev__submit-label" id="sunrevSubmitLabel">후기 보내기</span>
+                <svg class="sunrev__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </button>
+            </div>
+            <p class="sunrev__note">기관명·연락처는 필수가 아니에요. 남겨 주신 후기는 홈페이지와 소개 자료에 활용될 수 있어요.</p>
+          </form>
+
+          <!-- 완료 -->
+          <div class="sunrev__done" id="sunrevDone" role="status" aria-live="polite" tabindex="-1" hidden>
+            <span class="sunrev__done-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.6l5 5 10-11"/></svg></span>
+            <h3 class="sunrev__done-title">후기가 접수되었습니다</h3>
+            <p class="sunrev__done-text">오늘 함께해 주셔서 감사합니다. 남겨 주신 후기는 <b>다음 강연을 다듬는 데</b> 큰 힘이 됩니다. 연구소 블로그에도 놀러 오세요!</p>
+            <a class="sunrev__done-blog" href="https://blog.naver.com/sunedukr" target="_blank" rel="noopener">노선영교육연구소 블로그 놀러가기 <svg class="sunrev__arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+            <button class="sunrev__done-again" type="button" id="sunrevAgain">다시 작성하기</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<script>
+/* ==========================================================================
+   sunedu.kr 강연 후기·만족도 조사 — 프론트 스크립트 (시안 겸용)
+   - 스팸 방지: 허니팟(website) · 체류 시간(form_ts) · 제출 중 잠금(중복 제출 방지)
+   - 접근성: aria-invalid · aria-describedby · aria-live · 별점 값 안내
+   - data-endpoint 가 실제 GAS 웹앱 URL 이 아니면(시안) 전송 대신 완료 화면을 보여 준다
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var RATING_LABEL = { 1: '많이 아쉬워요', 2: '아쉬워요', 3: '보통이에요', 4: '만족해요', 5: '매우 만족해요' };
+
+  var MSG = {
+    sending: '보내는 중…',
+    submit: '후기 보내기',
+    audience: '참여 대상을 골라 주세요.',
+    rating: '별점을 눌러 주세요.',
+    text: '한 줄 후기를 적어 주세요.',
+    newsletter: '이메일 주소 형식을 확인해 주세요. (예: name@example.com)',
+    fail: '잠시 문제가 생겼어요. 다시 한 번 보내 주세요. 계속 안 되면 ',
+    failLink1: 'contact@sunedu.kr',
+    failMid: ' 이나 ',
+    failLink2: '카카오톡 채널',
+    failEnd: '로 연락 주세요.'
+  };
+
+  var REAL_ENDPOINT = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{20,}\/exec$/;
+
+  function isRealEndpoint(url) {
+    /* '__REVIEW_GAS_DEPLOY_ID__' 같은 자리표시자는 시안(목)으로 본다 */
+    return !!url && url.indexOf('__') === -1 && REAL_ENDPOINT.test(url);
+  }
+
+  function isEmail(v) {
+    if (!v || v.length > 200) return false;
+    var at = v.indexOf('@');
+    if (at < 1 || at !== v.lastIndexOf('@') || at === v.length - 1) return false;
+    var dom = v.slice(at + 1);
+    if (dom.indexOf('.') < 1 || dom.length < 3) return false;
+    for (var i = 0; i < v.length; i++) if (v.charCodeAt(i) <= 32) return false;
+    return true;
+  }
+
+  function init(root) {
+    var form = root.querySelector('.sunrev__form');
+    if (!form) return;
+
+    var alertBox = form.querySelector('.sunrev__alert');
+    var tsInput = form.querySelector('input[name="form_ts"]');
+    var hp = form.querySelector('input[name="website"]');
+    var submitBtn = form.querySelector('.sunrev__submit');
+    var submitLabel = form.querySelector('.sunrev__submit-label');
+    var doneBox = root.querySelector('.sunrev__done');
+    var againBtn = root.querySelector('.sunrev__done-again');
+    var ratingVal = root.querySelector('.sunrev__rating-val');
+    var moreBox = root.querySelector('.sunrev__more');
+
+    var fAudience = form.querySelector('input[name="audience"]');
+    var fRating = form.querySelector('input[name="rating"]');
+    var fText = form.querySelector('#sunrevText');
+    var fNewsletter = form.querySelector('#sunrevNewsletter');
+
+    var endpoint = (form.getAttribute('data-endpoint') || '').trim();
+    var isMock = !isRealEndpoint(endpoint);
+    var busy = false;
+
+    if (tsInput) tsInput.value = String(Date.now());
+
+    /* PC 에서는 '더 남기기'를 펼쳐 전체 문항이 한눈에 보이게 (모바일은 접힌 상태 = 30초 흐름) */
+    function syncMore() {
+      if (!moreBox) return;
+      try { moreBox.open = window.matchMedia('(min-width: 960px)').matches; } catch (e) {}
+    }
+    syncMore();
+
+    function fieldOf(el) { return el ? el.closest('.sunrev__field') : null; }
+    function errOf(field) { return field ? field.querySelector('.sunrev__err') : null; }
+
+    function setError(field, msg) {
+      if (!field) return;
+      var box = errOf(field);
+      field.classList.add('is-invalid');
+      if (box) { box.textContent = msg; box.hidden = false; }
+      var ctl = field.querySelector('.sunrev__input, .sunrev__textarea');
+      if (ctl) ctl.setAttribute('aria-invalid', 'true');
+    }
+    function clearError(field) {
+      if (!field) return;
+      var box = errOf(field);
+      field.classList.remove('is-invalid');
+      if (box) { box.textContent = ''; box.hidden = true; }
+      var ctl = field.querySelector('.sunrev__input, .sunrev__textarea');
+      if (ctl) ctl.removeAttribute('aria-invalid');
+    }
+
+    function showAlert(msg) {
+      if (!alertBox) return;
+      if (!msg) { alertBox.hidden = true; alertBox.innerHTML = ''; return; }
+      alertBox.innerHTML = msg;
+      alertBox.hidden = false;
+    }
+    function failAlert() {
+      return MSG.fail + '<a href="mailto:' + MSG.failLink1 + '">' + MSG.failLink1 + '</a>' + MSG.failMid +
+        '<a href="https://pf.kakao.com/_KxoSws" target="_blank" rel="noopener">' + MSG.failLink2 + '</a>' + MSG.failEnd;
+    }
+
+    function setBusy(on) {
+      busy = on;
+      if (!submitBtn) return;
+      submitBtn.disabled = on;
+      submitBtn.classList.toggle('is-loading', on);
+      if (submitLabel) submitLabel.textContent = on ? MSG.sending : MSG.submit;
+    }
+
+    function updateRatingVal() {
+      if (!ratingVal) return;
+      var sel = form.querySelector('input[name="rating"]:checked');
+      if (sel) {
+        ratingVal.textContent = sel.value + '점 · ' + (RATING_LABEL[sel.value] || '');
+        ratingVal.classList.add('is-set');
+      } else {
+        ratingVal.textContent = '별점을 눌러 주세요';
+        ratingVal.classList.remove('is-set');
+      }
+    }
+
+    function showDone() {
+      showAlert(null);
+      form.hidden = true;
+      if (doneBox) {
+        doneBox.hidden = false;
+        try { doneBox.focus({ preventScroll: true }); } catch (e) {}
+        if (doneBox.scrollIntoView) {
+          try { doneBox.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+        }
+      }
+    }
+
+    function submitPayload(payload) {
+      if (isMock) {
+        return new Promise(function (resolve) { setTimeout(function () { resolve({ ok: true, mock: true, id: 'MOCK' }); }, 700); });
+      }
+      return fetch(endpoint, {
+        method: 'POST',
+        /* text/plain → CORS 프리플라이트 없이 GAS doPost 로 전달 */
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+        redirect: 'follow'
+      }).then(function (res) {
+        if (!res.ok) throw new Error('http ' + res.status);
+        return res.text();
+      }).then(function (txt) {
+        var json = null;
+        try { json = JSON.parse(txt); } catch (e) {}
+        if (!json) throw new Error('bad response');
+        if (json.ok === false) throw new Error(json.error || 'rejected');
+        return json;
+      });
+    }
+
+    /* 별점 키보드 방향키 — 시각 순서(왼→오 = 1→5점)대로 움직이게 (DOM 은 row-reverse 라 반대) */
+    var starsWrap = form.querySelector('.sunrev__stars');
+    if (starsWrap) {
+      starsWrap.addEventListener('keydown', function (ev) {
+        if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft' && ev.key !== 'ArrowUp' && ev.key !== 'ArrowDown') return;
+        var cur = form.querySelector('input[name="rating"]:checked');
+        var val = cur ? Number(cur.value) : 0;
+        var dir = (ev.key === 'ArrowRight' || ev.key === 'ArrowUp') ? 1 : -1;
+        var next = cur ? val + dir : 5;
+        ev.preventDefault();
+        if (next < 1 || next > 5) return;
+        var inp = form.querySelector('input[name="rating"][value="' + next + '"]');
+        if (inp) { inp.checked = true; inp.focus(); inp.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+    }
+
+    /* ---- 입력 시 오류 지우기 ---- */
+    form.addEventListener('input', function (ev) {
+      var f = fieldOf(ev.target);
+      if (f) clearError(f);
+    });
+    form.addEventListener('change', function (ev) {
+      var f = fieldOf(ev.target);
+      if (f) clearError(f);
+      if (ev.target && ev.target.name === 'rating') updateRatingVal();
+    });
+
+    /* ---- 제출 ---- */
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (busy) return;
+
+      /* 허니팟: 사람은 비어 있다 → 봇이면 조용히 완료 처리(저장 안 함) */
+      if (hp && hp.value.trim() !== '') { showDone(); return; }
+
+      var firstBad = null;
+      var aud = form.querySelector('input[name="audience"]:checked');
+      var rat = form.querySelector('input[name="rating"]:checked');
+      var audField = fieldOf(fAudience);
+      var ratField = fieldOf(fRating);
+      var txtField = fieldOf(fText);
+      var newsField = fieldOf(fNewsletter);
+
+      clearError(audField); clearError(ratField); clearError(txtField); clearError(newsField);
+
+      if (!aud) { setError(audField, MSG.audience); firstBad = firstBad || fAudience; }
+      if (!rat) { setError(ratField, MSG.rating); firstBad = firstBad || fRating; }
+      if (!fText.value.trim()) { setError(txtField, MSG.text); firstBad = firstBad || fText; }
+      if (fNewsletter && fNewsletter.value.trim() && !isEmail(fNewsletter.value.trim())) {
+        setError(newsField, MSG.newsletter); firstBad = firstBad || fNewsletter;
+      }
+      if (firstBad) {
+        try { firstBad.focus(); } catch (e) {}
+        return;
+      }
+
+      var payload = {
+        org: (form.querySelector('#sunrevOrg') || {}).value ? form.querySelector('#sunrevOrg').value.trim() : '',
+        audience: aud.value,
+        rating: Number(rat.value),
+        recommend: (form.querySelector('input[name="recommend"]:checked') || {}).value || '',
+        text: fText.value.trim(),
+        improve: (form.querySelector('#sunrevImprove') || {}).value ? form.querySelector('#sunrevImprove').value.trim() : '',
+        contact: (form.querySelector('#sunrevContact') || {}).value ? form.querySelector('#sunrevContact').value.trim() : '',
+        newsletter: fNewsletter ? fNewsletter.value.trim() : '',
+        website: hp ? hp.value : '',
+        form_ts: tsInput ? Number(tsInput.value) : 0,
+        source: form.getAttribute('data-source') || 'sunedu.kr',
+        page_url: (window.location && window.location.href) || ''
+      };
+
+      showAlert(null);
+      setBusy(true);
+
+      submitPayload(payload).then(function () {
+        setBusy(false);
+        showDone();
+      }).catch(function () {
+        setBusy(false);
+        showAlert(failAlert());
+        if (alertBox && alertBox.scrollIntoView) {
+          try { alertBox.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+        }
+      });
+    });
+
+    if (againBtn) {
+      againBtn.addEventListener('click', function () {
+        form.reset();
+        [audField, ratField, txtField, newsField].forEach(clearError);
+        updateRatingVal();
+        syncMore();
+        if (tsInput) tsInput.value = String(Date.now());
+        if (doneBox) doneBox.hidden = true;
+        form.hidden = false;
+        showAlert(null);
+        var first = form.querySelector('#sunrevOrg');
+        if (first) first.focus();
+      });
+    }
+
+    updateRatingVal();
+
+    /* 시안 확인용 상태 핸들 (?state=success 등) */
+    var q = new URLSearchParams(window.location.search);
+    var st = q.get('state');
+    if (st === 'success') { showDone(); }
+
+    window.SunRevForm = {
+      showDone: showDone,
+      showFail: function () { showAlert(failAlert()); },
+      setBusy: setBusy,
+      isMock: isMock
+    };
+  }
+
+  function boot() {
+    try {
+      if (localStorage.getItem('sunedu_a11y_contrast') === 'on') document.documentElement.setAttribute('data-a11y-contrast', 'on');
+    } catch (e) {}
+    var nodes = document.querySelectorAll('.sunrev__body');
+    for (var i = 0; i < nodes.length; i++) init(nodes[i]);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+<script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>
+<script type="text/javascript">
+if(!wcs_add) var wcs_add = {};
+wcs_add["wa"] = "34321dc6e28392";
+if(window.wcs) {
+  wcs_do();
+}
+</script>
+</body>
+</html>
