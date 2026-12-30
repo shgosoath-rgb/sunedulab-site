@@ -2559,7 +2559,12 @@
        style.css는 건드리지 않고 #press 안에만 적용 */
     /* 2026-12-27: 상단 여백 축소 — 섹션 위 과한 공백 제거, 제목·탭 간격 정돈
        배경 교차 리듬: #press(#F4F6FA) → #blog(#fff) → #contact(#F4F6FA 유지) */
-    #press { padding-top: 36px; background: #F4F6FA; }
+    #press { padding-top: 36px; background: #F4F6FA; padding-bottom: 48px; }
+    /* 2026-12-31: 뉴스·매거진 아래 과한 공백 제거 — #press 하단 112→48px, 이어지는 '진행 안내' 상단 72→48px(모바일 50→24px) */
+    .process-sec { padding-top: 48px; }
+    @media (max-width: 900px) {
+      .process-sec { padding-top: 24px; }
+    }
     #blog.blog-latest { background: #ffffff; }
     #press .sec-title { margin-bottom: 0; }
     #press .press-tabs { margin-top: 8px; }
