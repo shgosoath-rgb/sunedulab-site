@@ -1659,14 +1659,31 @@
     #why .why-title { font-size: calc(23px * var(--a11y-scale, 1)); }
     #why .why-lead { font-size: calc(22px * var(--a11y-scale, 1)); margin-top: 8px; }
     #why .why-hl { padding: 0 8px 2px; border-radius: 8px; }
-    #why .why-grid { grid-template-columns: 1fr; gap: 16px; max-width: 520px; margin-top: 28px; }
-    #why .why-card { padding: 22px 20px; border-radius: 22px; }
+    /* 2026-12-30 모바일도 Old · New 2열 나란히 — 상단 정렬·같은 높이 */
+    #why .why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 520px; margin-top: 24px; align-items: stretch; }
+    #why .why-card { padding: 16px 10px 18px; border-radius: 16px; }
     #why .why-card--old { margin-top: 0; }
-    #why .why-card__name { font-size: calc(22px * var(--a11y-scale, 1)); }
-    #why .why-avatar { width: 104px; height: 104px; margin: 16px auto 14px; }
-    #why .why-item { padding: 12px 0; gap: 9px; }
-    #why .why-item__text { font-size: calc(16px * var(--a11y-scale, 1)); }
-    #why .why-profile__line { font-size: calc(13px * var(--a11y-scale, 1)); }
+    #why .why-card__en { font-size: calc(11.5px * var(--a11y-scale, 1)); }
+    #why .why-card__name { margin-top: 2px; font-size: calc(15px * var(--a11y-scale, 1)); }
+    #why .why-pill { padding: 3px 12px 4px; font-size: calc(11px * var(--a11y-scale, 1)); }
+    #why .why-avatar { width: 64px; height: 64px; margin: 10px auto 12px; }
+    #why .why-avatar--old { box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 4px #DCE2EC; }
+    #why .why-avatar--new { box-shadow: 0 0 0 3px #FFF078; }
+    #why .why-item { padding: 8px 0; gap: 6px; }
+    #why .why-ico { width: 14px; height: 14px; margin-top: 2px; }
+    #why .why-ico svg { width: 9.5px; height: 9.5px; }
+    #why .why-item__text { font-size: calc(12px * var(--a11y-scale, 1)); line-height: 1.45; letter-spacing: -0.02em; }
+    #why .why-profile { margin-top: 10px; padding-top: 10px; }
+    #why .why-profile__name { font-size: calc(13px * var(--a11y-scale, 1)); }
+    #why .why-profile__line { margin-top: 2px; font-size: calc(10.5px * var(--a11y-scale, 1)); line-height: 1.45; }
+  }
+  @media (max-width: 360px) {
+    #why .why-grid { gap: 8px; }
+    #why .why-card { padding: 14px 8px 16px; }
+    #why .why-card__name { font-size: calc(14px * var(--a11y-scale, 1)); }
+    #why .why-item { padding: 7px 0; gap: 5px; }
+    #why .why-item__text { font-size: calc(11.5px * var(--a11y-scale, 1)); }
+    #why .why-profile__line { font-size: calc(10px * var(--a11y-scale, 1)); }
   }
 
   /* 고대비 모드 */
