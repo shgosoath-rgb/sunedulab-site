@@ -499,9 +499,10 @@ figure { margin: 0; }
 }
 
 /* ============================ 클라이언트 ============================ */
+/* 2026-12-30: 숫자(.stats) 바로 아래로 이동 — 숫자 섹션과 같은 연회색(#f4f6fa) 띠로 이어 보이게 한다 */
 .clients {
-  padding: 16px 0 18px;
-  background: transparent;
+  padding: 8px 0 40px;
+  background: var(--surface-mute);
 }
 .clients__viewport { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
 .clients__track { display: flex; align-items: center; gap: 52px; width: max-content; animation: clients-marquee 46s linear infinite; }
@@ -672,7 +673,8 @@ figure { margin: 0; }
 .qcard--kakao strong { background: #3b1e1e; color: #fee500; padding: 0 5px; border-radius: 3px; }
 
 /* ============================ 푸터 ============================ */
-.site-footer { border-top: 1px solid var(--hairline); padding: 64px 0 72px; text-align: center; }
+/* 2026-12-30: 데스크톱은 하단 중앙 알약 도크(52px+24px=76px 위)가 Copyright 줄을 가리지 않도록 하단 88px 확보 */
+.site-footer { border-top: 1px solid var(--hairline); padding: 64px 0 88px; text-align: center; }
 .footer-sns { display: flex; justify-content: center; gap: 16px; margin-bottom: 22px; }
 .footer-sns a { color: #333; }
 .footer-sns svg { width: 24px; height: 24px; }
@@ -688,6 +690,11 @@ figure { margin: 0; }
 .footer-family__label { color: #9a9a9a; letter-spacing: 0.02em; }
 .footer-family a { color: #777; }
 .footer-family a:hover { color: var(--blue); }
+/* 2026-12-30 모바일(≤900px) 푸터 상·하 여백 축소 — 위 CS 카드↔푸터, 아래 Copyright↔하단 알약 도크 사이 빈틈 정리.
+   도크(60px)+하단 14px 위 14px 여유는 html.pc-dock-active body padding-bottom 88px가 확보하므로 겹치지 않는다. */
+@media (max-width: 900px) {
+  .site-footer { padding: 24px 0 16px; }
+}
 
 /* ============================ 플로팅 ============================ */
 .float-stack {
@@ -4790,3 +4797,56 @@ html[data-a11y-motion="on"] .pc-dock__btn { transition: none; }
 @media print {
   .pc-dock { display: none !important; }
 }
+
+/* ==========================================================================
+   2026-12-30 스트림라인 — 최신 글 한 줄 링크 스트립(#newsletter 아래 · footer 위),
+   #contact 제목 아래 한 줄 안내 문구, 푸터 데스크 한 줄(운영시간 · Global Speaker Kit)
+   ========================================================================== */
+
+/* #contact 제목 아래 한 줄 안내 — 사전 예약 배너의 문구를 얇게 옮긴 것 */
+#contact .contact-sub {
+  margin: -10px 0 22px;
+  font-size: calc(16px * var(--a11y-scale, 1));
+  line-height: 1.55;
+  color: #4e5968;
+}
+
+/* 푸터 데스크 한 줄 — 운영시간 + Global Speaker Kit */
+.footer-desk { margin-top: 2px; }
+.footer-desk a { color: #2F4BB5; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.footer-desk a:hover, .footer-desk a:focus-visible { color: #23398D; }
+
+/* 최신 글 — 한 줄 링크 스트립 */
+.blog-strip { background: var(--surface-soft); border-top: 1px solid var(--hairline); padding: 16px 0; }
+.blog-strip__row { display: flex; align-items: center; gap: 18px; min-width: 0; }
+.blog-strip__title {
+  flex: 0 0 auto; margin: 0; display: inline-flex; align-items: center; gap: 8px;
+  font-size: calc(14px * var(--a11y-scale, 1)); font-weight: 800; letter-spacing: -0.01em; color: #191f28; white-space: nowrap;
+}
+.blog-strip__title::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #2F4BB5; }
+.blog-strip__links { display: flex; align-items: center; flex: 1 1 auto; min-width: 0; overflow: hidden; }
+.blog-strip__links .blog-link {
+  flex: 1 1 0; min-width: 0; padding: 2px 16px; border-left: 1px solid #dbe1ef;
+  font-size: calc(14px * var(--a11y-scale, 1)); line-height: 1.5; color: #4e5968; text-decoration: none;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.blog-strip__links .blog-link:first-child { border-left: 0; }
+.blog-strip__links .blog-link:hover, .blog-strip__links .blog-link:focus-visible { color: #2F4BB5; text-decoration: underline; text-underline-offset: 3px; }
+.blog-strip__more { flex: 0 0 auto; font-size: calc(13px * var(--a11y-scale, 1)); font-weight: 700; color: #2F4BB5; white-space: nowrap; }
+.blog-strip__more:hover, .blog-strip__more:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 900px) {
+  #contact .contact-sub { margin: -4px 0 16px; }
+  .blog-strip { padding: 12px 0; }
+  .blog-strip__row { flex-wrap: wrap; gap: 6px 12px; }
+  .blog-strip__title { order: 1; }
+  .blog-strip__more { order: 2; margin-left: auto; }
+  .blog-strip__links { order: 3; flex: 1 1 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .blog-strip__links::-webkit-scrollbar { display: none; }
+  .blog-strip__links .blog-link { flex: 0 0 auto; max-width: 66vw; padding: 2px 12px; }
+}
+html[data-a11y-contrast="on"] .blog-strip { background: #fff; border-top: 2px solid #000; }
+html[data-a11y-contrast="on"] .blog-strip__links .blog-link,
+html[data-a11y-contrast="on"] .blog-strip__title,
+html[data-a11y-contrast="on"] .blog-strip__more,
+html[data-a11y-contrast="on"] .footer-desk a { color: #000 !important; }

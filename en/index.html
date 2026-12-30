@@ -93,12 +93,12 @@
 body.en-global-page .section { padding: 48px 0; }
 body.en-global-page .section.talk-block { padding: 40px 0 10px; }
 body.en-global-page .audience { padding: 36px 0 40px; }
-body.en-global-page .stats { padding: 40px 0 36px; }
-body.en-global-page .reviews { padding: 36px 0 14px; }
-body.en-global-page .clients { padding: 6px 0 8px; }
+body.en-global-page .stats { padding: 40px 0 16px; }
+body.en-global-page .reviews { padding: 28px 0 14px; }
+body.en-global-page .clients { padding: 8px 0 32px; }
 body.en-global-page .newsletter { padding: 0 0 24px; }
 body.en-global-page .cs-section { padding: 0 0 36px; }
-body.en-global-page .site-footer { padding: 28px 0 34px; }
+body.en-global-page .site-footer { padding: 28px 0 88px; } /* 2026-12-30: 데스크톱 하단 알약 도크(76px)가 Copyright 를 가리지 않게 88px */
 @media (min-width: 901px) {
   body.en-global-page .hero { height: clamp(480px, 76vh, 760px); }
 }
@@ -282,9 +282,9 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
   body.en-global-page .section { padding: 36px 0; }
   body.en-global-page .section.talk-block { padding: 32px 0 6px; }
   body.en-global-page .audience { padding: 30px 0 32px; }
-  body.en-global-page .stats { padding: 28px 0 24px; }
-  body.en-global-page .reviews { padding: 26px 0 10px; }
-  body.en-global-page .clients { padding: 4px 0 6px; }
+  body.en-global-page .stats { padding: 28px 0 12px; }
+  body.en-global-page .reviews { padding: 24px 0 10px; }
+  body.en-global-page .clients { padding: 8px 0 28px; }
   body.en-global-page .newsletter { padding: 0 0 18px; }
   body.en-global-page .cs-section { padding: 0 0 24px; }
   body.en-global-page .site-footer { padding: 20px 0 24px; }
@@ -1854,6 +1854,44 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
       <p class="stats__note">Based on <span class="hl hl--yellow">cumulative talks and institution satisfaction surveys</span> (2015–2026) · International exchange and study visits across 10+ countries in Asia, Europe, North America, and Oceania.</p>
     </div>
   </section>
+
+  <!-- ===== Clients ===== -->
+  <section class="clients" aria-labelledby="clientTitle">
+    <div class="wrap">
+      <h2 class="sr-only" id="clientTitle">Organizations We Have Worked With</h2>
+      <div class="clients__viewport">
+        <div class="clients__track">
+          <img src="../assets/img/clients/milal.webp" alt="Milal Welfare Foundation" loading="lazy">
+          <img src="../assets/img/clients/mcst.webp" alt="Ministry of Culture, Sports and Tourism" loading="lazy">
+          <img src="../assets/img/clients/ewha.webp" alt="Ewha Womans University" loading="lazy">
+          <img src="../assets/img/clients/koada.webp" alt="Korea Disability Arts &amp; Culture Center" loading="lazy">
+          <img src="../assets/img/clients/sungshin.webp" alt="Sungshin Women's University" loading="lazy">
+          <img src="../assets/img/clients/sesang.webp" alt="Sebasi — Sesang-eul Bakkuneun Sigan 15bun" loading="lazy">
+          <img src="../assets/img/clients/mohw.webp" alt="Ministry of Health and Welfare" loading="lazy">
+          <img src="../assets/img/clients/snu.webp" alt="Seoul National University" loading="lazy">
+          <img src="../assets/img/clients/sen.webp" alt="Seoul Metropolitan Office of Education" loading="lazy">
+          <img src="../assets/img/clients/gangnam.webp" alt="Gangnam-gu District" loading="lazy">
+          <img src="../assets/img/clients/warm.webp" alt="Warm Companion" loading="lazy">
+          <img src="../assets/img/clients/kofrd.webp" alt="Korea Disabled People's Rehabilitation Association" loading="lazy">
+          <img src="../assets/img/clients/aud.webp" alt="AUD Social Cooperative" loading="lazy">
+          <img src="../assets/img/clients/milal.webp" alt="" aria-hidden="true" loading="lazy">
+          <img src="../assets/img/clients/mcst.webp" alt="" aria-hidden="true" loading="lazy">
+          <img src="../assets/img/clients/ewha.webp" alt="" aria-hidden="true" loading="lazy">
+          <img src="../assets/img/clients/koada.webp" alt="" aria-hidden="true" loading="lazy">
+          <img src="../assets/img/clients/sungshin.webp" alt="" aria-hidden="true" loading="lazy">
+          <img src="../assets/img/clients/sesang.webp" alt="" aria-hidden="true" loading="lazy">
+          <img src="../assets/img/clients/mohw.webp" alt="" aria-hidden="true" loading="lazy">
+          <img src="../assets/img/clients/snu.webp" alt="" aria-hidden="true" loading="lazy">
+          <img src="../assets/img/clients/sen.webp" alt="" aria-hidden="true" loading="lazy">
+          <img src="../assets/img/clients/gangnam.webp" alt="" aria-hidden="true" loading="lazy">
+          <img src="../assets/img/clients/warm.webp" alt="" aria-hidden="true" loading="lazy">
+          <img src="../assets/img/clients/kofrd.webp" alt="" aria-hidden="true" loading="lazy">
+          <img src="../assets/img/clients/aud.webp" alt="" aria-hidden="true" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== Reviews ===== -->
   <section class="section reviews" id="reviews" aria-labelledby="reviewTitle">
     <div class="wrap reviews__head">
@@ -2778,63 +2816,6 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
     }
   </style>
 
-  <!-- ===== Latest Blog Posts (same 4-thumbnail card grid as Korean homepage) ===== -->
-  <section class="blog-latest" id="blog" aria-labelledby="blogTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="eyebrow">KOREAN BLOG</p>
-          <h2 class="sec-title" id="blogTitle">Latest Blog Posts</h2>
-        </div>
-        <a class="btn btn--outline" href="https://blog.naver.com/sunedukr" target="_blank" rel="noopener">Read on Naver Blog →</a>
-      </div>
-      <div class="blog-grid">
-        <a class="blog-card" href="https://blog.naver.com/sunedukr/224461992481" target="_blank" rel="noopener"><div class="blog-card__thumb"><img src="https://blogthumb.pstatic.net/MjAyNjExMDJfMTU2/MDAxNzkzNTgzNjY4NTM4.JUkILrZvqWQi0mhJIYdp7j32dH7NbWkvBiDfLq74oegg.FOccNq0ubwJjdLfXo4ob9VyBP3Cy4cbvcdadAo_5o8Ug.PNG/900_1793583620288.png?type=s3" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;noimg&quot;>N</div>'"></div><div class="blog-card__body"><span class="blog-card__cat">Lecture Notes</span><h3 class="blog-card__title">Seongsu’s talk of the town: the courage I found at ‘A Night of Flowing Connection’</h3><span class="blog-card__date">2026.11.2</span></div></a>
-        <a class="blog-card" href="https://blog.naver.com/sunedukr/224057761513" target="_blank" rel="noopener"><div class="blog-card__thumb"><img src="https://blogthumb.pstatic.net/MjAyNTEwMjlfMzYg/MDAxNzYxNzE4NzcyMDQw.9agt6V4auxsDmm38uGyjaoSsnmkyqwp095O4n3AM1_gg.j-njfVWgyzI0XnAXUXRDfKF2ZG2fYtahqcr4m7RG3tIg.PNG/KakaoTalk_20251029_141129190.png?type=s3" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;noimg&quot;>N</div>'"></div><div class="blog-card__body"><span class="blog-card__cat">Lecture Notes</span><h3 class="blog-card__title">A Deaf culture lecture with SNU’s sign language club, Sonmal Sarang</h3><span class="blog-card__date">2025.10.29</span></div></a>
-        <a class="blog-card" href="https://blog.naver.com/sunedukr/224021024703" target="_blank" rel="noopener"><div class="blog-card__thumb"><img src="https://blogthumb.pstatic.net/MjAyNTA5MjVfMjIg/MDAxNzU4NzYxNjkyNTY5.TJnJBMGIQklJOkP_kLCNbfQaqV61-TD3MsiyM21r-AAg.2C4rTRJHYZGYE-_PWsXLeMNJoSQc9Znfl8r5NOjc-3Ag.JPEG/insta_01_thumbnail_1.jpg?type=s3" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;noimg&quot;>N</div>'"></div><div class="blog-card__body"><span class="blog-card__cat">Lecture Notes</span><h3 class="blog-card__title">Sunyoung Roh, research presenter at the Seoul Metropolitan Youth Center</h3><span class="blog-card__date">2025.9.25</span></div></a>
-        <a class="blog-card" href="https://blog.naver.com/sunedukr/223951438084" target="_blank" rel="noopener"><div class="blog-card__thumb"><img src="https://blogthumb.pstatic.net/MjAyNTA3MjlfOTUg/MDAxNzUzNzc1NTkyNDI5.BRyl4gZ6DPLXxjs30mOx7GLGo3lLR_NZ7jLSycsuq2kg.btQ-VM7yXCTAiTDIgyaY5wd9lsDAu7jknbfLAWLILuQg.PNG/content_%282%29.png?type=s3" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;noimg&quot;>N</div>'"></div><div class="blog-card__body"><span class="blog-card__cat">Field Notes</span><h3 class="blog-card__title">A moving day at Deogeun Hangang Middle School: disability empathy education</h3><span class="blog-card__date">2025.7.29</span></div></a>
-      </div>
-      <p class="updated">Posts are written in Korean · latest post 2026.11.2</p>
-    </div>
-  </section>
-
-  <!-- ===== Clients ===== -->
-  <section class="clients" aria-labelledby="clientTitle">
-    <div class="wrap">
-      <h2 class="sr-only" id="clientTitle">Organizations We Have Worked With</h2>
-      <div class="clients__viewport">
-        <div class="clients__track">
-          <img src="../assets/img/clients/milal.webp" alt="Milal Welfare Foundation" loading="lazy">
-          <img src="../assets/img/clients/mcst.webp" alt="Ministry of Culture, Sports and Tourism" loading="lazy">
-          <img src="../assets/img/clients/ewha.webp" alt="Ewha Womans University" loading="lazy">
-          <img src="../assets/img/clients/koada.webp" alt="Korea Disability Arts &amp; Culture Center" loading="lazy">
-          <img src="../assets/img/clients/sungshin.webp" alt="Sungshin Women's University" loading="lazy">
-          <img src="../assets/img/clients/sesang.webp" alt="Sebasi — Sesang-eul Bakkuneun Sigan 15bun" loading="lazy">
-          <img src="../assets/img/clients/mohw.webp" alt="Ministry of Health and Welfare" loading="lazy">
-          <img src="../assets/img/clients/snu.webp" alt="Seoul National University" loading="lazy">
-          <img src="../assets/img/clients/sen.webp" alt="Seoul Metropolitan Office of Education" loading="lazy">
-          <img src="../assets/img/clients/gangnam.webp" alt="Gangnam-gu District" loading="lazy">
-          <img src="../assets/img/clients/warm.webp" alt="Warm Companion" loading="lazy">
-          <img src="../assets/img/clients/kofrd.webp" alt="Korea Disabled People's Rehabilitation Association" loading="lazy">
-          <img src="../assets/img/clients/aud.webp" alt="AUD Social Cooperative" loading="lazy">
-          <img src="../assets/img/clients/milal.webp" alt="" aria-hidden="true" loading="lazy">
-          <img src="../assets/img/clients/mcst.webp" alt="" aria-hidden="true" loading="lazy">
-          <img src="../assets/img/clients/ewha.webp" alt="" aria-hidden="true" loading="lazy">
-          <img src="../assets/img/clients/koada.webp" alt="" aria-hidden="true" loading="lazy">
-          <img src="../assets/img/clients/sungshin.webp" alt="" aria-hidden="true" loading="lazy">
-          <img src="../assets/img/clients/sesang.webp" alt="" aria-hidden="true" loading="lazy">
-          <img src="../assets/img/clients/mohw.webp" alt="" aria-hidden="true" loading="lazy">
-          <img src="../assets/img/clients/snu.webp" alt="" aria-hidden="true" loading="lazy">
-          <img src="../assets/img/clients/sen.webp" alt="" aria-hidden="true" loading="lazy">
-          <img src="../assets/img/clients/gangnam.webp" alt="" aria-hidden="true" loading="lazy">
-          <img src="../assets/img/clients/warm.webp" alt="" aria-hidden="true" loading="lazy">
-          <img src="../assets/img/clients/kofrd.webp" alt="" aria-hidden="true" loading="lazy">
-          <img src="../assets/img/clients/aud.webp" alt="" aria-hidden="true" loading="lazy">
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ===== Process: Toss-style 4-step connected timeline (right before Contact) ===== -->
   <section class="section process-sec" id="programs-guide" aria-labelledby="processTitle">
     <div class="wrap">
@@ -3041,25 +3022,12 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
   })();
   </script>
 
-  <!-- ===== 2027 Schedule Early-Booking CTA Banner ===== -->
-  <section class="schedule-banner" aria-labelledby="scheduleBannerTitle">
-    <div class="wrap">
-      <div class="schedule-banner__inner">
-        <h2 class="schedule-banner__title" id="scheduleBannerTitle">Reserve your 2027 speaking &amp; training dates early.</h2>
-        <p class="schedule-banner__lead">Even before details are finalized, share your tentative month or audience and we will get back to you promptly.</p>
-        <div class="schedule-banner__actions">
-          <a class="schedule-banner__btn schedule-banner__btn--primary" href="#request">Request a Session ↓</a>
-          <a class="schedule-banner__btn schedule-banner__btn--ghost" href="mailto:contact@sunedu.kr">contact@sunedu.kr</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ===== Contact: FAQ → Inquiry form ===== -->
   <section class="section" id="contact" aria-labelledby="requestTitle">
     <div class="wrap">
       <p class="eyebrow">CONTACT</p>
       <h2 class="sec-title" id="requestTitle">Request a Talk or Program</h2>
+      <p class="sec-sub contact-sub">Book your 2027 schedule early.</p>
 <div class="request-grid">
         <!-- ===== FAQ ===== -->
         <div class="req-faq" id="faq" aria-labelledby="faqTitle">
@@ -3425,25 +3393,22 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
     </div>
   </section>
 
-  <!-- ===== Global Booking Desk ===== -->
-  <section class="section cs-section" aria-labelledby="globalContactTitle">
+  <!-- ===== Latest posts — one-line link strip (below newsletter · 2026-12-30) ===== -->
+  <section class="blog-strip" id="blog" aria-labelledby="blogTitle">
     <div class="wrap">
-      <div class="panel cs-card">
-        <div class="cs-card__head">
-          <h2 id="globalContactTitle">GLOBAL BOOKING DESK</h2>
-          <a class="phone" href="tel:+82-10-2025-9684"><span class="phone__label">Contact</span> +82-10-2025-9684</a>
-          <p class="hours">Office hours: Mon–Fri 10:00–18:00 KST (UTC+9) / lunch 12:00–13:00 KST</p>
-          <p class="hours">Closed on weekends and Korean public holidays</p>
-          <p class="hours">Email: <a href="mailto:contact@sunedu.kr" style="color:#2F4BB5">contact@sunedu.kr</a></p>
+      <div class="blog-strip__row">
+        <h2 class="blog-strip__title" id="blogTitle">Korean Blog</h2>
+        <div class="blog-strip__links">
+          <a class="blog-link" href="https://blog.naver.com/sunedukr/224461992481" target="_blank" rel="noopener" title="Seongsu’s talk of the town: the courage I found at ‘A Night of Flowing Connection’">Seongsu’s talk of the town: the courage I found at ‘A Night of Flowing Connection’</a>
+          <a class="blog-link" href="https://blog.naver.com/sunedukr/224057761513" target="_blank" rel="noopener" title="A Deaf culture lecture with SNU’s sign language club, Sonmal Sarang">A Deaf culture lecture with SNU’s sign language club, Sonmal Sarang</a>
+          <a class="blog-link" href="https://blog.naver.com/sunedukr/224021024703" target="_blank" rel="noopener" title="Sunyoung Roh, research presenter at the Seoul Metropolitan Youth Center">Sunyoung Roh, research presenter at the Seoul Metropolitan Youth Center</a>
+          <a class="blog-link" href="https://blog.naver.com/sunedukr/223951438084" target="_blank" rel="noopener" title="A moving day at Deogeun Hangang Middle School: disability empathy education">A moving day at Deogeun Hangang Middle School: disability empathy education</a>
         </div>
-        <div class="panel__btns">
-          <a class="a1" href="mailto:contact@sunedu.kr?subject=%5BInternational%20Speaking%20Inquiry%5D%20Sunyoung%20Roh">Email Booking Desk</a>
-          <a class="a1 a1--soft" href="https://www.linkedin.com/in/sunyoungroh" target="_blank" rel="noopener">LinkedIn</a>
-          <button class="a1 a1--soft js-print-kit" type="button">Save Speaker Kit (PDF)</button>
-        </div>
+        <a class="blog-strip__more" href="https://blog.naver.com/sunedukr" target="_blank" rel="noopener">Read on Naver Blog →</a>
       </div>
     </div>
   </section>
+
   <style id="en-slim-2026-12-27">
     /* EN slim mockup (2026-12-27) — 로컬 시안 전용. 공용 style.css · 국문 index.html 무변경.
        1) #press  : 최신 뉴스 4건만 노출(PC 2열) + 전체 68건 아카이브 <details>(뉴스·매거진·칼럼 3탭)
@@ -3592,8 +3557,7 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
   <style id="v13-mobile-2026-12-27">
     @media (max-width: 900px) {
       /* (1) 2026-12-29 crisp: 좌우 18px 대칭(#contact 카드와 동일) */
-      body .newsletter .wrap,
-      body .cs-section .wrap { padding-left: 18px; padding-right: 18px; }
+      body .newsletter .wrap { padding-left: 18px; padding-right: 18px; }
       /* (2) 모바일 섹션 상·하 여백 통일 — 기존 64+64=128px → 24+24=48px */
       main > section#about,
       main > section#talk,
@@ -3602,12 +3566,17 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
       main > section.stats,
       main > section#reviews,
       main > section#press,
-      main > section#blog,
       main > section.clients,
       main > section#contact {
         padding-top: 24px !important;
         padding-bottom: 24px !important;
       }
+      /* 2026-12-30: 클라이언트를 숫자 바로 아래로 — 같은 연회색 띠 안에서 상·하 균형, 후기 앞 여백 정리 */
+      main > section.stats { padding-bottom: 12px !important; }
+      main > section.clients { padding-top: 12px !important; padding-bottom: 32px !important; }
+      main > section#reviews { padding-top: 28px !important; }
+      /* 2026-12-30 모바일 푸터·CS 여백 축소 (국문과 동일: 푸터 24/16, CS 카드 아래 20) */
+      body.en-global-page .site-footer { padding: 24px 0 16px; }
     }
   </style>
   <!-- 2026-12-27 v14: 영문 — v12 슬림 리듬(데스크톱 36~48px)은 그대로,
@@ -3701,7 +3670,8 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
     <div class="footer-info">
       <div>Sun Education Research Institute (노선영교육연구소)</div>
       <div class="biz">Director: Sunyoung Roh | 45 World Cup buk-ro, Seogyo-dong, Mapo-gu, Seoul, South Korea</div>
-      <div>Privacy Officer: Yunjung Kim | Phone: <a href="tel:+82-10-2025-9684">+82-10-2025-9684</a> | Email: <a href="mailto:contact@sunedu.kr">contact@sunedu.kr</a></div>
+      <div>Privacy Officer: Yunjung Kim</div>
+      <div class="footer-desk">Office hours: Mon–Fri 10:00–18:00 KST (lunch 12:00–13:00 · closed weekends &amp; public holidays) · <a href="./">Global Speaker Kit →</a></div>
     </div>
     <div class="footer-legal">
       <a href="cases.html">Speaking Case Studies</a>

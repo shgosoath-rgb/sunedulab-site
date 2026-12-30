@@ -325,22 +325,15 @@
       var p = String(d).slice(0, 10).split("-");
       return p.length === 3 ? p[0] + "." + Number(p[1]) + "." + Number(p[2]) : d;
     }
-    function card(post) {
-      var cat = post.category || "";
-      if (cat && isEN() && window.SunEduI18N) cat = window.SunEduI18N.category(cat);
-      var thumb = post.thumbnail
-        ? '<img src="' + post.thumbnail + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML=\'<div class=&quot;noimg&quot;>N</div>\'">'
-        : '<div class="noimg">N</div>';
+    function esc(t) {
+      return String(t == null ? "" : t)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    /* 2026-12-30: 최신 글은 카드 그리드가 아닌 한 줄 링크 스트립(.blog-link)으로만 그린다 */
+    function link(post) {
+      var t = esc(post.title || "");
       return (
-        '<a class="blog-card" href="' + post.link + '" target="_blank" rel="noopener">' +
-          '<div class="blog-card__thumb">' + thumb + "</div>" +
-          '<div class="blog-card__body">' +
-            (cat ? '<span class="blog-card__cat">' + cat + "</span>" : "") +
-            '<h3 class="blog-card__title">' + post.title + "</h3>" +
-            '<p class="blog-card__desc">' + (post.summary || "") + "</p>" +
-            '<span class="blog-card__date">' + fmt(post.date) + "</span>" +
-          "</div>" +
-        "</a>"
+        '<a class="blog-link" href="' + esc(post.link || "") + '" target="_blank" rel="noopener" title="' + t + '">' + t + "</a>"
       );
     }
     fetch(url + "?v=" + Date.now(), { cache: "no-store" })
@@ -348,7 +341,7 @@
       .then(function (data) {
         var items = (data.items || []).slice(0, parseInt(grid.getAttribute("data-blog-limit") || "6", 10));
         if (!items.length) return;
-        grid.innerHTML = items.map(card).join("");
+        grid.innerHTML = items.map(link).join("");
         if (updated) {
           var stamp = fmt(data.updated || (items[0] && items[0].date));
           updated.textContent = isEN()
@@ -544,7 +537,7 @@
       ".bcard", ".book-note",
       ".talk-video", ".video-card",
       ".press-collage", ".press-caps li",
-      ".blog-card", ".blog-latest .updated",
+      ".blog-link",
       ".qa", ".faq-more",
       ".request-form-col", ".req-faq", ".cs-card"
     ];
@@ -600,7 +593,7 @@
     var blogGrid = document.querySelector("[data-blog-grid]");
     if (blogGrid && window.MutationObserver) {
       new MutationObserver(function () {
-        register(blogGrid.querySelectorAll(".blog-card"));
+        register(blogGrid.querySelectorAll(".blog-link"));
         if (window.__rvRefresh) window.__rvRefresh();
       }).observe(blogGrid, { childList: true });
     }
