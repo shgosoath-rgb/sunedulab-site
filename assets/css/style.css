@@ -677,7 +677,15 @@ figure { margin: 0; }
 
 /* ============================ 푸터 ============================ */
 /* 2026-12-30: 데스크톱은 하단 중앙 알약 도크(52px+24px=76px 위)가 Copyright 줄을 가리지 않도록 하단 88px 확보 */
-.site-footer { border-top: 1px solid var(--hairline); padding: 64px 0 88px; text-align: center; }
+.site-footer { border-top: 1px solid var(--hairline); padding: 64px 0 88px; text-align: center; background: #EEF2FB; }
+/* 2026-12-31: 푸터 바탕을 브랜드 로열 블루(#2F4BB5)와 어울리는 연한 파랑(#EEF2FB)으로.
+   푸터 안 글자색(#111827·#5f6b85·#666·#2F4BB5·#23398D)은 모두 4.5:1 이상(최저 #5f6b85 4.77:1).
+   모바일(≤900px)은 하단 고정 바(48px+safe-area)가 덮는 body 아래 여백까지 같은 배경이 이어지게 한다. */
+@media (max-width: 900px) {
+  body:has(> .site-footer) { background-image: linear-gradient(to bottom, transparent calc(100% - 48px - env(safe-area-inset-bottom, 0px)), #EEF2FB 0); }
+}
+html[data-a11y-contrast="on"] .site-footer { background: #fff !important; }
+html[data-a11y-contrast="on"] body:has(> .site-footer) { background-image: none; }
 .footer-sns { display: flex; justify-content: center; gap: 16px; margin-bottom: 22px; }
 .footer-sns a { color: #333; }
 .footer-sns svg { width: 24px; height: 24px; }

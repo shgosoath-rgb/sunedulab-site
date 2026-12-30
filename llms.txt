@@ -198,14 +198,14 @@
 - [Speaking Case Studies (ENG)](https://sunedu.kr/en/cases.html)
 - [노선영 대표 소개](https://sunedu.kr/about.html)
 - [저서 소개](https://sunedu.kr/books.html)
-- [감각다양성 교육 · 소통 접근성](https://sunedu.kr/sensory.html) — 감각다양성의 정의, 기업·학교에 필요한 이유, 체험형 소통 워크숍·소통 접근성 진단·조직·교실 가이드 3가지 방법, FAQ
-- [학교 장애이해교육](https://sunedu.kr/school.html) — 초·중·고·교직원 맞춤형 체험 특강. 무음·시각 소통 체험 활동, 대상별 40·60·90분 구성, 준비사항, FAQ
-- [동기부여 강연 · 명사특강](https://sunedu.kr/keynote.html) — 소통·감각다양성 전문가 노선영의 명사 특강. 대표 주제 5선, 청중별 맞춤 전개, 세바시 378·525회 영상, 언론·저서, FAQ
+- [감각다양성 교육 · 소통 접근성](https://sunedu.kr/sensory.html) — 감각다양성의 정의, 기업·학교(직장인 장애인식개선교육·소통 특강)에 필요한 이유, 체험형 소통 워크숍·소통 접근성 진단·조직·교실 가이드 3가지 방법, FAQ
+- [학교 장애이해교육](https://sunedu.kr/school.html) — 초·중·고·대학·교직원 찾아가는 맞춤형 체험 특강(초중고 장애인식개선교육). 무음·시각 소통 체험 활동, 대상별 40·60·90분 구성, 준비사항, FAQ
+- [동기부여 강연 · 명사특강](https://sunedu.kr/keynote.html) — 세바시 강사 노선영의 기업 키노트 강연·장애인식개선 명사 특강. 대표 주제 5선, 청중별 맞춤 전개, 세바시 378·525회 영상, 언론·저서, FAQ
 - [교육서비스](https://sunedu.kr/services.html)
-- [프로그램](https://sunedu.kr/programs.html) — 장애인식개선교육·직장 내 장애인식개선교육(법정의무교육)·학교 장애이해교육·감각다양성 워크숍 프로그램과 FAQ
+- [프로그램](https://sunedu.kr/programs.html) — 장애인식개선교육·직장 내 장애인식개선교육(법정의무교육)·학교 장애이해교육·감각다양성·소통 워크숍·AI 에이전트 활용 교육(장애인 당사자) 프로그램과 FAQ
 - [커리큘럼·시간표 추천기](https://sunedu.kr/planner.html) — 기관 유형·교육 시간·인원에 맞춘 장애인식개선교육 분 단위 시간표·기획안 생성, 1월 31일 결과 보고·학교 장애이해교육 FAQ
 - [자주 묻는 질문](https://sunedu.kr/faq.html) — 비용·일정·출장·준비물과 직장 내 장애인식개선교육 의무·1월 31일 결과 보고·학교 장애이해교육 FAQ
-- [언론보도 및 후기](https://sunedu.kr/press.html)
+- [언론보도 및 후기](https://sunedu.kr/press.html) — 노선영 언론보도·작가 인터뷰(KBS 「여유만만」, 노컷뉴스 세바시, 채널예스·한국장애인고용공단·에듀진로, 국어·진로 교과서 수록)와 기관 교육 후기 3,000+
 - [교육의뢰](https://sunedu.kr/request.html)
 - [소식](https://sunedu.kr/news.html)
 - [노선영 대표 소개 — 상세 프로필](https://sunedu.kr/director.html) — 노선영 대표의 소개, 핵심 경력과 대표강의. 청각장애 당사자 강사·작가
@@ -215,7 +215,7 @@
 - [작가에게 물어보기](https://sunedu.kr/ask.html) — 강연·책·인터뷰·연구 관련 질문을 남기는 방법 안내
 - [AI 아트 갤러리 (SunEdu Art)](https://sunedu.kr/art/) — 장애 예술가가 AI로 구현한 무한의 캔버스, AI 아트 갤러리 & NFT 컬렉션
 - [AI 랩 (SunEdu Lab)](https://sunedu.kr/lab/) — 장애인 보조공학·에이블테크 R&D 연구소, 생성형 AI 장애인 예술 교육 표준 모델(P.A.M.) 연구
-- [AI 클래스 (SunEdu Class)](https://sunedu.kr/class/) — 복지관·기관 맞춤형 AI 아트 클래스, 사업계획서 작성, 장애인식개선교육
+- [AI 클래스 (SunEdu Class)](https://sunedu.kr/class/) — 복지관·기관 맞춤형 AI 아트 클래스, 사업계획서 작성, 장애인식개선교육, 평생교육바우처 연계
 - [이용약관](https://sunedu.kr/policy.html) — 노선영교육연구소 웹사이트 및 교육 서비스 이용약관
 - [개인정보처리방침](https://sunedu.kr/privacy.html) — 노선영교육연구소 개인정보처리방침
 - [LinkedIn](https://www.linkedin.com/in/sunyoungroh)
