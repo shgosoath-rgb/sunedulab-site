@@ -269,26 +269,7 @@ figure { margin: 0; }
   width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.85); background: transparent; padding: 0;
 }
 .hero__dots button.is-active { background: #fff; }
-.hero__arrow {
-  position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
-  width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.16);
-  color: #fff; font-size: calc(18px * var(--a11y-scale, 1)); display: flex; align-items: center; justify-content: center;
-}
-.hero__arrow:hover { background: rgba(255, 255, 255, 0.32); }
-.hero__arrow--prev { left: 24px; }
-.hero__arrow--next { right: 24px; }
-/* 모바일: 화살표를 작게 유지해 손가락으로도 누를 수 있게 한다 */
-@media (max-width: 900px) {
-  .hero__arrow {
-    display: flex; width: 36px; height: 36px; font-size: calc(16px * var(--a11y-scale, 1));
-    top: auto; bottom: 22px; transform: none;
-    background: rgba(12, 16, 30, 0.34); border: 1px solid rgba(255, 255, 255, 0.38);
-    backdrop-filter: blur(2px); -webkit-tap-highlight-color: transparent;
-  }
-  .hero__arrow--prev { left: 12px; }
-  .hero__arrow--next { right: 12px; }
-  .hero { touch-action: pan-y; }
-}
+/* 2026-12-30: 히어로 좌우 화살표(.hero__arrow) 제거 — 자동 넘김·하단 점·모바일 스와이프로 슬라이드를 넘긴다 */
 
 /* ============================ 교육 대상 카드 ============================ */
 .audience { background: #fff; padding: 112px 0; }
@@ -2048,7 +2029,7 @@ html[data-a11y-contrast="on"] .req-summary__item b { color: #0028a8; }
 /* 버튼류는 밑줄 없이, 눌리는 것임이 분명하게 */
 html[data-a11y-contrast="on"] :is(.btn, .btn-hero, .head-link, .tabs__btn, .panel__btns a, .float-btn,
   .bcard__link, .more-link, .blog-card, .bcard, .video-card, .qa__q, .a11y-toggle, .a11y-seg button,
-  .a11y-switch, .icon-btn, .hero__dots button, .hero__arrow, .a11y-panel__link, .mobile-menu a,
+  .a11y-switch, .icon-btn, .hero__dots button, .a11y-panel__link, .mobile-menu a,
   .footer-sns a, .skip-link) { text-decoration: none; }
 html[data-a11y-contrast="on"] :is(.btn--blue, .btn-hero--primary, .head-link, .program-card__tag,
   .float-btn--inquiry, .a11y-seg button[aria-pressed="true"], .tabs__btn.is-active) {
@@ -2098,7 +2079,6 @@ html[data-a11y-contrast="on"] .hero :is(.btn-hero) { background: #ffe600 !import
 html[data-a11y-contrast="on"] .hero :is(.btn-hero, .hero__dots button) { text-shadow: none; }
 html[data-a11y-contrast="on"] .hero__dots button { border: 2px solid #fff; }
 html[data-a11y-contrast="on"] .hero__dots button.is-active { background: #fff; }
-html[data-a11y-contrast="on"] .hero__arrow { background: #000 !important; border: 2px solid #fff !important; color: #fff !important; }
 
 /* 실적 카드 · 후기 카드 · 태그 */
 html[data-a11y-contrast="on"] .stat { background: #fff !important; border: 2px solid #000; box-shadow: none; color: #000 !important; }
@@ -2200,12 +2180,9 @@ html[data-a11y-motion="on"] .brand::after { animation: none !important; }
    2026-12-22 — 해외 강연(/en/) · ENG 모드 전용 문의 폼 · 모바일 화살표 정리
    ========================================================================== */
 
-/* 모바일: 우측 히어로 화살표가 플로팅 버튼과 겹치지 않도록 간격 확보 */
+/* 모바일 히어로 스와이프 — 좌우 화살표 없이 손가락으로 넘김 */
 @media (max-width: 900px) {
-  .hero__arrow--next { right: 60px; }
-}
-@media (max-width: 640px) {
-  .hero__arrow--next { right: 52px; }
+  .hero { touch-action: pan-y; }
 }
 
 /* 프로그램 하단 버튼 묶음 */

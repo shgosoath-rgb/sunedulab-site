@@ -40,10 +40,18 @@
     dots.forEach(function (d, k) {
       d.addEventListener("click", function () { show(k); play(); });
     });
-    var prev = root.querySelector(".hero__arrow--prev");
-    var next = root.querySelector(".hero__arrow--next");
-    if (prev) prev.addEventListener("click", function () { show(i - 1); play(); });
-    if (next) next.addEventListener("click", function () { show(i + 1); play(); });
+    /* 2026-12-30 히어로 좌우 화살표 제거 — 하단 점에 포커스가 있을 때 ←/→ 키로 슬라이드 이동 */
+    var dotsWrap = root.querySelector(".hero__dots");
+    if (dotsWrap) {
+      dotsWrap.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        e.preventDefault();
+        show(i + (e.key === "ArrowRight" ? 1 : -1));
+        play();
+        var cur = dots[i];
+        if (cur) cur.focus();
+      });
+    }
     root.addEventListener("mouseenter", function () { paused = true; });
     root.addEventListener("mouseleave", function () { paused = false; });
     document.addEventListener("visibilitychange", function () { paused = document.hidden; });

@@ -207,7 +207,7 @@
     "공공기관 · 기업 조직": "Public Institutions & Organizations",
     "“바꾸고 싶은 조직문화, 어디서부터 시작해야 할까요?”":
       "“We want to change our culture. Where do we begin?”",
-    "초 · 중 · 고 학생": "School Students",
+    "초 · 중 · 고 · 대학 · 청년": "K–12, University & Youth",
     "“장애 친구한테 어떻게 다가가야 할지 모르겠어요.”":
       "“I'm not sure how to approach a friend with a disability.”",
     "장애인 당사자": "People with Disabilities",
