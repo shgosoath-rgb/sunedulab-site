@@ -565,10 +565,13 @@
   var root, trigger, triggerLabel, drawer, brandEl, closeBtn, titleEl, subEl, gridEl,
     bodyEl, welcomeEl, threadEl, formEl, inputEl, sendBtn, noteEl;
   var barBtn = null, barLabel = null, opener = null; /* barBtn: 모바일 하단 고정바 첫 칸 '빠른 상담' (2026-12-29) */
+  var pcDock = null, pcChatBtn = null, pcChatLabel = null, pcContactBtn = null, pcContactLabel = null, pcTalkBtn = null; /* PC 하단 중앙 도크(2026-12-30) */
   var SVGS = {
     chat: '<svg class="se-trigger__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 11.3a8 8 0 0 1-11.6 7.1L4 19.8l1.4-4.6A8 8 0 1 1 20.5 11.3Z"/><path d="M8.8 11.3h.01M12 11.3h.01M15.2 11.3h.01" stroke-width="2.4"/></svg>',
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg>',
-    send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5.5"/><path d="M6.5 11 12 5.5 17.5 11"/></svg>'
+    send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5.5"/><path d="M6.5 11 12 5.5 17.5 11"/></svg>',
+    form: '<svg class="pc-dock__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3.5h8.6l4.4 4.4V19a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5Z"/><path d="M15 3.6V8h4.4"/><path d="M8.8 12.6h6.4M8.8 16.1h4.2"/></svg>',
+    talk: '<svg class="pc-dock__ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 3.3C7.05 3.3 3 6.45 3 10.35c0 2.2 1.2 4.16 3.14 5.47-.1 1.02-.6 2.2-1.6 3.2 1.85-.2 3.4-.9 4.5-1.85.94.27 1.93.43 2.96.43 4.95 0 9-3.15 9-7.25S16.95 3.3 12 3.3Z"/></svg>'
   };
 
   function detectLang() {
@@ -617,6 +620,7 @@
     document.body.appendChild(root);
 
     mountBarButton();
+    mountPcDock();
 
     trigger = root.querySelector('#seTrigger');
     triggerLabel = root.querySelector('#seTriggerLabel');
@@ -663,6 +667,69 @@
     btn.setAttribute('aria-expanded', state.open ? 'true' : 'false');
   }
 
+  /* ---- PC(≥901px) 하단 중앙 슬림 알약 도크(A안, 2026-12-30) ----
+     · .float-stack 이 있는 페이지에서만 만든다(proposal.html 등 없음).
+     · 모바일(≤900px)에서는 CSS로 숨김 — 기존 하단 고정바·알약 그대로.
+     · PC에서는 [빠른 상담] [교육 문의] [TALK] 3버튼 도크로 정리하고
+       문의·카톡 주소는 .float-stack 의 기존 버튼 href 를 그대로 쓴다. */
+  function mountPcDock() {
+    var stack = document.querySelector('.float-stack');
+    if (!stack) return;
+    var old = document.getElementById('pcDock');
+    if (old) {
+      pcDock = old;
+      pcChatBtn = old.querySelector('#pcDockChat');
+      pcChatLabel = old.querySelector('#pcDockChatLabel');
+      pcContactBtn = old.querySelector('#pcDockContact');
+      pcContactLabel = old.querySelector('#pcDockContactLabel');
+      pcTalkBtn = old.querySelector('#pcDockTalk');
+      return;
+    }
+    var inquiry = stack.querySelector('a.float-btn--inquiry');
+    var kakao = stack.querySelector('a.float-btn--kakao');
+    var inquiryHref = (inquiry && inquiry.getAttribute('href')) || '#contact';
+    var talkHref = (kakao && kakao.getAttribute('href')) || 'https://pf.kakao.com/_KxoSws';
+
+    pcDock = document.createElement('div');
+    pcDock.className = 'pc-dock';
+    pcDock.id = 'pcDock';
+    pcDock.setAttribute('role', 'navigation');
+    pcDock.setAttribute('aria-label', '빠른 메뉴');
+    pcDock.setAttribute('data-i18n-skip', ''); /* i18n 텍스트 치환에서 제외 — 라벨은 refreshDockTexts()가 관리 */
+    pcDock.innerHTML =
+      '<button type="button" class="pc-dock__btn pc-dock__btn--chat" id="pcDockChat" aria-haspopup="dialog" aria-expanded="false" aria-controls="seDrawer">' +
+        SVGS.chat + '<span class="pc-dock__label" id="pcDockChatLabel"></span>' +
+      '</button>' +
+      '<a class="pc-dock__btn pc-dock__btn--contact" id="pcDockContact" href="' + inquiryHref + '">' +
+        SVGS.form + '<span class="pc-dock__label" id="pcDockContactLabel"></span>' +
+      '</a>' +
+      '<a class="pc-dock__btn pc-dock__btn--talk" id="pcDockTalk" href="' + talkHref + '" target="_blank" rel="noopener">' +
+        SVGS.talk + '<span class="pc-dock__label">TALK</span>' +
+      '</a>';
+    document.body.appendChild(pcDock);
+
+    pcChatBtn = pcDock.querySelector('#pcDockChat');
+    pcChatLabel = pcDock.querySelector('#pcDockChatLabel');
+    pcContactBtn = pcDock.querySelector('#pcDockContact');
+    pcContactLabel = pcDock.querySelector('#pcDockContactLabel');
+    pcTalkBtn = pcDock.querySelector('#pcDockTalk');
+    pcChatBtn.addEventListener('click', function () { openDrawer(pcChatBtn); });
+    document.documentElement.classList.add('pc-dock-active');
+    refreshDockTexts();
+  }
+
+  /* 도크 라벨 — KO '빠른 상담 · 교육 문의 · TALK' / EN 'Quick Chat · Contact · TALK' */
+  function refreshDockTexts() {
+    if (!pcDock) return;
+    var en = state.lang === 'en';
+    var ui = (data && data.ui) || KO.ui;
+    if (pcChatLabel) pcChatLabel.textContent = ui.trigger;
+    if (pcContactLabel) pcContactLabel.textContent = en ? 'Contact' : '교육 문의';
+    if (pcContactBtn) pcContactBtn.setAttribute('aria-label', en ? 'Contact' : '교육 문의');
+    if (pcTalkBtn) pcTalkBtn.setAttribute('aria-label', en ? 'KakaoTalk channel chat' : '카카오톡 채널 상담');
+    pcDock.setAttribute('aria-label', en ? 'Quick menu' : '빠른 메뉴');
+  }
+
   /* ---- 모바일 하단바 활성 상태 동기화 ----
      · .float-stack 이 실제로 보이는(모바일 ≤900px && display≠none) 경우에만 알약 트리거를 숨긴다
      · /en/ 모바일처럼 바가 display:none 인 페이지에서는 알약이 그대로 남는다 */
@@ -684,6 +751,7 @@
       barLabel.textContent = ui.trigger;           /* KO '빠른 상담' → EN 'Quick Chat' 자동 전환 */
       barBtn.setAttribute('aria-label', ui.trigger);
     }
+    refreshDockTexts();
     drawer.setAttribute('aria-label', ui.dialog);
     brandEl.textContent = ui.brand;
     closeBtn.setAttribute('aria-label', ui.close);
@@ -853,13 +921,15 @@
     var v = on ? 'true' : 'false';
     if (trigger) trigger.setAttribute('aria-expanded', v);
     if (barBtn) barBtn.setAttribute('aria-expanded', v);
+    if (pcChatBtn) pcChatBtn.setAttribute('aria-expanded', v);
   }
 
   function openDrawer(source) {
     if (state.open) return;
     state.open = true;
-    opener = (source === barBtn && barBtn) ? barBtn : trigger;
+    opener = (source === barBtn && barBtn) ? barBtn : ((source === pcChatBtn && pcChatBtn) ? pcChatBtn : trigger);
     root.classList.add('is-open');
+    document.documentElement.classList.add('se-open');
     setExpanded(true);
     lockScroll(true);
     if (state.view !== 'thread' || !threadEl.children.length) showView('welcome');
@@ -878,6 +948,7 @@
     if (!state.open) return;
     state.open = false;
     root.classList.remove('is-open');
+    document.documentElement.classList.remove('se-open');
     setExpanded(false);
     lockScroll(false);
     document.removeEventListener('keydown', onKeyDown, true);
@@ -991,6 +1062,7 @@
       var mo2 = new MutationObserver(function () {
         if (!document.querySelector('.float-stack')) return;
         if (!document.getElementById('seBarBtn')) { mountBarButton(); syncBarState(); }
+        if (!document.getElementById('pcDock')) mountPcDock();
       });
       mo2.observe(document.body, { childList: true, subtree: true });
     }
