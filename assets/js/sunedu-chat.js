@@ -26,7 +26,8 @@
   window.__suneduChatLoaded = true;
 
   /* ====================== 1) 사실 기반 연락처·링크 (라이브 328523dd 확인) ====================== */
-  var TALLY = 'https://tally.so/r/LDbNNv';            // 교육 의뢰서(신청서) — sunedu.kr 전 페이지 공용
+  var CONTACT = '/#contact';                           // 교육 의뢰 신청서 — 홈(index.html) #contact 자체 신청서
+  var CONTACT_EN = '/en/#contact';                     // English request form — en/index.html #contact
   var KAKAO = 'https://pf.kakao.com/_KxoSws';          // 카카오톡 채널 상담
   var MAILTO = 'mailto:contact@sunedu.kr';
   var PAGE_KEYNOTE = '/keynote.html';                  // 동기부여 강연 · 명사특강
@@ -74,7 +75,7 @@
           '• <strong>직장 내 장애인식개선교육</strong> — 법정 의무교육 대응<br>' +
           '어떤 대상인지 알려 주시면 맞춰서 추천해 드릴게요.',
         links: [
-          { label: '신청서 작성 · 탈리', href: TALLY, primary: true, ext: true },
+          { label: '신청서 작성', href: CONTACT, primary: true },
           { label: '명사특강 안내', href: PAGE_KEYNOTE },
           { label: '교육 프로그램', href: PAGE_PROGRAMS },
           { label: '카카오톡 채널 상담', href: KAKAO, ext: true }
@@ -94,7 +95,7 @@
           '• 지방: 교통비만 실비 정산 (제주·도서지역은 별도 협의)<br>' +
           '• 예약: 최소 2주 전 권장 · 성수기(3~6월·9~11월)는 1개월 전이 안전해요.',
         links: [
-          { label: '신청서 작성 · 탈리', href: TALLY, primary: true, ext: true },
+          { label: '신청서 작성', href: CONTACT, primary: true },
           { label: '카카오톡 채널 상담', href: KAKAO, ext: true },
           { label: '자주 묻는 질문 (비용·일정)', href: PAGE_FAQ }
         ],
@@ -111,7 +112,7 @@
           '• 영역: ① 음성·전화·상담 동선 ② 영상·오디오·자막·실시간 문자통역 ③ 화면·안내문·알림 ④ 교육콘텐츠·워크숍 자료<br>' +
           '참고용 자문 리포트로, 공식 접근성 인증 심사·코드 수정·시각장애 스크린리더 점검은 다루지 않습니다.',
         links: [
-          { label: '신청서 작성 · 탈리', href: TALLY, primary: true, ext: true },
+          { label: '신청서 작성', href: CONTACT, primary: true },
           { label: '감각다양성 교육 · 소통 접근성', href: PAGE_SENSORY },
           { label: '이메일 문의', href: MAILTO }
         ],
@@ -147,7 +148,7 @@
           '• 진행 시간: 40분(집중형) · 60분(기본) · 90~120분(워크숍)<br>' +
           '• 대면(전국 출장) · 온라인(Zoom·Teams) 모두 가능합니다.',
         links: [
-          { label: '신청서 작성 · 탈리', href: TALLY, primary: true, ext: true },
+          { label: '신청서 작성', href: CONTACT, primary: true },
           { label: '카카오톡 채널 상담', href: KAKAO, ext: true },
           { label: '자주 묻는 질문', href: PAGE_FAQ }
         ],
@@ -180,7 +181,7 @@
           '• 형식: 대면(전국 출장) · 온라인(Zoom·Teams)<br>' +
           '• 품의·결재용 공식 제안서를 드립니다.',
         links: [
-          { label: '신청서 작성 · 탈리', href: TALLY, primary: true, ext: true },
+          { label: '신청서 작성', href: CONTACT, primary: true },
           { label: '명사특강 안내', href: PAGE_KEYNOTE },
           { label: '강연·워크숍 공식 제안서', href: PAGE_PROPOSAL },
           { label: '카카오톡 채널 상담', href: KAKAO, ext: true }
@@ -198,7 +199,7 @@
           '• 시간: 40분 · 60분 · 90~120분<br>' +
           '• 대면·온라인 모두 가능합니다.',
         links: [
-          { label: '신청서 작성 · 탈리', href: TALLY, primary: true, ext: true },
+          { label: '신청서 작성', href: CONTACT, primary: true },
           { label: '명사특강 안내', href: PAGE_KEYNOTE },
           { label: '대표 강연 사례', href: PAGE_CASES }
         ],
@@ -212,7 +213,7 @@
         text: '<strong>학교 장애이해교육</strong><br>' +
           '불쌍함이 아니라 다르게 듣는 법을 함께 배우는 시간입니다. 초·중·고·교직원을 대상으로 40·60·90분 맞춤형 체험 특강을 진행합니다.',
         links: [
-          { label: '신청서 작성 · 탈리', href: TALLY, primary: true, ext: true },
+          { label: '신청서 작성', href: CONTACT, primary: true },
           { label: '학교 장애이해교육', href: PAGE_SCHOOL }
         ],
         quick: [
@@ -228,7 +229,7 @@
           '• 국가기관·공공기관·학교: 매년 1회 이상<br>' +
           '노선영 대표가 청각장애 당사자 강사로 직접 강연하고, 수료증 템플릿·강의계획서·강사확인서를 지원합니다.',
         links: [
-          { label: '신청서 작성 · 탈리', href: TALLY, primary: true, ext: true },
+          { label: '신청서 작성', href: CONTACT, primary: true },
           { label: '교육 프로그램', href: PAGE_PROGRAMS },
           { label: '자주 묻는 질문', href: PAGE_FAQ }
         ],
@@ -248,7 +249,7 @@
           { label: '카카오톡 채널 상담', href: KAKAO, primary: true, ext: true },
           { label: '이메일 보내기', href: MAILTO },
           { label: '전화 010-2025-9684', href: 'tel:010-2025-9684' },
-          { label: '교육 의뢰서 작성 (탈리)', href: TALLY, ext: true }
+          { label: '교육 의뢰서 작성', href: CONTACT }
         ],
         quick: [
           { label: '어떤 강연을 하세요?', to: 'talks' },
@@ -263,7 +264,7 @@
         links: [
           { label: 'Global Speaking (ENG)', href: PAGE_EN },
           { label: '이메일 문의', href: MAILTO },
-          { label: '신청서 작성 · 탈리', href: TALLY, ext: true }
+          { label: '신청서 작성', href: CONTACT }
         ],
         quick: [
           { label: '어떤 강연을 하세요?', to: 'talks' },
@@ -321,7 +322,7 @@
           '• <strong>Workplace disability-awareness training</strong> — for statutory requirements<br>' +
           "Tell us your audience and we'll suggest what fits.",
         links: [
-          { label: 'Request form (Tally)', href: TALLY, primary: true, ext: true },
+          { label: 'Request form', href: CONTACT_EN, primary: true },
           { label: 'Keynote & speaking', href: PAGE_KEYNOTE },
           { label: 'Programs', href: PAGE_PROGRAMS },
           { label: 'KakaoTalk channel', href: KAKAO, ext: true }
@@ -341,7 +342,7 @@
           '• Outside it: transportation at cost (Jeju and islands by arrangement)<br>' +
           '• Booking: at least 2 weeks ahead · in peak season (Mar–Jun, Sep–Nov) a month ahead is safer.',
         links: [
-          { label: 'Request form (Tally)', href: TALLY, primary: true, ext: true },
+          { label: 'Request form', href: CONTACT_EN, primary: true },
           { label: 'KakaoTalk channel', href: KAKAO, ext: true },
           { label: 'FAQ (fees & scheduling)', href: PAGE_FAQ }
         ],
@@ -358,7 +359,7 @@
           '• Areas: ① voice, phone and inquiry flows ② video, audio, captions and live captioning ③ on-screen copy, notices and notifications ④ training content and workshop materials<br>' +
           'A reference advisory report — not an official certification audit, code fix, or screen-reader testing.',
         links: [
-          { label: 'Request form (Tally)', href: TALLY, primary: true, ext: true },
+          { label: 'Request form', href: CONTACT_EN, primary: true },
           { label: 'Sensory diversity & communication access', href: PAGE_SENSORY },
           { label: 'Email us', href: MAILTO }
         ],
@@ -394,7 +395,7 @@
           '• Length: 40 min (focused) · 60 min (standard) · 90–120 min (workshop)<br>' +
           '• In person across Korea · online (Zoom, Teams)',
         links: [
-          { label: 'Request form (Tally)', href: TALLY, primary: true, ext: true },
+          { label: 'Request form', href: CONTACT_EN, primary: true },
           { label: 'KakaoTalk channel', href: KAKAO, ext: true },
           { label: 'FAQ', href: PAGE_FAQ }
         ],
@@ -427,7 +428,7 @@
           '• Format: in person anywhere in Korea · online (Zoom, Teams)<br>' +
           '• A formal proposal is available for internal approval.',
         links: [
-          { label: 'Request form (Tally)', href: TALLY, primary: true, ext: true },
+          { label: 'Request form', href: CONTACT_EN, primary: true },
           { label: 'Keynote & speaking', href: PAGE_KEYNOTE },
           { label: 'Talk & workshop proposal', href: PAGE_PROPOSAL },
           { label: 'KakaoTalk channel', href: KAKAO, ext: true }
@@ -445,7 +446,7 @@
           '• Length: 40 · 60 · 90–120 min<br>' +
           '• In person or online',
         links: [
-          { label: 'Request form (Tally)', href: TALLY, primary: true, ext: true },
+          { label: 'Request form', href: CONTACT_EN, primary: true },
           { label: 'Keynote & speaking', href: PAGE_KEYNOTE },
           { label: 'Case studies', href: PAGE_CASES }
         ],
@@ -459,7 +460,7 @@
         text: '<strong>School disability-awareness sessions</strong><br>' +
           'Not pity, but learning how to listen differently. 40 · 60 · 90-minute hands-on sessions for elementary, middle and high school students and staff.',
         links: [
-          { label: 'Request form (Tally)', href: TALLY, primary: true, ext: true },
+          { label: 'Request form', href: CONTACT_EN, primary: true },
           { label: 'School programs', href: PAGE_SCHOOL }
         ],
         quick: [
@@ -475,7 +476,7 @@
           '• National and public institutions and schools: at least once a year<br>' +
           'Sunyoung Roh, a Deaf trainer, delivers the session in person; we provide certificate templates, a lesson plan and a trainer confirmation letter.',
         links: [
-          { label: 'Request form (Tally)', href: TALLY, primary: true, ext: true },
+          { label: 'Request form', href: CONTACT_EN, primary: true },
           { label: 'Programs', href: PAGE_PROGRAMS },
           { label: 'FAQ', href: PAGE_FAQ }
         ],
@@ -490,12 +491,12 @@
           '• KakaoTalk channel<br>' +
           '• Email contact@sunedu.kr<br>' +
           '• Phone +82-10-2025-9684<br>' +
-          '• Request form (Tally)',
+          '• Request form',
         links: [
           { label: 'KakaoTalk channel', href: KAKAO, primary: true, ext: true },
           { label: 'Email us', href: MAILTO },
           { label: 'Phone +82-10-2025-9684', href: 'tel:+82-10-2025-9684' },
-          { label: 'Request form (Tally)', href: TALLY, ext: true }
+          { label: 'Request form', href: CONTACT_EN }
         ],
         quick: [
           { label: 'What talks do you give?', to: 'talks' },
@@ -510,7 +511,7 @@
         links: [
           { label: 'Global Speaking & Speaker Kit', href: PAGE_EN },
           { label: 'Email us', href: MAILTO },
-          { label: 'Request form (Tally)', href: TALLY, ext: true }
+          { label: 'Request form', href: CONTACT_EN }
         ],
         quick: [
           { label: 'What talks do you give?', to: 'talks' },
@@ -1025,8 +1026,8 @@
       var a = e.target.closest ? e.target.closest('a.se-link') : null;
       if (a) {
         var href = a.getAttribute('href') || '';
-        /* 같은 페이지 안 앵커(#newsletter 등)로 이동하면 드로어를 닫아 배경을 보여 준다 */
-        if (href.indexOf('/#') === 0) {
+        /* 홈 앵커(/#newsletter·/#contact·/en/#contact)로 이동하면 드로어를 닫아 배경을 보여 준다 */
+        if (href.indexOf('/#') === 0 || href.indexOf('/en/#') === 0) {
           lockScroll(false);
           closeDrawer();
         }

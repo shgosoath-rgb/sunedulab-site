@@ -977,15 +977,13 @@
 
       if (href.indexOf("pf.kakao.com") !== -1) {
         track("cta_kakao_click", { link_location: loc });
-      } else if (href.indexOf("tally.so") !== -1) {
-        track("cta_inquiry_click", { channel: "tally", link_location: loc });
       } else if (href.indexOf("proposal.html") !== -1) {
         track("cta_proposal_pdf", { link_location: loc, doc_type: "proposal_pdf" });
       } else if (target.classList.contains("js-print-kit")) {
         track("cta_proposal_pdf", { link_location: loc, doc_type: "speaker_kit_pdf" });
       } else if (href.indexOf("mailto:") === 0) {
         track("cta_inquiry_click", { channel: "email", link_location: loc });
-      } else if (href === "#request" || href === "#contact" || href.indexOf("request.html") !== -1) {
+      } else if (href === "#request" || href.indexOf("#contact") !== -1 || href.indexOf("request.html") !== -1) {
         track("cta_inquiry_click", { channel: "form_jump", link_location: loc });
       } else if (href.indexOf("cases.html") !== -1) {
         track("case_study_click", { link_location: loc });
