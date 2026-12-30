@@ -13,7 +13,7 @@
   --sr-ink: #111827;
   --sr-text: #111827;
   --sr-muted: #64748B;
-  --sr-faint: #94A3B8;
+  --sr-faint: #64748B;
   --sr-line: #E2E6EF;
   --sr-line-strong: #CBD5E1;
   --sr-seg: #F1F3F8;
@@ -75,8 +75,8 @@
 .sunreq__input,
 .sunreq__textarea {
   width: 100%;
-  min-height: 40px;
-  padding: 8px 12px;
+  min-height: 44px;
+  padding: 10px 12px;
   border: 1px solid var(--sr-line);
   border-radius: 10px;
   background: #fff;
@@ -268,6 +268,7 @@
 .sunreq__consent-box { padding: 0; border: 0; background: transparent; }
 .sunreq__consent {
   display: flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 10px 0;
   font-size: calc(13px * var(--a11y-scale, 1)); font-weight: 600; color: var(--sr-ink);
   line-height: 1.35;
   cursor: pointer;
@@ -382,12 +383,14 @@
 @media (max-width: 560px) {
   .sunreq__row2 { grid-template-columns: 1fr; gap: 5px; }
   .sunreq__radios { grid-template-columns: 1fr; gap: 2px; }
-  .sunreq__radio-ui { min-height: 38px; }
+  .sunreq__radio-ui { min-height: 44px; }
   .sunreq__submit { min-height: 50px; }
   .sunreq__field--date .sunreq__input { max-width: none; }
   .sunreq__textarea { resize: none; }
-  .sunreq__file-btn { flex-wrap: wrap; row-gap: 2px; }
+  /* 2026-12-31: 파일 첨부 버튼·제거 버튼 터치 영역 44px (시각 크기는 글자 그대로) */
+  .sunreq__file-btn { flex-wrap: wrap; row-gap: 2px; align-items: center; min-height: 44px; padding: 6px 0; }
   .sunreq__file-btn .sunreq__file-hint { white-space: normal; }
+  .sunreq__file-remove { min-height: 44px; padding: 0 4px; }
 }
 
 /* 고대비 모드 호환 */

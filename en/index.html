@@ -57,9 +57,9 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gaegu:wght@400;700&display=swap">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261230blogrow1">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261231top5a">
 <link rel="stylesheet" href="../assets/css/sunedu-chat.css?v=20261230mdock">
-<link rel="stylesheet" href="../assets/css/request-form.css?v=20261230req1">
+<link rel="stylesheet" href="../assets/css/request-form.css?v=20261231top5a">
 <style>
 /* /en/ only — .panel__btns styles anchors; make the Speaker Kit button match them */
 .panel__btns button.a1 { flex: 1; min-height: 54px; padding: 0 16px; border: 0; font-family: inherit; font-size: calc(15px * var(--a11y-scale, 1)); }
@@ -1677,7 +1677,7 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
       letter-spacing: -0.01em; color: #364152; word-break: keep-all;
     }
     #audience .prog-spec dd b { font-weight: 700; color: #1f2a44; }
-    #audience .prog-spec__base { color: #8a93a8; }
+    #audience .prog-spec__base { color: #5f6b85; }
     #audience .prog-spec__note {
       margin: 12px 0 0; padding-top: 12px; border-top: 1px dashed #e3e8f3;
       font-size: calc(14.5px * var(--a11y-scale, 1)); line-height: 1.65; color: #667087; word-break: keep-all;
@@ -1779,7 +1779,7 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
     @media (max-width: 640px) {
       #audience .aud-card__title { font-size: calc(18px * var(--a11y-scale, 1)); line-height: 1.35; letter-spacing: -0.02em; }
       #audience .aud-card__q { font-size: calc(15.5px * var(--a11y-scale, 1)); line-height: 1.55; }
-      #audience .aud-prog__toggle { padding: 10px 12px; font-size: calc(14.5px * var(--a11y-scale, 1)); gap: 4px; }
+      #audience .aud-prog__toggle { padding: 10px 12px; min-height: 44px; font-size: calc(14.5px * var(--a11y-scale, 1)); gap: 4px; }
       /* 글자 크기 크게/더 크게에서 2열 폭을 넘으면 자연스럽게 두 줄로 허용(넘침 방지) */
       html[data-a11y-size="lg"] #audience .aud-card__body > .aud-prog > .aud-prog__toggle,
       html[data-a11y-size="xl"] #audience .aud-card__body > .aud-prog > .aud-prog__toggle { white-space: normal; }
@@ -2709,7 +2709,7 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
       display: inline-flex; align-items: baseline; gap: 4px;
       margin-right: 30px; padding: 10px 2px 12px;
       font-size: calc(15px * var(--a11y-scale, 1)); font-weight: 600; line-height: 1.3;
-      letter-spacing: -0.01em; color: #7b8398; cursor: pointer;
+      letter-spacing: -0.01em; color: #5f6b85; cursor: pointer;
       border-bottom: 2px solid transparent;
       transition: color 0.18s ease, border-color 0.18s ease;
     }
@@ -2743,7 +2743,7 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
     #press .press-row:hover .press-row__text, #press .press-row:focus-visible .press-row__text {
       color: #23398D; text-decoration-color: #23398D; text-decoration-thickness: 2px;
     }
-    #press .press-row__outlet { font-size: 0.88em; font-weight: 500; letter-spacing: -0.01em; color: #8a93a8; }
+    #press .press-row__outlet { font-size: 0.88em; font-weight: 500; letter-spacing: -0.01em; color: #5f6b85; }
     /* + 더보기 / 접기 (순수 HTML/CSS details) */
     #press .press-tab-more > summary {
       list-style: none; display: flex; align-items: center; justify-content: center; gap: 4px;
@@ -2773,7 +2773,7 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
     #press .press-archive__title {
       margin: 0 0 14px; padding-top: 14px; border-top: 1px solid #e3e8f3;
       font-size: calc(13px * var(--a11y-scale, 1)); font-weight: 600;
-      letter-spacing: 0.01em; color: #7b8398;
+      letter-spacing: 0.01em; color: #5f6b85;
     }
     #press .press-archive__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 16px; }
     #press .press-print { min-width: 0; display: flex; flex-direction: column; }
@@ -2855,7 +2855,7 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
           <span class="proc-step__num" aria-hidden="true">03</span>
           <div class="proc-step__body">
             <h3 class="proc-step__title">Live Session</h3>
-            <p class="proc-step__desc">40, 60, or 120 min in-person or live virtual delivery built for your schedule.</p>
+            <p class="proc-step__desc">Choose 40, 60, or 90–120 min to fit your schedule — in person or live online.</p>
           </div>
         </li>
         <li class="proc-step">
@@ -3778,6 +3778,6 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
   });
 })();
 </script>
-<script src="../assets/js/sunedu-chat.js?v=20261230mdock" defer></script>
+<script src="../assets/js/sunedu-chat.js?v=20261231top5a" defer></script>
 </body>
 </html>

@@ -684,14 +684,14 @@ figure { margin: 0; }
 .footer-nav { display: flex; justify-content: center; gap: 26px; flex-wrap: wrap; margin-bottom: 20px; }
 .footer-nav a { font-size: calc(14px * var(--a11y-scale, 1)); color: #444; }
 .footer-nav a:hover { color: var(--blue); }
-.footer-info { font-size: calc(14px * var(--a11y-scale, 1)); color: #777; line-height: 1.65; }
+.footer-info { font-size: calc(14px * var(--a11y-scale, 1)); color: #5f6b85; line-height: 1.65; }
 .footer-info .biz { margin-top: 4px; }
 .footer-legal { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 18px; margin: 14px 0 10px; }
 .footer-legal a { font-size: calc(14px * var(--a11y-scale, 1)); color: #666; white-space: nowrap; }
 .footer-copy { font-size: calc(12px * var(--a11y-scale, 1)); color: #8a8a8a; }
 .footer-family { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 2px 16px; margin: 0 0 10px; font-size: calc(12px * var(--a11y-scale, 1)); color: #8a8a8a; }
 .footer-family__label { color: #9a9a9a; letter-spacing: 0.02em; }
-.footer-family a { color: #777; }
+.footer-family a { color: #5f6b85; }
 .footer-family a:hover { color: var(--blue); }
 /* 2026-12-30 모바일(≤900px) 푸터 상·하 여백 축소 — 위 CS 카드↔푸터, 아래 Copyright↔하단 알약 도크 사이 빈틈 정리.
    도크(60px)+하단 14px 위 14px 여유는 html.pc-dock-active body padding-bottom 88px가 확보하므로 겹치지 않는다. */
@@ -1334,7 +1334,7 @@ html[lang="en"] .about-quote::after {
   border-radius: var(--radius-lg); transition: background 0.18s;
 }
 .acc__head:hover { background: #F5F7FD; }
-.acc__head small { font-weight: 500; color: #8a93a8; font-size: calc(14px * var(--a11y-scale, 1)); margin-left: 8px; letter-spacing: 0; }
+.acc__head small { font-weight: 500; color: #5f6b85; font-size: calc(14px * var(--a11y-scale, 1)); margin-left: 8px; letter-spacing: 0; }
 .acc__chev {
   width: 9px; height: 9px; flex-shrink: 0; margin-top: -5px;
   border-right: 1.8px solid #2F4BB5; border-bottom: 1.8px solid #2F4BB5;
@@ -1465,7 +1465,7 @@ html[lang="en"] .about-quote::after {
 }
 .acc .sub-h:first-child { margin-top: 6px; }
 .acc .paper { margin-top: 4px; font-size: calc(16px * var(--a11y-scale, 1)); line-height: 1.7; color: #3f4b6b; }
-.acc .paper em { display: block; margin-top: 6px; font-style: normal; font-size: calc(14px * var(--a11y-scale, 1)); color: #8a93a8; }
+.acc .paper em { display: block; margin-top: 6px; font-style: normal; font-size: calc(14px * var(--a11y-scale, 1)); color: #5f6b85; }
 
 /* ---- 저서 카드 ---- */
 .book-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 34px; }
@@ -1483,7 +1483,7 @@ html[lang="en"] .about-quote::after {
 .bcard__body { display: flex; flex-direction: column; flex: 1; padding: 18px 22px 22px; }
 .bcard__tag { font-size: calc(12px * var(--a11y-scale, 1)); font-weight: 800; letter-spacing: 0.08em; color: #2F4BB5; }
 .bcard h3 { margin: 8px 0 6px; font-size: calc(18px * var(--a11y-scale, 1)); font-weight: 800; line-height: 1.35; color: #243055; }
-.bcard__meta { font-size: calc(14px * var(--a11y-scale, 1)); color: #8a93a8; }
+.bcard__meta { font-size: calc(14px * var(--a11y-scale, 1)); color: #5f6b85; }
 .bcard__desc { flex: 1; margin-top: 12px; font-size: calc(14px * var(--a11y-scale, 1)); line-height: 1.55; color: #4a5678; }
 .bcard__link { margin-top: 16px; font-size: calc(16px * var(--a11y-scale, 1)); font-weight: 700; color: #23398D; }
 .bcard__link:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -1496,7 +1496,7 @@ html[lang="en"] .about-quote::after {
   border-radius: var(--radius-lg); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
 }
 .tally-wrap iframe { display: block; width: 100%; border: 0; }
-.tally-fallback { padding: 10px 12px 12px; font-size: calc(14px * var(--a11y-scale, 1)); color: #8a93a8; text-align: center; }
+.tally-fallback { padding: 10px 12px 12px; font-size: calc(14px * var(--a11y-scale, 1)); color: #5f6b85; text-align: center; }
 .tally-fallback a { color: #23398D; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 900px) {
@@ -4866,7 +4866,7 @@ html[data-a11y-motion="on"] .pc-dock__btn { transition: none; }
   font-size: calc(15px * var(--a11y-scale, 1)); font-weight: 700; line-height: 1.38; letter-spacing: -0.01em; color: #191f28;
 }
 .blog-row:hover .blog-row__title, .blog-row:focus-visible .blog-row__title { color: #2F4BB5; }
-.blog-row__date { font-size: calc(12.5px * var(--a11y-scale, 1)); line-height: 1.25; color: #8b95a8; font-variant-numeric: tabular-nums; }
+.blog-row__date { font-size: calc(12.5px * var(--a11y-scale, 1)); line-height: 1.25; color: #5f6b85; font-variant-numeric: tabular-nums; }
 
 @media (max-width: 760px) {
   .blog-strip { padding: 9px 0 10px; }
@@ -4889,3 +4889,82 @@ html[data-a11y-contrast="on"] .blog-strip__title,
 html[data-a11y-contrast="on"] .blog-strip__more,
 html[data-a11y-contrast="on"] .blog-row__date,
 html[data-a11y-contrast="on"] .footer-desk a { color: #000 !important; }
+
+/* ==========================================================================
+   2026-12-31 top5-fix — 모바일(≤900px) 터치 타깃 44px 보정 (전수검수 TOP5 ③)
+   · 시각 크기·디자인은 그대로 두고 실제 박스(히트 영역)만 44px 이상으로 넓힌다.
+   · 히어로 슬라이드 점(10px)은 44×44 투명 버튼 안에 10px 점을 ::before로 그려 모양을 유지.
+   ========================================================================== */
+@media (max-width: 900px) {
+  /* 헤더 — 로고 · KOR/ENG · 접근성 · 검색 · 메뉴 */
+  .site-header .brand { min-height: 44px; }
+  .site-header .header-actions { gap: 2px; }
+  .site-header .icon-btn { width: 44px; height: 44px; padding: 0; justify-content: center; flex: 0 0 auto; }
+  .site-header .header-actions > .lang-switch > button,
+  .site-header .header-actions > .lang-switch > a.lang-switch__link,
+  .site-header .header-actions > .lang-switch > span.lang-switch__link {
+    height: 44px; min-height: 44px; min-width: 44px; padding: 0 4px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .site-header .header-actions > .lang-switch > button::before,
+  .site-header .header-actions > .lang-switch > a.lang-switch__link::before,
+  .site-header .header-actions > .lang-switch > span.lang-switch__link::before {
+    top: 0; bottom: 0; left: 0; right: 0;
+  }
+  .site-header .header-actions > .lang-switch > .lang-switch__sep { margin: 0 2px; }
+  .site-header .a11y-toggle { height: 44px; min-height: 44px; padding: 0 11px 0 9px; }
+  .site-header .a11y-toggle::before { display: none; }
+  .site-header .menu-btn { width: 44px; height: 44px; }
+  .site-header .menu-btn::before { display: none; }
+}
+/* 모바일 메뉴(오프캔버스) 헤더 — 닫기 버튼 · KOR/ENG */
+@media (max-width: 900px) {
+  .mobile-menu .icon-btn { width: 44px; height: 44px; padding: 0; justify-content: center; flex: 0 0 auto; }
+  .mobile-menu .lang-switch { padding: 1px 2px; }
+  .mobile-menu .lang-switch button,
+  .mobile-menu .lang-switch .lang-switch__link {
+    min-width: 44px; height: 44px; min-height: 44px; padding: 0 4px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+}
+/* 좁은 폰(≤430/≤389/≤350) — 44px 터치 박스를 지키면서 헤더가 넘치지 않게 폭만 양보 */
+@media (max-width: 430px) {
+  .site-header__inner { padding: 0 12px; gap: 6px; }
+  .site-header .header-actions > .lang-switch > .lang-switch__sep { margin: 0 1px; }
+}
+@media (max-width: 430px) {
+  /* 영문 'Accessibility' 라벨은 길어서 44px 터치 박스와 함께 두면 헤더가 넘친다 — ≤430px에서는 아이콘 알약(44×44)만 */
+  html[lang="en"] .site-header .a11y-toggle { padding: 0; width: 44px; min-width: 44px; justify-content: center; }
+  html[lang="en"] .site-header .a11y-toggle .a11y-toggle__label {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+}
+@media (max-width: 389px) {
+  .site-header__inner { padding: 0 10px; }
+  .site-header .brand img { width: 110px; max-width: 110px; }
+  html[lang="en"] .site-header .brand img { width: 104px; max-width: 104px; }
+}
+@media (max-width: 350px) {
+  .site-header__inner { padding: 0 6px; gap: 4px; }
+  .site-header .brand img { width: 96px; max-width: 96px; }
+  html[lang="en"] .site-header .brand img { width: 92px; max-width: 92px; }
+}
+/* 히어로 슬라이드 점 — 점 모양·위치는 그대로, 투명 터치 영역만 44×44 */
+@media (max-width: 900px) {
+  .hero__dots { gap: 0; bottom: 17px; } /* 44px 버튼 중심 = 17+22 = 39px — 기존 10px 점(bottom 34 + 5)과 같은 자리 */
+  .hero__dots button {
+    position: relative; width: 44px; height: 44px; padding: 0;
+    border: 0; border-radius: 50%; background: transparent;
+  }
+  .hero__dots button::before {
+    content: ""; position: absolute; left: 50%; top: 50%;
+    width: 10px; height: 10px; margin: -5px 0 0 -5px; box-sizing: border-box;
+    border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.85); background: transparent;
+  }
+  .hero__dots button.is-active { background: transparent; }
+  .hero__dots button.is-active::before { background: #fff; border-color: #fff; }
+  html[data-a11y-contrast="on"] .hero__dots button { border: 0; background: transparent; }
+  html[data-a11y-contrast="on"] .hero__dots button::before { border: 2px solid #fff; }
+  html[data-a11y-contrast="on"] .hero__dots button.is-active::before { background: #fff; }
+}
