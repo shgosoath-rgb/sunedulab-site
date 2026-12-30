@@ -61,7 +61,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gaegu:wght@400;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=20261230strip1">
+<link rel="stylesheet" href="assets/css/style.css?v=20261230blogrow1">
 <link rel="stylesheet" href="assets/css/sunedu-chat.css?v=20261230mdock">
 <link rel="stylesheet" href="assets/css/request-form.css?v=20261230req1">
 <script type="application/ld+json">
@@ -1186,23 +1186,29 @@
                 <div class="flex-format-card__top">
                   <span class="flex-format-card__time" data-en="60 min">60분</span>
                 </div>
-                <h4 class="flex-format-card__name" data-en="Core Keynote">핵심 특강</h4>
-                <p class="flex-format-card__desc" data-en-html="Statutory training · All-hands talks<br>Focused delivery of core messages">법정 의무교육 · 전 직원 조회<br>핵심 메시지 집중 전달</p>
+                <div class="flex-format-card__body">
+                  <h4 class="flex-format-card__name" data-en="Core Keynote">핵심 특강</h4>
+                  <p class="flex-format-card__desc" data-en-html="Statutory training · All-hands talks · Focused delivery of core messages">법정 의무교육 · 전 직원 조회 · 핵심 메시지 집중 전달</p>
+                </div>
               </article>
               <article class="flex-format-card flex-format-card--popular">
                 <div class="flex-format-card__top">
                   <span class="flex-format-card__time" data-en="90–120 min">90~120분</span>
                   <span class="flex-format-card__badge" data-en="Popular">인기</span>
                 </div>
-                <h4 class="flex-format-card__name" data-en="Experiential Session">체험형 교육</h4>
-                <p class="flex-format-card__desc" data-en-html="30% theory + 70% sign &amp; sensory practice<br>Communication &amp; inclusive culture">이론 30% + 수어·감각 체험 70%<br>소통·조직문화 교육</p>
+                <div class="flex-format-card__body">
+                  <h4 class="flex-format-card__name" data-en="Experiential Session">체험형 교육</h4>
+                  <p class="flex-format-card__desc" data-en-html="30% theory + 70% sign &amp; sensory practice · Communication &amp; inclusive culture">이론 30% + 수어·감각 체험 70% · 소통·조직문화 교육</p>
+                </div>
               </article>
               <article class="flex-format-card">
                 <div class="flex-format-card__top">
                   <span class="flex-format-card__time" data-en="3 Hours">3시간</span>
                 </div>
-                <h4 class="flex-format-card__name" data-en="In-Depth Workshop">심화 워크숍</h4>
-                <p class="flex-format-card__desc" data-en-html="Immersive school &amp; team format<br>Discussion, hands-on practice &amp; feedback">학교·팀 단위 몰입형<br>토의·실습·피드백 집중 진행</p>
+                <div class="flex-format-card__body">
+                  <h4 class="flex-format-card__name" data-en="In-Depth Workshop">심화 워크숍</h4>
+                  <p class="flex-format-card__desc" data-en-html="Immersive school &amp; team format · Discussion, hands-on practice &amp; feedback">학교·팀 단위 몰입형 · 토의·실습·피드백 집중 진행</p>
+                </div>
               </article>
             </div>
             <p class="flex-formats__foot" data-en-html="Need a minute-by-minute schedule tailored to your team? <a href=&quot;planner.html&quot;>Try the Schedule Planner →</a>">기관 유형·인원별 분 단위 시간표가 필요하신가요? <a href="planner.html">맞춤 시간표 추천기 →</a></p>
@@ -1406,25 +1412,31 @@
     #audience .aud-prog__list--grid > .aud-prog__item:has(> .prog-item[open]) { grid-column: 1 / -1; }
     #audience .aud-prog--common .aud-prog__orgs { border-top: 1px solid #EEF1F7; }
 
-    /* FLEXIBLE FORMATS — 카드 안 글씨도 최소 14.5px 이상으로 */
-    #audience .flex-formats__eyebrow { font-size: calc(14px * var(--a11y-scale, 1)); }
+    /* FLEXIBLE FORMATS — 2026-12-30 1안: 3줄 가로 슬림 바 (왼쪽 시간 │ 오른쪽 제목·설명) */
+    #audience .flex-formats__eyebrow { font-size: calc(13px * var(--a11y-scale, 1)); }
     #audience .flex-formats__note { font-size: calc(15px * var(--a11y-scale, 1)); }
-    #audience .flex-format-card { padding: 26px 24px 24px; }
-    #audience .flex-format-card__time { font-size: calc(28px * var(--a11y-scale, 1)); }
-    #audience .flex-format-card__badge { padding: 5px 13px 6px; font-size: calc(13.5px * var(--a11y-scale, 1)); }
-    #audience .flex-format-card__name { margin-top: 12px; font-size: calc(19px * var(--a11y-scale, 1)); }
-    #audience .flex-format-card__desc { margin-top: 12px; font-size: calc(16px * var(--a11y-scale, 1)); line-height: 1.7; }
-    #audience .flex-formats__foot { margin-top: 20px; font-size: calc(15px * var(--a11y-scale, 1)); }
+    #audience .flex-formats__head { margin-bottom: 14px; }
+    #audience .flex-format-card { gap: 14px; padding: 10px 14px; }
+    #audience .flex-format-card__top { flex-basis: 96px; }
+    #audience .flex-format-card__time { font-size: calc(20px * var(--a11y-scale, 1)); }
+    #audience .flex-format-card__badge { padding: 3px 9px 4px; font-size: calc(12px * var(--a11y-scale, 1)); }
+    #audience .flex-format-card__name { font-size: calc(16.5px * var(--a11y-scale, 1)); }
+    #audience .flex-format-card__desc { margin-top: 3px; font-size: calc(13.5px * var(--a11y-scale, 1)); line-height: 1.45; }
+    #audience .flex-formats__foot { margin-top: 10px; font-size: calc(13.5px * var(--a11y-scale, 1)); }
 
     @media (max-width: 860px) {
-      #audience .flex-formats { padding: 22px 16px 20px; }
+      #audience .flex-formats { padding: 8px 12px 8px; }
       #audience .flex-formats__note { font-size: calc(14.5px * var(--a11y-scale, 1)); }
-      #audience .flex-format-card { padding: 18px 16px 17px; }
-      #audience .flex-format-card__time { font-size: calc(21px * var(--a11y-scale, 1)); }
-      #audience .flex-format-card__badge { font-size: calc(13px * var(--a11y-scale, 1)); }
-      #audience .flex-format-card__name { font-size: calc(17px * var(--a11y-scale, 1)); }
-      #audience .flex-format-card__desc { font-size: calc(15px * var(--a11y-scale, 1)); line-height: 1.6; }
-      #audience .flex-formats__foot { font-size: calc(14.5px * var(--a11y-scale, 1)); }
+      #audience .flex-formats__head { margin-bottom: 6px; }
+      #audience .flex-formats__eyebrow { font-size: calc(11.5px * var(--a11y-scale, 1)); line-height: 1.15; }
+      #audience .flex-formats__title { margin-top: 2px; font-size: clamp(calc(16.5px * var(--a11y-scale, 1)), 4.4vw, calc(20px * var(--a11y-scale, 1))); }
+      #audience .flex-format-card { gap: 10px; padding: 5px 10px; border-radius: 12px; }
+      #audience .flex-format-card__top { flex-basis: 82px; gap: 2px; }
+      #audience .flex-format-card__time { font-size: calc(16.5px * var(--a11y-scale, 1)); }
+      #audience .flex-format-card__badge { padding: 2px 6px 3px; font-size: calc(10.5px * var(--a11y-scale, 1)); }
+      #audience .flex-format-card__name { font-size: calc(14.5px * var(--a11y-scale, 1)); }
+      #audience .flex-format-card__desc { font-size: calc(12.5px * var(--a11y-scale, 1)); line-height: 1.35; }
+      #audience .flex-formats__foot { margin-top: 5px; line-height: 1.4; font-size: calc(12px * var(--a11y-scale, 1)); }
     }
 
     @media (max-width: 640px) {
@@ -3292,23 +3304,24 @@
     </div>
   </section>
 
-  <!-- ===== ⑮ 최신 글 — 한 줄 링크 스트립 (뉴스레터 아래 · 2026-12-30) ===== -->
+  <!-- ===== ⑮ 최신 글 — 컴팩트 4행 리스트 (뉴스레터 아래 · 2026-12-30 1안: 작은 정사각 썸네일 + 제목 2줄 전체 + 날짜) ===== -->
   <section class="blog-strip" id="blog" aria-labelledby="blogTitle">
     <div class="wrap">
-      <div class="blog-strip__row">
+      <div class="blog-strip__head">
         <h2 class="blog-strip__title" id="blogTitle" data-en="Latest">최신 글</h2>
-        <div class="blog-strip__links" data-blog-grid data-blog-limit="4" data-blog-src="data/blog-rss.json">
-          <!-- BLOG_RSS_START -->
-          <a class="blog-link" href="https://blog.naver.com/sunedukr/224533779962" target="_blank" rel="noopener" title="UN 국제구호 NGO 더프라미스 장애공감 강연｜포용적 소통을 위한 첫걸음">UN 국제구호 NGO 더프라미스 장애공감 강연｜포용적 소통을 위한 첫걸음</a>
-          <a class="blog-link" href="https://blog.naver.com/sunedukr/224533718799" target="_blank" rel="noopener" title="수어 배우면 치매 예방까지? 뇌가 젊어지는 진짜 이유">수어 배우면 치매 예방까지? 뇌가 젊어지는 진짜 이유</a>
-          <a class="blog-link" href="https://blog.naver.com/sunedukr/224532839456" target="_blank" rel="noopener" title="옆나라인데 수어는 딴세상? 영국(BSL) &amp; 아일랜드(ISL) 알파벳 비교">옆나라인데 수어는 딴세상? 영국(BSL) &amp; 아일랜드(ISL) 알파벳 비교</a>
-          <a class="blog-link" href="https://blog.naver.com/sunedukr/224532792118" target="_blank" rel="noopener" title="서울대 박사과정 1학기 끝, 나는 왜 후회했을까">서울대 박사과정 1학기 끝, 나는 왜 후회했을까</a>
-          <!-- BLOG_RSS_END -->
-        </div>
         <a class="blog-strip__more" href="https://blog.naver.com/sunedukr" target="_blank" rel="noopener" data-en="All posts →">소식 전체 보기 →</a>
+      </div>
+      <div class="blog-rows" data-blog-grid data-blog-limit="4" data-blog-src="data/blog-rss.json">
+        <!-- BLOG_RSS_START -->
+        <a class="blog-row" href="https://blog.naver.com/sunedukr/224533779962" target="_blank" rel="noopener" title="UN 국제구호 NGO 더프라미스 장애공감 강연｜포용적 소통을 위한 첫걸음"><span class="blog-row__thumb"><img src="https://blogthumb.pstatic.net/MjAyNjEyMjlfMTMx/MDAxNzk4NTQ5NzI2NTkw.AkFIdHrkJ0j249Y3OzpkY0XHFsroZCdkMItRkeKqmtgg.SFWY3U10FtxL2I5_M5RoDJITzos1VjuUpyvHNuWm-20g.PNG/01_promise_blue.png?type=s3" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;noimg&quot;>N</div>'"></span><span class="blog-row__body"><span class="blog-row__title">UN 국제구호 NGO 더프라미스 장애공감 강연｜포용적 소통을 위한 첫걸음</span><span class="blog-row__date">2026.12.29</span></span></a>
+        <a class="blog-row" href="https://blog.naver.com/sunedukr/224533718799" target="_blank" rel="noopener" title="수어 배우면 치매 예방까지? 뇌가 젊어지는 진짜 이유"><span class="blog-row__thumb"><img src="https://blogthumb.pstatic.net/MjAyNjEyMjlfNzkg/MDAxNzk4NTE5NTM1OTEx.j9rNEILi-VuWHVYuKkr-6Z835lRn5MTK3SXx99NGuAgg.mn_WFRs2SxqDZmqWMTDFojE6xjlNyr5fvX9LhfxraqIg.JPEG/1798519535844.jpg?type=s3" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;noimg&quot;>N</div>'"></span><span class="blog-row__body"><span class="blog-row__title">수어 배우면 치매 예방까지? 뇌가 젊어지는 진짜 이유</span><span class="blog-row__date">2026.12.29</span></span></a>
+        <a class="blog-row" href="https://blog.naver.com/sunedukr/224532839456" target="_blank" rel="noopener" title="옆나라인데 수어는 딴세상? 영국(BSL) &amp; 아일랜드(ISL) 알파벳 비교"><span class="blog-row__thumb"><img src="https://blogthumb.pstatic.net/MjAyNjEyMjhfMjI5/MDAxNzk4NDI1Mjc4NjY2.TQt6TmnIh6iqe1XGUyGKTxyxtrGzBh_88OA9kUO2fl8g.yYokHqdSSaOjECFjIZIu_oD1yk7SypFgLXn3o0BRTqwg.PNG/refined_a_minimal_white.png?type=s3" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;noimg&quot;>N</div>'"></span><span class="blog-row__body"><span class="blog-row__title">옆나라인데 수어는 딴세상? 영국(BSL) &amp; 아일랜드(ISL) 알파벳 비교</span><span class="blog-row__date">2026.12.28</span></span></a>
+        <a class="blog-row" href="https://blog.naver.com/sunedukr/224532792118" target="_blank" rel="noopener" title="서울대 박사과정 1학기 끝, 나는 왜 후회했을까"><span class="blog-row__thumb"><img src="https://blogthumb.pstatic.net/MjAyNjEyMjdfMzEg/MDAxNzk4MzY2NzA2MDM1.lsEwQjjSqZV5SHCsLV14NONtVfmp2_BAnuAtGSdWe9Ug.j5RozM9ll0AZWplBj9zQ5cBN5GEA5atbtG1z6VVEJ28g.PNG/900_1796821688659.png?type=s3" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;noimg&quot;>N</div>'"></span><span class="blog-row__body"><span class="blog-row__title">서울대 박사과정 1학기 끝, 나는 왜 후회했을까</span><span class="blog-row__date">2026.12.27</span></span></a>
+        <!-- BLOG_RSS_END -->
       </div>
     </div>
   </section>
+
 
 <!-- Tally 폼 임베드 -->
 
@@ -3713,7 +3726,7 @@ window.SITE_SEARCH_INDEX = [
 ];
 </script>
 <script src="assets/js/i18n.js?v=20261230hero20"></script>
-<script src="assets/js/main.js?v=20261230strip1"></script>
+<script src="assets/js/main.js?v=20261230blogrow1"></script>
 <script src="assets/js/request-form.js?v=20261230req1" defer></script>
 <script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>
 <script type="text/javascript">

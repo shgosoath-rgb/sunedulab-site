@@ -7,8 +7,8 @@
 - 실행: python3 scripts/sync_naver_blog_rss.py
 - 갱신 대상 (변경이 있을 때만 파일을 다시 씁니다 — 변경 없으면 빈 커밋도 없음):
   1) data/blog-rss.json — 최신 글 4개 데이터 (index.html 의 main.js 가 읽는 JSON)
-  2) index.html — <!-- BLOG_RSS_START --> … <!-- BLOG_RSS_END --> 사이의 한 줄 링크 4개
-                  (.blog-link · 2026-12-30 최신 글 스트립)
+  2) index.html — <!-- BLOG_RSS_START --> … <!-- BLOG_RSS_END --> 사이의 컴팩트 4행 리스트
+                  (.blog-row · 2026-12-30 1안: 작은 정사각 썸네일 + 제목 2줄 + 날짜)
 - 영문 en/index.html 과 news.html 은 번역/별도 편집 대상이므로 건드리지 않습니다.
 - RSS: https://rss.blog.naver.com/sunedukr.xml
 """
@@ -149,12 +149,25 @@ def fmt_date(d: str) -> str:
     return f"{p[0]}.{int(p[1])}.{int(p[2])}" if len(p) == 3 else d
 
 
-def link(post: dict) -> str:
-    """2026-12-30: #blog 는 4카드 그리드가 아닌 한 줄 링크 스트립(.blog-link)으로만 그린다."""
+def row(post: dict) -> str:
+    """2026-12-30 1안: #blog 는 작은 정사각 썸네일 + 제목 2줄 전체 + 날짜의 컴팩트 행(.blog-row)."""
     title = esc(post.get("title", ""))
+    thumb = post.get("thumbnail")
+    if thumb:
+        thumb_html = (
+            '<img src="' + esc(thumb) + '" alt="" loading="lazy" referrerpolicy="no-referrer" '
+            'onerror="this.parentNode.innerHTML=\'<div class=&quot;noimg&quot;>N</div>\'">'
+        )
+    else:
+        thumb_html = '<div class="noimg">N</div>'
     return (
-        '<a class="blog-link" href="' + esc(post.get("link", "")) + '" target="_blank" rel="noopener" title="'
-        + title + '">' + title + "</a>"
+        '<a class="blog-row" href="' + esc(post.get("link", "")) + '" target="_blank" rel="noopener" title="'
+        + title + '">'
+        '<span class="blog-row__thumb">' + thumb_html + '</span>'
+        '<span class="blog-row__body">'
+        '<span class="blog-row__title">' + title + '</span>'
+        '<span class="blog-row__date">' + fmt_date(post.get("date", "")) + '</span>'
+        '</span></a>'
     )
 
 
@@ -164,8 +177,8 @@ def render_index(html_text: str, items: list, stamp: str) -> str:
         raise RuntimeError(
             "index.html 에서 %s … %s 마커를 찾지 못했습니다." % (START_MARK, END_MARK)
         )
-    links = [link(p) for p in items[:LIMIT]]
-    inner = "\n          " + "\n          ".join(links) + "\n          "
+    rows = [row(p) for p in items[:LIMIT]]
+    inner = "\n        " + "\n        ".join(rows) + "\n        "
     out = html_text[: m.start()] + m.group(1) + inner + m.group(3) + html_text[m.end():]
 
     # 예전 "최신 글 자동 반영 · 기준 …" 문구는 스트립에서 뺐다 — 문구가 남아 있는 페이지에서만 갱신한다.

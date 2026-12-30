@@ -329,19 +329,48 @@
       return String(t == null ? "" : t)
         .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
-    /* 2026-12-30: 최신 글은 카드 그리드가 아닌 한 줄 링크 스트립(.blog-link)으로만 그린다 */
-    function link(post) {
+    /* 2026-12-30 1안: #blog(.blog-rows)는 작은 정사각 썸네일 + 제목 2줄 전체 + 날짜의 컴팩트 행 리스트 */
+    function row(post) {
       var t = esc(post.title || "");
+      var thumb = post.thumbnail
+        ? '<img src="' + esc(post.thumbnail) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML=\'<div class=&quot;noimg&quot;>N</div>\'">'
+        : '<div class="noimg">N</div>';
       return (
-        '<a class="blog-link" href="' + esc(post.link || "") + '" target="_blank" rel="noopener" title="' + t + '">' + t + "</a>"
+        '<a class="blog-row" href="' + esc(post.link || "") + '" target="_blank" rel="noopener" title="' + t + '">' +
+          '<span class="blog-row__thumb">' + thumb + "</span>" +
+          '<span class="blog-row__body">' +
+            '<span class="blog-row__title">' + t + "</span>" +
+            '<span class="blog-row__date">' + fmt(post.date) + "</span>" +
+          "</span>" +
+        "</a>"
       );
     }
+    /* news.html 같은 .blog-grid 컨테이너는 예전 카드(.blog-card) 그대로 그린다 */
+    function card(post) {
+      var cat = post.category || "";
+      if (cat && isEN() && window.SunEduI18N) cat = window.SunEduI18N.category(cat);
+      var thumb = post.thumbnail
+        ? '<img src="' + esc(post.thumbnail) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML=\'<div class=&quot;noimg&quot;>N</div>\'">'
+        : '<div class="noimg">N</div>';
+      return (
+        '<a class="blog-card" href="' + esc(post.link || "") + '" target="_blank" rel="noopener">' +
+          '<div class="blog-card__thumb">' + thumb + "</div>" +
+          '<div class="blog-card__body">' +
+            (cat ? '<span class="blog-card__cat">' + esc(cat) + "</span>" : "") +
+            '<h3 class="blog-card__title">' + esc(post.title || "") + "</h3>" +
+            '<p class="blog-card__desc">' + esc(post.summary || "") + "</p>" +
+            '<span class="blog-card__date">' + fmt(post.date) + "</span>" +
+          "</div>" +
+        "</a>"
+      );
+    }
+    var render = grid.classList.contains("blog-rows") ? row : card;
     fetch(url + "?v=" + Date.now(), { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (data) {
         var items = (data.items || []).slice(0, parseInt(grid.getAttribute("data-blog-limit") || "6", 10));
         if (!items.length) return;
-        grid.innerHTML = items.map(link).join("");
+        grid.innerHTML = items.map(render).join("");
         if (updated) {
           var stamp = fmt(data.updated || (items[0] && items[0].date));
           updated.textContent = isEN()
@@ -537,7 +566,7 @@
       ".bcard", ".book-note",
       ".talk-video", ".video-card",
       ".press-collage", ".press-caps li",
-      ".blog-link",
+      ".blog-row", ".blog-card", ".blog-latest .updated",
       ".qa", ".faq-more",
       ".request-form-col", ".req-faq", ".cs-card"
     ];
@@ -593,7 +622,7 @@
     var blogGrid = document.querySelector("[data-blog-grid]");
     if (blogGrid && window.MutationObserver) {
       new MutationObserver(function () {
-        register(blogGrid.querySelectorAll(".blog-link"));
+        register(blogGrid.querySelectorAll(".blog-row, .blog-card"));
         if (window.__rvRefresh) window.__rvRefresh();
       }).observe(blogGrid, { childList: true });
     }
