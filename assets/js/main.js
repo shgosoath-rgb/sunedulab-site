@@ -90,18 +90,6 @@
     play();
   })();
 
-  /* ---------------- 히어로 ↓ 스크롤 안내 ---------------- */
-  (function heroScrollCue() {
-    var cue = document.querySelector(".hero__scroll");
-    if (!cue) return;
-    cue.addEventListener("click", function () {
-      var hero = cue.closest(".hero");
-      var next = hero ? hero.nextElementSibling : null;
-      var target = (next && next.nodeType === 1) ? next : document.getElementById("about");
-      if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  })();
-
   /* ---------------- 모바일 메뉴 ---------------- */
   (function mobileMenu() {
     var btn = document.querySelector(".menu-btn");
