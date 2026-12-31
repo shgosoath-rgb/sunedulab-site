@@ -1239,6 +1239,7 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
             </div>
             <h3 class="aud-card__title">Public Institutions &amp; Organizations</h3>
             <p class="aud-card__q">“We run this training every year — why does our culture stay the same?”</p>
+            <p class="aud-card__outcome"><span class="aud-card__outcome-label">Outcome</span><span class="aud-card__outcome-text">Learn to collaborate and communicate smoothly with colleagues with disabilities.</span></p>
             <details class="aud-prog" data-cat="corp">
                       <summary class="aud-prog__toggle">
                       <span class="aud-prog__label"><span class="aud-prog__label-open"><b class="aud-prog__count">3</b> programs</span><span class="aud-prog__label-close">Hide programs</span></span>
@@ -1318,6 +1319,7 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
             </div>
             <h3 class="aud-card__title">K–12, University &amp; Youth</h3>
             <p class="aud-card__q">“I'm not sure how to approach a friend with a disability.”</p>
+            <p class="aud-card__outcome"><span class="aud-card__outcome-label">Outcome</span><span class="aud-card__outcome-text">Build natural friendships and everyday communication with peers with disabilities.</span></p>
             <details class="aud-prog" data-cat="school">
                       <summary class="aud-prog__toggle">
                       <span class="aud-prog__label"><span class="aud-prog__label-open"><b class="aud-prog__count">2</b> programs</span><span class="aud-prog__label-close">Hide programs</span></span>
@@ -1378,6 +1380,7 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
             </div>
             <h3 class="aud-card__title">People with Disabilities</h3>
             <p class="aud-card__q">“Where can I find a coach who understands my story?”</p>
+            <p class="aud-card__outcome"><span class="aud-card__outcome-label">Outcome</span><span class="aud-card__outcome-text">Turn lived experience into strengths and practical tools for work and daily life.</span></p>
             <details class="aud-prog" data-cat="family">
                       <summary class="aud-prog__toggle">
                       <span class="aud-prog__label"><span class="aud-prog__label-open"><b class="aud-prog__count">2</b> programs</span><span class="aud-prog__label-close">Hide programs</span></span>
@@ -1438,6 +1441,7 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
             </div>
             <h3 class="aud-card__title">Parents of Children with Disabilities</h3>
             <p class="aud-card__q">“Will my child be able to walk through the world alongside others?”</p>
+            <p class="aud-card__outcome"><span class="aud-card__outcome-label">Outcome</span><span class="aud-card__outcome-text">Understand your child's differences and practice realistic communication for independence.</span></p>
             <details class="aud-prog" data-cat="family">
                       <summary class="aud-prog__toggle">
                       <span class="aud-prog__label"><span class="aud-prog__label-open"><b class="aud-prog__count">1</b> program</span><span class="aud-prog__label-close">Hide programs</span></span>
@@ -1475,6 +1479,7 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
                 <span class="aud-prog__kicker">Common</span>
                 <span class="aud-prog__label"><span class="aud-prog__label-open">Sign language &amp; book talk · <b class="aud-prog__count">3</b> programs</span><span class="aud-prog__label-close">Hide sign language &amp; book talk programs</span></span>
                 <span class="aud-prog__chev" aria-hidden="true"></span>
+                <span class="aud-prog__outcome"><span class="aud-card__outcome-label">Outcome</span><span class="aud-card__outcome-text">Naturally learn how to interact comfortably with people with disabilities in daily life.</span></span>
               </summary>
               <div class="aud-prog__body">
                 <ul class="aud-prog__list aud-prog__list--grid">
@@ -1546,6 +1551,38 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
     /* 대상 카드 제목·질문 — v2 확대 (제목 22px, 질문 16px) */
     #audience .aud-card__title { font-size: calc(22px * var(--a11y-scale, 1)); font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; color: #2b3a6b; }
     #audience .aud-card__q { font-size: calc(16px * var(--a11y-scale, 1)); line-height: 1.55; }
+
+    /* 기대효과 한 줄 — 인용구 아래 작은 라벨(#EEF2FF/#2F4BB5) + 본문(#4E5968) (2026-12-31) */
+    #audience .aud-card__outcome {
+      flex: 1 0 auto; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px;
+      margin: 8px 0 0; font-size: calc(13.5px * var(--a11y-scale, 1)); line-height: 1.55;
+      letter-spacing: -0.01em; color: #4E5968; word-break: keep-all;
+    }
+    #audience .aud-card__body:has(> .aud-card__outcome) > .aud-card__q { flex: 0 0 auto; }
+    #audience .aud-card__outcome-label {
+      flex: 0 0 auto; display: inline-flex; align-items: center;
+      padding: 2px 8px 3px; border: 1px solid transparent; border-radius: 999px;
+      background: #EEF2FF; color: #2F4BB5;
+      font-size: calc(11.5px * var(--a11y-scale, 1)); font-weight: 800; line-height: 1.35;
+      letter-spacing: 0.01em; white-space: nowrap;
+    }
+    #audience .aud-card__outcome-text { min-width: 0; }
+
+    /* 공통(수어·북토크) 바 — 토글 안에 기대효과 1줄 (접힘: 파랑 바탕 위 흰 글씨 / 열림: 연블루 바탕 위 차콜 글씨) */
+    #audience .aud-prog--common > .aud-prog__toggle {
+      display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 6px 12px;
+    }
+    #audience .aud-prog--common > .aud-prog__toggle .aud-prog__chev { margin-top: 0; }
+    #audience .aud-prog--common .aud-prog__outcome {
+      grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px;
+      font-size: calc(13.5px * var(--a11y-scale, 1)); font-weight: 600; line-height: 1.5;
+      letter-spacing: -0.01em; color: #ffffff; text-align: left; white-space: normal; word-break: keep-all;
+    }
+    #audience .aud-prog--common[open] .aud-prog__outcome { color: #4E5968; font-weight: 500; }
+    #audience .aud-prog--common[open] .aud-prog__outcome .aud-card__outcome-label { background: #ffffff; border-color: #D6E0FA; }
+    @media (max-width: 640px) {
+      #audience .aud-card__outcome, #audience .aud-prog--common .aud-prog__outcome { font-size: calc(12.5px * var(--a11y-scale, 1)); }
+    }
 
     /* 토글 행 — v3: 접힘 기본은 로얄 블루 솔리드 알약(흰 글씨 + 레몬 숫자), 열리면 연블루 + 진블루 테두리·글씨 */
     #audience .aud-prog__toggle {

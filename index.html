@@ -920,6 +920,7 @@
             </div>
             <h3 class="aud-card__title">공공기관 · 기업 조직</h3>
             <p class="aud-card__q">“매년 반복하는 교육, 왜 조직문화는 그대로일까요?”</p>
+            <p class="aud-card__outcome"><span class="aud-card__outcome-label" data-en="Outcome">기대효과</span><span class="aud-card__outcome-text" data-en="Learn to collaborate and communicate smoothly with colleagues with disabilities.">장애인 동료와 눈치 보지 않고 원활하게 협업·소통하는 방법을 익힙니다.</span></p>
             <details class="aud-prog" data-cat="corp">
                       <summary class="aud-prog__toggle">
                       <span class="aud-prog__label"><span class="aud-prog__label-open" data-en-html="<b>3</b> programs">프로그램 <b class="aud-prog__count">3</b>개 보기</span><span class="aud-prog__label-close" data-en-html="Hide programs">프로그램 접기</span></span>
@@ -999,6 +1000,7 @@
             </div>
             <h3 class="aud-card__title aud-card__title--wide">초 · 중 · 고 · 대학 · 청년</h3>
             <p class="aud-card__q">“장애 친구한테 어떻게 다가가야 할지 모르겠어요.”</p>
+            <p class="aud-card__outcome"><span class="aud-card__outcome-label" data-en="Outcome">기대효과</span><span class="aud-card__outcome-text" data-en="Build natural friendships and everyday communication with peers with disabilities.">장애인 친구와 어색함 없이 자연스럽게 관계를 맺고 소통하는 법을 배웁니다.</span></p>
             <details class="aud-prog" data-cat="school">
                       <summary class="aud-prog__toggle">
                       <span class="aud-prog__label"><span class="aud-prog__label-open" data-en-html="<b>2</b> programs">프로그램 <b class="aud-prog__count">2</b>개 보기</span><span class="aud-prog__label-close" data-en-html="Hide programs">프로그램 접기</span></span>
@@ -1059,6 +1061,7 @@
             </div>
             <h3 class="aud-card__title">장애인 당사자</h3>
             <p class="aud-card__q">“내 이야기를 이해하는 코치, 어디서 찾을 수 있을까요?”</p>
+            <p class="aud-card__outcome"><span class="aud-card__outcome-label" data-en="Outcome">기대효과</span><span class="aud-card__outcome-text" data-en="Turn lived experience into strengths and practical tools for work and daily life.">경험을 강점으로 언어화하고, 일과 일상의 주도권을 넓히는 도구를 얻습니다.</span></p>
             <details class="aud-prog" data-cat="family">
                       <summary class="aud-prog__toggle">
                       <span class="aud-prog__label"><span class="aud-prog__label-open" data-en-html="<b>2</b> programs">프로그램 <b class="aud-prog__count">2</b>개 보기</span><span class="aud-prog__label-close" data-en-html="Hide programs">프로그램 접기</span></span>
@@ -1119,6 +1122,7 @@
             </div>
             <h3 class="aud-card__title">장애 자녀 부모</h3>
             <p class="aud-card__q">“내 아이, 세상과 함께 걸을 수 있을까요?”</p>
+            <p class="aud-card__outcome"><span class="aud-card__outcome-label" data-en="Outcome">기대효과</span><span class="aud-card__outcome-text" data-en="Understand your child's differences and practice realistic communication for independence.">아이의 다름을 이해하고 자립을 응원하는 현실적인 소통법을 익힙니다.</span></p>
             <details class="aud-prog" data-cat="family">
                       <summary class="aud-prog__toggle">
                       <span class="aud-prog__label"><span class="aud-prog__label-open" data-en-html="<b>1</b> program">프로그램 <b class="aud-prog__count">1</b>개 보기</span><span class="aud-prog__label-close" data-en-html="Hide programs">프로그램 접기</span></span>
@@ -1156,6 +1160,7 @@
                 <span class="aud-prog__kicker" data-en="Common">공통</span>
                 <span class="aud-prog__label"><span class="aud-prog__label-open" data-en-html="Sign language &amp; book talk · <b>3</b> programs">수어 · 북토크 프로그램 <b class="aud-prog__count">3</b>개 보기</span><span class="aud-prog__label-close" data-en="Hide sign language &amp; book talk programs">수어 · 북토크 프로그램 접기</span></span>
                 <span class="aud-prog__chev" aria-hidden="true"></span>
+                <span class="aud-prog__outcome"><span class="aud-card__outcome-label" data-en="Outcome">기대효과</span><span class="aud-card__outcome-text" data-en="Naturally learn how to interact comfortably with people with disabilities in daily life.">일상에서 장애인을 마주했을 때 어떻게 행동하면 좋을지 자연스럽게 익힙니다.</span></span>
               </summary>
               <div class="aud-prog__body">
                 <ul class="aud-prog__list aud-prog__list--grid">
@@ -1227,6 +1232,38 @@
     /* 대상 카드 제목·질문 — v2 확대 (제목 22px, 질문 16px) */
     #audience .aud-card__title { font-size: calc(22px * var(--a11y-scale, 1)); font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; color: #2b3a6b; }
     #audience .aud-card__q { font-size: calc(16px * var(--a11y-scale, 1)); line-height: 1.55; }
+
+    /* 기대효과 한 줄 — 인용구 아래 작은 라벨(#EEF2FF/#2F4BB5) + 본문(#4E5968) (2026-12-31) */
+    #audience .aud-card__outcome {
+      flex: 1 0 auto; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px;
+      margin: 8px 0 0; font-size: calc(13.5px * var(--a11y-scale, 1)); line-height: 1.55;
+      letter-spacing: -0.01em; color: #4E5968; word-break: keep-all;
+    }
+    #audience .aud-card__body:has(> .aud-card__outcome) > .aud-card__q { flex: 0 0 auto; }
+    #audience .aud-card__outcome-label {
+      flex: 0 0 auto; display: inline-flex; align-items: center;
+      padding: 2px 8px 3px; border: 1px solid transparent; border-radius: 999px;
+      background: #EEF2FF; color: #2F4BB5;
+      font-size: calc(11.5px * var(--a11y-scale, 1)); font-weight: 800; line-height: 1.35;
+      letter-spacing: 0.01em; white-space: nowrap;
+    }
+    #audience .aud-card__outcome-text { min-width: 0; }
+
+    /* 공통(수어·북토크) 바 — 토글 안에 기대효과 1줄 (접힘: 파랑 바탕 위 흰 글씨 / 열림: 연블루 바탕 위 차콜 글씨) */
+    #audience .aud-prog--common > .aud-prog__toggle {
+      display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 6px 12px;
+    }
+    #audience .aud-prog--common > .aud-prog__toggle .aud-prog__chev { margin-top: 0; }
+    #audience .aud-prog--common .aud-prog__outcome {
+      grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px;
+      font-size: calc(13.5px * var(--a11y-scale, 1)); font-weight: 600; line-height: 1.5;
+      letter-spacing: -0.01em; color: #ffffff; text-align: left; white-space: normal; word-break: keep-all;
+    }
+    #audience .aud-prog--common[open] .aud-prog__outcome { color: #4E5968; font-weight: 500; }
+    #audience .aud-prog--common[open] .aud-prog__outcome .aud-card__outcome-label { background: #ffffff; border-color: #D6E0FA; }
+    @media (max-width: 640px) {
+      #audience .aud-card__outcome, #audience .aud-prog--common .aud-prog__outcome { font-size: calc(12.5px * var(--a11y-scale, 1)); }
+    }
 
     /* 토글 행 — v3: 접힘 기본은 로얄 블루 솔리드 알약(흰 글씨 + 레몬 숫자), 열리면 연블루 + 진블루 테두리·글씨 */
     #audience .aud-prog__toggle {
