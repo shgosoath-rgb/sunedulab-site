@@ -5044,23 +5044,22 @@ html[data-a11y-contrast="on"] .hero__arrow:active { background: #000 !important;
   -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
   cursor: pointer; -webkit-tap-highlight-color: transparent;
   opacity: 0.86;
-  animation: heroScrollBob 2.4s ease-in-out infinite;
   transition: background-color 0.2s var(--ease-out-soft), border-color 0.2s var(--ease-out-soft), opacity 0.2s var(--ease-out-soft);
 }
-.hero__scroll svg { display: block; width: 18px; height: 18px; }
+/* 움직임은 버튼 원이 아니라 안쪽 ↓ 셰브론에만 — 클릭 영역(원)은 제자리에 고정 */
+.hero__scroll svg { display: block; width: 18px; height: 18px; animation: heroScrollBob 2.4s ease-in-out infinite; }
 .hero__scroll:hover { background: #2F4BB5; border-color: #2F4BB5; opacity: 1; }
 .hero__scroll:focus-visible { outline: 3px solid #FFF078; outline-offset: 3px; opacity: 1; }
 @keyframes heroScrollBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
 html[data-a11y-contrast="on"] .hero__scroll { background: #000 !important; border: 2px solid #fff !important; color: #fff !important; opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .hero__scroll { animation: none; } }
-html[data-a11y-motion="on"] .hero__scroll { animation: none; }
+@media (prefers-reduced-motion: reduce) { .hero__scroll svg { animation: none; } }
+html[data-a11y-motion="on"] .hero__scroll svg { animation: none; }
 @media (max-width: 900px) {
   .hero__scroll {
     bottom: 64px; margin-left: -10px; width: 20px; height: 20px;
     border: 0; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none;
     box-shadow: none; color: rgba(255, 255, 255, 0.88); opacity: 0.92;
-    animation-duration: 2.8s;
   }
-  .hero__scroll svg { width: 16px; height: 16px; }
+  .hero__scroll svg { width: 16px; height: 16px; animation-duration: 2.8s; }
   @keyframes heroScrollBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(2px); } }
 }
