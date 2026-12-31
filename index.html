@@ -408,6 +408,14 @@
             "@type": "Answer",
             "text": "모든 사업주는 연 1회 이상 직장 내 장애인식개선교육을 실시해야 하고, 상시 50명 이상 사업주는 전년도 교육 실시 결과를 다음 해 1월 31일까지 한국장애인고용공단에 제출합니다(장애인고용촉진 및 직업재활법 시행령 제5조의2 · 시행규칙 제4조의2). 국가기관·공공기관·학교는 장애인복지법 제25조에 따라 매년 1회 이상 실시합니다. 노선영 대표는 청각장애 당사자 강사로 직접 강연합니다. 기관의 인원·시간·목적을 알려 주시면 1:1로 설계하고 견적을 드립니다. 강사 섭외는 contact@sunedu.kr · 전화 010-2025-9684 · 카카오톡 채널로 문의해 주시면 되고, 수료증 템플릿과 강의계획서·강사확인서 등 행정 서류를 지원합니다."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "일정이 아직 확정되지 않았는데 먼저 문의·가예약할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네, 대략적인 희망 시기와 대상·인원만 알려주셔도 가능 일정을 먼저 안내드립니다. 내부 결재와 일정이 정리된 뒤 편하게 확정하시면 됩니다."
+          }
         }
       ]
     }
@@ -3039,6 +3047,18 @@
             </div>
           </div>
         </div>
+
+        <div class="qa">
+          <button class="qa__q" type="button" aria-expanded="false" aria-controls="faq-a10">
+            <span class="qa__t" data-en="Can we inquire or place a tentative hold before the date is finalized?">일정이 아직 확정되지 않았는데 먼저 문의·가예약할 수 있나요?</span>
+            <span class="qa__chev" aria-hidden="true"></span>
+          </button>
+          <div class="qa__a" id="faq-a10" role="region">
+            <div class="qa__a-in">
+              <p data-en="Yes. Simply share your preferred timeframe, audience, and estimated headcount, and we will confirm availability first so you can finalize after internal approval.">네, 대략적인 희망 시기와 대상·인원만 알려주셔도 가능 일정을 먼저 안내드립니다. 내부 결재와 일정이 정리된 뒤 편하게 확정하시면 됩니다.</p>
+            </div>
+          </div>
+        </div>
       </div>
         </div>
       
@@ -3280,13 +3300,17 @@
       #contact .request-grid > .req-faq {
         max-width: none; margin: 0; display: flex; flex-direction: column;
         /* 2026-12-30: 오른쪽 신청서 높이에 맞춰 늘어나지 않고 자연 높이 (질문 사이가 벙벙해 보이지 않게) */
-        align-self: start;
+        /* 2026-12-31: 10번째 FAQ 추가 후 좌우 카드 하단선 일치 — 그리드 행 높이(stretch)를 채워
+           신청서 카드가 더 길면 FAQ 카드가 그만큼 늘어나고, FAQ가 더 길면 아래 stretch 규칙으로 신청서 카드가 늘어난다 */
+        align-self: stretch;
       }
       #contact .request-grid > .req-faq .qa-list {
         flex: 0 0 auto; display: flex; flex-direction: column; justify-content: flex-start;
       }
       /* 2026-12-30: 질문 행 간격 축소 (18px → 16px) */
-      #contact .request-grid > .req-faq .qa__q { padding: 16px 0; }
+      /* 2026-12-31: 10번째 질문 추가로 FAQ 카드가 신청서 카드보다 ~29px 짧아짐 → 10개 질문 행에 고르게 나눠
+         질문 상하 패딩 16 → 17.5px (10행 × 3px = +30px)로 하단 여백 없이 좌우 카드 하단선을 맞춘다 */
+      #contact .request-grid > .req-faq .qa__q { padding: 17.5px 0; }
       /* 오른쪽 신청서 카드 — align-self: stretch로 왼쪽 FAQ와 높이를 맞춘다 */
       #contact .request-grid > .request-form-col {
         max-width: none; margin: 0; padding-top: 0; min-width: 0;

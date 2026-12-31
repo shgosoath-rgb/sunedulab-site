@@ -662,6 +662,14 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
             "@type": "Answer",
             "text": "Every employer must provide workplace disability-awareness training at least once a year, and employers with 50 or more regular employees submit the previous year's results to the Korea Employment Agency for Persons with Disabilities by January 31 (Enforcement Decree Art. 5-2 · Enforcement Rule Art. 4-2 of the Act on the Employment Promotion and Vocational Rehabilitation of Persons with Disabilities). National and public institutions and schools provide it at least once a year under Article 25 of the Welfare of Disabled Persons Act. Sunyoung Roh, a Deaf trainer, delivers the session in person. Tell us the group size, length, and goal, and we will tailor the session and send a quotation. Contact us by email (contact@sunedu.kr), phone (+82-10-2025-9684), or the KakaoTalk channel. We can provide certificate templates, a lesson plan, and a trainer confirmation letter."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we inquire or place a tentative hold before the date is finalized?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Simply share your preferred timeframe, audience, and estimated headcount, and we will confirm availability first so you can finalize after internal approval."
+          }
         }
       ]
     }
@@ -3180,6 +3188,18 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
                 </div>
               </div>
             </div>
+
+            <div class="qa">
+              <button class="qa__q" type="button" aria-expanded="false" aria-controls="faq-a10">
+                <span class="qa__t">Can we inquire or place a tentative hold before the date is finalized?</span>
+                <span class="qa__chev" aria-hidden="true"></span>
+              </button>
+              <div class="qa__a" id="faq-a10" role="region">
+                <div class="qa__a-in">
+                  <p>Yes. Simply share your preferred timeframe, audience, and estimated headcount, and we will confirm availability first so you can finalize after internal approval.</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       
@@ -3352,7 +3372,8 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
       #contact .request-grid > .req-faq {
         max-width: none; margin: 0; display: flex; flex-direction: column;
         /* 2026-12-30: 오른쪽 신청서 높이에 맞춰 늘어나지 않고 자연 높이 (질문 사이가 벙벙해 보이지 않게) */
-        align-self: start;
+        /* 2026-12-31: 10번째 FAQ 추가 후 좌우 카드 하단선 일치 — 그리드 행 높이(stretch)를 채운다 */
+        align-self: stretch;
       }
       #contact .request-grid > .req-faq .qa-list {
         flex: 0 0 auto; display: flex; flex-direction: column; justify-content: flex-start;
@@ -3364,6 +3385,9 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
         max-width: none; margin: 0; padding-top: 0; min-width: 0;
         display: flex; flex-direction: column; align-self: stretch;
       }
+      /* 2026-12-31: 10번째 FAQ 추가 후 왼쪽 FAQ 카드가 신청서 카드보다 ~15px 길어짐 → 카드 래퍼가 남은 높이를 채워(flex:1)
+         하단선을 FAQ 카드와 일치시킨다 (카드 내부 필드·드롭다운·폼 스타일은 그대로) */
+      #contact .request-grid > .request-form-col > .sunreq-card { flex: 1; }
       #contact .request-grid > .request-form-col > .req-lang-en {
         min-width: 0; display: flex; flex-direction: column; flex: 1;
       }
