@@ -206,8 +206,8 @@
     "대상마다 다른 고민, 그 고민에서 교육이 시작됩니다.":
       "Every audience brings a different question — and education begins with that question.",
     "공공기관 · 기업 조직": "Public Institutions & Organizations",
-    "“매년 반복되는 교육, 바뀌지 않는 조직문화 — 노선영교육연구소가 해결합니다.”":
-      "“Year after year of the same training, a culture that never changes — Sun Education Research Institute solves it.”",
+    "“매년 반복하는 교육, 왜 조직문화는 그대로일까요?”":
+      "“We run this training every year — why does our culture stay the same?”",
     "초 · 중 · 고 · 대학 · 청년": "K–12, University & Youth",
     "“장애 친구한테 어떻게 다가가야 할지 모르겠어요.”":
       "“I'm not sure how to approach a friend with a disability.”",
