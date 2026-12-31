@@ -227,7 +227,7 @@ figure { margin: 0; }
 .menu-overlay.is-open { opacity: 1; visibility: visible; }
 
 /* ============================ 히어로 ============================ */
-.hero { position: relative; height: clamp(520px, 86vh, 900px); overflow: hidden; background: #111; }
+.hero { position: relative; height: clamp(500px, 74vh, 720px); overflow: hidden; background: #111; }
 .hero__slide {
   position: absolute; inset: 0; background-size: cover; background-position: 50% 50%;
   opacity: 0; transition: opacity 0.9s ease; display: flex; align-items: center;
@@ -242,7 +242,7 @@ figure { margin: 0; }
 .hero__slide--photo .hero__pic { position: absolute; inset: 0; display: block; }
 .hero__slide--photo .hero__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
 /* 1번 환한 미소: 2026-12-29s1gA — 실제 세바시 15분 무대 원본 59번(환영 손동작 합성·얼굴 잠금, 960×641)을 왼쪽 그대로 두고 오른쪽 빈 무대 벽만 행별 그라데이션으로 자연 확장한 2.91:1 와이드 판(hero-sebasi-smile.jpg, 2200×756).
-   데스크톱 히어로(86vh)가 세로로 잘라내도 머리 위 여백·얼굴·환영 손동작·'세바시 15' 로고가 모두 살아 있도록 왼쪽 정렬(0% 50%)로 앉히고, 글은 빈 무대 벽(오른쪽)에 얹는다. 오버레이는 보라 무대 벽 색을 살리며 글자만 받치도록 옅게(우측 0.62 → 0). */
+   데스크톱 히어로(74vh)가 세로로 잘라내도 머리 위 여백·얼굴·환영 손동작·'세바시 15' 로고가 모두 살아 있도록 왼쪽 정렬(0% 50%)로 앉히고, 글은 빈 무대 벽(오른쪽)에 얹는다. 오버레이는 보라 무대 벽 색을 살리며 글자만 받치도록 옅게(우측 0.62 → 0). */
 .hero__slide--photo-smile .hero__img { object-position: 0% 50%; }
 .hero .hero__slide--photo-smile::after { background: linear-gradient(270deg, rgba(8, 10, 20, 0.62) 0%, rgba(8, 10, 20, 0.42) 28%, rgba(8, 10, 20, 0.14) 54%, rgba(8, 10, 20, 0.02) 78%, rgba(8, 10, 20, 0) 100%); }
 .hero__slide--text-right .hero__inner { display: flex; justify-content: flex-end; }
@@ -4333,7 +4333,7 @@ html:not([data-a11y-contrast="on"]) body .site-header :focus-visible { outline-c
 
 /* 8) 히어로 높이·위쪽 로얄 블루 베일 (헤더 30px 여백만큼 +30 보정) */
 @media (min-width: 901px) {
-  html:not([data-a11y-contrast="on"]) body:has(.hero) .hero { height: calc(clamp(520px, 86vh, 900px) + 94px); }
+  html:not([data-a11y-contrast="on"]) body:has(.hero) .hero { height: calc(clamp(500px, 74vh, 720px) + 94px); }
 }
 @media (max-width: 900px) {
   html:not([data-a11y-contrast="on"]) body:has(.hero) .hero { height: calc(clamp(520px, 74vh, 760px) + 88px); }
@@ -5022,4 +5022,45 @@ html[data-a11y-contrast="on"] .hero__arrow:active { background: #000 !important;
   .hero__arrow--prev { left: 12px; }
   .hero__arrow--next { right: 12px; }
   .hero__arrow:active { transform: scale(0.94); }
+}
+
+
+/* ==========================================================================
+   2026-12-31 hero-cue — 히어로 하단 중앙 은은한 ↓ 스크롤 안내
+   · PC(≥901px): 히어로 맨 아래 중앙(bottom 36px). 점 인디케이터(bottom 94px) 아래,
+     좌우 화살표(좌·우 24px)·하단 알약 도크(화면 하단 고정)와 겹치지 않는 자리.
+   · 모바일(≤900px): 점·화살표(하단 17px, 44px 터치 영역 → 위 61px) 위,
+     문구(아래 84px) 아래 좁은 띠에 원 없이 작은 셰브론만.
+   · 클릭 → 다음 섹션(#about)으로 부드럽게 스크롤(main.js).
+   · prefers-reduced-motion · 접근성 '움직임 줄이기'(data-a11y-motion)면 애니메이션 정지.
+   ========================================================================== */
+.hero__scroll {
+  position: absolute; left: 50%; bottom: 36px; margin-left: -19px; z-index: 4;
+  width: 38px; height: 38px; padding: 0; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.46);
+  background: rgba(17, 22, 40, 0.24);
+  color: #fff;
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  opacity: 0.86;
+  animation: heroScrollBob 2.4s ease-in-out infinite;
+  transition: background-color 0.2s var(--ease-out-soft), border-color 0.2s var(--ease-out-soft), opacity 0.2s var(--ease-out-soft);
+}
+.hero__scroll svg { display: block; width: 18px; height: 18px; }
+.hero__scroll:hover { background: #2F4BB5; border-color: #2F4BB5; opacity: 1; }
+.hero__scroll:focus-visible { outline: 3px solid #FFF078; outline-offset: 3px; opacity: 1; }
+@keyframes heroScrollBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+html[data-a11y-contrast="on"] .hero__scroll { background: #000 !important; border: 2px solid #fff !important; color: #fff !important; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .hero__scroll { animation: none; } }
+html[data-a11y-motion="on"] .hero__scroll { animation: none; }
+@media (max-width: 900px) {
+  .hero__scroll {
+    bottom: 64px; margin-left: -10px; width: 20px; height: 20px;
+    border: 0; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none;
+    box-shadow: none; color: rgba(255, 255, 255, 0.88); opacity: 0.92;
+    animation-duration: 2.8s;
+  }
+  .hero__scroll svg { width: 16px; height: 16px; }
+  @keyframes heroScrollBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(2px); } }
 }
