@@ -58,7 +58,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gaegu:wght@400;700&display=swap">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261231seo1">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261231heroarrow">
 <link rel="stylesheet" href="../assets/css/sunedu-chat.css?v=20261230mdock">
 <link rel="stylesheet" href="../assets/css/request-form.css?v=20261231top5a">
 <style>
@@ -99,7 +99,7 @@ body.en-global-page .reviews { padding: 28px 0 14px; }
 body.en-global-page .clients { padding: 8px 0 32px; }
 body.en-global-page .newsletter { padding: 0 0 24px; }
 body.en-global-page .cs-section { padding: 0 0 36px; }
-body.en-global-page .site-footer { padding: 28px 0 88px; } /* 2026-12-30: 데스크톱 하단 알약 도크(76px)가 Copyright 를 가리지 않게 88px */
+body.en-global-page .site-footer { padding: 0; } /* 2026-12-30: 데스크톱 하단 알약 도크(76px)가 Copyright 를 가리지 않게 88px */
 @media (min-width: 901px) {
   body.en-global-page .hero { height: clamp(480px, 76vh, 760px); }
 }
@@ -288,7 +288,7 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
   body.en-global-page .clients { padding: 8px 0 28px; }
   body.en-global-page .newsletter { padding: 0 0 18px; }
   body.en-global-page .cs-section { padding: 0 0 24px; }
-  body.en-global-page .site-footer { padding: 20px 0 24px; }
+  body.en-global-page .site-footer { padding: 0; }
   body.en-global-page .sec-title,
   body.en-global-page .audience .sec-title { margin-bottom: 10px; padding-bottom: 8px; font-size: calc(24px * var(--a11y-scale, 1)); }
   body.en-global-page .section .sec-sub,
@@ -812,7 +812,7 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
     <div class="hero__slide is-active hero__slide--photo hero__slide--photo-smile hero__slide--text-right">
       <picture class="hero__pic">
         <source media="(max-width: 900px)" srcset="../assets/img/hero-sebasi-smile-mobile.jpg?v=20261230s1v2">
-        <img class="hero__img" src="../assets/img/hero-sebasi-smile.jpg?v=20261230s1v2" width="2200" height="756" fetchpriority="high" decoding="async" alt="Sunyoung Roh smiling brightly on the Sebasi 15-minute stage, raising one hand in a welcoming gesture, with the '세상을 바꾸는 시간, 15분' logo behind her">
+        <img class="hero__img" src="../assets/img/hero-sebasi-smile.jpg?v=20261231watch80" width="2200" height="756" fetchpriority="high" decoding="async" alt="Sunyoung Roh smiling brightly on the Sebasi 15-minute stage, raising one hand in a welcoming gesture, with the '세상을 바꾸는 시간, 15분' logo behind her">
       </picture>
       <div class="hero__inner">
         <div class="hero__text">
@@ -849,6 +849,12 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
         </div>
       </div>
     </div>
+    <button type="button" class="hero__arrow hero__arrow--prev" aria-label="Previous slide">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button type="button" class="hero__arrow hero__arrow--next" aria-label="Next slide">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
     <div class="hero__dots">
       <button class="is-active" aria-label="Slide 1"></button>
       <button aria-label="Slide 2"></button>
@@ -912,9 +918,9 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
               </button>
               <div class="story__panel" id="aboutStory">
                 <div class="story__inner">
-                  <p class="story__lead">“Education is a bridge that connects differences.”</p>
-                  <p>Just as everyone begins small like a caterpillar and grows toward wings through learning, during my studies in Europe in 2014 I discovered that a butterfly senses the world through its antennae rather than sound—and I, too, have spread my wings by seeing the world with my eyes.</p>
-                  <p>So our butterfly holds <strong>‘an ear (lived experience)’</strong> and <strong>‘flight’</strong> in its wings, while the <strong>open book</strong> above the lettering stands for bridging the world through learning and research—until the day we all take flight together.</p>
+                  <p class="story__lead">“Even where sound does not reach, communication can still be precise.”</p>
+                  <p>During my studies in Europe in 2014, I learned that a butterfly—instead of hearing—reads the direction and vibration of the wind with its antennae and the flowers and distances with its eyes. It resembled the way I, as a deaf person, have read people through lip shapes, expressions, text and context rather than voice.</p>
+                  <p>The SunEduLab logo carries the <strong>ear inside the left blue wing (lived experience)</strong>, the <strong>flight of the right yellow wing (butterfly effect)</strong>, and the <strong>open book above the lettering (learning and research)</strong>. Beyond an environment that is comfortable only for those who hear well, we create education that everyone can see, read and take part in.</p>
                   <!-- 2026-12-29: mini brand strip — white-background logo + two brand colour boxes -->
                   <div class="story__brand" role="group" aria-label="Brand logo and colours">
                     <img class="story__brand-logo" src="../assets/img/logo-2027-white.png?v=20261229allblue" alt="Sun Education Research Institute logo — a butterfly with an ear-shaped wing and an open book" width="798" height="144" loading="lazy" decoding="async">
@@ -1011,6 +1017,7 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
                   <div class="tabs__panel" role="tabpanel" data-panel="award">
                     <h4 class="sub-h">Certifications</h4>
                     <ul class="timeline">
+                      <li><div class="when">Mar 2026</div><div class="what">Lifelong Educator Level 2 (Ministry of Education)</div></li>
                       <li><div class="when">Jul 2023 – Present</div><div class="what">Workplace disability-awareness instructor, Korea Employment Agency for Persons with Disabilities</div></li>
                       <li><div class="when">Jan 2024 – Present</div><div class="what">Disability-awareness instructor, Ministry of Health and Welfare</div></li>
                       <li><div class="when">Mar 2024</div><div class="what">SMAT Service</div></li>
@@ -1207,6 +1214,32 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
       <span id="format" class="aud-anchor" aria-hidden="true"></span>
             <p class="eyebrow">AUDIENCE</p>
       <h2 class="sec-title" id="audienceTitle">Education Tailored to Each Audience</h2>
+      <!-- 2026-12-31 — Flexible formats: standalone box folded into 'Education Tailored to Each Audience' as a slim strip -->
+      <div class="fmt-strip" aria-labelledby="flexFormatsTitle">
+        <div class="fmt-strip__head">
+          <div class="fmt-strip__heading">
+            <p class="fmt-strip__eyebrow">FLEXIBLE FORMATS</p>
+            <h3 class="fmt-strip__title" id="flexFormatsTitle"><strong>3</strong> Flexible Formats for Your Schedule</h3>
+          </div>
+        </div>
+        <div class="fmt-strip__grid">
+          <article class="fmt-item">
+            <p class="fmt-item__time">60 min</p>
+            <h4 class="fmt-item__name"><span>Core Keynote</span></h4>
+            <p class="fmt-item__desc">Statutory training · All-hands talks · Focused delivery of core messages</p>
+          </article>
+          <article class="fmt-item fmt-item--popular">
+            <p class="fmt-item__time">90–120 min</p>
+            <h4 class="fmt-item__name"><span>Experiential Session</span><span class="fmt-item__badge">Popular</span></h4>
+            <p class="fmt-item__desc">30% theory + 70% sign &amp; sensory practice · Communication &amp; inclusive culture</p>
+          </article>
+          <article class="fmt-item">
+            <p class="fmt-item__time">3 Hours</p>
+            <h4 class="fmt-item__name"><span>In-Depth Workshop</span></h4>
+            <p class="fmt-item__desc">Immersive school &amp; team format · Discussion, hands-on practice &amp; feedback</p>
+          </article>
+        </div>
+      </div>
       <div class="audience__grid">
         <article class="aud-card">
           <figure class="aud-card__photo aud-card__photo--forum">
@@ -1514,43 +1547,6 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
               </div>
             </details>
 
-      <!-- ===== FLEXIBLE FORMATS: 3 Flexible Formats for Your Schedule ===== -->
-          <div class="flex-formats" aria-labelledby="flexFormatsTitle">
-            <div class="flex-formats__head">
-              <p class="flex-formats__eyebrow">FLEXIBLE FORMATS</p>
-              <h3 class="flex-formats__title" id="flexFormatsTitle"><strong>3</strong> Flexible Formats for Your Schedule</h3>
-            </div>
-            <div class="flex-formats__grid">
-              <article class="flex-format-card">
-                <div class="flex-format-card__top">
-                  <span class="flex-format-card__time">60 min</span>
-                </div>
-                <div class="flex-format-card__body">
-                  <h4 class="flex-format-card__name">Core Keynote</h4>
-                  <p class="flex-format-card__desc">Statutory training · All-hands talks · Focused delivery of core messages</p>
-                </div>
-              </article>
-              <article class="flex-format-card flex-format-card--popular">
-                <div class="flex-format-card__top">
-                  <span class="flex-format-card__time">90–120 min</span>
-                  <span class="flex-format-card__badge">Popular</span>
-                </div>
-                <div class="flex-format-card__body">
-                  <h4 class="flex-format-card__name">Experiential Session</h4>
-                  <p class="flex-format-card__desc">30% theory + 70% sign &amp; sensory practice · Communication &amp; inclusive culture</p>
-                </div>
-              </article>
-              <article class="flex-format-card">
-                <div class="flex-format-card__top">
-                  <span class="flex-format-card__time">3 Hours</span>
-                </div>
-                <div class="flex-format-card__body">
-                  <h4 class="flex-format-card__name">In-Depth Workshop</h4>
-                  <p class="flex-format-card__desc">Immersive school &amp; team format · Discussion, hands-on practice &amp; feedback</p>
-                </div>
-              </article>
-            </div>
-          </div>
     </div>
   </section>
 
@@ -1750,31 +1746,48 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
     #audience .aud-prog__list--grid > .aud-prog__item:has(> .prog-item[open]) { grid-column: 1 / -1; }
     #audience .aud-prog--common .aud-prog__orgs { border-top: 1px solid #EEF1F7; }
 
-    /* FLEXIBLE FORMATS — 2026-12-30 option 1: 3 slim horizontal rows (time │ title + description) */
-    #audience .flex-formats__eyebrow { font-size: calc(13px * var(--a11y-scale, 1)); }
-    #audience .flex-formats__note { font-size: calc(15px * var(--a11y-scale, 1)); }
-    #audience .flex-formats__head { margin-bottom: 14px; }
-    #audience .flex-format-card { gap: 14px; padding: 10px 14px; }
-    #audience .flex-format-card__top { flex-basis: 96px; }
-    #audience .flex-format-card__time { font-size: calc(20px * var(--a11y-scale, 1)); }
-    #audience .flex-format-card__badge { padding: 3px 9px 4px; font-size: calc(12px * var(--a11y-scale, 1)); }
-    #audience .flex-format-card__name { font-size: calc(16.5px * var(--a11y-scale, 1)); }
-    #audience .flex-format-card__desc { margin-top: 3px; font-size: calc(13.5px * var(--a11y-scale, 1)); line-height: 1.45; }
-    #audience .flex-formats__foot { margin-top: 10px; font-size: calc(13.5px * var(--a11y-scale, 1)); }
-
-    @media (max-width: 860px) {
-      #audience .flex-formats { padding: 8px 12px 8px; }
-      #audience .flex-formats__note { font-size: calc(14.5px * var(--a11y-scale, 1)); }
-      #audience .flex-formats__head { margin-bottom: 6px; }
-      #audience .flex-formats__eyebrow { font-size: calc(11.5px * var(--a11y-scale, 1)); line-height: 1.15; }
-      #audience .flex-formats__title { margin-top: 2px; font-size: clamp(calc(16.5px * var(--a11y-scale, 1)), 4.4vw, calc(20px * var(--a11y-scale, 1))); }
-      #audience .flex-format-card { gap: 10px; padding: 5px 10px; border-radius: 12px; }
-      #audience .flex-format-card__top { flex-basis: 82px; gap: 2px; }
-      #audience .flex-format-card__time { font-size: calc(16.5px * var(--a11y-scale, 1)); }
-      #audience .flex-format-card__badge { padding: 2px 6px 3px; font-size: calc(10.5px * var(--a11y-scale, 1)); }
-      #audience .flex-format-card__name { font-size: calc(14.5px * var(--a11y-scale, 1)); }
-      #audience .flex-format-card__desc { font-size: calc(12.5px * var(--a11y-scale, 1)); line-height: 1.35; }
-      #audience .flex-formats__foot { margin-top: 5px; line-height: 1.4; font-size: calc(12px * var(--a11y-scale, 1)); }
+    /* ===== 진행 구성 스트립 — 2026-12-31: 단독 박스(flex-formats)에서 '대상별 맞춤 교육' 안으로 통합 =====
+       머리말 바로 아래, 섹션과 같은 좌우 폭·플랫 톤(로열 블루 #2F4BB5 · 소프트 레몬 #FFF078 · 화이트)의 얇은 헤어라인 스트립. */
+    #audience .fmt-strip {
+      margin: 0 0 22px; padding: 15px 0 17px;
+      border-top: 1px solid #E6EAF2; border-bottom: 1px solid #E6EAF2;
+    }
+    #audience .fmt-strip__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 6px 20px; flex-wrap: wrap; margin-bottom: 12px; }
+    #audience .fmt-strip__heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; min-width: 0; }
+    #audience .fmt-strip__eyebrow { margin: 0; font-size: calc(11.5px * var(--a11y-scale, 1)); font-weight: 800; letter-spacing: 0.14em; color: #2F4BB5; text-transform: uppercase; line-height: 1.3; }
+    #audience .fmt-strip__title { margin: 0; font-size: calc(16.5px * var(--a11y-scale, 1)); font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; color: #1f2a44; word-break: keep-all; }
+    #audience .fmt-strip__title strong { color: #2F4BB5; font-weight: 800; }
+    #audience .fmt-strip__foot { margin: 0; font-size: calc(13px * var(--a11y-scale, 1)); line-height: 1.5; color: #5d6a8c; word-break: keep-all; }
+    #audience .fmt-strip__foot a { margin-left: 4px; color: #2F4BB5; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+    #audience .fmt-strip__foot a:hover, #audience .fmt-strip__foot a:focus-visible { color: #23398D; }
+    #audience .fmt-strip__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+    #audience .fmt-item { position: relative; min-width: 0; padding: 1px 26px 0 0; }
+    #audience .fmt-item:not(:first-child) { padding-left: 26px; }
+    #audience .fmt-item:not(:last-child)::after { content: ""; position: absolute; top: 2px; bottom: 2px; right: 0; width: 1px; background: #E3E9F6; }
+    #audience .fmt-item__time { margin: 0; font-size: calc(19px * var(--a11y-scale, 1)); font-weight: 800; line-height: 1.2; letter-spacing: -0.025em; color: #2F4BB5; font-variant-numeric: tabular-nums; }
+    #audience .fmt-item__name { margin: 4px 0 0; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 7px; font-size: calc(16px * var(--a11y-scale, 1)); font-weight: 800; line-height: 1.35; letter-spacing: -0.015em; color: #191f28; }
+    #audience .fmt-item__badge {
+      display: inline-flex; align-items: center; padding: 3px 9px 4px; border-radius: 999px;
+      background: #FFF078; color: #2F4BB5;
+      font-size: calc(12px * var(--a11y-scale, 1)); font-weight: 800; line-height: 1.05; letter-spacing: 0.01em; white-space: nowrap;
+    }
+    #audience .fmt-item__desc { margin: 5px 0 0; font-size: calc(13.5px * var(--a11y-scale, 1)); line-height: 1.55; letter-spacing: -0.005em; color: #4a5570; word-break: keep-all; }
+    @media (max-width: 900px) {
+      #audience .fmt-strip { margin: 0 0 16px; padding: 12px 0 13px; }
+      #audience .fmt-strip__head { align-items: flex-start; margin-bottom: 8px; gap: 2px; }
+      #audience .fmt-strip__title { font-size: calc(15px * var(--a11y-scale, 1)); }
+      #audience .fmt-strip__foot { font-size: calc(12.5px * var(--a11y-scale, 1)); }
+      #audience .fmt-strip__foot a { display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0; }
+      #audience .fmt-strip__grid { grid-template-columns: minmax(0, 1fr); }
+      #audience .fmt-item {
+        display: grid; grid-template-columns: 106px minmax(0, 1fr); column-gap: 10px; row-gap: 2px; align-items: baseline;
+        padding: 9px 0;
+      }
+      #audience .fmt-item:not(:first-child) { padding-left: 0; border-top: 1px solid #EEF1F7; }
+      #audience .fmt-item:not(:last-child)::after { display: none; }
+      #audience .fmt-item__time { grid-column: 1; grid-row: 1; font-size: calc(16px * var(--a11y-scale, 1)); white-space: nowrap; }
+      #audience .fmt-item__name { grid-column: 2; grid-row: 1; margin: 0; font-size: calc(15px * var(--a11y-scale, 1)); }
+      #audience .fmt-item__desc { grid-column: 2; grid-row: 2; margin: 0; font-size: calc(13.5px * var(--a11y-scale, 1)); line-height: 1.5; }
     }
 
     @media (max-width: 640px) {
@@ -2835,7 +2848,6 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
       <div class="process-sec__head">
         <p class="eyebrow">PROCESS</p>
         <h2 class="sec-title" id="processTitle">How It Works</h2>
-        <p class="process-sec__lead">From inquiry to follow-up, tailored to your audience in four simple steps.</p>
       </div>
       <ol class="proc-steps">
         <li class="proc-step">
@@ -2900,7 +2912,6 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
       </details>
       <div class="proc-cta">
         <button class="btn btn--blue js-print-kit" type="button">Save Speaker Kit (PDF)</button>
-        <p class="proc-cta__hint">Print or save a concise PDF speaker kit for your team.</p>
       </div>
     </div>
   </section>
@@ -3589,7 +3600,7 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
       main > section.clients { padding-top: 12px !important; padding-bottom: 32px !important; }
       main > section#reviews { padding-top: 28px !important; }
       /* 2026-12-30 모바일 푸터·CS 여백 축소 (국문과 동일: 푸터 24/16, CS 카드 아래 20) */
-      body.en-global-page .site-footer { padding: 24px 0 16px; }
+      body.en-global-page .site-footer { padding: 0; }
     }
   </style>
   <!-- 2026-12-27 v14: 영문 — v12 슬림 리듬(데스크톱 36~48px)은 그대로,
@@ -3649,51 +3660,124 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
   </style>
 </main>
 
-<!-- ===== Footer ===== -->
+  <style id="merge-2026-12-31-overrides">
+    /* 2026-12-31 — 진행 안내 보조글(lead) 삭제: 제목 밑줄과 4단계 사이 여백을 .proc-steps margin-top 하나로 정리 */
+    .process-sec .process-sec__head .sec-title { margin-bottom: 0; }
+    /* 2026-12-31 — 최신 글(#blog): 흰 바탕(#FFFFFF) + 행 카드 경계 #E6EAF2 */
+    .blog-strip { background: #FFFFFF; border-top-color: #E6EAF2; }
+    .blog-row { border-color: #E6EAF2; }
+    html[data-a11y-contrast="on"] .blog-strip { background: #fff !important; }
+    html[data-a11y-contrast="on"] .blog-row { border-color: #000 !important; }
+  </style>
+
+<!-- ===== Footer (2026-12-31 minimal light footer redesign) ===== -->
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-info">
-      <div>Sun Education Research Institute (노선영교육연구소)</div>
-      <div class="biz">Director: Sunyoung Roh | 45 World Cup buk-ro, Seogyo-dong, Mapo-gu, Seoul, South Korea</div>
-      <div>Privacy Officer: Yunjung Kim</div>
-      <div class="footer-desk">Office hours: Mon–Fri 10:00–18:00 KST (lunch 12:00–13:00 · closed weekends &amp; public holidays) · <a href="./">Global Speaker Kit →</a></div>
-    </div>
-    <style id="footer-family-style">
-      /* Made-by / Partner rows inside the footer body (2026-12-31: moved below company info, above link row)
-         High-contrast ink and deep blue on the light blue (#EEF2FB) footer background (scoped to .footer-family; style.css untouched) */
-      .site-footer .footer-family { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 4px 12px; margin: 12px 0 2px; padding: 0; border: 0; font-size: calc(14px * var(--a11y-scale, 1)); line-height: 1.5; color: #111827; }
-      .site-footer .footer-family__label { color: #111827; font-weight: 700; letter-spacing: 0.01em; }
-      .site-footer .footer-family__sep { color: #4b5563; font-weight: 400; }
-      .site-footer .footer-family a { color: #23398D; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(29, 63, 168, 0.38); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-      .site-footer .footer-family a:hover, .site-footer .footer-family a:focus-visible { color: #142c7a; text-decoration-color: currentColor; text-decoration-thickness: 2px; }
-      /* Partner row — directly below the 'Made by SunEduLab' row, same size and tone (full-width wrap) */
-      .site-footer .footer-family .footer-partner { flex: 1 0 100%; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 4px 12px; }
-      @media (max-width: 640px) {
-        .site-footer .footer-family { gap: 3px 9px; font-size: calc(13.5px * var(--a11y-scale, 1)); }
-        .site-footer .footer-family .footer-partner { gap: 3px 9px; }
+    <style id="footer-2026-redesign">
+      /* 2026-12-31 푸터 리디자인 — 연회색(#F8F9FC) 플랫 · 좌측 브랜드/사업자 정보 · 우측 3열 미니멀 링크 · 하단 바(약관/개인정보 · Copyright)
+         파란 밑줄 링크 제거, 가운데 정렬 텍스트 벽 제거. 기존 href 9개는 그대로 유지. */
+      .site-footer { background: #F8F9FC; border-top: 1px solid #E6EAF2; padding: 0; text-align: left; }
+      .site-footer .ft-top {
+        display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap;
+        gap: 28px 48px; padding: 44px 0 34px;
       }
+      .site-footer .ft-brand { flex: 1 1 300px; min-width: 0; max-width: 520px; }
+      .site-footer .ft-brand__name {
+        margin: 0 0 10px; font-size: calc(19px * var(--a11y-scale, 1)); font-weight: 800;
+        letter-spacing: -0.02em; line-height: 1.3; color: #191f28;
+      }
+      .site-footer .ft-info { font-size: calc(13px * var(--a11y-scale, 1)); line-height: 1.8; color: #5f6b85; word-break: keep-all; }
+      .site-footer .ft-info p { margin: 0; }
+      .site-footer .ft-info .nowrap { white-space: nowrap; }
+      .site-footer .ft-links { display: flex; flex-wrap: wrap; gap: 24px 48px; }
+      .site-footer .ft-col { min-width: 0; }
+      .site-footer .ft-col__label {
+        margin: 0 0 8px; font-size: calc(12.5px * var(--a11y-scale, 1)); font-weight: 800;
+        letter-spacing: 0.02em; line-height: 1.5; color: #2F4BB5;
+      }
+      .site-footer .ft-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+      .site-footer .ft-col a {
+        font-size: calc(14px * var(--a11y-scale, 1)); font-weight: 500; line-height: 1.5;
+        color: #4e5968; text-decoration: none; white-space: nowrap;
+      }
+      .site-footer .ft-col a:hover, .site-footer .ft-col a:focus-visible { color: #2F4BB5; text-decoration: underline; text-underline-offset: 3px; }
+      .site-footer .ft-bottom {
+        display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+        gap: 6px 24px; padding: 16px 0 20px; border-top: 1px solid #E6EAF2;
+      }
+      .site-footer .ft-legal { display: flex; align-items: center; flex-wrap: wrap; gap: 0 12px; }
+      .site-footer .ft-legal a { font-size: calc(13px * var(--a11y-scale, 1)); font-weight: 500; line-height: 1.5; color: #4e5968; text-decoration: none; white-space: nowrap; }
+      .site-footer .ft-legal a strong { font-weight: 800; color: #191f28; }
+      .site-footer .ft-legal a:hover, .site-footer .ft-legal a:focus-visible { color: #2F4BB5; text-decoration: underline; text-underline-offset: 3px; }
+      .site-footer .ft-dot { color: #B4BDD0; font-size: calc(13px * var(--a11y-scale, 1)); }
+      .site-footer .ft-copy { margin: 0; font-size: calc(12.5px * var(--a11y-scale, 1)); line-height: 1.5; color: #5f6b85; text-align: right; }
+      /* 2026-12-31: 데스크톱 하단 알약 도크(52px + bottom 24px = 76px)가 Copyright 줄을 가리지 않도록 하단 여유 확보 */
+      @media (min-width: 901px) {
+        .site-footer .ft-bottom { padding-bottom: 92px; }
+      }
+      @media (max-width: 900px) {
+        .site-footer .ft-top { flex-direction: column; align-items: stretch; gap: 20px; padding: 28px 0 18px; }
+        .site-footer .ft-brand { flex: 0 0 auto; max-width: none; }
+        .site-footer .ft-links { flex-direction: column; gap: 12px; }
+        .site-footer .ft-col__label { margin-bottom: 0; }
+        .site-footer .ft-col ul { flex-direction: row; flex-wrap: wrap; gap: 0 18px; }
+        .site-footer .ft-col a { display: inline-flex; align-items: center; min-height: 44px; }
+        .site-footer .ft-bottom { flex-direction: column; align-items: stretch; gap: 0; padding: 6px 0 14px; }
+        .site-footer .ft-legal { gap: 0 8px; }
+        .site-footer .ft-legal a { display: inline-flex; align-items: center; min-height: 44px; }
+        .site-footer .ft-copy { text-align: right; padding: 2px 0 6px; }
+      }
+      html[data-a11y-contrast="on"] .site-footer { background: #fff !important; border-top: 2px solid #000 !important; }
+      html[data-a11y-contrast="on"] .site-footer a { color: #000 !important; }
+      html[data-a11y-contrast="on"] .site-footer .ft-bottom { border-top-color: #000 !important; }
+      /* 2026-12-31: 모바일 하단 도크 뒤 배경 연장(style.css 93e3ccc)을 새 푸터 바탕(#F8F9FC)과 같은 색으로 맞춘다 */
+      @media (max-width: 900px) {
+        body:has(> .site-footer) { background-image: linear-gradient(to bottom, transparent calc(100% - 48px - env(safe-area-inset-bottom, 0px)), #F8F9FC 0); }
+      }
+      html[data-a11y-contrast="on"] body:has(> .site-footer) { background-image: none; }
     </style>
-    <div class="footer-family">
-      <span class="footer-family__label">Made by SunEduLab</span>
-      <span class="footer-family__sep" aria-hidden="true">|</span>
-      <a href="../art/">AI Art</a>
-      <span class="footer-family__sep" aria-hidden="true">|</span>
-      <a href="../lab/">AI Lab</a>
-      <span class="footer-family__sep" aria-hidden="true">|</span>
-      <a href="../class/">AI Class</a>
-      <div class="footer-partner">
-        <span class="footer-family__label">Partner</span>
-        <span class="footer-family__sep" aria-hidden="true">·</span>
-        <a href="https://signlanguage.pixel1.co.kr/" target="_blank" rel="noopener noreferrer">Sueowon (Sign Language Video) ↗</a>
+    <div class="ft-top">
+      <div class="ft-brand">
+        <p class="ft-brand__name">Sun Education Research Institute</p>
+        <div class="ft-info">
+          <p class="biz">Director: Sunyoung Roh | 45 World Cup buk-ro, Seogyo-dong, Mapo-gu, Seoul, South Korea</p>
+          <p>Privacy Officer: Yunjung Kim</p>
+          <p>Office hours: Mon–Fri 10:00–18:00 KST (lunch 12:00–13:00 · closed weekends &amp; public holidays)</p>
+        </div>
       </div>
+      <nav class="ft-links" aria-label="Quick links">
+        <div class="ft-col">
+          <p class="ft-col__label">Made by SunEduLab</p>
+          <ul>
+            <li><a href="../art/">AI Art</a></li>
+            <li><a href="../lab/">AI Lab</a></li>
+            <li><a href="../class/">AI Class</a></li>
+          </ul>
+        </div>
+        <div class="ft-col">
+          <p class="ft-col__label">Partner</p>
+          <ul>
+            <li><a href="https://signlanguage.pixel1.co.kr/" target="_blank" rel="noopener noreferrer">Sueowon (Sign Language Video) ↗</a></li>
+          </ul>
+        </div>
+        <div class="ft-col">
+          <p class="ft-col__label">Quick Links</p>
+          <ul>
+            <li><a href="./">Global Speaker Kit →</a></li>
+            <li><a href="cases.html">Speaking Case Studies</a></li>
+            <li><a href="../?lang=ko" hreflang="ko" lang="ko">한국어 홈페이지</a></li>
+          </ul>
+        </div>
+      </nav>
     </div>
-    <div class="footer-legal">
-      <a href="cases.html">Speaking Case Studies</a>
-      <a href="../?lang=ko" hreflang="ko" lang="ko">한국어 홈페이지</a>
-      <a href="../policy.html">Terms of Use</a>
-      <a href="../privacy.html"><strong>Privacy Policy</strong></a>
+    <div class="ft-bottom">
+      <div class="ft-legal">
+        <a href="../policy.html">Terms of Use</a>
+        <span class="ft-dot" aria-hidden="true">·</span>
+        <a href="../privacy.html"><strong>Privacy Policy</strong></a>
+      </div>
+      <p class="ft-copy">Copyright ⓒ 2027 Sun Education Research Institute All rights reserved.</p>
     </div>
-    <p class="footer-copy">© 2026 Sun Education Research Institute. All rights reserved.</p>
   </div>
 </footer>
 
@@ -3714,7 +3798,7 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
   </div>
 </div>
 
-<script src="../assets/js/main.js?v=20261231clean1"></script>
+<script src="../assets/js/main.js?v=20261231heroarrow"></script>
 <script src="../assets/js/request-form.js?v=20261230req1" defer></script>
 <script>
 /* 2026-12-28 #newsletter: 같은 페이지 인라인 구독 — 새 탭 없이 Brevo 연동 Apps Script(/exec)로

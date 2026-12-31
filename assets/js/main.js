@@ -20,8 +20,8 @@
     var dots = [].slice.call(root.querySelectorAll(".hero__dots button"));
     if (slides.length < 2) return;
     var i = 0, timer = null, paused = false;
-    var AUTO_MS = 1600;   // 2~4번 슬라이드 1.6초 간격 · 크로스페이드 (2026-12-30 2.5초→1.6초 단축, 모션 유지)
-    var FIRST_MS = 2000;  // 1번 슬라이드는 첫 화면 여운을 위해 2초 (2026-12-30)
+    var AUTO_MS = 2500;   // 2~4번 슬라이드 2.5초 간격 · 크로스페이드 (2026-12-31 대표님 "성급하다, 전이 낫다"로 1.6초→2.5초 복원)
+    var FIRST_MS = 2500;  // 1번도 같은 2.5초 (2026-12-30 13:11 이전 원래 값)
     var reduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
     function motionOff() {
       return !!(reduce && reduce.matches) || document.documentElement.hasAttribute("data-a11y-motion");
@@ -46,18 +46,24 @@
     dots.forEach(function (d, k) {
       d.addEventListener("click", function () { show(k); play(); });
     });
-    /* 2026-12-30 히어로 좌우 화살표 제거 — 하단 점에 포커스가 있을 때 ←/→ 키로 슬라이드 이동 */
-    var dotsWrap = root.querySelector(".hero__dots");
-    if (dotsWrap) {
-      dotsWrap.addEventListener("keydown", function (e) {
-        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-        e.preventDefault();
-        show(i + (e.key === "ArrowRight" ? 1 : -1));
-        play();
+    /* 2026-12-31 히어로 좌우 ‹ › 버튼 복원 — 클릭으로 이전·다음 슬라이드, 누르면 자동 재생 타이머를 처음부터 다시 센다 */
+    var prevBtn = root.querySelector(".hero__arrow--prev");
+    var nextBtn = root.querySelector(".hero__arrow--next");
+    if (prevBtn) prevBtn.addEventListener("click", function () { show(i - 1); play(); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { show(i + 1); play(); });
+    /* 화살표·하단 점에 포커스가 있을 때 ←/→ 키로도 이동 (2026-12-30 점 전용 → 2026-12-31 화살표까지) */
+    root.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      var t = e.target;
+      if (!(t && t.closest && t.closest(".hero__arrow, .hero__dots"))) return;
+      e.preventDefault();
+      show(i + (e.key === "ArrowRight" ? 1 : -1));
+      play();
+      if (t.closest(".hero__dots")) {
         var cur = dots[i];
         if (cur) cur.focus();
-      });
-    }
+      }
+    });
     root.addEventListener("mouseenter", function () { paused = true; });
     root.addEventListener("mouseleave", function () { paused = false; });
     document.addEventListener("visibilitychange", function () { paused = document.hidden; });
