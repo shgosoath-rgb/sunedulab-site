@@ -78,6 +78,7 @@
     var fEmail = form.querySelector('#sunreqEmail');
     var fPhone = form.querySelector('#sunreqPhone');
     var fTopic = form.querySelector('#sunreqTopic');
+    var fInflow = form.querySelector('#sunreqInflow');
     var fConsent = form.querySelector('#sunreqConsent');
 
     var fileInput = form.querySelector('#sunreqFile');
@@ -184,6 +185,16 @@
     });
     if (fConsent) {
       fConsent.addEventListener('change', function () { clearError(fieldOf(fConsent)); });
+    }
+
+    /* 유입 경로(선택) — 비어 있으면 '선택 안 함' 색으로 */
+    function syncInflow() {
+      if (!fInflow) return;
+      fInflow.classList.toggle('is-empty', !fInflow.value);
+    }
+    if (fInflow) {
+      syncInflow();
+      fInflow.addEventListener('change', syncInflow);
     }
 
     /* ---- 검증 ---- */
@@ -302,6 +313,7 @@
         schedule: (form.querySelector('#sunreqSchedule') || {}).value || '',
         time: (form.querySelector('#sunreqTime') || {}).value.trim(),
         notes: (form.querySelector('#sunreqNotes') || {}).value || '',
+        inflow: fInflow ? String(fInflow.value).slice(0, 40) : '',
         consent: fConsent.checked ? '동의합니다' : '',
         attachment: null
       };
@@ -343,6 +355,7 @@
     if (againBtn) {
       againBtn.addEventListener('click', function () {
         form.reset();
+        syncInflow();
         currentFile = null;
         if (fileEmpty) fileEmpty.hidden = false;
         if (filePicked) filePicked.hidden = true;

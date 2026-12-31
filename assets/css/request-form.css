@@ -73,7 +73,8 @@
 
 /* 입력 요소 — 화이트 + 1px 헤어라인 */
 .sunreq__input,
-.sunreq__textarea {
+.sunreq__textarea,
+.sunreq__select {
   width: 100%;
   min-height: 44px;
   padding: 10px 12px;
@@ -92,12 +93,28 @@
 .sunreq__input::placeholder,
 .sunreq__textarea::placeholder { color: var(--sr-faint); opacity: 1; }
 
+/* 유입 경로(선택) — 기존 입력란과 같은 화이트·헤어라인, 오른쪽 화살표만 */
+.sunreq__select {
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px 16px;
+  cursor: pointer;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sunreq__select.is-empty { color: var(--sr-faint); }
+.sunreq__select option { color: var(--sr-text); }
+
 .sunreq__input:hover,
-.sunreq__textarea:hover { border-color: var(--sr-line-strong); }
+.sunreq__textarea:hover,
+.sunreq__select:hover { border-color: var(--sr-line-strong); }
 
 /* 포커스 — 로열 블루 1.5px + 은은한 halo */
 .sunreq__input:focus,
 .sunreq__textarea:focus,
+.sunreq__select:focus,
 .sunreq__file-btn:focus,
 .sunreq__file-remove:focus,
 .sunreq__consent input:focus {
@@ -106,9 +123,11 @@
   box-shadow: 0 0 0 3px rgba(47, 75, 181, .12);
 }
 .sunreq__input:focus,
-.sunreq__textarea:focus { box-shadow: inset 0 0 0 0.5px var(--sr-blue), 0 0 0 3px rgba(47, 75, 181, .12); }
+.sunreq__textarea:focus,
+.sunreq__select:focus { box-shadow: inset 0 0 0 0.5px var(--sr-blue), 0 0 0 3px rgba(47, 75, 181, .12); }
 .sunreq__input:focus-visible,
 .sunreq__textarea:focus-visible,
+.sunreq__select:focus-visible,
 .sunreq__submit:focus-visible,
 .sunreq__file-btn:focus-visible,
 .sunreq__file-remove:focus-visible,
@@ -396,10 +415,17 @@
 /* 고대비 모드 호환 */
 html[data-a11y-contrast="on"] .sunreq { --sr-blue: #0033cc; --sr-blue-hover: #0028a8; --sr-muted: #1a1a1a; --sr-text: #000; --sr-ink: #000; --sr-line: #000; --sr-faint: #333; }
 html[data-a11y-contrast="on"] .sunreq__input,
-html[data-a11y-contrast="on"] .sunreq__textarea {
+html[data-a11y-contrast="on"] .sunreq__textarea,
+html[data-a11y-contrast="on"] .sunreq__select {
   background: #fff !important;
   border: 2px solid #000 !important;
   color: #000 !important;
+}
+html[data-a11y-contrast="on"] .sunreq__select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  background-size: 16px 16px !important;
 }
 html[data-a11y-contrast="on"] .sunreq__radios { background: #fff; border: 2px solid #000; }
 html[data-a11y-contrast="on"] .sunreq__radio-ui { color: #000; }

@@ -60,7 +60,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gaegu:wght@400;700&display=swap">
 <link rel="stylesheet" href="../assets/css/style.css?v=20261231nosccue">
 <link rel="stylesheet" href="../assets/css/sunedu-chat.css?v=20261230mdock">
-<link rel="stylesheet" href="../assets/css/request-form.css?v=20261231top5a">
+<link rel="stylesheet" href="../assets/css/request-form.css?v=20261231inflow1">
 <style>
 /* /en/ only — .panel__btns styles anchors; make the Speaker Kit button match them */
 .panel__btns button.a1 { flex: 1; min-height: 54px; padding: 0 16px; border: 0; font-family: inherit; font-size: calc(15px * var(--a11y-scale, 1)); }
@@ -3203,6 +3203,20 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
                   <p class="sunreq__hint sunreq__row2-hint" id="sunreqRow2Hint">Other dates or times? Tell us and we will work it out together.</p>
                 </div>
 
+                <div class="sunreq__field sunreq__field--full" data-field="inflow">
+                  <label class="sunreq__label" for="sunreqInflow">How did you find us? <span class="sunreq__opt">(Optional)</span></label>
+                  <select class="sunreq__select" id="sunreqInflow" name="inflow" data-inflow>
+                    <option value="">Prefer not to say</option>
+                    <option value="검색/블로그">Search / Blog</option>
+                    <option value="홈페이지">Website</option>
+                    <option value="숏폼/SNS">Short-form / SNS</option>
+                    <option value="지인/기관 추천">Referral</option>
+                    <option value="뉴스레터">Newsletter</option>
+                    <option value="재의뢰">Returning Client</option>
+                    <option value="기타">Other</option>
+                  </select>
+                </div>
+
                 <div class="sunreq__field sunreq__field--full" data-field="notes">
                   <label class="sunreq__label" for="sunreqNotes">Notes &amp; requests <span class="sunreq__opt">(Optional)</span></label>
                   <textarea class="sunreq__textarea" id="sunreqNotes" name="notes" rows="2" placeholder="Format (in-person / online), group size, budget, questions, etc."></textarea>
@@ -3782,7 +3796,7 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
 </div>
 
 <script src="../assets/js/main.js?v=20261231nosccue"></script>
-<script src="../assets/js/request-form.js?v=20261230req1" defer></script>
+<script src="../assets/js/request-form.js?v=20261231inflow1" defer></script>
 <script>
 /* 2026-12-28 #newsletter: 같은 페이지 인라인 구독 — 새 탭 없이 Brevo 연동 Apps Script(/exec)로
    fetch(mode: no-cors) POST하고, 같은 자리에 완료 문구를 표시한다. (실패 시 오류 안내 + Brevo 폼 링크) */
