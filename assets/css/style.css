@@ -4824,13 +4824,19 @@ html[data-a11y-motion="on"] .pc-dock__btn { transition: none; }
    #contact 제목 아래 한 줄 안내 문구, 푸터 데스크 한 줄(운영시간 · Global Speaker Kit)
    ========================================================================== */
 
-/* #contact 제목 아래 한 줄 안내 — 사전 예약 배너의 문구를 얇게 옮긴 것 */
+/* #contact 제목 아래 한 줄 안내 — 2026-12-31: 배지·배경·버튼 없이 글자만 크고 또렷하게 */
 #contact .contact-sub {
-  margin: -10px 0 22px;
-  font-size: calc(16px * var(--a11y-scale, 1));
-  line-height: 1.55;
-  color: #4e5968;
+  margin: 4px 0 24px;
+  font-size: calc(clamp(19px, 1.5vw, 22px) * var(--a11y-scale, 1));
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  color: #191f28;
+  word-break: keep-all;
 }
+#contact .contact-sub__year { color: #2F4BB5; font-weight: 800; }
+html[data-a11y-contrast="on"] #contact .contact-sub,
+html[data-a11y-contrast="on"] #contact .contact-sub__year { color: #000; }
 
 /* 푸터 데스크 한 줄 — 운영시간 + Global Speaker Kit */
 .footer-desk { margin-top: 2px; }
@@ -4888,7 +4894,7 @@ html[data-a11y-motion="on"] .pc-dock__btn { transition: none; }
   body.en-global-page .blog-row__title { -webkit-line-clamp: 3; }
 }
 @media (max-width: 900px) {
-  #contact .contact-sub { margin: -4px 0 16px; }
+  #contact .contact-sub { margin: 4px 0 18px; font-size: calc(18px * var(--a11y-scale, 1)); }
 }
 html[data-a11y-contrast="on"] .blog-strip { background: #fff; border-top: 2px solid #000; }
 html[data-a11y-contrast="on"] .blog-row { border-color: #000 !important; }
@@ -4980,8 +4986,8 @@ html[data-a11y-contrast="on"] .footer-desk a { color: #000 !important; }
 /* ==========================================================================
    2026-12-31 hero-arrows — 히어로 좌우 ‹ › 이전·다음 슬라이드 버튼 (대표님: "히어로에 >< 버튼 없어서 불편해요")
    · 2026-12-30 146d58d에서 뺐던 좌우 화살표를 다시 살린다. 터치 영역 44px 이상 · 글래스 화이트 원형.
-   · 흰 유리 원(rgba 255,255,255,.88 + blur) + 로열 블루 #2F4BB5 셰브론(흰 바탕 대비 7.5:1) /
-     hover·active 시 로열 블루 #2F4BB5 원 + 흰 셰브론(대비 7.5:1).
+   · 2026-12-31: 평소엔 은은하게 — 반투명 유리 원(rgba 255,255,255,.20 + blur 4px)·흰 셰브론(.85) + 옅은 그림자.
+     hover·focus-visible 시 흰 유리 원(.88) + 로열 블루 #2F4BB5 셰브론으로 또렷하게, active 시 로열 블루 원 + 흰 셰브론.
    · PC(≥901px): 세로 가운데 · 왼쪽/오른쪽 24px · 48px. 데스크톱 .hero__inner 좌우 여백 96px 안쪽이라 문구와 겹치지 않음.
    · 모바일(≤900px): 하단 좌·우 12px · 44px · 도트와 같은 세로 중심(39px = bottom 17 + 22).
      모바일 문구는 아래 84px 위에서 끝나므로 화살표(top 61px)와 23px 여유, 하단 알약 도크(.pc-dock)는 히어로 밖.
@@ -4991,18 +4997,20 @@ html[data-a11y-contrast="on"] .footer-desk a { color: #000 !important; }
   position: absolute; top: 50%; transform: translateY(-50%); z-index: 4;
   width: 48px; height: 48px; padding: 0; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.78);
-  background: rgba(255, 255, 255, 0.88);
-  color: #2F4BB5;
-  -webkit-backdrop-filter: blur(10px) saturate(1.2);
-  backdrop-filter: blur(10px) saturate(1.2);
-  box-shadow: 0 6px 18px rgba(8, 10, 20, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.20);
+  color: rgba(255, 255, 255, 0.85);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  box-shadow: none;
   transition: background-color 0.2s var(--ease-out-soft), border-color 0.2s var(--ease-out-soft), color 0.2s var(--ease-out-soft), box-shadow 0.2s var(--ease-out-soft);
   -webkit-tap-highlight-color: transparent;
 }
-.hero__arrow svg { width: 22px; height: 22px; display: block; }
-.hero__arrow:hover { background: #2F4BB5; border-color: #2F4BB5; color: #FFFFFF; box-shadow: 0 8px 22px rgba(20, 30, 80, 0.34); }
+.hero__arrow svg { width: 22px; height: 22px; display: block; filter: drop-shadow(0 1px 2px rgba(8, 10, 20, 0.55)); }
+.hero__arrow:hover, .hero__arrow:focus-visible { background: rgba(255, 255, 255, 0.88); border-color: rgba(255, 255, 255, 0.95); color: #2F4BB5; box-shadow: 0 6px 18px rgba(8, 10, 20, 0.22); }
+.hero__arrow:hover svg, .hero__arrow:focus-visible svg { filter: none; }
 .hero__arrow:active { background: #23398D; border-color: #23398D; color: #FFFFFF; }
+.hero__arrow:active svg { filter: none; }
 .hero__arrow:focus-visible { outline: 3px solid #FFF078; outline-offset: 3px; }
 .hero__arrow--prev { left: 24px; }
 .hero__arrow--next { right: 24px; }
@@ -5014,9 +5022,9 @@ html[data-a11y-contrast="on"] .hero__arrow:active { background: #000 !important;
   .hero__arrow {
     top: auto; bottom: 17px; transform: none;
     width: 44px; height: 44px;
-    border-color: rgba(255, 255, 255, 0.62);
-    background: rgba(255, 255, 255, 0.86);
-    box-shadow: 0 4px 12px rgba(8, 10, 20, 0.28);
+    border-color: rgba(255, 255, 255, 0.32);
+    background: rgba(255, 255, 255, 0.20);
+    box-shadow: none;
   }
   .hero__arrow svg { width: 20px; height: 20px; }
   .hero__arrow--prev { left: 12px; }

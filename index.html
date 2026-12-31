@@ -62,7 +62,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gaegu:wght@400;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=20261231hero74cue2">
+<link rel="stylesheet" href="assets/css/style.css?v=20261231cta2027">
 <link rel="stylesheet" href="assets/css/sunedu-chat.css?v=20261230mdock">
 <link rel="stylesheet" href="assets/css/request-form.css?v=20261231top5a">
 <script type="application/ld+json">
@@ -704,17 +704,14 @@
                 <span class="acc__chev" aria-hidden="true"></span>
               </button>
               <div class="acc__panel" id="aboutFull">
-                <!-- 2026-12-29: 메인 소개(ABOUT)에 밖으로 나와 있던 회색 자격 배지 2개를 아코디언 안쪽 맨 위로 이동 -->
-                <ul class="cert-row" aria-label="전문성 인증">
-                  <li>보건복지부 장애인식개선 전문강사</li>
-                  <li>한국장애인고용공단 직장 내 장애인식개선 전문강사</li>
-                </ul>
+                <!-- 2026-12-31: 중복 자격 배지 2개 제거 — 위촉 탭에만 표시 -->
                 <div class="tabs" data-tabs="about">
                   <div class="tabs__bar" role="tablist" aria-label="노선영 대표 이력">
                     <button class="tabs__btn is-active" type="button" role="tab" aria-selected="true" data-tab="career">경력</button>
                     <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-tab="edu">학력</button>
                     <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-tab="research">연구 · 전시</button>
                     <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-tab="award">자격 · 수상</button>
+                    <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-tab="appoint">위촉</button>
                     <button class="tabs__btn" type="button" role="tab" aria-selected="false" data-tab="abroad">해외연수</button>
                   </div>
 
@@ -776,8 +773,6 @@
                     <h4 class="sub-h">자격증</h4>
                     <ul class="timeline">
                       <li><div class="when">2026.03</div><div class="what">평생교육사 2급 (교육부)</div></li>
-                      <li><div class="when">2023.07 ~ 현재</div><div class="what">한국장애인고용공단 직장 내 장애인식개선 전문강사</div></li>
-                      <li><div class="when">2024.01 ~ 현재</div><div class="what">보건복지부 장애인식개선 전문강사</div></li>
                       <li><div class="when">2024.03</div><div class="what">SMAT 서비스 1급</div></li>
                       <li><div class="when">2024.02</div><div class="what">CS 리더스 관리사</div></li>
                     </ul>
@@ -788,6 +783,14 @@
                       <li><div class="when">2019</div><div class="what">도전! K-Startup 경진대회 본선</div></li>
                       <li><div class="when">2018</div><div class="what">서울대학교 QoLT 산업기술지원센터 ICT 창업캠프 최우수상</div></li>
                       <li><div class="when">2012</div><div class="what">문예글짓기대회 대한민국 국회 보건복지위원회 대상</div></li>
+                    </ul>
+                  </div>
+
+                  <div class="tabs__panel" role="tabpanel" data-panel="appoint">
+                    <h4 class="sub-h">위촉</h4>
+                    <ul class="timeline">
+                      <li><div class="when">2024.01 ~ 현재</div><div class="what">보건복지부 장애인식개선 전문강사</div></li>
+                      <li><div class="when">2023.07 ~ 현재</div><div class="what">한국장애인고용공단 직장 내 장애인식개선 전문강사</div></li>
                     </ul>
                   </div>
 
@@ -2880,7 +2883,7 @@
     <div class="wrap">
       <p class="eyebrow">CONTACT</p>
       <h2 class="sec-title" id="requestTitle">교육의뢰</h2>
-      <p class="sec-sub contact-sub" data-en="Book your 2027 schedule early.">2027년 교육 일정, 지금 미리 잡아 두세요.</p>
+      <p class="sec-sub contact-sub" data-en="Book your 2027 schedule early."><span class="contact-sub__year">2027년</span> 교육 일정, 지금 미리 잡아 두세요.</p>
 <div class="request-grid">
         <!-- ===== 자주 묻는 질문 (교육의뢰 전) ===== -->
         <div class="req-faq" id="faq" aria-labelledby="faqTitle">
