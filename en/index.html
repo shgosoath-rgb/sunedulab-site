@@ -1214,32 +1214,6 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
       <span id="format" class="aud-anchor" aria-hidden="true"></span>
             <p class="eyebrow">AUDIENCE</p>
       <h2 class="sec-title" id="audienceTitle">Education Tailored to Each Audience</h2>
-      <!-- 2026-12-31 — Flexible formats: standalone box folded into 'Education Tailored to Each Audience' as a slim strip -->
-      <div class="fmt-strip" aria-labelledby="flexFormatsTitle">
-        <div class="fmt-strip__head">
-          <div class="fmt-strip__heading">
-            <p class="fmt-strip__eyebrow">FLEXIBLE FORMATS</p>
-            <h3 class="fmt-strip__title" id="flexFormatsTitle"><strong>3</strong> Flexible Formats for Your Schedule</h3>
-          </div>
-        </div>
-        <div class="fmt-strip__grid">
-          <article class="fmt-item">
-            <p class="fmt-item__time">60 min</p>
-            <h4 class="fmt-item__name"><span>Core Keynote</span></h4>
-            <p class="fmt-item__desc">Statutory training · All-hands talks · Focused delivery of core messages</p>
-          </article>
-          <article class="fmt-item fmt-item--popular">
-            <p class="fmt-item__time">90–120 min</p>
-            <h4 class="fmt-item__name"><span>Experiential Session</span><span class="fmt-item__badge">Popular</span></h4>
-            <p class="fmt-item__desc">30% theory + 70% sign &amp; sensory practice · Communication &amp; inclusive culture</p>
-          </article>
-          <article class="fmt-item">
-            <p class="fmt-item__time">3 Hours</p>
-            <h4 class="fmt-item__name"><span>In-Depth Workshop</span></h4>
-            <p class="fmt-item__desc">Immersive school &amp; team format · Discussion, hands-on practice &amp; feedback</p>
-          </article>
-        </div>
-      </div>
       <div class="audience__grid">
         <article class="aud-card">
           <figure class="aud-card__photo aud-card__photo--forum">
@@ -1253,6 +1227,7 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
               </span>
             </div>
             <h3 class="aud-card__title">Public Institutions &amp; Organizations</h3>
+            <p class="aud-card__fmt aud-card__fmt--popular"><b class="aud-card__fmt-time">90–120 min</b> Experiential <span class="aud-card__fmt-pop">Popular</span></p>
             <p class="aud-card__q">“We want to change our culture. Where do we begin?”</p>
             <details class="aud-prog" data-cat="corp">
                       <summary class="aud-prog__toggle">
@@ -1332,6 +1307,7 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
               </span>
             </div>
             <h3 class="aud-card__title">K–12, University &amp; Youth</h3>
+            <p class="aud-card__fmt"><b class="aud-card__fmt-time">3 Hours</b> In-Depth Workshop</p>
             <p class="aud-card__q">“I'm not sure how to approach a friend with a disability.”</p>
             <details class="aud-prog" data-cat="school">
                       <summary class="aud-prog__toggle">
@@ -1392,6 +1368,7 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
               </span>
             </div>
             <h3 class="aud-card__title">People with Disabilities</h3>
+            <p class="aud-card__fmt"><b class="aud-card__fmt-time">90–120 min</b> In-Depth Workshop</p>
             <p class="aud-card__q">“Where can I find a coach who understands my story?”</p>
             <details class="aud-prog" data-cat="family">
                       <summary class="aud-prog__toggle">
@@ -1452,6 +1429,7 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
               </span>
             </div>
             <h3 class="aud-card__title">Parents of Children with Disabilities</h3>
+            <p class="aud-card__fmt"><b class="aud-card__fmt-time">60 min</b> Core Keynote</p>
             <p class="aud-card__q">“Will my child be able to walk through the world alongside others?”</p>
             <details class="aud-prog" data-cat="family">
                       <summary class="aud-prog__toggle">
@@ -1483,6 +1461,11 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
           
           </div>
         </article>
+      </div>
+
+      <!-- 2026-12-31 — Schedule Planner: centered right below the audience card grid -->
+      <div class="aud-planner">
+        <a class="aud-planner__link" href="../planner.html">Try the Schedule Planner →</a>
       </div>
 
       <details class="aud-prog aud-prog--common">
@@ -1746,48 +1729,43 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
     #audience .aud-prog__list--grid > .aud-prog__item:has(> .prog-item[open]) { grid-column: 1 / -1; }
     #audience .aud-prog--common .aud-prog__orgs { border-top: 1px solid #EEF1F7; }
 
-    /* ===== 진행 구성 스트립 — 2026-12-31: 단독 박스(flex-formats)에서 '대상별 맞춤 교육' 안으로 통합 =====
-       머리말 바로 아래, 섹션과 같은 좌우 폭·플랫 톤(로열 블루 #2F4BB5 · 소프트 레몬 #FFF078 · 화이트)의 얇은 헤어라인 스트립. */
-    #audience .fmt-strip {
-      margin: 0 0 22px; padding: 15px 0 17px;
-      border-top: 1px solid #E6EAF2; border-bottom: 1px solid #E6EAF2;
+    /* ===== Format badges inside each card — 2026-12-31: the 3-format strip is absorbed into each audience card =====
+       Right under the card title: flat pill in Royal Blue #2F4BB5 · Soft Lemon #FFF078 · white. */
+    #audience .aud-card__fmt {
+      display: inline-block; width: fit-content; max-width: 100%;
+      margin: 10px 0 0; padding: 6px 13px 7px; border-radius: 999px;
+      background: #EEF2FD; color: #23398D;
+      font-size: calc(14px * var(--a11y-scale, 1)); font-weight: 700;
+      line-height: 1.3; letter-spacing: -0.01em; word-break: keep-all;
     }
-    #audience .fmt-strip__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 6px 20px; flex-wrap: wrap; margin-bottom: 12px; }
-    #audience .fmt-strip__heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; min-width: 0; }
-    #audience .fmt-strip__eyebrow { margin: 0; font-size: calc(11.5px * var(--a11y-scale, 1)); font-weight: 800; letter-spacing: 0.14em; color: #2F4BB5; text-transform: uppercase; line-height: 1.3; }
-    #audience .fmt-strip__title { margin: 0; font-size: calc(16.5px * var(--a11y-scale, 1)); font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; color: #1f2a44; word-break: keep-all; }
-    #audience .fmt-strip__title strong { color: #2F4BB5; font-weight: 800; }
-    #audience .fmt-strip__foot { margin: 0; font-size: calc(13px * var(--a11y-scale, 1)); line-height: 1.5; color: #5d6a8c; word-break: keep-all; }
-    #audience .fmt-strip__foot a { margin-left: 4px; color: #2F4BB5; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-    #audience .fmt-strip__foot a:hover, #audience .fmt-strip__foot a:focus-visible { color: #23398D; }
-    #audience .fmt-strip__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
-    #audience .fmt-item { position: relative; min-width: 0; padding: 1px 26px 0 0; }
-    #audience .fmt-item:not(:first-child) { padding-left: 26px; }
-    #audience .fmt-item:not(:last-child)::after { content: ""; position: absolute; top: 2px; bottom: 2px; right: 0; width: 1px; background: #E3E9F6; }
-    #audience .fmt-item__time { margin: 0; font-size: calc(19px * var(--a11y-scale, 1)); font-weight: 800; line-height: 1.2; letter-spacing: -0.025em; color: #2F4BB5; font-variant-numeric: tabular-nums; }
-    #audience .fmt-item__name { margin: 4px 0 0; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 7px; font-size: calc(16px * var(--a11y-scale, 1)); font-weight: 800; line-height: 1.35; letter-spacing: -0.015em; color: #191f28; }
-    #audience .fmt-item__badge {
-      display: inline-flex; align-items: center; padding: 3px 9px 4px; border-radius: 999px;
-      background: #FFF078; color: #2F4BB5;
-      font-size: calc(12px * var(--a11y-scale, 1)); font-weight: 800; line-height: 1.05; letter-spacing: 0.01em; white-space: nowrap;
+    #audience .aud-card__fmt-time { font-weight: 800; color: #2F4BB5; }
+    #audience .aud-card__fmt--popular { background: #FFF078; color: #2F4BB5; }
+    #audience .aud-card__fmt-pop { font-weight: 800; color: #2F4BB5; white-space: nowrap; }
+    #audience .aud-card__fmt-pop::before { content: "·"; margin-right: 4px; font-weight: 800; }
+
+    /* ===== Schedule Planner — centered right below the audience card grid ===== */
+    #audience .aud-planner { display: flex; justify-content: center; margin: 20px 0 0; }
+    #audience .aud-planner__link {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 44px; padding: 0 22px; border-radius: 999px;
+      border: 1px solid #D6E0FA; background: #EEF2FD; color: #23398D;
+      font-size: calc(14.5px * var(--a11y-scale, 1)); font-weight: 800;
+      line-height: 1.3; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
     }
-    #audience .fmt-item__desc { margin: 5px 0 0; font-size: calc(13.5px * var(--a11y-scale, 1)); line-height: 1.55; letter-spacing: -0.005em; color: #4a5570; word-break: keep-all; }
-    @media (max-width: 900px) {
-      #audience .fmt-strip { margin: 0 0 16px; padding: 12px 0 13px; }
-      #audience .fmt-strip__head { align-items: flex-start; margin-bottom: 8px; gap: 2px; }
-      #audience .fmt-strip__title { font-size: calc(15px * var(--a11y-scale, 1)); }
-      #audience .fmt-strip__foot { font-size: calc(12.5px * var(--a11y-scale, 1)); }
-      #audience .fmt-strip__foot a { display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0; }
-      #audience .fmt-strip__grid { grid-template-columns: minmax(0, 1fr); }
-      #audience .fmt-item {
-        display: grid; grid-template-columns: 106px minmax(0, 1fr); column-gap: 10px; row-gap: 2px; align-items: baseline;
-        padding: 9px 0;
-      }
-      #audience .fmt-item:not(:first-child) { padding-left: 0; border-top: 1px solid #EEF1F7; }
-      #audience .fmt-item:not(:last-child)::after { display: none; }
-      #audience .fmt-item__time { grid-column: 1; grid-row: 1; font-size: calc(16px * var(--a11y-scale, 1)); white-space: nowrap; }
-      #audience .fmt-item__name { grid-column: 2; grid-row: 1; margin: 0; font-size: calc(15px * var(--a11y-scale, 1)); }
-      #audience .fmt-item__desc { grid-column: 2; grid-row: 2; margin: 0; font-size: calc(13.5px * var(--a11y-scale, 1)); line-height: 1.5; }
+    #audience .aud-planner__link:hover { background: #DFE7FB; border-color: #2F4BB5; }
+    #audience .aud-planner__link:focus-visible { outline: 3px solid #23398D; outline-offset: 2px; }
+
+    @media (max-width: 640px) {
+      #audience .aud-card__fmt { margin-top: 8px; padding: 4px 10px 5px; font-size: calc(12px * var(--a11y-scale, 1)); }
+      #audience .aud-planner { margin-top: 14px; }
+      #audience .aud-planner__link { padding: 0 20px; font-size: calc(14px * var(--a11y-scale, 1)); }
+      /* English mobile: keep the badge within two lines in the two-column card width */
+      html[lang="en"] #audience .aud-card__fmt { font-size: calc(11px * var(--a11y-scale, 1)); letter-spacing: -0.02em; }
+    }
+    html[lang="en"] #audience .aud-card__fmt { letter-spacing: -0.02em; }
+    @media (max-width: 389px) {
+      #audience .aud-card__fmt { padding: 4px 8px 5px; font-size: calc(11px * var(--a11y-scale, 1)); }
     }
 
     @media (max-width: 640px) {
