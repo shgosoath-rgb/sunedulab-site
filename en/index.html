@@ -1212,8 +1212,16 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
 <span id="programs" class="aud-anchor" aria-hidden="true"></span>
       <span id="topics" class="aud-anchor" aria-hidden="true"></span>
       <span id="format" class="aud-anchor" aria-hidden="true"></span>
-            <p class="eyebrow">AUDIENCE</p>
-      <h2 class="sec-title" id="audienceTitle">Education Tailored to Each Audience</h2>
+      <!-- 2026-12-31 — section head: title on the left + Schedule Planner pill on the right (moved up from below the cards) -->
+      <div class="aud-head">
+        <div class="aud-head__titles">
+          <p class="eyebrow">AUDIENCE</p>
+          <h2 class="sec-title" id="audienceTitle">Tailored Education Programs</h2>
+        </div>
+        <div class="aud-planner">
+          <a class="aud-planner__link" href="../planner.html">Try the Schedule Planner →</a>
+        </div>
+      </div>
       <div class="audience__grid">
         <article class="aud-card">
           <figure class="aud-card__photo aud-card__photo--forum">
@@ -1227,8 +1235,7 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
               </span>
             </div>
             <h3 class="aud-card__title">Public Institutions &amp; Organizations</h3>
-            <p class="aud-card__fmt aud-card__fmt--popular"><b class="aud-card__fmt-time">90–120 min</b> Experiential <span class="aud-card__fmt-pop">Popular</span></p>
-            <p class="aud-card__q">“We want to change our culture. Where do we begin?”</p>
+            <p class="aud-card__q">“Year after year of the same training, a culture that never changes — Sun Education Research Institute solves it.”</p>
             <details class="aud-prog" data-cat="corp">
                       <summary class="aud-prog__toggle">
                       <span class="aud-prog__label"><span class="aud-prog__label-open"><b class="aud-prog__count">3</b> programs</span><span class="aud-prog__label-close">Hide programs</span></span>
@@ -1257,7 +1264,7 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
             <li class="aud-prog__item">
             <details class="prog-item">
                           <summary class="prog-item__sum">
-                            <h4 class="prog-item__title">Disability Awareness Education</h4>
+                            <h4 class="prog-item__title">Disability Awareness Education <span class="prog-item__pop">Popular</span></h4>
                             <span class="prog-item__badges"><span class="prog-badge prog-badge--who">Public · Corporate</span><span class="prog-badge">60–120 min</span></span>
                             <span class="prog-item__line">Firsthand statutory training and manager workshops led by a Deaf educator.</span>
                             <span class="prog-item__toggle"><span class="prog-item__toggle-open">View curriculum</span><span class="prog-item__toggle-close">Close</span></span>
@@ -1307,7 +1314,6 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
               </span>
             </div>
             <h3 class="aud-card__title">K–12, University &amp; Youth</h3>
-            <p class="aud-card__fmt"><b class="aud-card__fmt-time">3 Hours</b> In-Depth Workshop</p>
             <p class="aud-card__q">“I'm not sure how to approach a friend with a disability.”</p>
             <details class="aud-prog" data-cat="school">
                       <summary class="aud-prog__toggle">
@@ -1368,7 +1374,6 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
               </span>
             </div>
             <h3 class="aud-card__title">People with Disabilities</h3>
-            <p class="aud-card__fmt"><b class="aud-card__fmt-time">90–120 min</b> In-Depth Workshop</p>
             <p class="aud-card__q">“Where can I find a coach who understands my story?”</p>
             <details class="aud-prog" data-cat="family">
                       <summary class="aud-prog__toggle">
@@ -1429,7 +1434,6 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
               </span>
             </div>
             <h3 class="aud-card__title">Parents of Children with Disabilities</h3>
-            <p class="aud-card__fmt"><b class="aud-card__fmt-time">60 min</b> Core Keynote</p>
             <p class="aud-card__q">“Will my child be able to walk through the world alongside others?”</p>
             <details class="aud-prog" data-cat="family">
                       <summary class="aud-prog__toggle">
@@ -1461,11 +1465,6 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
           
           </div>
         </article>
-      </div>
-
-      <!-- 2026-12-31 — Schedule Planner: centered right below the audience card grid -->
-      <div class="aud-planner">
-        <a class="aud-planner__link" href="../planner.html">Try the Schedule Planner →</a>
       </div>
 
       <details class="aud-prog aud-prog--common">
@@ -1729,22 +1728,11 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
     #audience .aud-prog__list--grid > .aud-prog__item:has(> .prog-item[open]) { grid-column: 1 / -1; }
     #audience .aud-prog--common .aud-prog__orgs { border-top: 1px solid #EEF1F7; }
 
-    /* ===== Format badges inside each card — 2026-12-31: the 3-format strip is absorbed into each audience card =====
-       Right under the card title: flat pill in Royal Blue #2F4BB5 · Soft Lemon #FFF078 · white. */
-    #audience .aud-card__fmt {
-      display: inline-block; width: fit-content; max-width: 100%;
-      margin: 10px 0 0; padding: 6px 13px 7px; border-radius: 999px;
-      background: #EEF2FD; color: #23398D;
-      font-size: calc(14px * var(--a11y-scale, 1)); font-weight: 700;
-      line-height: 1.3; letter-spacing: -0.01em; word-break: keep-all;
-    }
-    #audience .aud-card__fmt-time { font-weight: 800; color: #2F4BB5; }
-    #audience .aud-card__fmt--popular { background: #FFF078; color: #2F4BB5; }
-    #audience .aud-card__fmt-pop { font-weight: 800; color: #2F4BB5; white-space: nowrap; }
-    #audience .aud-card__fmt-pop::before { content: "·"; margin-right: 4px; font-weight: 800; }
-
-    /* ===== Schedule Planner — centered right below the audience card grid ===== */
-    #audience .aud-planner { display: flex; justify-content: center; margin: 20px 0 0; }
+    /* ===== Section head — title on the left + Schedule Planner pill on the right (2026-12-31: moved up from below the cards) ===== */
+    #audience .aud-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 8px; }
+    #audience .aud-head__titles { min-width: 0; }
+    #audience .aud-head .sec-title { margin-bottom: 0; }
+    #audience .aud-planner { display: flex; margin-left: auto; }
     #audience .aud-planner__link {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       min-height: 44px; padding: 0 22px; border-radius: 999px;
@@ -1756,16 +1744,17 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
     #audience .aud-planner__link:hover { background: #DFE7FB; border-color: #2F4BB5; }
     #audience .aud-planner__link:focus-visible { outline: 3px solid #23398D; outline-offset: 2px; }
 
-    @media (max-width: 640px) {
-      #audience .aud-card__fmt { margin-top: 8px; padding: 4px 10px 5px; font-size: calc(12px * var(--a11y-scale, 1)); }
-      #audience .aud-planner { margin-top: 14px; }
-      #audience .aud-planner__link { padding: 0 20px; font-size: calc(14px * var(--a11y-scale, 1)); }
-      /* English mobile: keep the badge within two lines in the two-column card width */
-      html[lang="en"] #audience .aud-card__fmt { font-size: calc(11px * var(--a11y-scale, 1)); letter-spacing: -0.02em; }
+    /* ===== "Popular" badge next to Disability Awareness Education — flat Soft Lemon #FFF078 pill with Royal Blue #2F4BB5 text ===== */
+    #audience .prog-item__pop {
+      display: inline-block; vertical-align: 2px; margin-left: 6px; padding: 3px 10px 4px; border-radius: 999px;
+      background: #FFF078; color: #2F4BB5;
+      font-size: calc(13px * var(--a11y-scale, 1)); font-weight: 800; line-height: 1.3; letter-spacing: 0.01em; white-space: nowrap;
     }
-    html[lang="en"] #audience .aud-card__fmt { letter-spacing: -0.02em; }
-    @media (max-width: 389px) {
-      #audience .aud-card__fmt { padding: 4px 8px 5px; font-size: calc(11px * var(--a11y-scale, 1)); }
+
+    @media (max-width: 640px) {
+      #audience .aud-head { margin-bottom: 10px; gap: 8px 12px; }
+      #audience .aud-planner__link { padding: 0 18px; font-size: calc(14px * var(--a11y-scale, 1)); }
+      #audience .prog-item__pop { margin-left: 5px; padding: 2px 9px 3px; font-size: calc(12.5px * var(--a11y-scale, 1)); }
     }
 
     @media (max-width: 640px) {
@@ -1832,6 +1821,7 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
     html[data-a11y-contrast="on"] #audience .aud-prog__list--grid > .aud-prog__item { border-color: #000 !important; }
     html[data-a11y-contrast="on"] #audience .prog-badge,
     html[data-a11y-contrast="on"] #audience .aud-prog__orgs-label { background: #fff !important; border-color: #000 !important; }
+    html[data-a11y-contrast="on"] #audience .prog-item__pop { background: #fff !important; border: 2px solid #000 !important; color: #000 !important; }
   </style>
 
   <!-- ===== Stats ===== -->
@@ -3634,6 +3624,18 @@ body.en-global-page .footer-copy { font-size: calc(12px * var(--a11y-scale, 1));
         filter: drop-shadow(0 2px 5px rgba(47, 75, 181, 0.13));
         pointer-events: none; user-select: none;
       }
+    }
+  </style>
+  <!-- 2026-12-31 — tighten the space above "Keynote" (#about↓·#talk↑) and above the audience section (mobile: #talk↓·#audience↑) -->
+  <style id="section-tight-2026-12-31">
+    @media (min-width: 901px) {
+      main > section#about { padding-bottom: 24px; }
+      main > section#talk { padding-top: 24px; }
+    }
+    @media (max-width: 900px) {
+      main > section#about { padding-bottom: 16px !important; }
+      main > section#talk { padding-top: 16px !important; padding-bottom: 16px !important; }
+      main > section#audience { padding-top: 16px !important; }
     }
   </style>
 </main>

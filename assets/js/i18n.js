@@ -202,12 +202,12 @@
     "🇵🇭 필리핀": "🇵🇭 Philippines",
 
     /* 대상별 맞춤 교육 */
-    "대상별 맞춤 교육": "Education Tailored to Each Audience",
+    "대상별 맞춤 교육 프로그램": "Tailored Education Programs",
     "대상마다 다른 고민, 그 고민에서 교육이 시작됩니다.":
       "Every audience brings a different question — and education begins with that question.",
     "공공기관 · 기업 조직": "Public Institutions & Organizations",
-    "“바꾸고 싶은 조직문화, 어디서부터 시작해야 할까요?”":
-      "“We want to change our culture. Where do we begin?”",
+    "“매년 반복되는 교육, 바뀌지 않는 조직문화 — 노선영교육연구소가 해결합니다.”":
+      "“Year after year of the same training, a culture that never changes — Sun Education Research Institute solves it.”",
     "초 · 중 · 고 · 대학 · 청년": "K–12, University & Youth",
     "“장애 친구한테 어떻게 다가가야 할지 모르겠어요.”":
       "“I'm not sure how to approach a friend with a disability.”",
