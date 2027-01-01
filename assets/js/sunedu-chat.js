@@ -18,6 +18,9 @@
  *   · 맞춤 시간표 추천기(/planner.html) 연결 · 메일 템플릿(mailto) + 본문 복사 버튼
  *   · 행정 서류 노드: 사업소득 원천징수 2.2%(2027년 지급분 기준) 안내 · 전화 010-2025-9684
  *   · EN 뉴스레터 링크 /en/#newsletter 수정 · EN/국문 구조 동일 미러링
+ * 2027-01-01 2차 (첫 화면 정리):
+ *   · 제목 아래 설명 문장(.se-sub)·신뢰 한 줄(.se-trust) 제거 — 국문·영문 동일
+ *   · 제목 → 8카드 여백 정리(데스크톱 28px · 모바일 22px)
  * ---------------------------------------------------------------------------
  */
 (function () {
@@ -120,8 +123,6 @@
       close: '상담 창 닫기',
       dialog: '노선영교육연구소 빠른 상담',
       title: '무엇이 궁금하세요?',
-      sub: '기관·기업 교육 담당자님이 자주 묻는 순서로 모았습니다. 골라 주시거나 적어 주세요.',
-      trust: '2015~2027 누적 · 출강 기관 800+ · 재초청률 65% · 수상 5건 · 《평생교육학연구》 게재 확정',
       planner: '맞춤 시간표 추천기로 내 기관에 맞는 안 찾기 →',
       grid: '자주 묻는 질문',
       placeholder: '궁금한 것을 적어 주세요',
@@ -479,8 +480,6 @@
       close: 'Close chat',
       dialog: 'Sun Education Research Institute Quick Chat',
       title: 'What are you curious about?',
-      sub: 'The questions education and HR managers ask most, in order. Pick one or type your own.',
-      trust: '2015–2027 · 800+ organizations · 65% re-invitation rate · 5 awards · KCI journal article accepted',
       planner: 'Find the right fit — 1-minute timetable recommender →',
       grid: 'Frequently asked questions',
       placeholder: 'Type your question',
@@ -878,7 +877,7 @@
   /* ====================== 4) 상태·DOM ====================== */
   var state = { lang: 'ko', open: false, view: 'welcome' };
   var data = KO;
-  var root, trigger, triggerLabel, drawer, brandEl, closeBtn, titleEl, subEl, trustEl, plannerEl, gridEl,
+  var root, trigger, triggerLabel, drawer, brandEl, closeBtn, titleEl, plannerEl, gridEl,
     bodyEl, welcomeEl, threadEl, formEl, inputEl, sendBtn, noteEl, liveEl;
   var barBtn = null, barLabel = null, opener = null; /* barBtn: 모바일 하단 고정바 첫 칸 '빠른 상담' (2026-12-29) */
   var pcDock = null, pcChatBtn = null, pcChatLabel = null, pcContactBtn = null, pcContactLabel = null, pcContactShort = null, pcTalkBtn = null; /* 하단 도크(2026-12-30) — PC 중앙 알약 / 모바일 플로팅 알약 공용 */
@@ -902,13 +901,12 @@
     return 'ko';
   }
 
-  /* 2027-01-01 A안: 신뢰 한 줄(.se-trust) · 추천기 링크(.se-planner) · '본문 복사' 버튼(button.se-link) 스타일.
+  /* 2027-01-01 A안: 추천기 링크(.se-planner) · '본문 복사' 버튼(button.se-link) 스타일 · 제목→카드 여백.
      sunedu-chat.css 는 건드리지 않고 JS가 한 번만 <style>을 넣는다. */
   function injectStyle() {
     if (document.getElementById('seStyle')) return;
     var css = [
-      '.se-root .se-trust{margin:14px 0 0;font-size:calc(12px * var(--a11y-scale,1));line-height:1.5;letter-spacing:-.01em;color:var(--se-mute);word-break:keep-all}',
-      '.se-root .se-trust[hidden]{display:none}',
+      '.se-root .se-grid{margin-top:28px}',
       '.se-root .se-planner{display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;margin-top:12px;font-size:calc(13.5px * var(--a11y-scale,1));font-weight:700;line-height:1.4;letter-spacing:-.01em;color:var(--se-blue);text-decoration:none;word-break:keep-all}',
       '.se-root .se-planner:hover{text-decoration:underline;color:var(--se-blue-deep)}',
       '.se-root .se-planner:focus-visible{outline:2px solid var(--se-blue);outline-offset:2px;border-radius:6px}',
@@ -917,10 +915,9 @@
       '.se-root .se-link--copy{background:var(--se-white);border-color:#DCE2EC;color:var(--se-ink-3);font-weight:600}',
       '.se-root .se-link--copy:hover{background:var(--se-blue-pale);border-color:var(--se-blue-soft);color:var(--se-blue-deep)}',
       '.se-root .se-link--copy.is-copied{background:var(--se-blue-pale);border-color:var(--se-blue-soft);color:var(--se-blue-deep)}',
-      'html[data-a11y-contrast="on"] .se-root .se-trust{color:#000}',
       'html[data-a11y-contrast="on"] .se-root .se-planner{color:#0033CC}',
       'html[data-a11y-contrast="on"] .se-root button.se-link{background:#fff;border:2px solid #000;color:#0033CC}',
-      '@media (max-width:900px){.se-root .se-trust{font-size:calc(11.5px * var(--a11y-scale,1));margin-top:10px}.se-root .se-planner{font-size:calc(13px * var(--a11y-scale,1))}}'
+      '@media (max-width:900px){.se-root .se-grid{margin-top:22px}.se-root .se-planner{font-size:calc(13px * var(--a11y-scale,1))}}'
     ].join('\n');
     var st = document.createElement('style');
     st.id = 'seStyle';
@@ -946,8 +943,6 @@
           '<div class="se-welcome" id="seWelcome">' +
             '<div class="se-welcome__inner">' +
               '<h2 class="se-h" id="seTitle"></h2>' +
-              '<p class="se-sub" id="seSub"></p>' +
-              '<p class="se-trust" id="seTrust"></p>' +
               '<div class="se-grid" id="seGrid" role="group" aria-label=""></div>' +
               '<a class="se-planner" id="sePlanner" href="' + PLANNER + '"></a>' +
             '</div>' +
@@ -974,8 +969,6 @@
     brandEl = root.querySelector('#seBrand');
     closeBtn = root.querySelector('#seClose');
     titleEl = root.querySelector('#seTitle');
-    subEl = root.querySelector('#seSub');
-    trustEl = root.querySelector('#seTrust');
     plannerEl = root.querySelector('#sePlanner');
     liveEl = root.querySelector('#seLive');
     gridEl = root.querySelector('#seGrid');
@@ -1110,11 +1103,6 @@
     brandEl.textContent = ui.brand;
     closeBtn.setAttribute('aria-label', ui.close);
     titleEl.textContent = ui.title;
-    subEl.textContent = ui.sub;
-    if (trustEl) {
-      trustEl.textContent = ui.trust || '';
-      trustEl.hidden = !ui.trust;
-    }
     if (plannerEl) {
       plannerEl.textContent = ui.planner || '';
       plannerEl.hidden = !ui.planner;
