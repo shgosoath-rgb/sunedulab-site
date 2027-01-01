@@ -19,6 +19,7 @@
       emailBad: '이메일 주소 형식을 확인해 주세요. (예: name@org.kr)',
       phoneBad: '휴대폰·직통번호 형식을 확인해 주세요.',
       topic: '희망 교육 주제를 적어 주세요.',
+      inflow: '유입 경로를 선택해 주세요.',
       consent: '개인정보 수집·이용에 동의해 주세요.',
       fileExt: 'PDF · HWP · DOCX · XLS · PPT · JPG · PNG 파일만 올릴 수 있어요.',
       fileSize: '파일은 최대 10MB까지 올릴 수 있어요.',
@@ -38,6 +39,7 @@
       emailBad: 'Please check the email address format.',
       phoneBad: 'Please check the phone number format.',
       topic: 'Please tell us the topic you have in mind.',
+      inflow: 'Please select how you found us.',
       consent: 'Please agree to the privacy terms.',
       fileExt: 'Only PDF, HWP, DOCX, XLS, PPT, JPG and PNG files are allowed.',
       fileSize: 'Files must be 10MB or smaller.',
@@ -105,7 +107,7 @@
       var box = errOf(field);
       field.classList.add('is-invalid');
       if (box) { box.textContent = msg; box.hidden = false; }
-      var ctl = field.querySelector('.sunreq__input, .sunreq__textarea');
+      var ctl = field.querySelector('.sunreq__input, .sunreq__textarea, .sunreq__select');
       if (ctl) ctl.setAttribute('aria-invalid', 'true');
     }
     function clearError(field) {
@@ -113,7 +115,7 @@
       var box = errOf(field);
       field.classList.remove('is-invalid');
       if (box) { box.textContent = ''; box.hidden = true; }
-      var ctl = field.querySelector('.sunreq__input, .sunreq__textarea');
+      var ctl = field.querySelector('.sunreq__input, .sunreq__textarea, .sunreq__select');
       if (ctl) ctl.removeAttribute('aria-invalid');
     }
 
@@ -187,14 +189,17 @@
       fConsent.addEventListener('change', function () { clearError(fieldOf(fConsent)); });
     }
 
-    /* 유입 경로(선택) — 비어 있으면 '선택 안 함' 색으로 */
+    /* 유입 경로(필수) — 비어 있으면 placeholder 색으로, 고르면 오류 해제 */
     function syncInflow() {
       if (!fInflow) return;
       fInflow.classList.toggle('is-empty', !fInflow.value);
     }
     if (fInflow) {
       syncInflow();
-      fInflow.addEventListener('change', syncInflow);
+      fInflow.addEventListener('change', function () {
+        syncInflow();
+        if (fInflow.value) clearError(fieldOf(fInflow));
+      });
     }
 
     /* ---- 검증 ---- */
@@ -206,7 +211,7 @@
       var firstBad = null;
 
       clearError(fieldOf(fOrg)); clearError(fieldOf(fEmail)); clearError(fieldOf(fPhone)); clearError(fieldOf(fTopic));
-      clearError(fieldOf(fConsent));
+      clearError(fieldOf(fInflow)); clearError(fieldOf(fConsent));
 
       if (!fOrg.value.trim()) { setError(fieldOf(fOrg), t.org); ok = false; firstBad = firstBad || fOrg; }
       var ev = fEmail.value.trim();
@@ -215,6 +220,7 @@
       var pv = fPhone.value.trim();
       if (pv && !CONTACT_PHONE.test(pv)) { setError(fieldOf(fPhone), t.phoneBad); ok = false; firstBad = firstBad || fPhone; }
       if (!fTopic.value.trim()) { setError(fieldOf(fTopic), t.topic); ok = false; firstBad = firstBad || fTopic; }
+      if (fInflow && !fInflow.value) { setError(fieldOf(fInflow), t.inflow); ok = false; firstBad = firstBad || fInflow; }
       if (fConsent && !fConsent.checked) { setError(fieldOf(fConsent), t.consent); ok = false; firstBad = firstBad || fConsent; }
 
       if (!ok) {

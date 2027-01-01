@@ -156,9 +156,11 @@
 
 /* 오류 상태 */
 .sunreq__field.is-invalid .sunreq__input,
-.sunreq__field.is-invalid .sunreq__textarea { border-color: var(--sr-err); }
+.sunreq__field.is-invalid .sunreq__textarea,
+.sunreq__field.is-invalid .sunreq__select { border-color: var(--sr-err); }
 .sunreq__field.is-invalid .sunreq__input:focus,
-.sunreq__field.is-invalid .sunreq__textarea:focus { box-shadow: 0 0 0 3px rgba(201, 55, 55, .12); }
+.sunreq__field.is-invalid .sunreq__textarea:focus,
+.sunreq__field.is-invalid .sunreq__select:focus { box-shadow: 0 0 0 3px rgba(201, 55, 55, .12); }
 .sunreq__err {
   margin: 0;
   font-size: calc(12px * var(--a11y-scale, 1));

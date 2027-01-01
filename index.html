@@ -64,7 +64,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gaegu:wght@400;700&display=swap">
 <link rel="stylesheet" href="assets/css/style.css?v=20261231herodots1">
 <link rel="stylesheet" href="assets/css/sunedu-chat.css?v=20261230mdock">
-<link rel="stylesheet" href="assets/css/request-form.css?v=20261231inflow1">
+<link rel="stylesheet" href="assets/css/request-form.css?v=20261231inflowreq1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -3119,9 +3119,9 @@
               </div>
 
               <div class="sunreq__field sunreq__field--full" data-field="inflow">
-                <label class="sunreq__label" for="sunreqInflow">유입 경로 <span class="sunreq__opt">(선택)</span></label>
-                <select class="sunreq__select" id="sunreqInflow" name="inflow" data-inflow>
-                  <option value="">선택 안 함</option>
+                <label class="sunreq__label" for="sunreqInflow">유입 경로 <span class="sunreq__req" aria-hidden="true">*</span></label>
+                <select class="sunreq__select" id="sunreqInflow" name="inflow" data-inflow required aria-required="true" aria-describedby="sunreqInflowErr">
+                  <option value="">선택해 주세요</option>
                   <option value="검색/블로그">검색/블로그</option>
                   <option value="홈페이지">홈페이지</option>
                   <option value="숏폼/SNS">숏폼/SNS</option>
@@ -3130,6 +3130,7 @@
                   <option value="재의뢰">재의뢰</option>
                   <option value="기타">기타</option>
                 </select>
+                <p class="sunreq__err" id="sunreqInflowErr" hidden></p>
               </div>
 
 
@@ -3902,7 +3903,7 @@ window.SITE_SEARCH_INDEX = [
 </script>
 <script src="assets/js/i18n.js?v=20261231q1"></script>
 <script src="assets/js/main.js?v=20261231nosccue"></script>
-<script src="assets/js/request-form.js?v=20261231inflow1" defer></script>
+<script src="assets/js/request-form.js?v=20261231inflowreq1" defer></script>
 <script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>
 <script type="text/javascript">
 if(!wcs_add) var wcs_add = {};
