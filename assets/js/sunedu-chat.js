@@ -1,22 +1,23 @@
 /*!
- * sunedu-chat.js — 노선영교육연구소 무료 정적 상담 챗봇 (시안 · 2026-12-29)
+ * sunedu-chat.js — 노선영교육연구소 '빠른 상담' (정적 시나리오 챗봇 · A안 8카드 · 18노드 · 2027-01-01)
  * ---------------------------------------------------------------------------
- * · 100% 자체 호스팅 · 외부 요청 0 · 의존성 0 · 비용 0원 · 순수 JS
- * · 정적 시나리오(질문 카드 6개) + 키워드 매칭 — 서버·LLM·키 없음
- * · UI 레퍼런스: pungnyeonjesa.com 상담 위젯 (오른쪽 풀-높이 드로어) — 버튼 문구 '빠른 상담' / 'Quick Chat' (2026-12-29)
+ * · 100% 자체 호스팅 · 외부 요청 0 · 의존성 0 · 순수 JS
+ * · 정적 시나리오(질문 카드 8개 = 고객여정 5단계) + 키워드 매칭 — 서버·LLM·키 없음
+ * · UI: 오른쪽 풀-높이 드로어, 버튼 문구 '빠른 상담' / 'Quick Chat'
  * · 접근성: role=dialog · Escape 닫기 · 포커스 트랩/복귀 · aria-live ·
  *           prefers-reduced-motion · 사이트 data-a11y-* 설정 연동
- * · 언어: html[lang] / html[data-lang] (사이트 KR|EN 토글, sunedu:lang) 감지
+ * · 언어: html[lang] / html[data-lang] (사이트 KR|EN 토글, sunedu:lang) 감지 — KO/EN 동일 구조
  * ---------------------------------------------------------------------------
  * 사용법 (HTML에 2줄만):
  *   <link rel="stylesheet" href="assets/css/sunedu-chat.css">
  *   <script src="assets/js/sunedu-chat.js" defer></script>
  * ---------------------------------------------------------------------------
- * 오픈소스 패턴 참고 (코드 복사 없음, 구조만 참고 · 모두 MIT):
- *   - andookg/agentic-chat-widget — 패턴→응답→후속 칩 KB 구조, 모바일 바텀시트
- *   - ViraBuilds/website-chatbot-widget — "적힌 것만 답하고 모르면 솔직히 연결"
- *   - kiingxo/chat-ai (ChatPilot) — 스크립트 한 줄 부착·설정 객체·CSS 변수 테마
- *   - neikiri/neiki-assistant — 제로 의존성 단일 파일·i18n·키보드 친화
+ * 2027-01-01 개편 (A안 · 고객여정 5단계):
+ *   · 카드 6 → 8장(fit·how·fee·law·access·ai·docs·apply), 노드 15 → 18개
+ *   · 신청서 링크를 실제 폼 앵커 #request(EN /en/#request)로 수정
+ *   · 맞춤 시간표 추천기(/planner.html) 연결 · 메일 템플릿(mailto) + 본문 복사 버튼
+ *   · 행정 서류 노드: 사업소득 원천징수 2.2%(2027년 지급분 기준) 안내 · 전화 010-2025-9684
+ *   · EN 뉴스레터 링크 /en/#newsletter 수정 · EN/국문 구조 동일 미러링
  * ---------------------------------------------------------------------------
  */
 (function () {
@@ -25,11 +26,16 @@
   if (window.__suneduChatLoaded) return;
   window.__suneduChatLoaded = true;
 
-  /* ====================== 1) 사실 기반 연락처·링크 (라이브 328523dd 확인) ====================== */
-  var CONTACT = '/#contact';                           // 교육 의뢰 신청서 — 홈(index.html) #contact 자체 신청서
-  var CONTACT_EN = '/en/#contact';                     // English request form — en/index.html #contact
+  /* ====================== 1) 사실 기반 연락처·링크 ====================== */
+  var CONTACT = '/#request';                           // 교육 의뢰 신청서 폼 (홈 index.html #request)
+  var CONTACT_EN = '/en/#request';                     // English request form (en/index.html #request)
+  var PLANNER = '/planner.html';                       // 맞춤 시간표 추천기(1분 커리큘럼)
   var KAKAO = 'https://pf.kakao.com/_KxoSws';          // 카카오톡 채널 상담
-  var MAILTO = 'mailto:contact@sunedu.kr';
+  var MAIL = 'contact@sunedu.kr';                      // 대표 메일
+  var PHONE = '010-2025-9684';                         // 대표 전화 (국문 표기)
+  var PHONE_TEL = 'tel:010-2025-9684';
+  var PHONE_EN = '+82-10-2025-9684';                   // English 표기
+  var PHONE_TEL_EN = 'tel:+82-10-2025-9684';
   var PAGE_KEYNOTE = '/keynote.html';                  // 동기부여 강연 · 명사특강
   var PAGE_PROGRAMS = '/programs.html';                // 교육 프로그램
   var PAGE_BOOKS = '/books.html';                      // 저서출간
@@ -39,7 +45,71 @@
   var PAGE_PROPOSAL = '/proposal.html';                // 강연·워크숍 공식 제안서(품의용)
   var PAGE_CASES = '/cases.html';                      // 대표 강연·교육 사례
   var PAGE_EN = '/en/';                                // Global Speaking (ENG)
-  var NEWSLETTER = '/#newsletter';                     // 뉴스레터 구독
+  var PAGE_AUDIENCE = '/#audience';                    // 대상별 맞춤 교육(홈 #audience)
+  var NEWSLETTER = '/#newsletter';                     // 뉴스레터 구독(국문)
+  var NEWSLETTER_EN = '/en/#newsletter';               // 뉴스레터 구독(영문)
+
+  /* ---- '메일 신청' 템플릿 (제목·본문 자동 채움 · 2027-01-01) ---- */
+  function mailto(subject, body) {
+    return 'mailto:' + MAIL + '?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(String(body || '').replace(/\r?\n/g, '\r\n'));
+  }
+
+  var BODY_APPLY_KO = [
+    '안녕하세요. 아래와 같이 교육을 문의드립니다.',
+    '',
+    '· 기관명:',
+    '· 담당자 / 직책:',
+    '· 연락처(이메일 · 전화):',
+    '· 희망 주제: (예: 직장 내 장애인식개선교육 / 명사특강 / 접근성 · 소통 자문 / AI 에이전트 활용 교육)',
+    '· 대상 · 인원:',
+    '· 희망 일정 · 시간:',
+    '· 진행 방식: 대면 / 온라인',
+    '· 예산 범위(선택):',
+    '· 요청 서류(선택): 강연·워크숍 공식 제안서 / 회사소개서 / 사전기획안 / 사업자등록증 / 통장사본',
+    '· 문의 사항:'
+  ].join('\n');
+  var BODY_DOCS_KO = [
+    '안녕하세요. 아래 자료를 요청드립니다.',
+    '',
+    '· 기관명:',
+    '· 담당자 / 직책:',
+    '· 연락처(이메일 · 전화):',
+    '· 요청 자료: 회사소개서 / 사전기획안 / 사업자등록증 / 통장사본 (필요한 항목만 남겨 주세요)',
+    '· 교육 일정(예정):',
+    '· 문의 사항:'
+  ].join('\n');
+  var BODY_APPLY_EN = [
+    'Hello,',
+    '',
+    'I would like to inquire about a talk or workshop.',
+    '',
+    '· Organization:',
+    '· Contact (email · phone):',
+    '· Topic: (e.g. workplace disability-awareness training / keynote / communication access advisory / AI Agent Literacy)',
+    '· Audience & size:',
+    '· Preferred date & time:',
+    '· Format: in person / online',
+    '· Budget (optional):',
+    '· Documents needed (optional): talk & workshop proposal / company profile / pre-planning brief / business registration / bank account copy',
+    '· Notes:'
+  ].join('\n');
+  var BODY_DOCS_EN = [
+    'Hello,',
+    '',
+    'I would like to request the following documents.',
+    '',
+    '· Organization:',
+    '· Contact (email · phone):',
+    '· Documents: company profile / pre-planning brief / business registration / bank account copy (keep the ones you need)',
+    '· Planned date:',
+    '· Notes:'
+  ].join('\n');
+
+  var MAILTO_APPLY = mailto('[교육의뢰] 기관명 / 담당자', BODY_APPLY_KO);
+  var MAILTO_DOCS = mailto('[자료 요청] 회사소개서·사전기획안·사업자등록증·통장사본', BODY_DOCS_KO);
+  var MAILTO_APPLY_EN = mailto('[Speaking Inquiry] Organization — Sunyoung Roh', BODY_APPLY_EN);
+  var MAILTO_DOCS_EN = mailto('[Document Request] Company profile, pre-planning brief, business registration, bank account copy', BODY_DOCS_EN);
 
   /* ====================== 2) 시나리오 데이터 (KO / EN) ====================== */
 
@@ -50,111 +120,297 @@
       close: '상담 창 닫기',
       dialog: '노선영교육연구소 빠른 상담',
       title: '무엇이 궁금하세요?',
-      sub: '골라 주시거나 적어 주시면 바로 답해 드립니다.',
+      sub: '기관·기업 교육 담당자님이 자주 묻는 순서로 모았습니다. 골라 주시거나 적어 주세요.',
+      trust: '2015~2027 누적 · 출강 기관 800+ · 재초청률 65% · 수상 5건 · 《평생교육학연구》 게재 확정',
+      planner: '맞춤 시간표 추천기로 내 기관에 맞는 안 찾기 →',
       grid: '자주 묻는 질문',
       placeholder: '궁금한 것을 적어 주세요',
       send: '보내기',
-      note: '자주 묻는 내용에 바로 답해 드립니다. 상세 견적은 카카오톡·신청서로 연결해 드려요.',
+      note: '바로 답이 어려운 내용은 신청서·메일·카카오톡으로 이어 드립니다. 영업일 기준 1~2일 안에 회신드려요. 대표 전화 010-2025-9684',
       home: '처음으로',
-      newWin: '(새 창에서 열림)'
+      newWin: '(새 창에서 열림)',
+      copied: '복사됨',
+      copiedAnnounce: '메일 본문을 클립보드에 복사했습니다.',
+      copyFail: '복사되지 않았습니다. 본문을 길게 눌러 직접 복사해 주세요.'
     },
     cards: [
-      { to: 'talks', label: '어떤 강연을 하세요?' },
-      { to: 'fee', label: '강연료·견적이 궁금해요' },
-      { to: 'access', label: '접근성 자문도 가능해요?' },
-      { to: 'recommend', label: '기업·대학 추천해 주세요' },
-      { to: 'schedule', label: '일정·예약은 어떻게 해요?' },
-      { to: 'books', label: '도서·뉴스레터 보고 싶어요' }
+      { to: 'fit', label: '우리 기관에 맞는 교육은 뭔가요?' },
+      { to: 'how', label: '소통·질의응답·통역은 어떻게 하나요?' },
+      { to: 'fee', label: '강연료·출장비는 어떻게 되나요?' },
+      { to: 'law', label: '1월 31일 법정교육, 준비되셨나요?' },
+      { to: 'access', label: '접근성 · 소통 자문이 궁금해요' },
+      { to: 'ai', label: 'AI 에이전트 활용 교육이 뭔가요?' },
+      { to: 'docs', label: '강의계획서·세금계산서 등 서류' },
+      { to: 'apply', label: '지금 신청·문의하기' }
     ],
     nodes: {
-      talks: {
-        text: '<strong>노선영교육연구소의 강연은 네 갈래예요.</strong><br>' +
-          '• <strong>동기부여·명사특강</strong> — 소통, 관계, 다시 시작하는 힘 (기업·공공기관·대학·지자체)<br>' +
-          '• <strong>소통·감각다양성 워크숍</strong> — 무음 소통 미션, 역할 바꿔 보기 (40·60·90~120분)<br>' +
-          '• <strong>학교 장애이해교육</strong> — 초·중·고·교직원 체험 특강 (40·60·90분)<br>' +
-          '• <strong>직장 내 장애인식개선교육</strong> — 법정 의무교육 대응<br>' +
-          '어떤 대상인지 알려 주시면 맞춰서 추천해 드릴게요.',
+      fit: {
+        text: '<strong>대상별로 네 가지, 그리고 공통 프로그램이 있어요.</strong><br>' +
+          '• <strong>01 공공기관·기업 조직</strong> — 접근성 · 소통 자문(신규), 장애인식개선교육, 감각다양성 워크숍<br>' +
+          '• <strong>02 초·중·고·대학·청년</strong> — 학생 장애이해·감각다양성, 도전하는 열정에 장애는 없다<br>' +
+          '• <strong>03 장애인 당사자</strong> — 장애인 리더십·자기회복, AI 에이전트 활용 교육(신규)<br>' +
+          '• <strong>04 장애 자녀 부모</strong> — 장애 자녀와 함께 성장하는 부모 교육<br>' +
+          '• <strong>공통</strong> — 수어·국제수어 체험 특강, 작가와의 만남·북콘서트, 창작 글쓰기·농인 학습자 특강<br>' +
+          '기관 목적과 대상만 알려 주시면 1:1로 맞춰 추천해 드립니다. 1분이면 되는 맞춤 시간표 추천기도 있어요.',
         links: [
-          { label: '신청서 작성', href: CONTACT, primary: true },
-          { label: '명사특강 안내', href: PAGE_KEYNOTE },
-          { label: '교육 프로그램', href: PAGE_PROGRAMS },
-          { label: '카카오톡 채널 상담', href: KAKAO, ext: true }
+          { label: '맞춤 시간표 추천기로 내 기관안 찾기', href: PLANNER, primary: true },
+          { label: '대상별 맞춤 교육 보기', href: PAGE_AUDIENCE },
+          { label: '신청서 작성', href: CONTACT },
+          { label: '대표 강연 사례', href: PAGE_CASES }
         ],
         quick: [
-          { label: '기업·공공기관', to: 'corp' },
-          { label: '대학·청년', to: 'uni' },
-          { label: '학교·학생', to: 'school' },
-          { label: '법정의무교육 안내', to: 'law' },
+          { label: '공공기관·기업 조직', to: 'corp' },
+          { label: '초·중·고·대학·청년', to: 'edu' },
+          { label: '장애인 당사자', to: 'peer' },
+          { label: '장애 자녀 부모', to: 'parent' },
+          { label: '접근성 · 소통 자문', to: 'access' },
+          { label: 'AI 에이전트 활용 교육', to: 'ai' },
+          { label: '강연 주제 한눈에 보기', to: 'talks' },
+          { label: '처음으로', to: 'home', home: true }
+        ]
+      },
+      how: {
+        text: '<strong>통역사 없이도 단독 강연이 가능합니다.</strong><br>' +
+          '노선영 대표는 또박또박한 구어에 수어·몸짓, 이미지 중심의 PPT를 함께 쓰는 멀티모달 소통으로 강연합니다.<br>' +
+          '• <strong>소통</strong> — 말한 내용을 AI 실시간 음성→텍스트 자막으로 화면에 바로 띄우고, AI 번역·요약과 슬라이드를 함께 안내합니다.<br>' +
+          '• <strong>질의응답</strong> — QR 코드로 여는 실시간 문자 Q&amp;A 보드에 질문을 모아 누구나 함께 읽습니다. 마이크 질문은 AI 자막 앱으로 바로 확인해 답합니다.<br>' +
+          '• <strong>통역 조율</strong> — 행사 규모와 성격에 맞춰 수어통역·문자통역(속기)을 함께 조율합니다. 청각장애 참여자가 있거나 토론이 길면 미리 알려 주세요.<br>' +
+          '• <strong>온라인</strong> — Zoom·Teams 등 기관의 화상 도구로 라이브 진행하고, 녹화본 제공도 협의합니다.<br>' +
+          '• <strong>해외</strong> — 국제 컨퍼런스·해외 대학·글로벌 기업 DEI 행사, 시차에 맞춘 글로벌 온라인 키노트 모두 가능합니다.',
+        links: [
+          { label: '신청서 작성', href: CONTACT, primary: true },
+          { label: '자주 묻는 질문', href: PAGE_FAQ },
+          { label: '감각다양성 교육 · 소통 접근성', href: PAGE_SENSORY },
+          { label: 'Global Speaking (ENG)', href: PAGE_EN }
+        ],
+        quick: [
+          { label: '강연료·출장비', to: 'fee' },
+          { label: '1월 31일 법정교육', to: 'law' },
+          { label: '서류·결재', to: 'docs' },
           { label: '처음으로', to: 'home', home: true }
         ]
       },
       fee: {
         text: '<strong>강연료는 대상·시간·지역·형식에 따라 달라요.</strong><br>' +
-          '예산 범위를 알려 주시면 빠르게 회신드립니다.<br>' +
           '• 수도권(서울·경기·인천): 출장비 없음<br>' +
           '• 지방: 교통비만 실비 정산 (제주·도서지역은 별도 협의)<br>' +
-          '• 예약: 최소 2주 전 권장 · 성수기(3~6월·9~11월)는 1개월 전이 안전해요.',
+          '• 법정 의무교육도 같은 기준으로 안내드립니다.<br>' +
+          '• 예약: 최소 2주 전 권장 · 성수기(3~6월·9~11월)는 1개월 전이 안전해요.<br>' +
+          '• 해외 대면 2~3개월 전 · 글로벌 온라인 키노트 3~4주 전<br>' +
+          '• 진행 시간: 40분(집중형) · 60분(기본) · 90~120분(워크숍), 대면(전국)·온라인(Zoom·Teams)<br>' +
+          '• 일정이 확정되지 않았어도 희망 시기·대상·인원만 알려 주시면 가능 일정을 먼저 안내드립니다.<br>' +
+          '예산 범위를 알려 주시면 견적서로 회신드립니다.',
         links: [
           { label: '신청서 작성', href: CONTACT, primary: true },
-          { label: '카카오톡 채널 상담', href: KAKAO, ext: true },
-          { label: '자주 묻는 질문 (비용·일정)', href: PAGE_FAQ }
+          { label: '메일로 견적 문의 (템플릿)', href: MAILTO_APPLY },
+          { label: '본문 복사', copy: BODY_APPLY_KO },
+          { label: '강연·워크숍 공식 제안서', href: PAGE_PROPOSAL },
+          { label: '카카오톡 채널 상담', href: KAKAO, ext: true }
         ],
         quick: [
-          { label: '일정·예약은 어떻게 해요?', to: 'schedule' },
-          { label: '어떤 강연을 하세요?', to: 'talks' },
+          { label: '1월 31일 법정교육', to: 'law' },
+          { label: '소통·통역', to: 'how' },
+          { label: '서류·결재', to: 'docs' },
+          { label: '처음으로', to: 'home', home: true }
+        ]
+      },
+      law: {
+        text: '<strong>직장 내 장애인식개선교육 (법정 의무교육)</strong><br>' +
+          '• 모든 사업주: 연 1회 이상 실시<br>' +
+          '• 상시 50명 이상 사업주: 전년도 결과를 다음 해 <strong>1월 31일까지</strong> 한국장애인고용공단에 제출<br>' +
+          '• 국가기관·공공기관·학교: 매년 1회 이상<br>' +
+          '• 1월 31일 제출 기한 전에 교육을 마쳐야 한다면, 가능한 이른 날짜로 문의해 주세요.<br>' +
+          '노선영 대표가 청각장애 당사자 강사로 직접 강연합니다. 인원·시간·목적을 알려 주시면 1:1로 설계하고 견적을 드립니다.<br>' +
+          '• 강의 후: 수료증 템플릿 · 강의계획서 · 강사확인서 지원<br>' +
+          '• 품의용: 강연·워크숍 공식 제안서(PDF) 제공',
+        links: [
+          { label: '신청서 작성', href: CONTACT, primary: true },
+          { label: '맞춤 시간표 추천기', href: PLANNER },
+          { label: '교육 프로그램', href: PAGE_PROGRAMS },
+          { label: '자주 묻는 질문', href: PAGE_FAQ }
+        ],
+        quick: [
+          { label: '서류·결재', to: 'docs' },
+          { label: '강연료·출장비', to: 'fee' },
+          { label: '소통·통역', to: 'how' },
           { label: '처음으로', to: 'home', home: true }
         ]
       },
       access: {
-        text: '<strong>네, 가능합니다. 접근성·소통 자문</strong><br>' +
-          '전화·자막·키오스크·교육자료의 청각·감각 접근성을 4개 영역으로 점검하고, P0/P1/P2 우선순위 리포트와 Before→After 문구를 드립니다.<br>' +
-          '• 1회 진단: 5~10쪽 PDF (5~7영업일) · 1개월 뒤 재점검<br>' +
-          '• 영역: ① 음성·전화·상담 동선 ② 영상·오디오·자막·실시간 문자통역 ③ 화면·안내문·알림 ④ 교육콘텐츠·워크숍 자료<br>' +
+        text: '<strong>네, 접근성 · 소통 자문이 가능합니다. (신규)</strong><br>' +
+          '• <strong>진행</strong> — 사전 미팅(30분) → 4대 영역 진단 → P0/P1/P2 우선순위 리포트·디브리핑(30분) → 1개월 뒤 재점검<br>' +
+          '• <strong>1회 진단</strong> — 5~10쪽 PDF (5~7영업일)<br>' +
+          '• <strong>분기·연간 자문</strong> — 분기 점검·감수 4건, 자문회의 90분<br>' +
+          '• <strong>4대 영역</strong> — ① 음성·전화·상담 동선 ② 영상·오디오·자막·실시간 문자통역 ③ 화면 문구·안내문·알림 ④ 교육콘텐츠·워크숍 자료<br>' +
+          '담당자가 다음 날 바로 고칠 수 있도록 위치·이유·대안 문구(Before→After)를 담은 리포트를 드립니다.<br>' +
           '참고용 자문 리포트로, 공식 접근성 인증 심사·코드 수정·시각장애 스크린리더 점검은 다루지 않습니다.',
         links: [
           { label: '신청서 작성', href: CONTACT, primary: true },
+          { label: '메일로 자문 문의 (템플릿)', href: MAILTO_APPLY },
+          { label: '본문 복사', copy: BODY_APPLY_KO },
           { label: '감각다양성 교육 · 소통 접근성', href: PAGE_SENSORY },
-          { label: '이메일 문의', href: MAILTO }
+          { label: '카카오톡 채널 상담', href: KAKAO, ext: true }
         ],
         quick: [
-          { label: '기업·대학 추천해 주세요', to: 'recommend' },
-          { label: '강연료·견적이 궁금해요', to: 'fee' },
+          { label: 'AI 에이전트 활용 교육', to: 'ai' },
+          { label: '강연료·출장비', to: 'fee' },
+          { label: '서류·결재', to: 'docs' },
           { label: '처음으로', to: 'home', home: true }
         ]
       },
-      recommend: {
-        text: '<strong>대상에 따라 이렇게 추천해 드려요.</strong><br>' +
-          '• <strong>기업·공공기관</strong> — 조직 소통·리더십, 감각다양성 워크숍, 직장 내 장애인식개선교육<br>' +
-          '• <strong>대학·청년</strong> — 동기부여·진로, 국제수어, 세바시 378·525회 이야기<br>' +
-          '• <strong>학교</strong> — 초·중·고·교직원 장애이해교육 (40·60·90분)<br>' +
-          '어느 쪽이 더 궁금하세요?',
-        links: [
-          { label: '명사특강 안내', href: PAGE_KEYNOTE },
-          { label: '학교 장애이해교육', href: PAGE_SCHOOL },
-          { label: '감각다양성 교육', href: PAGE_SENSORY }
-        ],
-        quick: [
-          { label: '기업·공공기관', to: 'corp' },
-          { label: '대학·청년', to: 'uni' },
-          { label: '학교·학생', to: 'school' },
-          { label: '법정의무교육 안내', to: 'law' },
-          { label: '처음으로', to: 'home', home: true }
-        ]
-      },
-      schedule: {
-        text: '<strong>예약은 최소 2주 전을 권장해요.</strong><br>' +
-          '성수기(3~6월·9~11월)에는 1개월 전이 안전합니다.<br>' +
-          '• 해외 대면 행사는 2~3개월 전, 글로벌 온라인 키노트는 3~4주 전<br>' +
-          '• 진행 시간: 40분(집중형) · 60분(기본) · 90~120분(워크숍)<br>' +
-          '• 대면(전국 출장) · 온라인(Zoom·Teams) 모두 가능합니다.',
+      ai: {
+        text: '<strong>03 장애인 당사자 · AI 에이전트 활용 교육 (신규)</strong><br>' +
+          '장애인 당사자가 AI 에이전트로 문서·메일·일정·정보 탐색을 직접 자동화하고, 일과 일상의 자율성을 넓히는 실습형 교육입니다.<br>' +
+          '• 내게 가장 손이 가는 일 찾기 15′<br>' +
+          '• 말이나 글로 AI 에이전트에게 지시하는 법 20′<br>' +
+          '• 문서·메일·일정·정보 탐색 자동화 실습 30′<br>' +
+          '• 일상에 적용할 루틴 정하기 25′<br>' +
+          '• 시간: 60·90·120분 (90분 기준, 60분은 핵심 실습만, 120분은 개인별 자동화 구축까지)',
         links: [
           { label: '신청서 작성', href: CONTACT, primary: true },
+          { label: '교육 프로그램', href: PAGE_PROGRAMS },
+          { label: '카카오톡 채널 상담', href: KAKAO, ext: true }
+        ],
+        quick: [
+          { label: '장애인 리더십·자기회복', to: 'peer' },
+          { label: '접근성 · 소통 자문', to: 'access' },
+          { label: '강연료·출장비', to: 'fee' },
+          { label: '처음으로', to: 'home', home: true }
+        ]
+      },
+      docs: {
+        text: '<strong>품의·결재에 필요한 서류를 드립니다.</strong><br>' +
+          '• <strong>품의용</strong> — 강연·워크숍 공식 제안서(PDF, 아래 버튼)<br>' +
+          '• <strong>자료 요청</strong> — 회사소개서 · 사전기획안 · 사업자등록증 · 통장사본 (요청 시 메일 발송)<br>' +
+          '• <strong>교육 후</strong> — 수료증 템플릿 · 강의계획서 · 강사확인서<br>' +
+          '• <strong>정산</strong> — 세금계산서 발행, 사업소득 원천징수(2027년 지급분 기준 2.2%, 소득세 2% + 지방소득세 0.2%) — 강연·원고 등 일반 인적용역 지급분 기준이며, 세무·기관별 세부 처리는 협의해 안내드립니다.<br>' +
+          '• <strong>일정이 확정되지 않아도</strong> 희망 시기·대상·인원만 알려 주시면 가능 일정을 먼저 안내드립니다. 내부 결재 뒤에 편하게 확정하셔도 됩니다.<br>' +
+          '• <strong>문의</strong> — contact@sunedu.kr · 010-2025-9684 · 카카오톡 채널',
+        links: [
+          { label: '자료 요청 메일 (템플릿)', href: MAILTO_DOCS, primary: true },
+          { label: '본문 복사', copy: BODY_DOCS_KO },
+          { label: '강연·워크숍 공식 제안서', href: PAGE_PROPOSAL },
+          { label: '신청서 작성', href: CONTACT },
+          { label: '카카오톡 채널 상담', href: KAKAO, ext: true }
+        ],
+        quick: [
+          { label: '1월 31일 법정교육', to: 'law' },
+          { label: '강연료·출장비', to: 'fee' },
+          { label: '소통·통역', to: 'how' },
+          { label: '처음으로', to: 'home', home: true }
+        ]
+      },
+      apply: {
+        text: '<strong>세 가지 방법으로 바로 접수하실 수 있습니다.</strong><br>' +
+          '• <strong>신청서</strong> — 온라인 신청서. 영업일 기준 1~2일 안에 입력하신 이메일로 회신드립니다.<br>' +
+          '• <strong>메일</strong> — contact@sunedu.kr 로 아래 항목을 적어 보내 주세요. (기관명 / 담당자 성함·직책 / 연락처 / 희망 주제 / 대상·인원 / 희망 일정·시간 / 대면·온라인 / 예산 범위)<br>' +
+          '• <strong>카카오톡 채널</strong> — 짧은 질문에 가장 빠릅니다.<br>' +
+          '• <strong>전화</strong> — 010-2025-9684<br>' +
+          '• 정산·서류가 필요하시면 신청서의 요청사항에 함께 적어 주세요.',
+        links: [
+          { label: '신청서 작성 (온라인)', href: CONTACT, primary: true },
+          { label: '메일로 신청 (본문 템플릿)', href: MAILTO_APPLY },
+          { label: '본문 복사', copy: BODY_APPLY_KO },
           { label: '카카오톡 채널 상담', href: KAKAO, ext: true },
           { label: '자주 묻는 질문', href: PAGE_FAQ }
         ],
         quick: [
-          { label: '강연료·견적이 궁금해요', to: 'fee' },
-          { label: '어떤 강연을 하세요?', to: 'talks' },
+          { label: '강연료·출장비', to: 'fee' },
+          { label: '서류·결재', to: 'docs' },
+          { label: '처음으로', to: 'home', home: true }
+        ]
+      },
+      talks: {
+        text: '<strong>강연은 대상에 맞춰 네 갈래, 그리고 공통 프로그램이 있어요.</strong><br>' +
+          '• <strong>공공기관·기업 조직</strong> — 장애인식개선교육, 감각다양성 워크숍, 접근성 · 소통 자문<br>' +
+          '• <strong>초·중·고·대학·청년</strong> — 학생 장애이해·감각다양성, 도전하는 열정에 장애는 없다(세바시 378회)<br>' +
+          '• <strong>장애인 당사자</strong> — 장애인 리더십·자기회복, AI 에이전트 활용 교육<br>' +
+          '• <strong>장애 자녀 부모</strong> — 장애 자녀와 함께 성장하는 부모 교육<br>' +
+          '• <strong>공통</strong> — 수어·국제수어 체험 특강, 작가와의 만남·북콘서트, 창작 글쓰기·농인 학습자 특강<br>' +
+          '대표 강연으로 세바시 378회·525회, KBS 「여유만만」이 있습니다.',
+        links: [
+          { label: '맞춤 시간표 추천기', href: PLANNER, primary: true },
+          { label: '대표 강연 사례', href: PAGE_CASES },
+          { label: '명사특강 안내', href: PAGE_KEYNOTE },
+          { label: '신청서 작성', href: CONTACT }
+        ],
+        quick: [
+          { label: '공공기관·기업 조직', to: 'corp' },
+          { label: '초·중·고·대학·청년', to: 'edu' },
+          { label: '장애인 당사자', to: 'peer' },
+          { label: '장애 자녀 부모', to: 'parent' },
+          { label: '처음으로', to: 'home', home: true }
+        ]
+      },
+      corp: {
+        text: '<strong>01 공공기관·기업 조직</strong><br>' +
+          '• <strong>접근성 · 소통 자문</strong>(신규) — 전화·자막·키오스크·교육자료의 청각·감각 접근성 점검<br>' +
+          '• <strong>장애인식개선교육</strong>(인기) — 당사자가 직접 전하는 법정 의무교육·관리자 특강 (60~120분)<br>' +
+          '• <strong>감각다양성 워크숍</strong> — 무음 소통 미션, 역할 바꿔 보기 (90~120분)<br>' +
+          '기관의 목적과 대상에 맞춰 1:1로 설계하고, 품의·결재용 공식 제안서를 드립니다.',
+        links: [
+          { label: '신청서 작성', href: CONTACT, primary: true },
+          { label: '강연·워크숍 공식 제안서', href: PAGE_PROPOSAL },
+          { label: '접근성 · 소통 자문', href: PAGE_AUDIENCE },
+          { label: '카카오톡 채널 상담', href: KAKAO, ext: true }
+        ],
+        quick: [
+          { label: '초·중·고·대학·청년', to: 'edu' },
+          { label: '1월 31일 법정교육', to: 'law' },
+          { label: '강연료·출장비', to: 'fee' },
+          { label: '서류·결재', to: 'docs' },
+          { label: '처음으로', to: 'home', home: true }
+        ]
+      },
+      edu: {
+        text: '<strong>02 초·중·고·대학·청년</strong><br>' +
+          '• <strong>학생 장애이해 · 감각다양성</strong> — 수어·문자통역·보청기 체험, 또래 소통법 (40~90분, 초·중·고·대학)<br>' +
+          '• <strong>도전하는 열정에 장애는 없다</strong>(인기) — 세바시 378회 메시지, 강점으로 진로 세우기 (60분, 중·고·대·청년)<br>' +
+          '• <strong>수어 · 국제수어 체험 특강</strong> — 한국수어·국제수어 첫걸음과 농문화 (40~90분)<br>' +
+          '학교 정규 수업은 40~50분에 맞춰 진행합니다.',
+        links: [
+          { label: '신청서 작성', href: CONTACT, primary: true },
+          { label: '학교 장애이해교육', href: PAGE_SCHOOL },
+          { label: '대표 강연 사례', href: PAGE_CASES },
+          { label: '카카오톡 채널 상담', href: KAKAO, ext: true }
+        ],
+        quick: [
+          { label: '공공기관·기업 조직', to: 'corp' },
+          { label: '장애 자녀 부모', to: 'parent' },
+          { label: '강연료·출장비', to: 'fee' },
+          { label: '처음으로', to: 'home', home: true }
+        ]
+      },
+      peer: {
+        text: '<strong>03 장애인 당사자</strong><br>' +
+          '• <strong>장애인 리더십 · 자기회복</strong>(인기) — 경험을 강점의 언어로 바꾸고 커리어 로드맵 그리기 (60~120분)<br>' +
+          '• <strong>AI 에이전트 활용 교육</strong>(신규) — 문서·메일·일정·정보 탐색을 직접 자동화하는 실습 (60~120분)<br>' +
+          '주요 협업: 에이유디(AUD) 사회적협동조합 · 서대문농아인복지관 · 서울광역청년센터 · 예산군',
+        links: [
+          { label: '신청서 작성', href: CONTACT, primary: true },
+          { label: '대표 강연 사례', href: PAGE_CASES },
+          { label: '카카오톡 채널 상담', href: KAKAO, ext: true }
+        ],
+        quick: [
+          { label: 'AI 에이전트 활용 교육', to: 'ai' },
+          { label: '장애 자녀 부모', to: 'parent' },
+          { label: '접근성 · 소통 자문', to: 'access' },
+          { label: '강연료·출장비', to: 'fee' },
+          { label: '처음으로', to: 'home', home: true }
+        ]
+      },
+      parent: {
+        text: '<strong>04 장애 자녀 부모</strong><br>' +
+          '• <strong>장애 자녀와 함께 성장하는 부모 교육</strong> — 부모의 질문 정리 20′ · 자립을 돕는 대화 연습 25′ · 가정에서 해 볼 작은 실험 정하기 15′ (60분)<br>' +
+          '아이의 다름을 이해하고 자립을 응원하는 현실적인 소통법을 함께 만듭니다.',
+        links: [
+          { label: '신청서 작성', href: CONTACT, primary: true },
+          { label: '카카오톡 채널 상담', href: KAKAO, ext: true },
+          { label: '대표 강연 사례', href: PAGE_CASES }
+        ],
+        quick: [
+          { label: '초·중·고·대학·청년', to: 'edu' },
+          { label: '장애인 당사자', to: 'peer' },
           { label: '처음으로', to: 'home', home: true }
         ]
       },
@@ -169,89 +425,7 @@
           { label: '뉴스레터 구독', href: NEWSLETTER }
         ],
         quick: [
-          { label: '어떤 강연을 하세요?', to: 'talks' },
-          { label: '강연료·견적이 궁금해요', to: 'fee' },
-          { label: '처음으로', to: 'home', home: true }
-        ]
-      },
-      corp: {
-        text: '<strong>기업·공공기관 강연</strong><br>' +
-          '소통·접근성, 감각다양성, 리더십·동기부여를 주제로 기관의 목적과 대상에 맞춰 1:1로 설계합니다.<br>' +
-          '• 시간: 40분(집중형) · 60분(기본) · 90~120분(워크숍)<br>' +
-          '• 형식: 대면(전국 출장) · 온라인(Zoom·Teams)<br>' +
-          '• 품의·결재용 공식 제안서를 드립니다.',
-        links: [
-          { label: '신청서 작성', href: CONTACT, primary: true },
-          { label: '명사특강 안내', href: PAGE_KEYNOTE },
-          { label: '강연·워크숍 공식 제안서', href: PAGE_PROPOSAL },
-          { label: '카카오톡 채널 상담', href: KAKAO, ext: true }
-        ],
-        quick: [
-          { label: '대학·청년', to: 'uni' },
-          { label: '법정의무교육 안내', to: 'law' },
-          { label: '강연료·견적이 궁금해요', to: 'fee' },
-          { label: '처음으로', to: 'home', home: true }
-        ]
-      },
-      uni: {
-        text: '<strong>대학·청년 강연</strong><br>' +
-          '동기부여·진로, 소통·감각다양성, 국제수어를 주제로 세바시 378회·525회와 KBS 「여유만만」에서 만난 이야기를 강연에 맞게 구성합니다.<br>' +
-          '• 시간: 40분 · 60분 · 90~120분<br>' +
-          '• 대면·온라인 모두 가능합니다.',
-        links: [
-          { label: '신청서 작성', href: CONTACT, primary: true },
-          { label: '명사특강 안내', href: PAGE_KEYNOTE },
-          { label: '대표 강연 사례', href: PAGE_CASES }
-        ],
-        quick: [
-          { label: '기업·공공기관', to: 'corp' },
-          { label: '강연료·견적이 궁금해요', to: 'fee' },
-          { label: '처음으로', to: 'home', home: true }
-        ]
-      },
-      school: {
-        text: '<strong>학교 장애이해교육</strong><br>' +
-          '불쌍함이 아니라 다르게 듣는 법을 함께 배우는 시간입니다. 초·중·고·교직원을 대상으로 40·60·90분 맞춤형 체험 특강을 진행합니다.',
-        links: [
-          { label: '신청서 작성', href: CONTACT, primary: true },
-          { label: '학교 장애이해교육', href: PAGE_SCHOOL }
-        ],
-        quick: [
-          { label: '기업·공공기관', to: 'corp' },
-          { label: '법정의무교육 안내', to: 'law' },
-          { label: '처음으로', to: 'home', home: true }
-        ]
-      },
-      law: {
-        text: '<strong>직장 내 장애인식개선교육 (법정 의무교육)</strong><br>' +
-          '• 모든 사업주: 연 1회 이상 실시<br>' +
-          '• 상시 50명 이상 사업주: 전년도 결과를 다음 해 1월 31일까지 한국장애인고용공단에 제출<br>' +
-          '• 국가기관·공공기관·학교: 매년 1회 이상<br>' +
-          '노선영 대표가 청각장애 당사자 강사로 직접 강연하고, 수료증 템플릿·강의계획서·강사확인서를 지원합니다.',
-        links: [
-          { label: '신청서 작성', href: CONTACT, primary: true },
-          { label: '교육 프로그램', href: PAGE_PROGRAMS },
-          { label: '자주 묻는 질문', href: PAGE_FAQ }
-        ],
-        quick: [
-          { label: '기업·공공기관', to: 'corp' },
-          { label: '강연료·견적이 궁금해요', to: 'fee' },
-          { label: '처음으로', to: 'home', home: true }
-        ]
-      },
-      contact: {
-        text: '<strong>담당자에게 바로 연결해 드릴게요.</strong><br>' +
-          '• 카카오톡 채널 상담<br>' +
-          '• 이메일 contact@sunedu.kr<br>' +
-          '• 전화 010-2025-9684<br>' +
-          '• 교육 의뢰서(신청서) 작성',
-        links: [
-          { label: '카카오톡 채널 상담', href: KAKAO, primary: true, ext: true },
-          { label: '이메일 보내기', href: MAILTO },
-          { label: '전화 010-2025-9684', href: 'tel:010-2025-9684' },
-          { label: '교육 의뢰서 작성', href: CONTACT }
-        ],
-        quick: [
+          { label: '우리 기관에 맞는 교육은?', to: 'fit' },
           { label: '어떤 강연을 하세요?', to: 'talks' },
           { label: '처음으로', to: 'home', home: true }
         ]
@@ -262,8 +436,9 @@
           '• 해외 대면 행사: 2~3개월 전 · 글로벌 온라인 키노트: 3~4주 전<br>' +
           '영문 페이지와 Speaker Kit에서 자세히 안내합니다.',
         links: [
-          { label: 'Global Speaking (ENG)', href: PAGE_EN },
-          { label: '이메일 문의', href: MAILTO },
+          { label: 'Global Speaking & Speaker Kit', href: PAGE_EN, primary: true },
+          { label: '메일로 문의 (템플릿)', href: MAILTO_APPLY },
+          { label: '본문 복사', copy: BODY_APPLY_KO },
           { label: '신청서 작성', href: CONTACT }
         ],
         quick: [
@@ -276,12 +451,19 @@
         quick: [{ label: '처음으로', to: 'home', home: true }]
       },
       fallback: {
-        text: '정확한 안내를 위해 아래 질문을 골라 주시거나 카카오톡 채널로 문의해 주세요.',
+        text: '정확한 안내를 위해 아래 질문을 골라 주시거나, 신청서·카카오톡으로 문의해 주세요.',
         links: [
-          { label: '카카오톡 채널 상담', href: KAKAO, primary: true, ext: true },
-          { label: '이메일 문의', href: MAILTO }
+          { label: '신청서 작성', href: CONTACT, primary: true },
+          { label: '카카오톡 채널 상담', href: KAKAO, ext: true },
+          { label: '메일로 문의 (템플릿)', href: MAILTO_APPLY },
+          { label: '자주 묻는 질문', href: PAGE_FAQ }
         ],
-        quick: [{ label: '처음으로', to: 'home', home: true }]
+        quick: [
+          { label: '우리 기관에 맞는 교육은?', to: 'fit' },
+          { label: '소통·통역은 어떻게?', to: 'how' },
+          { label: '강연료·출장비', to: 'fee' },
+          { label: '처음으로', to: 'home', home: true }
+        ]
       },
       thanks: {
         text: '감사합니다. 도움이 더 필요하시면 언제든 다시 불러 주세요.',
@@ -297,111 +479,297 @@
       close: 'Close chat',
       dialog: 'Sun Education Research Institute Quick Chat',
       title: 'What are you curious about?',
-      sub: 'Pick a question or type your own — we answer right away.',
+      sub: 'The questions education and HR managers ask most, in order. Pick one or type your own.',
+      trust: '2015–2027 · 800+ organizations · 65% re-invitation rate · 5 awards · KCI journal article accepted',
+      planner: 'Find the right fit — 1-minute timetable recommender →',
       grid: 'Frequently asked questions',
       placeholder: 'Type your question',
       send: 'Send',
-      note: 'Frequently asked questions are answered right away. For a detailed quote, connect via KakaoTalk or the request form.',
+      note: 'If a question needs a fuller answer, we continue by request form, email or KakaoTalk. We reply within 1–2 business days. Phone +82-10-2025-9684',
       home: 'Back to start',
-      newWin: '(opens in a new window)'
+      newWin: '(opens in a new window)',
+      copied: 'Copied',
+      copiedAnnounce: 'Email message copied to the clipboard.',
+      copyFail: 'Copy failed. Please select and copy the text manually.'
     },
     cards: [
-      { to: 'talks', label: 'What talks do you give?' },
-      { to: 'fee', label: 'How much does a talk cost?' },
-      { to: 'access', label: 'Do you advise on accessibility?' },
-      { to: 'recommend', label: 'What fits companies or universities?' },
-      { to: 'schedule', label: 'How do I book a date?' },
-      { to: 'books', label: "I'd like to see your books & newsletter" }
+      { to: 'fit', label: 'What program fits our organization?' },
+      { to: 'how', label: 'How do communication, Q&A and interpretation work?' },
+      { to: 'fee', label: 'How are fees and travel costs set?' },
+      { to: 'law', label: 'Ready for the January 31 workplace training deadline?' },
+      { to: 'access', label: 'Do you offer communication access advisory?' },
+      { to: 'ai', label: 'What is the AI Agent Literacy workshop?' },
+      { to: 'docs', label: 'Paperwork: lesson plans, invoices and more' },
+      { to: 'apply', label: 'Apply or ask now' }
     ],
     nodes: {
-      talks: {
-        text: '<strong>Our talks fall into four tracks.</strong><br>' +
-          '• <strong>Keynote & motivational talks</strong> — communication, relationships, starting again (companies, public bodies, universities)<br>' +
-          '• <strong>Sensory diversity & communication workshops</strong> — silent communication missions, role swap (40 · 60 · 90–120 min)<br>' +
-          '• <strong>School disability-awareness sessions</strong> — hands-on sessions for students and staff (40 · 60 · 90 min)<br>' +
-          '• <strong>Workplace disability-awareness training</strong> — for statutory requirements<br>' +
-          "Tell us your audience and we'll suggest what fits.",
+      fit: {
+        text: '<strong>Four audiences, plus shared programs.</strong><br>' +
+          '• <strong>01 Public bodies &amp; corporate teams</strong> — communication access advisory (New), disability-awareness training, sensory diversity workshop<br>' +
+          '• <strong>02 Schools, universities &amp; youth</strong> — student disability-awareness &amp; sensory diversity, “With passion, disability is no barrier”<br>' +
+          '• <strong>03 People with disabilities</strong> — disability leadership &amp; self-recovery, AI Agent Literacy &amp; Workflow (New)<br>' +
+          '• <strong>04 Parents of children with disabilities</strong> — Growing Together: Parent Education<br>' +
+          '• <strong>Shared</strong> — Korean &amp; International Sign taster sessions, author talks &amp; book concerts, creative writing &amp; Deaf learner sessions<br>' +
+          'Tell us your goal and audience and we tailor a 1:1 recommendation. There is also a 1-minute timetable recommender.',
         links: [
-          { label: 'Request form', href: CONTACT_EN, primary: true },
-          { label: 'Keynote & speaking', href: PAGE_KEYNOTE },
-          { label: 'Programs', href: PAGE_PROGRAMS },
-          { label: 'KakaoTalk channel', href: KAKAO, ext: true }
+          { label: 'Find the fit with the timetable recommender', href: PLANNER, primary: true },
+          { label: 'Programs by audience', href: PAGE_AUDIENCE },
+          { label: 'Request form', href: CONTACT_EN },
+          { label: 'Case studies', href: PAGE_CASES }
         ],
         quick: [
-          { label: 'Companies & public', to: 'corp' },
-          { label: 'Universities & youth', to: 'uni' },
-          { label: 'Schools', to: 'school' },
-          { label: 'Statutory training', to: 'law' },
+          { label: 'Public bodies & corporates', to: 'corp' },
+          { label: 'Schools, universities & youth', to: 'edu' },
+          { label: 'People with disabilities', to: 'peer' },
+          { label: 'Parents', to: 'parent' },
+          { label: 'Communication access advisory', to: 'access' },
+          { label: 'AI Agent Literacy', to: 'ai' },
+          { label: 'All talk topics', to: 'talks' },
+          { label: 'Back to start', to: 'home', home: true }
+        ]
+      },
+      how: {
+        text: '<strong>She can deliver a talk on her own — interpreters are not required.</strong><br>' +
+          'Sunyoung Roh uses multimodal communication: clear, measured speech with sign language and gesture, and image-led slides.<br>' +
+          '• <strong>Communication</strong> — spoken content appears on screen through real-time AI speech-to-text captioning, with AI-powered live translation and summarisation and the matching slides.<br>' +
+          '• <strong>Q&amp;A</strong> — questions are collected on a live text Q&amp;A board opened by QR code, so everyone can read them together. Microphone questions are read right away through the live AI captioning app.<br>' +
+          '• <strong>Interpreters</strong> — we coordinate sign-language and live captioning (stenography / CART) support to suit the size and nature of the event. Tell us in advance if Deaf participants are attending or the discussion will run long.<br>' +
+          '• <strong>Online</strong> — live on your platform (Zoom, Teams and others); recording can be arranged.<br>' +
+          '• <strong>International</strong> — international conferences, universities and corporate DEI events, plus global virtual keynotes across time zones.',
+        links: [
+          { label: 'Request form', href: CONTACT_EN, primary: true },
+          { label: 'FAQ', href: PAGE_FAQ },
+          { label: 'Sensory diversity & communication access', href: PAGE_SENSORY },
+          { label: 'Global Speaking (ENG)', href: PAGE_EN }
+        ],
+        quick: [
+          { label: 'Fees & travel', to: 'fee' },
+          { label: 'January 31 statutory training', to: 'law' },
+          { label: 'Paperwork for approval', to: 'docs' },
           { label: 'Back to start', to: 'home', home: true }
         ]
       },
       fee: {
         text: '<strong>Fees depend on audience, length, location and format.</strong><br>' +
-          "Share your budget range and we'll reply quickly.<br>" +
           '• Seoul metropolitan area: no travel fee<br>' +
           '• Outside it: transportation at cost (Jeju and islands by arrangement)<br>' +
-          '• Booking: at least 2 weeks ahead · in peak season (Mar–Jun, Sep–Nov) a month ahead is safer.',
+          '• Statutory training follows the same basis.<br>' +
+          '• Booking: at least 2 weeks ahead recommended · in peak season (Mar–Jun, Sep–Nov) a month ahead is safer.<br>' +
+          '• International in person: 2–3 months ahead · global virtual keynote: 3–4 weeks<br>' +
+          '• Length: 40 min (focused) · 60 min (standard) · 90–120 min (workshop) · in person across Korea or online (Zoom, Teams)<br>' +
+          '• Even if your date is not fixed yet, tell us the preferred period, audience and size and we will share available dates first.<br>' +
+          'Share your budget range and we will reply with a quote.',
         links: [
           { label: 'Request form', href: CONTACT_EN, primary: true },
-          { label: 'KakaoTalk channel', href: KAKAO, ext: true },
-          { label: 'FAQ (fees & scheduling)', href: PAGE_FAQ }
+          { label: 'Email for a quote (template)', href: MAILTO_APPLY_EN },
+          { label: 'Copy message', copy: BODY_APPLY_EN },
+          { label: 'Talk & workshop proposal', href: PAGE_PROPOSAL },
+          { label: 'KakaoTalk channel', href: KAKAO, ext: true }
         ],
         quick: [
-          { label: 'How do I book a date?', to: 'schedule' },
-          { label: 'What talks do you give?', to: 'talks' },
+          { label: 'January 31 statutory training', to: 'law' },
+          { label: 'Communication & interpreters', to: 'how' },
+          { label: 'Paperwork for approval', to: 'docs' },
+          { label: 'Back to start', to: 'home', home: true }
+        ]
+      },
+      law: {
+        text: '<strong>Workplace disability-awareness training (statutory)</strong><br>' +
+          '• Every employer: at least once a year<br>' +
+          '• 50+ regular employees: submit last year’s results to the Korea Employment Agency for Persons with Disabilities by <strong>January 31</strong><br>' +
+          '• National and public institutions and schools: at least once a year<br>' +
+          '• If training must be completed before the January 31 deadline, ask us for the earliest available dates.<br>' +
+          'Sunyoung Roh, a Deaf trainer, delivers the session in person. Tell us the size, length and purpose and we will design it 1:1 and send a quote.<br>' +
+          '• After the session: certificate template · lesson plan · trainer confirmation letter<br>' +
+          '• For internal approval: Talk &amp; Workshop Proposal (PDF)',
+        links: [
+          { label: 'Request form', href: CONTACT_EN, primary: true },
+          { label: 'Timetable recommender', href: PLANNER },
+          { label: 'Programs', href: PAGE_PROGRAMS },
+          { label: 'FAQ', href: PAGE_FAQ }
+        ],
+        quick: [
+          { label: 'Paperwork for approval', to: 'docs' },
+          { label: 'Fees & travel', to: 'fee' },
+          { label: 'Communication & interpreters', to: 'how' },
           { label: 'Back to start', to: 'home', home: true }
         ]
       },
       access: {
-        text: '<strong>Yes — communication access advisory.</strong><br>' +
-          'We review hearing and sensory access across phone flows, captions, kiosks and training materials, and deliver a P0/P1/P2 priority report with Before→After wording.<br>' +
-          '• One-time audit: 5–10-page PDF (5–7 business days) · re-check after one month<br>' +
-          '• Areas: ① voice, phone and inquiry flows ② video, audio, captions and live captioning ③ on-screen copy, notices and notifications ④ training content and workshop materials<br>' +
-          'A reference advisory report — not an official certification audit, code fix, or screen-reader testing.',
+        text: '<strong>Yes — communication access advisory (New).</strong><br>' +
+          '• <strong>Process</strong> — pre-meeting (30 min) → four-area audit → P0/P1/P2 priority report &amp; debrief (30 min) → re-check after one month<br>' +
+          '• <strong>One-time audit</strong> — 5–10-page PDF (5–7 business days)<br>' +
+          '• <strong>Quarterly / annual advisory</strong> — quarterly review &amp; proofreading (4 items), 90-minute advisory meeting<br>' +
+          '• <strong>Four areas</strong> — ① voice, phone and inquiry flows ② video, audio, captions and live captioning ③ on-screen copy, notices and notifications ④ training content and workshop materials<br>' +
+          'We deliver a report with location, reason and alternative wording (Before→After) so your team can fix it the next day.<br>' +
+          'This is a reference advisory report — not an official certification audit, code fix or screen-reader testing.',
         links: [
           { label: 'Request form', href: CONTACT_EN, primary: true },
+          { label: 'Email an advisory inquiry (template)', href: MAILTO_APPLY_EN },
+          { label: 'Copy message', copy: BODY_APPLY_EN },
           { label: 'Sensory diversity & communication access', href: PAGE_SENSORY },
-          { label: 'Email us', href: MAILTO }
+          { label: 'KakaoTalk channel', href: KAKAO, ext: true }
         ],
         quick: [
-          { label: 'What fits companies or universities?', to: 'recommend' },
-          { label: 'How much does a talk cost?', to: 'fee' },
+          { label: 'AI Agent Literacy', to: 'ai' },
+          { label: 'Fees & travel', to: 'fee' },
+          { label: 'Paperwork for approval', to: 'docs' },
           { label: 'Back to start', to: 'home', home: true }
         ]
       },
-      recommend: {
-        text: '<strong>What we recommend by audience</strong><br>' +
-          '• <strong>Companies & public bodies</strong> — organisation communication & leadership, sensory diversity workshop, workplace disability-awareness training<br>' +
-          '• <strong>Universities & youth</strong> — motivation & career, International Sign, stories from Sebasi #378 & #525<br>' +
-          '• <strong>Schools</strong> — disability-awareness sessions for students and staff (40 · 60 · 90 min)<br>' +
-          'Which one would you like to hear about?',
-        links: [
-          { label: 'Keynote & speaking', href: PAGE_KEYNOTE },
-          { label: 'School programs', href: PAGE_SCHOOL },
-          { label: 'Sensory diversity', href: PAGE_SENSORY }
-        ],
-        quick: [
-          { label: 'Companies & public', to: 'corp' },
-          { label: 'Universities & youth', to: 'uni' },
-          { label: 'Schools', to: 'school' },
-          { label: 'Statutory training', to: 'law' },
-          { label: 'Back to start', to: 'home', home: true }
-        ]
-      },
-      schedule: {
-        text: '<strong>We recommend booking at least two weeks ahead.</strong><br>' +
-          'In peak season (March–June, September–November) a month ahead is safer.<br>' +
-          '• International in person: 2–3 months ahead · global virtual keynote: 3–4 weeks<br>' +
-          '• Length: 40 min (focused) · 60 min (standard) · 90–120 min (workshop)<br>' +
-          '• In person across Korea · online (Zoom, Teams)',
+      ai: {
+        text: '<strong>03 People with disabilities · AI Agent Literacy &amp; Workflow (New)</strong><br>' +
+          'A hands-on workshop where people with disabilities use AI agents to automate documents, email, schedules and information search — widening autonomy at work and in daily life.<br>' +
+          '• Finding the task that takes the most out of me 15′<br>' +
+          '• Directing an AI agent by voice or text 20′<br>' +
+          '• Hands-on automation of documents, email, schedules and information search 30′<br>' +
+          '• Choosing a routine for daily life 25′<br>' +
+          '• Length: 60 · 90 · 120 min (based on 90 min; 60 min covers the core practice, 120 min builds your own automations)',
         links: [
           { label: 'Request form', href: CONTACT_EN, primary: true },
+          { label: 'Programs', href: PAGE_PROGRAMS },
+          { label: 'KakaoTalk channel', href: KAKAO, ext: true }
+        ],
+        quick: [
+          { label: 'Disability leadership', to: 'peer' },
+          { label: 'Communication access advisory', to: 'access' },
+          { label: 'Fees & travel', to: 'fee' },
+          { label: 'Back to start', to: 'home', home: true }
+        ]
+      },
+      docs: {
+        text: '<strong>Everything you need for internal approval and records.</strong><br>' +
+          '• <strong>For internal approval</strong> — Talk &amp; Workshop Proposal (PDF, button below)<br>' +
+          '• <strong>Document request</strong> — company profile · pre-planning brief · business registration · bank account copy (sent by email on request)<br>' +
+          '• <strong>After the session</strong> — certificate template · lesson plan · trainer confirmation letter<br>' +
+          '• <strong>Invoicing &amp; tax</strong> — tax invoice; business-income withholding in Korea is 2.2% for payments made in 2027 (income tax 2% + local income tax 0.2%), for general personal-service payments such as talks and manuscripts. Details are confirmed with each organisation at the quote and contract stage.<br>' +
+          '• <strong>Even before your date is fixed</strong> — tell us the preferred period, audience and size and we will share available dates first. You can confirm after internal approval.<br>' +
+          '• <strong>Contact</strong> — contact@sunedu.kr · +82-10-2025-9684 · KakaoTalk channel',
+        links: [
+          { label: 'Document request email (template)', href: MAILTO_DOCS_EN, primary: true },
+          { label: 'Copy message', copy: BODY_DOCS_EN },
+          { label: 'Talk & workshop proposal', href: PAGE_PROPOSAL },
+          { label: 'Request form', href: CONTACT_EN },
+          { label: 'KakaoTalk channel', href: KAKAO, ext: true }
+        ],
+        quick: [
+          { label: 'January 31 statutory training', to: 'law' },
+          { label: 'Fees & travel', to: 'fee' },
+          { label: 'Communication & interpreters', to: 'how' },
+          { label: 'Back to start', to: 'home', home: true }
+        ]
+      },
+      apply: {
+        text: '<strong>Three ways to reach us right away.</strong><br>' +
+          '• <strong>Request form</strong> — the online form. We reply to the email you enter within 1–2 business days.<br>' +
+          '• <strong>Email</strong> — write to contact@sunedu.kr with: organization / name &amp; title / contact / topic / audience &amp; size / preferred date &amp; time / in person or online / budget range.<br>' +
+          '• <strong>KakaoTalk channel</strong> — fastest for short questions.<br>' +
+          '• <strong>Phone</strong> — +82-10-2025-9684<br>' +
+          '• If you need documents or invoicing, add them in the notes field of the request form.',
+        links: [
+          { label: 'Request form (online)', href: CONTACT_EN, primary: true },
+          { label: 'Email us (message template)', href: MAILTO_APPLY_EN },
+          { label: 'Copy message', copy: BODY_APPLY_EN },
           { label: 'KakaoTalk channel', href: KAKAO, ext: true },
           { label: 'FAQ', href: PAGE_FAQ }
         ],
         quick: [
-          { label: 'How much does a talk cost?', to: 'fee' },
-          { label: 'What talks do you give?', to: 'talks' },
+          { label: 'Fees & travel', to: 'fee' },
+          { label: 'Paperwork for approval', to: 'docs' },
+          { label: 'Back to start', to: 'home', home: true }
+        ]
+      },
+      talks: {
+        text: '<strong>Four audiences, plus shared programs.</strong><br>' +
+          '• <strong>Public bodies &amp; corporate teams</strong> — disability-awareness training, sensory diversity workshop, communication access advisory<br>' +
+          '• <strong>Schools, universities &amp; youth</strong> — student disability-awareness &amp; sensory diversity, “With passion, disability is no barrier” (Sebasi #378)<br>' +
+          '• <strong>People with disabilities</strong> — disability leadership &amp; self-recovery, AI Agent Literacy &amp; Workflow<br>' +
+          '• <strong>Parents of children with disabilities</strong> — Growing Together: Parent Education<br>' +
+          '• <strong>Shared</strong> — Korean &amp; International Sign taster sessions, author talks &amp; book concerts, creative writing &amp; Deaf learner sessions<br>' +
+          'Signature talks include Sebasi #378 and #525 and KBS “Yeo Yu Man Man”.',
+        links: [
+          { label: 'Timetable recommender', href: PLANNER, primary: true },
+          { label: 'Case studies', href: PAGE_CASES },
+          { label: 'Keynote & speaking', href: PAGE_KEYNOTE },
+          { label: 'Request form', href: CONTACT_EN }
+        ],
+        quick: [
+          { label: 'Public bodies & corporates', to: 'corp' },
+          { label: 'Schools, universities & youth', to: 'edu' },
+          { label: 'People with disabilities', to: 'peer' },
+          { label: 'Parents', to: 'parent' },
+          { label: 'Back to start', to: 'home', home: true }
+        ]
+      },
+      corp: {
+        text: '<strong>01 Public bodies &amp; corporate teams</strong><br>' +
+          '• <strong>Communication access advisory</strong> (New) — hearing and sensory access review of phone, captions, kiosks and training materials<br>' +
+          '• <strong>Disability-awareness training</strong> (Popular) — statutory training and manager sessions delivered by a Deaf trainer (60–120 min)<br>' +
+          '• <strong>Sensory diversity workshop</strong> — silent communication missions, role swap (90–120 min)<br>' +
+          'We design 1:1 to your goal and audience, with a formal proposal for internal approval.',
+        links: [
+          { label: 'Request form', href: CONTACT_EN, primary: true },
+          { label: 'Talk & workshop proposal', href: PAGE_PROPOSAL },
+          { label: 'Programs by audience', href: PAGE_AUDIENCE },
+          { label: 'KakaoTalk channel', href: KAKAO, ext: true }
+        ],
+        quick: [
+          { label: 'Schools, universities & youth', to: 'edu' },
+          { label: 'January 31 statutory training', to: 'law' },
+          { label: 'Fees & travel', to: 'fee' },
+          { label: 'Paperwork for approval', to: 'docs' },
+          { label: 'Back to start', to: 'home', home: true }
+        ]
+      },
+      edu: {
+        text: '<strong>02 Schools, universities &amp; youth</strong><br>' +
+          '• <strong>Student disability-awareness &amp; sensory diversity</strong> — sign language, live captioning and hearing-aid experience, peer communication (40–90 min; elementary to university)<br>' +
+          '• <strong>With passion, disability is no barrier</strong> (Popular) — the Sebasi #378 message, building a career on strengths (60 min)<br>' +
+          '• <strong>Korean &amp; International Sign taster</strong> — first steps in Korean Sign Language and International Sign, Deaf culture (40–90 min)<br>' +
+          'School lessons are adapted to 40–50-minute periods.',
+        links: [
+          { label: 'Request form', href: CONTACT_EN, primary: true },
+          { label: 'School programs', href: PAGE_SCHOOL },
+          { label: 'Case studies', href: PAGE_CASES },
+          { label: 'KakaoTalk channel', href: KAKAO, ext: true }
+        ],
+        quick: [
+          { label: 'Public bodies & corporates', to: 'corp' },
+          { label: 'Parents', to: 'parent' },
+          { label: 'Fees & travel', to: 'fee' },
+          { label: 'Back to start', to: 'home', home: true }
+        ]
+      },
+      peer: {
+        text: '<strong>03 People with disabilities</strong><br>' +
+          '• <strong>Disability leadership &amp; self-recovery</strong> (Popular) — turning experience into the language of strengths, building a career roadmap (60–120 min)<br>' +
+          '• <strong>AI Agent Literacy &amp; Workflow</strong> (New) — hands-on practice automating documents, email, schedules and information search (60–120 min)<br>' +
+          'Recent partners: AUD Social Cooperative · Seodaemun Deaf Welfare Center · Seoul Youth Center · Yesan County',
+        links: [
+          { label: 'Request form', href: CONTACT_EN, primary: true },
+          { label: 'Case studies', href: PAGE_CASES },
+          { label: 'KakaoTalk channel', href: KAKAO, ext: true }
+        ],
+        quick: [
+          { label: 'AI Agent Literacy', to: 'ai' },
+          { label: 'Parents', to: 'parent' },
+          { label: 'Communication access advisory', to: 'access' },
+          { label: 'Fees & travel', to: 'fee' },
+          { label: 'Back to start', to: 'home', home: true }
+        ]
+      },
+      parent: {
+        text: '<strong>04 Parents of children with disabilities</strong><br>' +
+          '• <strong>Growing Together: Parent Education</strong> — sorting the parent’s questions 20′ · practising conversations that support independence 25′ · choosing a small experiment at home 15′ (60 min)<br>' +
+          'We build practical communication habits together — understanding the child’s difference and supporting independence.',
+        links: [
+          { label: 'Request form', href: CONTACT_EN, primary: true },
+          { label: 'KakaoTalk channel', href: KAKAO, ext: true },
+          { label: 'Case studies', href: PAGE_CASES }
+        ],
+        quick: [
+          { label: 'Schools, universities & youth', to: 'edu' },
+          { label: 'People with disabilities', to: 'peer' },
           { label: 'Back to start', to: 'home', home: true }
         ]
       },
@@ -413,92 +781,10 @@
           '<strong>Newsletter</strong> — on the 1st of every month: essays, talk notes and book news.',
         links: [
           { label: 'Books & newsletter', href: PAGE_BOOKS },
-          { label: 'Subscribe to the newsletter', href: NEWSLETTER }
+          { label: 'Subscribe to the newsletter', href: NEWSLETTER_EN }
         ],
         quick: [
-          { label: 'What talks do you give?', to: 'talks' },
-          { label: 'How much does a talk cost?', to: 'fee' },
-          { label: 'Back to start', to: 'home', home: true }
-        ]
-      },
-      corp: {
-        text: '<strong>Corporate & public keynotes</strong><br>' +
-          'Communication and inclusion, sensory diversity, leadership and motivation — tailored 1:1 to your goals and audience.<br>' +
-          '• Length: 40 min (focused) · 60 min (standard) · 90–120 min (workshop)<br>' +
-          '• Format: in person anywhere in Korea · online (Zoom, Teams)<br>' +
-          '• A formal proposal is available for internal approval.',
-        links: [
-          { label: 'Request form', href: CONTACT_EN, primary: true },
-          { label: 'Keynote & speaking', href: PAGE_KEYNOTE },
-          { label: 'Talk & workshop proposal', href: PAGE_PROPOSAL },
-          { label: 'KakaoTalk channel', href: KAKAO, ext: true }
-        ],
-        quick: [
-          { label: 'Universities & youth', to: 'uni' },
-          { label: 'Statutory training', to: 'law' },
-          { label: 'How much does a talk cost?', to: 'fee' },
-          { label: 'Back to start', to: 'home', home: true }
-        ]
-      },
-      uni: {
-        text: '<strong>Universities & youth</strong><br>' +
-          'Motivation and career, communication and sensory diversity, International Sign — built around stories from Sebasi #378 & #525 and KBS “Yeo Yu Man Man”.<br>' +
-          '• Length: 40 · 60 · 90–120 min<br>' +
-          '• In person or online',
-        links: [
-          { label: 'Request form', href: CONTACT_EN, primary: true },
-          { label: 'Keynote & speaking', href: PAGE_KEYNOTE },
-          { label: 'Case studies', href: PAGE_CASES }
-        ],
-        quick: [
-          { label: 'Companies & public', to: 'corp' },
-          { label: 'How much does a talk cost?', to: 'fee' },
-          { label: 'Back to start', to: 'home', home: true }
-        ]
-      },
-      school: {
-        text: '<strong>School disability-awareness sessions</strong><br>' +
-          'Not pity, but learning how to listen differently. 40 · 60 · 90-minute hands-on sessions for elementary, middle and high school students and staff.',
-        links: [
-          { label: 'Request form', href: CONTACT_EN, primary: true },
-          { label: 'School programs', href: PAGE_SCHOOL }
-        ],
-        quick: [
-          { label: 'Companies & public', to: 'corp' },
-          { label: 'Statutory training', to: 'law' },
-          { label: 'Back to start', to: 'home', home: true }
-        ]
-      },
-      law: {
-        text: '<strong>Workplace disability-awareness training (statutory)</strong><br>' +
-          '• Every employer: at least once a year<br>' +
-          "• 50+ regular employees: submit last year's results to the Korea Employment Agency for Persons with Disabilities by January 31<br>" +
-          '• National and public institutions and schools: at least once a year<br>' +
-          'Sunyoung Roh, a Deaf trainer, delivers the session in person; we provide certificate templates, a lesson plan and a trainer confirmation letter.',
-        links: [
-          { label: 'Request form', href: CONTACT_EN, primary: true },
-          { label: 'Programs', href: PAGE_PROGRAMS },
-          { label: 'FAQ', href: PAGE_FAQ }
-        ],
-        quick: [
-          { label: 'Companies & public', to: 'corp' },
-          { label: 'How much does a talk cost?', to: 'fee' },
-          { label: 'Back to start', to: 'home', home: true }
-        ]
-      },
-      contact: {
-        text: "<strong>Here's the fastest way to reach us.</strong><br>" +
-          '• KakaoTalk channel<br>' +
-          '• Email contact@sunedu.kr<br>' +
-          '• Phone +82-10-2025-9684<br>' +
-          '• Request form',
-        links: [
-          { label: 'KakaoTalk channel', href: KAKAO, primary: true, ext: true },
-          { label: 'Email us', href: MAILTO },
-          { label: 'Phone +82-10-2025-9684', href: 'tel:+82-10-2025-9684' },
-          { label: 'Request form', href: CONTACT_EN }
-        ],
-        quick: [
+          { label: 'What fits our organization?', to: 'fit' },
           { label: 'What talks do you give?', to: 'talks' },
           { label: 'Back to start', to: 'home', home: true }
         ]
@@ -509,8 +795,9 @@
           '• International in person: 2–3 months ahead · global virtual keynote: 3–4 weeks<br>' +
           'See the English page and Speaker Kit for details.',
         links: [
-          { label: 'Global Speaking & Speaker Kit', href: PAGE_EN },
-          { label: 'Email us', href: MAILTO },
+          { label: 'Global Speaking & Speaker Kit', href: PAGE_EN, primary: true },
+          { label: 'Email us (template)', href: MAILTO_APPLY_EN },
+          { label: 'Copy message', copy: BODY_APPLY_EN },
           { label: 'Request form', href: CONTACT_EN }
         ],
         quick: [
@@ -523,12 +810,19 @@
         quick: [{ label: 'Back to start', to: 'home', home: true }]
       },
       fallback: {
-        text: 'For an exact answer, please pick a question below or reach us on the KakaoTalk channel.',
+        text: 'For an exact answer, please pick a question below, or reach us by request form, email or KakaoTalk.',
         links: [
-          { label: 'KakaoTalk channel', href: KAKAO, primary: true, ext: true },
-          { label: 'Email us', href: MAILTO }
+          { label: 'Request form', href: CONTACT_EN, primary: true },
+          { label: 'KakaoTalk channel', href: KAKAO, ext: true },
+          { label: 'Email us (template)', href: MAILTO_APPLY_EN },
+          { label: 'FAQ', href: PAGE_FAQ }
         ],
-        quick: [{ label: 'Back to start', to: 'home', home: true }]
+        quick: [
+          { label: 'What fits our organization?', to: 'fit' },
+          { label: 'Communication & interpreters', to: 'how' },
+          { label: 'Fees & travel', to: 'fee' },
+          { label: 'Back to start', to: 'home', home: true }
+        ]
       },
       thanks: {
         text: 'Thank you. Come back any time you need help.',
@@ -537,24 +831,45 @@
     }
   };
 
+  /* PHONE·PHONE_TEL은 문구(apply·docs·note)에 직접 표기하고, EN 표기는 PHONE_EN·PHONE_TEL_EN 상수를 쓴다 */
   var SCENARIO = { ko: KO, en: EN };
 
-  /* ====================== 3) 키워드 매칭 규칙 (구체 → 일반 순) ====================== */
-  /* 자유 입력 시 주요 키워드(강연·특강·세바시·비용·강연료·견적·자문·접근성·배리어프리·자막·수어·
-     인식개선·법정·일정·예약·책·도서·뉴스레터·메일·카톡·연락·영어·영문·EN) + 영문 키워드 */
+  /* ====================== 3) 키워드 매칭 규칙 (좁고 확실한 의도 → 비용·일정 → 대상 → 일반) ====================== */
   var RULES = [
-    [/(법정|의무\s?교육|인식\s?개선|장애인식|장애이해|1월\s?31|고용공단|statutory|compliance|disability\s?awareness|awareness\s?training|january\s?31)/i, 'law'],
-    [/(대학|청년|대학생|학생|동아리|캠퍼스|진로|취준|국제\s?수어|universit|college|youth|campus|career|international\s?sign)/i, 'uni'],
-    [/(학교|초등|중등|중학|고등|교직원|학부모|school|elementary|middle\s?school|high\s?school|teacher)/i, 'school'],
-    [/(자문|접근성|배리어\s?프리|barrier|자막|수어|통역|문자통역|\bcart\b|컨설팅|감각\s?다양성|키오스크|스크린\s?리더|진단|accessib|advis|advisory|audit|consult|caption|sign\s?language|interpreter|kiosk|screen\s?reader|sensory)/i, 'access'],
-    [/(강연료|비용|견적|가격|단가|얼마|예산|출장비|경비|교육비|수강료|\bfees?\b|\bcost\b|price|pricing|quote|quotation|budget|rate|honorarium|charge)/i, 'fee'],
-    [/(일정|예약|날짜|스케줄|언제|schedul|booking|book\s?a|reserv|availab|\bdate\b)/i, 'schedule'],
+    /* 1) 행정 서류 — '강의계획서'가 강연으로 가던 문제 해결 */
+    [/(세금계산서|원천\s?징수|2\.2\s*%|수료증|강의\s?계획서|강사\s?확인서|사업자\s?등록증|통장\s?사본|회사\s?소개서|사전\s?기획안|공문|품의|결재|제안서|견적서|서류|invoice|tax\s?invoice|receipt|certificate|syllabus|proposal|document)/i, 'docs'],
+    /* 2) 법정 의무교육 */
+    [/(법정|의무\s?교육|인식\s?개선|장애인식|장애이해|1월\s?31|고용공단|statutory|workplace\s?(disability|training)|compliance|disability\s?awareness|awareness\s?training|january\s?31)/i, 'law'],
+    /* 3) AI 에이전트 활용 교육 */
+    [/(AI\s?에이전트|에이전트|자동화|AI\s?리터러시|AI\s?(agent|literacy|workflow)|AI\s?(활용\s?)?교육|automation)/i, 'ai'],
+    /* 3.5) 수어 체험·국제수어 예외 — how·global보다 먼저 */
+    [/(수어\s?(체험|특강|배우|입문|강의)|국제\s?수어|international\s?sign|korean\s?sign|sign\s?language\s?(class|taster|workshop))/i, 'edu'],
+    /* 4) 해외·글로벌 */
+    [/(영어|영문|해외|글로벌|english|global|international|overseas|abroad|speaker\s?kit)/i, 'global'],
+    /* 5) 소통·질의응답·통역·온라인 (통역·자막·수어를 접근성 자문에서 분리) */
+    [/(통역|문자\s?통역|속기|\bcart\b|자막|수어\s?통역|질의\s?응답|Q\s?&\s?A|소통\s?(방식|은|이|에)|멀티모달|온라인|비대면|화상|zoom|teams|녹화|caption|interpret|online|virtual|record)/i, 'how'],
+    /* 6) 접근성 · 소통 자문 */
+    [/(자문|접근성|배리어\s?프리|barrier|키오스크|스크린\s?리더|감각\s?다양성\s?(자문|진단)|진단|advis|accessib|audit|consult|kiosk|screen\s?reader)/i, 'access'],
+    /* 7) 비용·일정 (강사료 추가 · schedule 흡수) */
+    [/(강연료|강사료|강의료|비용|견적|가격|단가|얼마|예산|출장비|경비|교육비|수강료|일정|예약|날짜|스케줄|언제|가예약|교육\s?시간|강연\s?시간|소요\s?시간|출장\s?(지역|가능|범위)|준비물|schedul|book(ing|\s?a\b)|reserv|availab|\bfees?\b|\bcost\b|price|pricing|quote|budget|rate|honorarium)/i, 'fee'],
+    /* 8) 장애 자녀 부모 */
+    [/(부모|학부모|자녀|양육|parent|family)/i, 'parent'],
+    /* 9) 장애인 당사자 (일반 '리더십'은 corp로) */
+    [/(당사자|장애인\s?리더십|자기\s?회복|peer|people\s?with\s?disabilit)/i, 'peer'],
+    /* 10) 맞춤 추천·시간표 (corp·edu보다 위) */
+    [/(맞는\s?교육|맞춤|기관에\s?맞|추천|커리큘럼|시간표|planner|recommend|어떤\s?교육|무슨\s?교육|\bfits?\b)/i, 'fit'],
+    /* 11) 기업·공공기관 */
+    [/(기업|공공|기관|회사|조직|리더십|임직원|corporate|compan(y|ies)|public\s?(institution|sector)|government|organi[sz]ation|leadership)/i, 'corp'],
+    /* 12) 초·중·고·대학·청년 (uni+school 통합) */
+    [/(초등|중등|중학|고등|교직원|학생|학교|대학|대학생|청년|동아리|캠퍼스|진로|취준|수어|school|elementary|middle\s?school|high\s?school|teacher|universit|college|youth|campus|career|student)/i, 'edu'],
+    /* 13) 도서·뉴스레터 */
     [/(뉴스레터|구독|소식지|newsletter|subscribe|subscription)/i, 'books'],
     [/(책|도서|저서|출간|신간|\bbooks?\b|author)/i, 'books'],
-    [/(영어|영문|해외|글로벌|english|global|international|overseas|abroad|speaker\s?kit)/i, 'global'],
-    [/(기업|공공|기관|회사|조직|리더십|임직원|corporate|compan(y|ies)|public\s?(institution|sector)|government|organi[sz]ation|leadership)/i, 'corp'],
-    [/(강연|특강|강의|섭외|명사|강사|동기부여|세바시|워크숍|keynote|speaker|speak|lecture|talk|workshop|seminar)/i, 'talks'],
-    [/(메일|이메일|카톡|카카오|연락|전화|담당|상담|문의|신청|의뢰|contact|email|e-mail|kakao|phone|call|inquir|reach)/i, 'contact'],
+    /* 14) 강연 일반 */
+    [/(강연|특강|강의|섭외|명사|강사|동기부여|세바시|워크숍|감각\s?다양성|keynote|speaker|speak|lecture|talk|workshop|seminar)/i, 'talks'],
+    /* 15) 연락·신청 */
+    [/(메일|이메일|카톡|카카오|연락|전화|담당|상담|문의|신청|의뢰|contact|email|e-mail|kakao|phone|call|inquir|reach|\bapply\b|application|request)/i, 'apply'],
+    /* 16~18) 홈·감사·인사 */
     [/^(처음|메뉴|홈|시작|home|start|menu|back)/i, 'home'],
     [/(감사|고마|수고|thank|thx)/i, 'thanks'],
     [/^(안녕|반가|하이|헬로|hello|hi\b|hey\b)/i, 'greet']
@@ -563,8 +878,8 @@
   /* ====================== 4) 상태·DOM ====================== */
   var state = { lang: 'ko', open: false, view: 'welcome' };
   var data = KO;
-  var root, trigger, triggerLabel, drawer, brandEl, closeBtn, titleEl, subEl, gridEl,
-    bodyEl, welcomeEl, threadEl, formEl, inputEl, sendBtn, noteEl;
+  var root, trigger, triggerLabel, drawer, brandEl, closeBtn, titleEl, subEl, trustEl, plannerEl, gridEl,
+    bodyEl, welcomeEl, threadEl, formEl, inputEl, sendBtn, noteEl, liveEl;
   var barBtn = null, barLabel = null, opener = null; /* barBtn: 모바일 하단 고정바 첫 칸 '빠른 상담' (2026-12-29) */
   var pcDock = null, pcChatBtn = null, pcChatLabel = null, pcContactBtn = null, pcContactLabel = null, pcContactShort = null, pcTalkBtn = null; /* 하단 도크(2026-12-30) — PC 중앙 알약 / 모바일 플로팅 알약 공용 */
   var SVGS = {
@@ -587,7 +902,34 @@
     return 'ko';
   }
 
+  /* 2027-01-01 A안: 신뢰 한 줄(.se-trust) · 추천기 링크(.se-planner) · '본문 복사' 버튼(button.se-link) 스타일.
+     sunedu-chat.css 는 건드리지 않고 JS가 한 번만 <style>을 넣는다. */
+  function injectStyle() {
+    if (document.getElementById('seStyle')) return;
+    var css = [
+      '.se-root .se-trust{margin:14px 0 0;font-size:calc(12px * var(--a11y-scale,1));line-height:1.5;letter-spacing:-.01em;color:var(--se-mute);word-break:keep-all}',
+      '.se-root .se-trust[hidden]{display:none}',
+      '.se-root .se-planner{display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;margin-top:12px;font-size:calc(13.5px * var(--a11y-scale,1));font-weight:700;line-height:1.4;letter-spacing:-.01em;color:var(--se-blue);text-decoration:none;word-break:keep-all}',
+      '.se-root .se-planner:hover{text-decoration:underline;color:var(--se-blue-deep)}',
+      '.se-root .se-planner:focus-visible{outline:2px solid var(--se-blue);outline-offset:2px;border-radius:6px}',
+      '.se-root .se-planner[hidden]{display:none}',
+      '.se-root button.se-link{width:100%;font-family:inherit;text-align:left;cursor:pointer}',
+      '.se-root .se-link--copy{background:var(--se-surface);border-color:transparent;color:var(--se-ink-3);font-weight:600}',
+      '.se-root .se-link--copy:hover{background:var(--se-blue-pale);border-color:var(--se-blue-soft);color:var(--se-blue-deep)}',
+      '.se-root .se-link--copy.is-copied{background:var(--se-blue-pale);border-color:var(--se-blue-soft);color:var(--se-blue-deep)}',
+      'html[data-a11y-contrast="on"] .se-root .se-trust{color:#000}',
+      'html[data-a11y-contrast="on"] .se-root .se-planner{color:#0033CC}',
+      'html[data-a11y-contrast="on"] .se-root button.se-link{background:#fff;border:2px solid #000;color:#0033CC}',
+      '@media (max-width:900px){.se-root .se-trust{font-size:calc(11.5px * var(--a11y-scale,1));margin-top:10px}.se-root .se-planner{font-size:calc(13px * var(--a11y-scale,1))}}'
+    ].join('\n');
+    var st = document.createElement('style');
+    st.id = 'seStyle';
+    st.textContent = css;
+    document.head.appendChild(st);
+  }
+
   function build() {
+    injectStyle();
     root = document.createElement('div');
     root.className = 'se-root';
     root.id = 'suneduChat';
@@ -605,7 +947,9 @@
             '<div class="se-welcome__inner">' +
               '<h2 class="se-h" id="seTitle"></h2>' +
               '<p class="se-sub" id="seSub"></p>' +
+              '<p class="se-trust" id="seTrust"></p>' +
               '<div class="se-grid" id="seGrid" role="group" aria-label=""></div>' +
+              '<a class="se-planner" id="sePlanner" href="' + PLANNER + '"></a>' +
             '</div>' +
           '</div>' +
           '<div class="se-thread" id="seThread" role="log" aria-live="polite" aria-relevant="additions" hidden></div>' +
@@ -617,6 +961,7 @@
           '</form>' +
           '<p class="se-note" id="seNote"></p>' +
         '</div></div>' +
+        '<span class="se-sr" id="seLive" role="status" aria-live="polite"></span>' +
       '</div>';
     document.body.appendChild(root);
 
@@ -630,6 +975,9 @@
     closeBtn = root.querySelector('#seClose');
     titleEl = root.querySelector('#seTitle');
     subEl = root.querySelector('#seSub');
+    trustEl = root.querySelector('#seTrust');
+    plannerEl = root.querySelector('#sePlanner');
+    liveEl = root.querySelector('#seLive');
     gridEl = root.querySelector('#seGrid');
     bodyEl = root.querySelector('#seBody');
     welcomeEl = root.querySelector('#seWelcome');
@@ -763,6 +1111,14 @@
     closeBtn.setAttribute('aria-label', ui.close);
     titleEl.textContent = ui.title;
     subEl.textContent = ui.sub;
+    if (trustEl) {
+      trustEl.textContent = ui.trust || '';
+      trustEl.hidden = !ui.trust;
+    }
+    if (plannerEl) {
+      plannerEl.textContent = ui.planner || '';
+      plannerEl.hidden = !ui.planner;
+    }
     gridEl.setAttribute('aria-label', ui.grid);
     inputEl.setAttribute('placeholder', ui.placeholder);
     inputEl.setAttribute('aria-label', ui.placeholder);
@@ -792,6 +1148,18 @@
     var box = document.createElement('div');
     box.className = 'se-links';
     links.forEach(function (l) {
+      if (l.copy != null) {
+        /* '본문 복사' — 메일 앱이 없는 웹메일 사용자를 위한 보조 버튼 */
+        var cp = document.createElement('button');
+        cp.type = 'button';
+        cp.className = 'se-link se-link--copy';
+        cp.setAttribute('data-copy', l.copy);
+        var cl = document.createElement('span');
+        cl.textContent = l.label;
+        cp.appendChild(cl);
+        box.appendChild(cp);
+        return;
+      }
       var a = document.createElement('a');
       a.className = 'se-link' + (l.primary ? ' se-link--primary' : '');
       a.setAttribute('href', l.href);
@@ -811,6 +1179,51 @@
       box.appendChild(a);
     });
     return box;
+  }
+
+  /* ---- 본문 복사(navigator.clipboard → 실패 시 execCommand 대체) ---- */
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function copyBody(btn) {
+    var text = btn.getAttribute('data-copy') || '';
+    var label = btn.querySelector('span');
+    var finish = function (ok) {
+      if (!label) return;
+      if (!ok) {
+        if (liveEl) liveEl.textContent = data.ui.copyFail || '';
+        return;
+      }
+      var original = btn.getAttribute('data-label') || label.textContent;
+      btn.setAttribute('data-label', original);
+      label.textContent = data.ui.copied || '복사됨';
+      btn.classList.add('is-copied');
+      if (liveEl) liveEl.textContent = data.ui.copiedAnnounce || '';
+      window.clearTimeout(btn.__seCopyTimer);
+      btn.__seCopyTimer = window.setTimeout(function () {
+        label.textContent = original;
+        btn.classList.remove('is-copied');
+        if (liveEl) liveEl.textContent = '';
+      }, 2400);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { finish(true); }, function () { finish(legacyCopy(text)); });
+    } else {
+      finish(legacyCopy(text));
+    }
   }
 
   function buildFollow(items) {
@@ -1015,6 +1428,8 @@
     });
 
     threadEl.addEventListener('click', function (e) {
+      var copyBtn = e.target.closest ? e.target.closest('button[data-copy]') : null;
+      if (copyBtn) { copyBody(copyBtn); return; }
       var chip = e.target.closest ? e.target.closest('button[data-to]') : null;
       if (chip) {
         var to = chip.getAttribute('data-to');
@@ -1026,7 +1441,7 @@
       var a = e.target.closest ? e.target.closest('a.se-link') : null;
       if (a) {
         var href = a.getAttribute('href') || '';
-        /* 홈 앵커(/#newsletter·/#contact·/en/#contact)로 이동하면 드로어를 닫아 배경을 보여 준다 */
+        /* 홈 앵커(/#request·/#newsletter·/en/#request 등)로 이동하면 드로어를 닫아 배경을 보여 준다 */
         if (href.indexOf('/#') === 0 || href.indexOf('/en/#') === 0) {
           lockScroll(false);
           closeDrawer();
