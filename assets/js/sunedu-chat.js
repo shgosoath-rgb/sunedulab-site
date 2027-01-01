@@ -914,7 +914,7 @@
       '.se-root .se-planner:focus-visible{outline:2px solid var(--se-blue);outline-offset:2px;border-radius:6px}',
       '.se-root .se-planner[hidden]{display:none}',
       '.se-root button.se-link{width:100%;font-family:inherit;text-align:left;cursor:pointer}',
-      '.se-root .se-link--copy{background:var(--se-surface);border-color:transparent;color:var(--se-ink-3);font-weight:600}',
+      '.se-root .se-link--copy{background:var(--se-white);border-color:#DCE2EC;color:var(--se-ink-3);font-weight:600}',
       '.se-root .se-link--copy:hover{background:var(--se-blue-pale);border-color:var(--se-blue-soft);color:var(--se-blue-deep)}',
       '.se-root .se-link--copy.is-copied{background:var(--se-blue-pale);border-color:var(--se-blue-soft);color:var(--se-blue-deep)}',
       'html[data-a11y-contrast="on"] .se-root .se-trust{color:#000}',
