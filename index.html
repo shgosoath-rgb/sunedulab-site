@@ -3982,6 +3982,7 @@ if(window.wcs) {
    Pretendard·접근성 모드·하단바·신청서·이메일 기능은 원본 그대로 둔다.
    (1) 히어로  — 원본 4장 슬라이드·딥 네이비 톤·슬라이드 점 그대로. 위(헤더 보호 그라데이션)와
                  아래(무대 바닥 경계) 만 매끄럽게. 보조 문구 2줄은 제거, 1번 사진은 밝기 살짝 + 위쪽 별하늘을 AI 별빛 보케로 교체(seam2), 문구는 점 바로 위 맨 아래로.
+                 2027-01-02 5차(soft): 히어로 하단 backdrop-filter blur(22px) 밴드 삭제 → 안1 소프트 네이비 롱 페이드.
    (2) 대상별 맞춤 교육 — 가로형 1열 카드(84×84 썸네일 + 17px 제목), 인용 질문·기대효과 원문 전부 15px 이상
    (3) 일반 교육 비교표 — 항목 15px 이상 (2칸 유지)
    (4) 기관 후기 — 전체 22개 마퀴만(1.4배 느리게, 터치·호버·탭 정지) · 모바일 카드 316px·본문 15px·작성자 14px ·
@@ -3991,6 +3992,8 @@ if(window.wcs) {
 .nl-br-mo { display: none; }
 
 @media (max-width: 900px) {
+  /* [2027-01-02 합본 시안 repo_combo] 위(헤더 보호 베일·AI 별하늘·얼굴/상체) = repo_soft(안1) 그대로,
+     아래(치마~바닥 스크림·사진 마스크) = repo_before(맨 처음 원본) 모바일 값. */
   /* ===== (1) 히어로 — 원본 톤 유지, 위·아래 경계만 매끄럽게 ===== */
   /* 위: 짧은 로얄블루 띠(226px·0.94) 대신 화면 위쪽 28%까지 길게 잦아드는 딥 네이비(11,18,48) 그라데이션 */
   html:not([data-a11y-contrast="on"]) body:has(.hero) .hero::before {
@@ -4001,26 +4004,38 @@ if(window.wcs) {
   html:not([data-a11y-contrast="on"]) body .hero .hero__slide--photo-smile .hero__img {
     filter: brightness(1.10) saturate(1.02);
   }
-  /* 아래: 0% → 100% 끝까지 완만한 다단계 스크림(무대 바닥 선이 두드러지지 않게, 최대 0.96 딥 네이비 #080A14) */
+  /* [2027-01-02 yday-royal-low repo_yday_royal_low] 아래 ::after 스크림 — 문구·점을 34px 더 아래로 내린 만큼(대표님 "좀 더 내릴수없나?")
+     스크림도 아래로 28px 내려 받친다(272px 0.00 → 260px 0.06 → 250px 0.22 → 240px 0.50 → 230px 0.80 → 222px 0.96 → 214px 0.98 → 204px 0.98).
+     색은 밝은 로열블루 #3958CC(rgba(57,88,204)) 그대로. */
   .hero .hero__slide--photo-smile::after {
-    background: linear-gradient(180deg, rgba(8,10,20,0.000) 0%, rgba(8,10,20,0.000) 1%, rgba(8,10,20,0.000) 2%, rgba(8,10,20,0.000) 3%, rgba(8,10,20,0.000) 4%, rgba(8,10,20,0.000) 5%, rgba(8,10,20,0.000) 6%, rgba(8,10,20,0.000) 7%, rgba(8,10,20,0.000) 8%, rgba(8,10,20,0.000) 9%, rgba(8,10,20,0.000) 10%, rgba(8,10,20,0.000) 11%, rgba(8,10,20,0.000) 12%, rgba(8,10,20,0.000) 13%, rgba(8,10,20,0.000) 14%, rgba(8,10,20,0.000) 15%, rgba(8,10,20,0.000) 16%, rgba(8,10,20,0.000) 17%, rgba(8,10,20,0.000) 18%, rgba(8,10,20,0.001) 19%, rgba(8,10,20,0.004) 20%, rgba(8,10,20,0.008) 21%, rgba(8,10,20,0.013) 22%, rgba(8,10,20,0.019) 23%, rgba(8,10,20,0.025) 24%, rgba(8,10,20,0.031) 25%, rgba(8,10,20,0.037) 26%, rgba(8,10,20,0.042) 27%, rgba(8,10,20,0.046) 28%, rgba(8,10,20,0.049) 29%, rgba(8,10,20,0.050) 30%, rgba(8,10,20,0.052) 31%, rgba(8,10,20,0.057) 32%, rgba(8,10,20,0.066) 33%, rgba(8,10,20,0.076) 34%, rgba(8,10,20,0.088) 35%, rgba(8,10,20,0.100) 36%, rgba(8,10,20,0.112) 37%, rgba(8,10,20,0.124) 38%, rgba(8,10,20,0.134) 39%, rgba(8,10,20,0.143) 40%, rgba(8,10,20,0.148) 41%, rgba(8,10,20,0.150) 42%, rgba(8,10,20,0.153) 43%, rgba(8,10,20,0.161) 44%, rgba(8,10,20,0.173) 45%, rgba(8,10,20,0.189) 46%, rgba(8,10,20,0.206) 47%, rgba(8,10,20,0.225) 48%, rgba(8,10,20,0.244) 49%, rgba(8,10,20,0.261) 50%, rgba(8,10,20,0.277) 51%, rgba(8,10,20,0.289) 52%, rgba(8,10,20,0.297) 53%, rgba(8,10,20,0.300) 54%, rgba(8,10,20,0.305) 55%, rgba(8,10,20,0.319) 56%, rgba(8,10,20,0.339) 57%, rgba(8,10,20,0.363) 58%, rgba(8,10,20,0.390) 59%, rgba(8,10,20,0.417) 60%, rgba(8,10,20,0.441) 61%, rgba(8,10,20,0.461) 62%, rgba(8,10,20,0.475) 63%, rgba(8,10,20,0.480) 64%, rgba(8,10,20,0.484) 65%, rgba(8,10,20,0.497) 66%, rgba(8,10,20,0.515) 67%, rgba(8,10,20,0.536) 68%, rgba(8,10,20,0.560) 69%, rgba(8,10,20,0.584) 70%, rgba(8,10,20,0.605) 71%, rgba(8,10,20,0.623) 72%, rgba(8,10,20,0.636) 73%, rgba(8,10,20,0.640) 74%, rgba(8,10,20,0.644) 75%, rgba(8,10,20,0.657) 76%, rgba(8,10,20,0.675) 77%, rgba(8,10,20,0.696) 78%, rgba(8,10,20,0.720) 79%, rgba(8,10,20,0.744) 80%, rgba(8,10,20,0.765) 81%, rgba(8,10,20,0.783) 82%, rgba(8,10,20,0.796) 83%, rgba(8,10,20,0.800) 84%, rgba(8,10,20,0.804) 85%, rgba(8,10,20,0.815) 86%, rgba(8,10,20,0.831) 87%, rgba(8,10,20,0.850) 88%, rgba(8,10,20,0.870) 89%, rgba(8,10,20,0.889) 90%, rgba(8,10,20,0.905) 91%, rgba(8,10,20,0.916) 92%, rgba(8,10,20,0.920) 93%, rgba(8,10,20,0.922) 94%, rgba(8,10,20,0.928) 95%, rgba(8,10,20,0.936) 96%, rgba(8,10,20,0.944) 97%, rgba(8,10,20,0.952) 98%, rgba(8,10,20,0.958) 99%, rgba(8,10,20,0.960) 100%) !important;
+    background: linear-gradient(180deg, rgba(57,88,204,0.000) 0%, rgba(57,88,204,0.000) calc(100% - 272px), rgba(57,88,204,0.060) calc(100% - 260px), rgba(57,88,204,0.220) calc(100% - 250px), rgba(57,88,204,0.500) calc(100% - 240px), rgba(57,88,204,0.800) calc(100% - 230px), rgba(57,88,204,0.960) calc(100% - 222px), rgba(57,88,204,0.980) calc(100% - 214px), rgba(57,88,204,0.980) calc(100% - 204px), rgba(57,88,204,0.980) 100%) !important;
   }
-  /* 아래: 사진을 끝까지 부드럽게 투명해지게 하는 마스크(직선 절단면 0, 위 12px 페이드인은 원본 유지) */
+  /* [2027-01-02 yday-royal-low] 문구·점 34px 내림 — 모바일 ≤900px · 1번 슬라이드만.
+     문구 .hero__inner padding-bottom 104px → 70px (34px 아래) · 점 .hero__dots bottom 26px → 18px (8px 아래) */
+  .hero .hero__slide--text-right .hero__inner { padding-bottom: 70px; }
+  .hero .hero__dots { bottom: 18px; }
+  /* [2027-01-02 yday-royal repo_yday_royal] 슬라이드 배경 — 사진 페더 자리(1000~1070행)부터 밝은 로열블루 #3958CC 한 겹.
+     위 12px 페이드인 자리는 아래층(기존 가로 딥네이비)이 그대로 보인다. */
+  html:not([data-a11y-contrast="on"]) body .hero .hero__slide--photo-smile {
+    background-image:
+      linear-gradient(180deg, rgba(57,88,204,0) 0px, rgba(57,88,204,0) calc(100vw * 1000 / 1170), #3958CC calc(100vw * 1070 / 1170), #3958CC 100%),
+      linear-gradient(90deg, #0c1445 0%, #0d1648 7.7%, #0d174b 15.4%, #0f194e 23.1%, #101d56 30.8%, #112464 38.5%, #132b6c 46.2%, #122462 53.8%, #122057 61.5%, #132054 69.2%, #132356 76.9%, #15285a 84.6%, #182d5b 92.3%, #1a315d 100%) !important;
+  }
+  /* [2027-01-02 yday-royal repo_yday_royal] 사진 마스크 — 위 0→12px 페이드인 유지 + 1080행(치마 아래)부터
+     무대 바닥 반사가 시작되는 1180행(합성 이음선) 위까지 smoothstep 14스톱 페더. 1180행 아래 반사 바닥은 마스크 0.
+     사진 위치는 어제 원본과 같은 top 24px. (문구 내림과 무관하게 그대로) */
   html:not([data-a11y-contrast="on"]) body .hero .hero__slide--photo-smile .hero__pic {
-    top: -8px !important;
-    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0) 0px, rgba(0,0,0,1) 12px, rgba(0,0,0,1.000) 58%, rgba(0,0,0,0.800) 75%, rgba(0,0,0,0.550) 90%, rgba(0,0,0,0.400) 100%) !important;
-            mask-image: linear-gradient(180deg, rgba(0,0,0,0) 0px, rgba(0,0,0,1) 12px, rgba(0,0,0,1.000) 58%, rgba(0,0,0,0.800) 75%, rgba(0,0,0,0.550) 90%, rgba(0,0,0,0.400) 100%) !important;
+    top: 24px !important;
+    --rc-a: calc(100vw * 1080 / 1170);
+    --rc-d: calc(min(calc(100vw * 1180 / 1170), 100%) - var(--rc-a));
+    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0) 0px, rgba(0,0,0,1) 12px, rgba(0,0,0,1) var(--rc-a), rgba(0,0,0,0.985) calc(var(--rc-a) + var(--rc-d) * 0.0714), rgba(0,0,0,0.945) calc(var(--rc-a) + var(--rc-d) * 0.1429), rgba(0,0,0,0.882) calc(var(--rc-a) + var(--rc-d) * 0.2143), rgba(0,0,0,0.802) calc(var(--rc-a) + var(--rc-d) * 0.2857), rgba(0,0,0,0.708) calc(var(--rc-a) + var(--rc-d) * 0.3571), rgba(0,0,0,0.606) calc(var(--rc-a) + var(--rc-d) * 0.4286), rgba(0,0,0,0.5) calc(var(--rc-a) + var(--rc-d) * 0.5), rgba(0,0,0,0.394) calc(var(--rc-a) + var(--rc-d) * 0.5714), rgba(0,0,0,0.292) calc(var(--rc-a) + var(--rc-d) * 0.6429), rgba(0,0,0,0.198) calc(var(--rc-a) + var(--rc-d) * 0.7143), rgba(0,0,0,0.118) calc(var(--rc-a) + var(--rc-d) * 0.7857), rgba(0,0,0,0.055) calc(var(--rc-a) + var(--rc-d) * 0.8571), rgba(0,0,0,0.015) calc(var(--rc-a) + var(--rc-d) * 0.9286), rgba(0,0,0,0) min(calc(100vw * 1180 / 1170), 100%)) !important;
+            mask-image: linear-gradient(180deg, rgba(0,0,0,0) 0px, rgba(0,0,0,1) 12px, rgba(0,0,0,1) var(--rc-a), rgba(0,0,0,0.985) calc(var(--rc-a) + var(--rc-d) * 0.0714), rgba(0,0,0,0.945) calc(var(--rc-a) + var(--rc-d) * 0.1429), rgba(0,0,0,0.882) calc(var(--rc-a) + var(--rc-d) * 0.2143), rgba(0,0,0,0.802) calc(var(--rc-a) + var(--rc-d) * 0.2857), rgba(0,0,0,0.708) calc(var(--rc-a) + var(--rc-d) * 0.3571), rgba(0,0,0,0.606) calc(var(--rc-a) + var(--rc-d) * 0.4286), rgba(0,0,0,0.5) calc(var(--rc-a) + var(--rc-d) * 0.5), rgba(0,0,0,0.394) calc(var(--rc-a) + var(--rc-d) * 0.5714), rgba(0,0,0,0.292) calc(var(--rc-a) + var(--rc-d) * 0.6429), rgba(0,0,0,0.198) calc(var(--rc-a) + var(--rc-d) * 0.7143), rgba(0,0,0,0.118) calc(var(--rc-a) + var(--rc-d) * 0.7857), rgba(0,0,0,0.055) calc(var(--rc-a) + var(--rc-d) * 0.8571), rgba(0,0,0,0.015) calc(var(--rc-a) + var(--rc-d) * 0.9286), rgba(0,0,0,0) min(calc(100vw * 1180 / 1170), 100%)) !important;
   }
-  /* 2027-01-02 4차: 1번(환한 미소) — 얼굴·목·어깨·상체를 가리지 않도록 문구를 바닥 위 맨 아래(슬라이드 점 바로 위)로 내린다 */
-  .hero__slide--text-right .hero__inner { padding-bottom: 50px; }
-  /* 2027-01-02 4차: 태블릿 폭(≈770~900px, ≤900 미디어)에서도 인물이 커져 문구가 블라우스에 걸리지 않게 사진을 더 위로
-     (폰 폭 ≤768px에서는 -8px 그대로 · 901px 이상 데스크톱은 이 블록 밖) */
+  /* 태블릿(641~900px): 히어로가 760px로 길어 폰용 px 스톱을 그대로 쓰면 사진→블루 전환이 블라우스에서
+     경계처럼 보인다. 이 폭에서만 스크림을 아래 322px→222px로 길게 편다(폰과 같은 28px 아래로 이동). */
   @media (min-width: 641px) and (max-width: 900px) {
-    html:not([data-a11y-contrast="on"]) body .hero .hero__slide--photo-smile .hero__pic {
-      top: max(-120px, min(-8px, calc(clamp(500px, 100svh - 179px, 760px) - 204px - 74.36vw))) !important;
-    }
+    .hero .hero__slide--photo-smile::after { background: linear-gradient(180deg, rgba(57,88,204,0.000) 0%, rgba(57,88,204,0.000) calc(100% - 322px), rgba(57,88,204,0.100) calc(100% - 292px), rgba(57,88,204,0.300) calc(100% - 267px), rgba(57,88,204,0.550) calc(100% - 247px), rgba(57,88,204,0.780) calc(100% - 232px), rgba(57,88,204,0.950) calc(100% - 222px), rgba(57,88,204,0.970) calc(100% - 212px), rgba(57,88,204,0.980) calc(100% - 204px), rgba(57,88,204,0.980) 100%) !important; }
   }
-
   /* ===== (4) 기관 후기 — 전체 22개 마퀴 그대로(1.4배 느리게 · 터치·호버·탭 정지) ===== */
   .rv-flow__track { animation-duration: 58.8s; }             /* 42s × 1.4 = 1.4배 느리게 */
   .rv-flow__track--reverse { animation-duration: 70s; }      /* 50s × 1.4 */
@@ -4082,17 +4097,6 @@ if(window.wcs) {
   #audience .aud-card__body > .aud-prog[open] { margin-left: -96px; width: calc(100% + 96px); padding: 6px 0 2px; border-top: 1px solid #EEF1F7; }
   html[data-a11y-size="lg"] #audience .aud-card__body > .aud-prog > .aud-prog__toggle,
   html[data-a11y-size="xl"] #audience .aud-card__body > .aud-prog > .aud-prog__toggle { white-space: normal; }
-}
-
-@media (max-width: 700px) {
-  /* 무대 바닥 경계선(원본 사진 y=1180/2080 → 화면 높이 약 60~64%, 짧은 화면은 ~80%) —
-     주변을 넓게 블러한 뒤 아주 옅은 스크림을 겹쳐, 경계선이 남지 않게 이어 붙인다 */
-  html:not([data-a11y-contrast="on"]) body .hero .hero__slide--photo-smile::before {
-    content: ""; position: absolute; left: 0; right: 0; top: 56%; height: 27%; z-index: 1; pointer-events: none;
-    -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px);
-    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0) 0%, #000 12%, #000 88%, rgba(0,0,0,0) 100%);
-            mask-image: linear-gradient(180deg, rgba(0,0,0,0) 0%, #000 12%, #000 88%, rgba(0,0,0,0) 100%);
-  }
 }
 
 @media (max-width: 820px) {
